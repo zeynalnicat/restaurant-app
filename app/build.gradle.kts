@@ -1,5 +1,6 @@
 plugins {
-    id("greentasty.android.application.compose")
+    alias(libs.plugins.greentasty.android.application.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -46,6 +47,9 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.navigation.compose)
 
+    // Serialization
+    implementation(libs.kotlinx.serialization.json)
+
     // Koin DI
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
@@ -54,6 +58,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.core.splashscreen)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
