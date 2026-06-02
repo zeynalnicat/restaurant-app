@@ -1,0 +1,80 @@
+package com.yourapp.core.data.network
+
+sealed class NetworkException(
+    override val message: String,
+    override val cause: Throwable? = null
+) : Exception(message, cause) {
+
+    data class HttpException(
+        val code: Int,
+        val errorBody: String? = null,
+        override val cause: Throwable? = null
+    ) : NetworkException(
+        message = "HTTP $code: ${errorBody ?: getDefaultMessage(code)}",
+        cause = cause
+    ) {
+        val isClientError: Boolean get() = code in 400..499
+        val isServerError: Boolean get() = code in 500..599
+
+        val isUnauthorized: Boolean get() = code == 401
+        val isForbidden: Boolean get() = code == 403
+        val isNotFound: Boolean get() = code == 404
+        val isConflict: Boolean get() = code == 409
+        val isTooManyRequests: Boolean get() = code == 429
+
+        val isInternalServer: Boolean get() = code == 500
+        val isServiceUnavailable: Boolean get() = code == 503
+
+        companion object {
+            private fun getDefaultMessage(code: Int): String = when (code) {
+                400 -> "Bad request"
+                401 -> "Unauthorized"
+                403 -> "Forbidden"
+                404 -> "Not found"
+                409 -> "Conflict"
+                422 -> "Validation error"
+                429 -> "Too many requests"
+                500 -> "Internal server error"
+                502 -> "Bad gateway"
+                503 -> "Service unavailable"
+                else -> "Unknown error"
+            }
+        }
+    }
+
+    data class NoInternetException(
+        override val cause: Throwable? = null
+    ) : NetworkException(
+        message = "No internet connection",
+        cause = cause
+    )
+
+    data class TimeoutException(
+        val timeoutType: TimeoutType = TimeoutType.UNKNOWN,
+        override val cause: Throwable? = null
+    ) : NetworkException(
+        message = "Connection timed out (${timeoutType.name.lowercase()})",
+        cause = cause
+    ) {
+        enum class TimeoutType {
+            CONNECT,    // Could not establish connection
+            REQUEST,    // Request took too long
+            SOCKET,     // Socket read/write timeout
+            UNKNOWN
+        }
+    }
+
+    data class SerializationException(
+        override val cause: Throwable? = null
+    ) : NetworkException(
+        message = "Failed to parse response: ${cause?.message}",
+        cause = cause
+    )
+
+    data class UnknownException(
+        override val cause: Throwable? = null
+    ) : NetworkException(
+        message = cause?.message ?: "Unknown network error",
+        cause = cause
+    )
+}
