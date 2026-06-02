@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -24,3 +25,17 @@ dependencyResolutionManagement {
 
 rootProject.name = "Green&Tasty"
 include(":app")
+
+// Core modules
+include(":core:common")
+include(":core:network")
+include(":core:database")
+
+// UI Kit modules
+include(":uikit:foundation")
+include(":uikit:components")
+
+// Feature modules
+include(":feature:auth")
+include(":feature:restaurant")
+include(":feature:reservation")
