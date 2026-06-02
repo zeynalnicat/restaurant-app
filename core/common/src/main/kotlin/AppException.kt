@@ -1,6 +1,4 @@
-package com.yourapp.core.data.network
-
-sealed class NetworkException(
+sealed class AppException(
     override val message: String,
     override val cause: Throwable? = null
 ) : Exception(message, cause) {
@@ -9,7 +7,7 @@ sealed class NetworkException(
         val code: Int,
         val errorBody: String? = null,
         override val cause: Throwable? = null
-    ) : NetworkException(
+    ) : AppException(
         message = "HTTP $code: ${errorBody ?: getDefaultMessage(code)}",
         cause = cause
     ) {
@@ -44,7 +42,7 @@ sealed class NetworkException(
 
     data class NoInternetException(
         override val cause: Throwable? = null
-    ) : NetworkException(
+    ) : AppException(
         message = "No internet connection",
         cause = cause
     )
@@ -52,7 +50,7 @@ sealed class NetworkException(
     data class TimeoutException(
         val timeoutType: TimeoutType = TimeoutType.UNKNOWN,
         override val cause: Throwable? = null
-    ) : NetworkException(
+    ) : AppException(
         message = "Connection timed out (${timeoutType.name.lowercase()})",
         cause = cause
     ) {
@@ -66,14 +64,14 @@ sealed class NetworkException(
 
     data class SerializationException(
         override val cause: Throwable? = null
-    ) : NetworkException(
+    ) : AppException(
         message = "Failed to parse response: ${cause?.message}",
         cause = cause
     )
 
     data class UnknownException(
         override val cause: Throwable? = null
-    ) : NetworkException(
+    ) : AppException(
         message = cause?.message ?: "Unknown network error",
         cause = cause
     )

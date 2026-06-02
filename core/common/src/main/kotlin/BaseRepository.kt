@@ -1,4 +1,3 @@
-import com.yourapp.core.data.network.NetworkException
 import kotlinx.coroutines.CancellationException
 import org.apache.http.conn.ConnectTimeoutException
 import java.io.IOException
@@ -13,22 +12,22 @@ abstract class BaseRepository {
             return block()
         } catch (e: CancellationException) {
             throw e
-        } catch (e: NetworkException.SerializationException) {
-            throw NetworkException.SerializationException(cause = e)
+        } catch (e: AppException.SerializationException) {
+            throw AppException.SerializationException(cause = e)
         } catch (e: SocketTimeoutException) {
-            throw NetworkException.TimeoutException(
-                timeoutType = NetworkException.TimeoutException.TimeoutType.SOCKET,
+            throw AppException.TimeoutException(
+                timeoutType = AppException.TimeoutException.TimeoutType.SOCKET,
                 cause = e
             )
         } catch (e: ConnectTimeoutException) {
-            throw NetworkException.TimeoutException(
-                timeoutType = NetworkException.TimeoutException.TimeoutType.CONNECT,
+            throw AppException.TimeoutException(
+                timeoutType = AppException.TimeoutException.TimeoutType.CONNECT,
                 cause = e
             )
         } catch (e: IOException) {
-            throw NetworkException.NoInternetException(cause = e)
+            throw AppException.NoInternetException(cause = e)
         } catch (e: Exception) {
-            throw NetworkException.UnknownException(cause = e)
+            throw AppException.UnknownException(cause = e)
         }
     }
 }
