@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Green&amp;Tasty</string>
+    <string name="green">Green </string>
+    <string name="amp">&amp; </string>
+    <string name="tasty">Tasty</string>
+</resources>
