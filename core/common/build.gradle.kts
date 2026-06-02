@@ -1,19 +1,9 @@
 plugins {
-    alias(libs.plugins.android.library)
+    id("greentasty.android.library")
 }
 
 android {
     namespace = "com.example.greentasty.core.common"
-    compileSdk = 36
-
-    defaultConfig {
-        minSdk = 24
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
 }
 
 dependencies {
