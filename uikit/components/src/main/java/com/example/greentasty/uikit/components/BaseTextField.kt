@@ -1,0 +1,118 @@
+package com.example.greentasty.uikit.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.input.TextFieldValue
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
+
+
+@Composable
+fun BaseTextField(
+    modifier: Modifier = Modifier,
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    label: String,
+    placeholder: String,
+    error: String? = null,
+    subLabel: String? = null,
+) {
+
+    var isFocused by remember { mutableStateOf(false) }
+
+    val fieldShape = RoundedCornerShape(BaseTheme.dimens.dp8)
+
+    val borderColor = when {
+        error != null -> BaseTheme.palette.red400
+        isFocused -> BaseTheme.palette.green200
+        else -> BaseTheme.palette.neutral400
+    }
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4)
+    ) {
+
+        Text(text = label, style = BaseTheme.style.s14Medium)
+
+        TextField(
+            value = value,
+            onValueChange = onValueChange,
+            placeholder = { Text(text = placeholder) },
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = BaseTheme.palette.neutral0,
+                unfocusedContainerColor = BaseTheme.palette.neutral0,
+                focusedIndicatorColor = BaseTheme.palette.neutral0,
+                unfocusedIndicatorColor = BaseTheme.palette.neutral0,
+                unfocusedPlaceholderColor = BaseTheme.palette.neutral400
+            ),
+            modifier = modifier
+                .onFocusChanged { isFocused = it.isFocused }
+                .clip(fieldShape)
+                .border(
+                    width = BaseTheme.dimens.dp1,
+                    color = borderColor,
+                    shape = fieldShape
+                )
+                .background(BaseTheme.palette.neutral0)
+        )
+
+        subLabel?.let {
+            if(error==null){
+                Text(
+                    text = it,
+                    style = BaseTheme.style.s12Regular,
+                    color = BaseTheme.palette.neutral400
+                )
+            }
+
+        }
+
+        error?.let {
+            Text(
+                text = it,
+                style = BaseTheme.style.s12Regular,
+                color = BaseTheme.palette.red400
+            )
+        }
+
+    }
+
+
+}
+
+
+@DefaultPreview
+@Composable
+private fun BaseTextFieldPreview() {
+
+    Column(
+        modifier = Modifier.padding(BaseTheme.dimens.dp8)
+    ) {
+
+        BaseTextField(
+            value = TextFieldValue(),
+            onValueChange = {},
+            label = "Label",
+            placeholder = "Placeholder",
+            subLabel = "Sublabel",
+            error = "Error"
+        )
+    }
+
+
+}
