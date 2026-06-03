@@ -36,6 +36,8 @@ dependencies {
 
     // Core Modules
     implementation(project(":core:common"))
+    implementation(project(":core:network"))
+    implementation(project(":core:database"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
