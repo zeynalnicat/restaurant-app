@@ -1,0 +1,17 @@
+plugins {
+    id("greentasty.android.library.compose")
+}
+
+android {
+    namespace = "com.example.greentasty.feature.auth.shared"
+}
+
+dependencies {
+    implementation(project(":core:common"))
+    implementation(project(":uikit:foundation"))
+    implementation(project(":uikit:components"))
+
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.material3)
+}

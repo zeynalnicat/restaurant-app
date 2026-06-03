@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Green&amp;Tasty</string>
+    <string name="green">Green </string>
+    <string name="amp">&amp; </string>
+    <string name="tasty">Tasty</string>
+    <string name="sign_in">Sign In </string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="email_sublabel">e.g. username@domain.com</string>
+    <string name="enter_email">Enter your Email</string>
+    <string name="enter_password">Enter your Password</string>
+    <string name="not_have_account">Don’t have an account?</string>
+    <string name="create_account">Create an Account</string>
+</resources>

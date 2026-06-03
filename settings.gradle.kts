@@ -37,5 +37,7 @@ include(":uikit:components")
 
 // Feature modules
 include(":feature:auth")
+include(":feature:auth:login")
 include(":feature:restaurant")
 include(":feature:reservation")
+include(":feature:auth:shared")

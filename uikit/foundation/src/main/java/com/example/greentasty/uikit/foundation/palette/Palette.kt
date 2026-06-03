@@ -1,0 +1,27 @@
+package com.example.greentasty.uikit.foundation.palette
+
+import androidx.compose.ui.graphics.Color
+
+data class Palette (
+
+    val neutral0: Color,
+    val neutral100: Color,
+    val neutral200: Color,
+    val neutral400: Color,
+    val neutral600: Color,
+    val neutral900: Color,
+
+    val green100: Color,
+    val green200: Color,
+    val green300: Color,
+    val green400: Color,
+
+    val blue100: Color,
+    val blue400: Color,
+
+    val orange100: Color,
+    val orange400: Color,
+
+    val red100: Color,
+    val red400: Color
+)
