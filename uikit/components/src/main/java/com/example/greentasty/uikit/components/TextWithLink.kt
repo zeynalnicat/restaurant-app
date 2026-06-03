@@ -1,5 +1,6 @@
 package com.example.greentasty.uikit.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,7 +16,9 @@ fun TextWithLink(
     action: () -> Unit = {},
 ) {
     Text(
-        modifier = modifier,
+        modifier = modifier.clickable(
+            onClick = action
+        ),
         text = buildAnnotatedString {
             withStyle(
                 style = BaseTheme.style.span12LightBlue
