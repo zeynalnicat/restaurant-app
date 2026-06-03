@@ -41,8 +41,7 @@ fun PasswordTextField(
                 onClick = { isPasswordVisible = !isPasswordVisible }
             ) {
                 Image(
-
-                    painter = painterResource(Drawables.icon_visibility),
+                    painter = if(isPasswordVisible) painterResource(Drawables.icon_visible) else painterResource(Drawables.icon_invisible),
                     contentDescription = null
                 )
             }
