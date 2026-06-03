@@ -14,7 +14,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.auth.components.PasswordTextField
+import com.example.greentasty.feature.auth.shared.components.PasswordTextField
 import com.example.greentasty.uikit.components.BaseAppBar
 import com.example.greentasty.uikit.components.BaseButton
 import com.example.greentasty.uikit.components.BaseScaffold

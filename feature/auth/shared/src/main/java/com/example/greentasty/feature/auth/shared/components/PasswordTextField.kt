@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.auth.components
+package com.example.greentasty.feature.auth.shared.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxWidth

@@ -8,6 +8,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":feature:auth:login"))
+
     implementation(project(":core:common"))
     implementation(project(":uikit:foundation"))
     implementation(project(":uikit:components"))
