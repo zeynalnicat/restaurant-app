@@ -21,7 +21,7 @@ fun TextWithLink(
         ),
         text = buildAnnotatedString {
             withStyle(
-                style = BaseTheme.style.span12LightBlue
+                style = BaseTheme.style.span12BoldBlue
             ) {
                 append(text)
             }

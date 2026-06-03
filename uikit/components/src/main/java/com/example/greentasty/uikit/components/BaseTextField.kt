@@ -112,12 +112,11 @@ fun BaseTextField(
 
 @DefaultPreview
 @Composable
-private fun BaseTextFieldPreview() {
+private fun BaseTextFieldErrorPreview() {
 
     Column(
         modifier = Modifier.padding(BaseTheme.dimens.dp8)
     ) {
-
         BaseTextField(
             value = TextFieldValue(),
             onValueChange = {},
@@ -128,5 +127,24 @@ private fun BaseTextFieldPreview() {
         )
     }
 
+
+}
+
+
+@DefaultPreview
+@Composable
+private fun BaseTextFieldPreview() {
+
+    Column(
+        modifier = Modifier.padding(BaseTheme.dimens.dp8)
+    ) {
+        BaseTextField(
+            value = TextFieldValue(),
+            onValueChange = {},
+            label = "Label",
+            placeholder = "Placeholder",
+            subLabel = "Sublabel",
+        )
+    }
 
 }

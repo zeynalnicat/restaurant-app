@@ -101,11 +101,11 @@ object StyleManager {
 
         )
 
-    val span12LightBlue: SpanStyle
+    val span12BoldBlue: SpanStyle
         @Composable get() = SpanStyle(
             color = BaseTheme.palette.blue400,
             fontSize = BaseTheme.dimens.sp12,
-            fontWeight = FontWeight.W300,
+            fontWeight = FontWeight.W700,
             textDecoration = TextDecoration.Underline
         )
 
