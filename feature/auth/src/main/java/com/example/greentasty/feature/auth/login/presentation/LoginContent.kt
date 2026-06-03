@@ -47,7 +47,7 @@ fun LoginContent(
                         modifier = Modifier.size(
                             BaseTheme.dimens.dp48,
 
-                        ),
+                            ),
                         painter = painterResource(Drawables.logo),
                         contentDescription = null,
                     )
@@ -85,6 +85,7 @@ fun LoginContent(
         Spacer(BaseTheme.dimens.dp24)
 
         BaseButton(
+            enabled = (state.password.text.isNotEmpty() && state.email.text.isNotEmpty()),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.sign_in),
             onClick = {}

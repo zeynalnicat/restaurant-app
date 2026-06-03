@@ -10,6 +10,7 @@ data class ButtonStyle(
     val contentColor: Color,
     val borderColor: Color,
     val pressedColor: Color,
+    val disabledColor: Color,
 
     ) {
 
@@ -20,7 +21,8 @@ data class ButtonStyle(
                 containerColor = BaseTheme.palette.green200,
                 contentColor = BaseTheme.palette.neutral0,
                 borderColor = BaseTheme.palette.green200,
-                pressedColor = BaseTheme.palette.green300
+                pressedColor = BaseTheme.palette.green300,
+                disabledColor = BaseTheme.palette.neutral400
             )
 
         val Secondary: ButtonStyle
@@ -29,7 +31,8 @@ data class ButtonStyle(
                 containerColor = BaseTheme.palette.neutral0,
                 contentColor = BaseTheme.palette.green200,
                 borderColor = BaseTheme.palette.green200,
-                pressedColor = BaseTheme.palette.green100
+                pressedColor = BaseTheme.palette.green100,
+                disabledColor = BaseTheme.palette.neutral400
             )
     }
 }
