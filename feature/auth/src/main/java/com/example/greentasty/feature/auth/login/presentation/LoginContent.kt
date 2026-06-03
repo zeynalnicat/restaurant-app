@@ -1,34 +1,131 @@
 package com.example.greentasty.feature.auth.login.presentation
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.auth.components.PasswordTextField
+import com.example.greentasty.uikit.components.BaseAppBar
+import com.example.greentasty.uikit.components.BaseButton
+import com.example.greentasty.uikit.components.BaseScaffold
 import com.example.greentasty.uikit.components.BaseTextField
+import com.example.greentasty.uikit.components.ErrorMessageContainer
+import com.example.greentasty.uikit.components.Spacer
+import com.example.greentasty.uikit.components.TextWithLink
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
 @Composable
 fun LoginContent(
     state: LoginContract.State,
     postIntent: (LoginContract.Event) -> Unit = {}
-){
+) {
 
-    Scaffold { padding->
 
-        Column(
-            modifier = Modifier.padding(padding)
-        ) {
-            BaseTextField(
-                value = state.email,
-                onValueChange = {
-                    postIntent(LoginContract.Event.OnEmailChanged(it))
-                },
-                label = "Email",
-                placeholder = "Enter your email"
+    val scrollState = rememberScrollState()
+
+
+    BaseScaffold(
+        scrollState = scrollState,
+        topBar = {
+            BaseAppBar(
+                title = stringResource(Strings.sign_in),
+                leading = {
+                    Image(
+                        modifier = Modifier.size(
+                            BaseTheme.dimens.dp48,
+
+                        ),
+                        painter = painterResource(Drawables.logo),
+                        contentDescription = null,
+                    )
+                }
             )
         }
+    ) {
+
+        state.errorMessage?.let {
+            ErrorMessageContainer(
+                message = it,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        Spacer(BaseTheme.dimens.dp16)
+
+        BaseTextField(
+            value = state.email,
+            onValueChange = { postIntent(LoginContract.Event.EmailChanged(it)) },
+            label = stringResource(Strings.email),
+            subLabel = stringResource(Strings.email_sublabel),
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = stringResource(Strings.enter_email)
+
+        )
+
+        Spacer(BaseTheme.dimens.dp8)
+
+        PasswordTextField(
+            value = state.password,
+            onValueChange = { postIntent(LoginContract.Event.PasswordChanged(it)) }
+        )
+
+        Spacer(BaseTheme.dimens.dp24)
+
+        BaseButton(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(Strings.sign_in),
+            onClick = {}
+        )
+
+        Spacer(BaseTheme.dimens.dp8)
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = stringResource(Strings.not_have_account),
+                style = BaseTheme.style.s12Regular,
+            )
+
+            TextWithLink(
+                text = stringResource(Strings.create_account),
+                action = {}
+            )
+
+
+        }
+
+
     }
 
+}
+
+@DefaultPreview
+@Composable
+private fun LoginContentPreview() {
+    LoginContent(
+        state = LoginContract.State(
+            errorMessage = AppErrors.accountLocked
+        )
+    )
 }

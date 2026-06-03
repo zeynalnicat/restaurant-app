@@ -11,11 +11,11 @@ class LoginViewModel : ViewModel() {
 
     fun onIntent(intent: LoginContract.Event) {
         when (intent) {
-            is LoginContract.Event.OnEmailChanged -> {
+            is LoginContract.Event.EmailChanged -> {
                 _state.value = _state.value.copy(email = intent.email)
             }
 
-            is LoginContract.Event.OnPasswordChanged -> {
+            is LoginContract.Event.PasswordChanged -> {
                 _state.value = _state.value.copy(password = intent.password)
             }
         }

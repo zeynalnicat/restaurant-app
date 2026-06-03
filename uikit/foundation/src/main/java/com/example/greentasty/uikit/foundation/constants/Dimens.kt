@@ -30,6 +30,7 @@ data object Dimens {
     val dp32 = 32.dp
     val dp36 = 36.dp
     val dp40 = 40.dp
+    val dp48 = 48.dp
 
     val splash_logo = 240.dp
 

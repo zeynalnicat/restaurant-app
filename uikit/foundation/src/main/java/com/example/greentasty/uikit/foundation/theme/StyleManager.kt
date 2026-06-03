@@ -4,9 +4,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
 
 object StyleManager {
+
+
+    val s14Error: TextStyle
+        @Composable get() = TextStyle(
+            fontSize = BaseTheme.dimens.sp14,
+            fontWeight = FontWeight.W300,
+            lineHeight = BaseTheme.dimens.sp24,
+            color = BaseTheme.palette.red400
+        )
 
     val s12Regular: TextStyle
         @Composable get() = TextStyle(
@@ -81,6 +91,23 @@ object StyleManager {
             fontWeight = FontWeight.Companion.W600,
 
             )
+
+
+    val span12Light: SpanStyle
+        @Composable get() = SpanStyle(
+            color = BaseTheme.palette.neutral900,
+            fontSize = BaseTheme.dimens.sp12,
+            fontWeight = FontWeight.W300
+
+        )
+
+    val span12LightBlue: SpanStyle
+        @Composable get() = SpanStyle(
+            color = BaseTheme.palette.blue400,
+            fontSize = BaseTheme.dimens.sp12,
+            fontWeight = FontWeight.W300,
+            textDecoration = TextDecoration.Underline
+        )
 
 
     val span40BoldGreen: SpanStyle

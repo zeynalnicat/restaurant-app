@@ -1,5 +1,6 @@
 package com.example.greentasty.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -8,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.navigation.AppRoute
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun RootView() {
@@ -16,7 +18,9 @@ fun RootView() {
     NavHost(
         navController = navController,
         startDestination = AppRoute.Splash,
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
+            .background(BaseTheme.palette.neutral100)
     ) {
         composable<AppRoute.Splash> {
             SplashScreen(

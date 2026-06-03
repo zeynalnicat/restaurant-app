@@ -13,13 +13,12 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ColumnScope.Spacer(height: Dp) {
 
-
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(height))
 
 }
 
 
 @Composable
 fun RowScope.Spacer(width: Dp) {
-    Spacer(modifier = Modifier.width(12.dp))
+    Spacer(modifier = Modifier.width(width))
 }
