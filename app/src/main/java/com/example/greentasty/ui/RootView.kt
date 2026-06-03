@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.navigation.AppRoute
 
 @Composable
@@ -28,7 +29,7 @@ fun RootView() {
         }
 
         composable<AppRoute.Login> {
-            // Login Screen Content
+            LoginScreen()
         }
 
         composable<AppRoute.Home> {
