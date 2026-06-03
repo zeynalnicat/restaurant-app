@@ -29,7 +29,7 @@ object StyleManager {
         @Composable get() = TextStyle(
             fontFamily = fontPopPin,
             fontSize = BaseTheme.dimens.sp14,
-            fontWeight = FontWeight.W300,
+            fontWeight = FontWeight.W400,
             lineHeight = BaseTheme.dimens.sp24,
             color = BaseTheme.palette.red400
         )
