@@ -3,6 +3,7 @@ package com.example.greentasty.feature.auth.login.presentation
 import BaseViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,35 +18,49 @@ class LoginViewModel(
     BaseViewModel<LoginContract.State, LoginContract.Intent, LoginContract.Effect>(LoginContract.State()) {
 
 
-    private val _state = MutableStateFlow(LoginContract.State())
-
-    val state = _state.asStateFlow()
     override suspend fun handleIntent(intent: LoginContract.Intent) {
         when (intent) {
             is LoginContract.Intent.EmailChanged -> {
-                _state.value = _state.value.copy(email = intent.email)
+                setState { copy(email = intent.email, emailFieldError = "") }
+
             }
 
             is LoginContract.Intent.PasswordChanged -> {
-                _state.value = _state.value.copy(password = intent.password)
+                setState { copy(password = intent.password, passwordFieldError = "") }
             }
-
             LoginContract.Intent.Login -> {
                 login()
             }
         }
     }
 
-
     private fun login() {
-        viewModelScope.launch {
-            loginUseCase(
-                LoginUseCase.Params(
-                    email = _state.value.email.text,
-                    password = _state.value.password.text
-                )
-            )
+
+        if (currentState.email.text.isEmpty()) {
+            setState { copy(emailFieldError = AppErrors.emailRequired) }
+
         }
+
+        if (currentState.password.text.isEmpty()) {
+            setState { copy(passwordFieldError = AppErrors.passwordRequired) }
+        }
+
+        if (currentState.emailFieldError.isNotEmpty() || currentState.passwordFieldError.isNotEmpty()) {
+            viewModelScope.launch {
+                loginUseCase(
+                    LoginUseCase.Params(
+                        email = currentState.email.text,
+                        password = currentState.password.text
+                    )
+                )
+
+            }
+
+
+
+        }
+
+
     }
 
 

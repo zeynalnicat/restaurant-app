@@ -10,8 +10,8 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun LoginScreen(){
     val viewModel = koinViewModel<LoginViewModel>()
-    val state by viewModel.state.collectAsStateWithLifecycle()
     val navController = LocalNavigation.current.navController
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     LoginContent(
         state = state,

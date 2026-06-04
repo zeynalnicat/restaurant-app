@@ -24,6 +24,8 @@ sealed interface LoginContract {
     data class State(
         val email: TextFieldValue = TextFieldValue(),
         val password: TextFieldValue = TextFieldValue(),
+        val emailFieldError: String = "",
+        val passwordFieldError: String = "",
         val errorMessage: String? = null,
     ): UiState
 
