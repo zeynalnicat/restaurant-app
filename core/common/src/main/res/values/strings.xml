@@ -48,4 +48,12 @@
     <string name="book_table">Book Table</string>
     <string name="reservations">Reservations</string>
     <string name="profile">Profile</string>
+    <string name="save_changes">Save Changes</string>
+    <string name="upload_photo">Upload Photo</string>
+    <string name="first_name">First Name</string>
+    <string name="last_name">Last Name</string>
+    <string name="first_name_subname">e.g. Jonson</string>
+    <string name="old_password">Old Password</string>
+    <string name="last_name_subname">e.g. Doe</string>
+    <string name="change_password">Change password</string>
 </resources>

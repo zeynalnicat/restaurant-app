@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.auth.shared.components
+package com.example.greentasty.uikit.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -47,7 +47,7 @@ enum class ValidationType() {
 fun PasswordValidationContent(modifier: Modifier = Modifier) {
     Column {
         ValidationRule.mockValidationList.forEach { item ->
-            PasswordValidationItem(
+            _root_ide_package_.com.example.greentasty.feature.auth.shared.components.PasswordValidationItem(
                 text = stringResource(item.resId),
                 isValid = item.isValid == ValidationType.STRONG
             )

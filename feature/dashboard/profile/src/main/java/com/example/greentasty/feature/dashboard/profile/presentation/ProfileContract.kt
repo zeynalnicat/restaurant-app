@@ -12,9 +12,15 @@ sealed interface ProfileContract {
     sealed interface Effect: UiEffect
 
     data class State(
+        val firstName: String = "",
+        val email: String = "",
+        val lastName: String = "",
         val isLoading: Boolean = false
-    ): UiState
+    ) : UiState {
+        val fullName: String
+            get() = "$firstName $lastName"
 
+    }
 
 
 }
