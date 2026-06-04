@@ -30,7 +30,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun LoginContent(
     state: LoginContract.State,
-    postIntent: (LoginContract.Event) -> Unit = {}
+    postIntent: (LoginContract.Intent) -> Unit = {}
 ) {
 
 
@@ -67,7 +67,7 @@ fun LoginContent(
 
         BaseTextField(
             value = state.email,
-            onValueChange = { postIntent(LoginContract.Event.EmailChanged(it)) },
+            onValueChange = { postIntent(LoginContract.Intent.EmailChanged(it)) },
             label = stringResource(Strings.email),
             subLabel = stringResource(Strings.email_sublabel),
             modifier = Modifier.fillMaxWidth(),
@@ -79,7 +79,7 @@ fun LoginContent(
 
         PasswordTextField(
             value = state.password,
-            onValueChange = { postIntent(LoginContract.Event.PasswordChanged(it)) }
+            onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) }
         )
 
         Spacer(BaseTheme.dimens.dp24)
@@ -88,7 +88,9 @@ fun LoginContent(
             enabled = (state.password.text.isNotEmpty() && state.email.text.isNotEmpty()),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.sign_in),
-            onClick = {}
+            onClick = {
+                postIntent(LoginContract.Intent.Login)
+            }
         )
 
         Spacer(BaseTheme.dimens.dp8)

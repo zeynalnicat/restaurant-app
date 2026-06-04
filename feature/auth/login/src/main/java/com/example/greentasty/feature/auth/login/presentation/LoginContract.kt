@@ -1,13 +1,23 @@
 package com.example.greentasty.feature.auth.login.presentation
 
+import UiEffect
+import UiIntent
+import UiState
 import androidx.compose.ui.text.input.TextFieldValue
 
 sealed interface LoginContract {
 
 
-    sealed interface Event {
-        data class EmailChanged(val email: TextFieldValue) : Event
-        data class PasswordChanged(val password: TextFieldValue) : Event
+    sealed interface Intent : UiIntent {
+        data class EmailChanged(val email: TextFieldValue) : Intent
+        data class PasswordChanged(val password: TextFieldValue) : Intent
+
+        data object Login : Intent
+
+    }
+
+
+    sealed interface Effect: UiEffect {
 
     }
 
@@ -15,6 +25,6 @@ sealed interface LoginContract {
         val email: TextFieldValue = TextFieldValue(),
         val password: TextFieldValue = TextFieldValue(),
         val errorMessage: String? = null,
-    )
+    ): UiState
 
 }
