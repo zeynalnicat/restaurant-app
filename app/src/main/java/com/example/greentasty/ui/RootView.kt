@@ -26,6 +26,7 @@ import com.example.greentasty.navigation.MainRoutes
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.providers.LocalNavigation
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import com.example.register.RegistrationScreen
 
 @Composable
 fun RootView() {
