@@ -1,5 +1,6 @@
 package com.example.greentasty
 
+import NetworkModule
 import android.app.Application
 import com.example.greentasty.feature.auth.login.injection.LoginModule
 import com.example.greentasty.feature.dashboard.book_table.injection.BookTableModule
@@ -24,6 +25,7 @@ class GreenTastyApplication : Application() {
                 ReservationsModule().module,
                 ProfileModule().module,
                 HomeModule().module
+                NetworkModule().module,
             )
         }
     }
