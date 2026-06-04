@@ -2,6 +2,7 @@ package com.example.greentasty.feature.auth.login.presentation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -30,7 +31,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun LoginContent(
     state: LoginContract.State,
-    postIntent: (LoginContract.Event) -> Unit = {}
+    postIntent: (LoginContract.Event) -> Unit = {},
+    navigateHome: () -> Unit = {},
 ) {
 
 
@@ -39,6 +41,7 @@ fun LoginContent(
 
     BaseScaffold(
         scrollState = scrollState,
+        contentPadding = PaddingValues(BaseTheme.dimens.dp16),
         topBar = {
             BaseAppBar(
                 title = stringResource(Strings.sign_in),
@@ -88,7 +91,9 @@ fun LoginContent(
             enabled = (state.password.text.isNotEmpty() && state.email.text.isNotEmpty()),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.sign_in),
-            onClick = {}
+            onClick = {
+                navigateHome()
+            }
         )
 
         Spacer(BaseTheme.dimens.dp8)
