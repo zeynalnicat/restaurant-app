@@ -1,24 +1,24 @@
 package com.example.greentasty.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.currentBackStackEntryAsState
 import AppRoute
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Icon
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
-import com.example.greentasty.uikit.components.BaseScaffold
+import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.providers.LocalNavigation
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -37,19 +37,19 @@ fun RootView() {
     )
 
     BaseScaffold(
+        containerColor = BaseTheme.palette.neutral100,
         rootScaffold = true,
         bottomBar = {
             if (currentRoute !in hiddenRoutes) {
 
-                Surface(
-                    color = BaseTheme.palette.neutral200,
-                    tonalElevation = 0.dp,
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .background(BaseTheme.palette.neutral200)
                 ) {
 
                     NavigationBar(
-                        tonalElevation = 0.dp,
+                        modifier = Modifier.background(BaseTheme.palette.neutral200),
                         containerColor = BaseTheme.palette.neutral200,
                     ) {
                         BottomTabs.entries.forEach { route ->
@@ -64,7 +64,7 @@ fun RootView() {
                                     }
                                 },
                                 icon = {
-                                    androidx.compose.material3.Icon(
+                                    Icon(
                                         contentDescription = stringResource(route.titleRes) ,
                                         painter = painterResource(route.icon),
                                         tint = if (isSelected)

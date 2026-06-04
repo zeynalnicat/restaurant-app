@@ -1,4 +1,4 @@
-package com.example.greentasty.uikit.components
+package com.example.greentasty.uikit.components.base
 
 
 import androidx.compose.foundation.ScrollState
@@ -13,7 +13,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.uikit.foundation.modifier.applyIf
 import com.example.greentasty.uikit.foundation.theme.BaseTheme

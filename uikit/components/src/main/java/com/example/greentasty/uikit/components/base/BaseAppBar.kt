@@ -1,4 +1,4 @@
-package com.example.greentasty.uikit.components
+package com.example.greentasty.uikit.components.base
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
