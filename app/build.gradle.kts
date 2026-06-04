@@ -29,6 +29,7 @@ dependencies {
     // Feature Modules
     implementation(project(":feature:auth"))
     implementation(project(":feature:auth:login"))
+    implementation(project(":feature:auth:register"))
     implementation(project(":feature:restaurant"))
     implementation(project(":feature:reservation"))
 

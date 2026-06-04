@@ -10,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.navigation.AppRoute
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import com.example.register.RegistrationScreen
 
 @Composable
 fun RootView() {
@@ -30,6 +31,10 @@ fun RootView() {
                     }
                 }
             )
+        }
+
+        composable<AppRoute.Register> {
+            RegistrationScreen()
         }
 
         composable<AppRoute.Login> {

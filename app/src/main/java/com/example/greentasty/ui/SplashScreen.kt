@@ -44,18 +44,16 @@ fun SplashScreen(onNavigateNext: () -> Unit) {
                 withStyle(
                     style = BaseTheme.style.span40BoldGreen
                 ){
-                    append(stringResource(Strings.green))
-                    append(" ")
+                    append(stringResource(Strings.splash_title_green))
                 }
 
 
                 withStyle(
                     style = BaseTheme.style.span40BoldBlack
                 ){
-                    append(stringResource(Strings.amp))
-                    append(" ")
+                    append(stringResource(Strings.splash_title_amp))
 
-                    append(stringResource(Strings.tasty))
+                    append(stringResource(Strings.splash_title_tasty))
                 }
 
 

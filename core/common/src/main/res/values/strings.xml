@@ -1,15 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- General -->
     <string name="app_name">Green&amp;Tasty</string>
-    <string name="green">Green </string>
-    <string name="amp">&amp; </string>
-    <string name="tasty">Tasty</string>
-    <string name="sign_in">Sign In </string>
-    <string name="email">Email</string>
-    <string name="password">Password</string>
-    <string name="email_sublabel">e.g. username@domain.com</string>
-    <string name="enter_email">Enter your Email</string>
-    <string name="enter_password">Enter your Password</string>
-    <string name="not_have_account">Don’t have an account?</string>
-    <string name="create_account">Create an Account</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_title_green">Green </string>
+    <string name="splash_title_amp">&amp; </string>
+    <string name="splash_title_tasty">Tasty</string>
+
+    <!-- Auth Common -->
+    <string name="auth_common_email">Email</string>
+    <string name="auth_common_password">Password</string>
+    <string name="auth_common_confirm_password">Confirm Password</string>
+
+    <!-- Auth Login -->
+    <string name="auth_login_title">Sign In</string>
+    <string name="auth_login_email_placeholder">e.g. username@domain.com</string>
+    <string name="auth_login_email_hint">Enter your Email</string>
+    <string name="auth_login_password_hint">Enter your Password</string>
+    <string name="auth_login_no_account_prompt">Don’t have an account?</string>
+    <string name="auth_login_create_account_button">Create an Account</string>
+
+    <!-- Auth Register -->
+    <string name="auth_register_title">Create an Account</string>
+    <string name="auth_register_first_name_label">First Name</string>
+    <string name="auth_register_first_name_hint">Enter your First Name</string>
+    <string name="auth_register_first_name_placeholder">e.g. Jonson</string>
+    <string name="auth_register_last_name_label">Last Name</string>
+    <string name="auth_register_last_name_hint">Enter your Last Name</string>
+    <string name="auth_register_last_name_placeholder">e.g. Jonson</string>
+    <string name="auth_register_confirm_password_label">Confirm Password</string>
+    <string name="auth_register_confirm_password_error">Confirm password must match password</string>
+    <string name="auth_register_already_have_account_prompt">Already have an account?</string>
+    <string name="auth_register_login_button">Login</string>
+    <string name="auth_register_instead">instead</string>
+
+    <!-- Auth Password Validation -->
+    <string name="auth_validation_password_uppercase">At least one uppercase letter required</string>
+    <string name="auth_validation_password_lowercase">At least one lowercase letter required</string>
+    <string name="auth_validation_password_number">At least one number required</string>
+    <string name="auth_validation_password_special_char">At least one special character required</string>
+    <string name="auth_validation_password_length">Password must be 8&#8211;16 characters long</string>
+    <string name="auth_validation_password_min_length">At least 8 characters</string>
+    <string name="auth_validation_password_strength_strong">Strong</string>
 </resources>
