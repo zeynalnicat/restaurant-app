@@ -1,9 +1,10 @@
-package com.example.greentasty.uikit.components
+package com.example.greentasty.uikit.components.base
 
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
@@ -12,6 +13,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import com.example.greentasty.uikit.foundation.modifier.applyIf
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -21,6 +23,8 @@ fun BaseScaffold(
     modifier: Modifier = Modifier,
     containerColor: Color = BaseTheme.palette.neutral100,
     contentColor: Color = BaseTheme.palette.neutral900,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    rootScaffold: Boolean = false,
     topBar: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
@@ -28,7 +32,6 @@ fun BaseScaffold(
     scrollState: ScrollState? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-
 
 
     Scaffold(
@@ -43,8 +46,12 @@ fun BaseScaffold(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(paddingValues)
-                .padding(BaseTheme.dimens.dp16)
+                .padding(contentPadding)
+                .applyIf(
+                    !rootScaffold
+                ){
+                    padding(paddingValues)
+                }
                 .applyIf(
                     scrollState!=null
                 ){

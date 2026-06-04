@@ -1,9 +1,10 @@
 plugins {
     id("greentasty.android.library.compose")
+    alias(libs.plugins.ksp)
 }
 
 android {
-    namespace = "com.example.greentasty.feature.reservation"
+    namespace = "com.example.greentasty.feature.dashboard.home"
 }
 
 dependencies {
@@ -16,5 +17,8 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    
     implementation(libs.koin.androidx.compose)
+    implementation(libs.koin.annotations)
+    ksp(libs.koin.ksp.compiler)
 }

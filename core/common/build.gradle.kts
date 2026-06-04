@@ -1,5 +1,6 @@
 plugins {
-    id("greentasty.android.library")
+    id("greentasty.android.library.compose")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -11,4 +12,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.koin.android)
     implementation(libs.androidx.compose.runtime)
+
+    // Serialization
+    implementation(libs.kotlinx.serialization.json)
 }
