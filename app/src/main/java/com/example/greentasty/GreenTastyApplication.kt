@@ -1,5 +1,6 @@
 package com.example.greentasty
 
+import NetworkModule
 import android.app.Application
 import com.example.greentasty.feature.auth.login.injection.LoginModule
 import org.koin.android.ext.koin.androidContext
@@ -15,7 +16,8 @@ class GreenTastyApplication : Application() {
             androidLogger()
             androidContext(this@GreenTastyApplication)
             modules(
-                LoginModule().module
+                LoginModule().module,
+                NetworkModule().module,
             )
         }
     }
