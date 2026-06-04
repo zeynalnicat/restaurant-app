@@ -14,9 +14,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import AppRoute
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
 import com.example.greentasty.uikit.components.base.BaseScaffold
@@ -28,6 +32,33 @@ fun RootView() {
 
     val navController = LocalNavigation.current.navController
 
+    NavHost(
+        navController = navController,
+        startDestination = AppRoute.Splash,
+        modifier = Modifier
+            .fillMaxSize()
+            .background(BaseTheme.palette.neutral100)
+    ) {
+        composable<AppRoute.Splash> {
+            SplashScreen(
+                onNavigateNext = {
+                    navController.navigate(AppRoute.Login) {
+                        popUpTo(AppRoute.Splash) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable<AppRoute.Register> {
+            RegistrationScreen()
+        }
+
+        composable<AppRoute.Login> {
+            LoginScreen()
+        }
+
+        composable<AppRoute.Home> {
+            // Home Screen Content
 
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry?.destination?.route
@@ -101,3 +132,4 @@ fun RootView() {
     }
 
 }
+
