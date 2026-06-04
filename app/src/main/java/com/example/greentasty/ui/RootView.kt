@@ -45,12 +45,13 @@ fun RootView() {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(BaseTheme.palette.neutral200)
+                        .background(BaseTheme.palette.neutral0)
                 ) {
 
                     NavigationBar(
-                        modifier = Modifier.background(BaseTheme.palette.neutral200),
-                        containerColor = BaseTheme.palette.neutral200,
+                        tonalElevation = BaseTheme.dimens.dp8,
+                        modifier = Modifier.background(BaseTheme.palette.neutral0),
+                        containerColor = BaseTheme.palette.neutral0,
                     ) {
                         BottomTabs.entries.forEach { route ->
                             val isSelected =
