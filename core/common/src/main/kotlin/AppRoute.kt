@@ -8,6 +8,8 @@ sealed interface AppRoute {
     data object Login : AppRoute
 
     @Serializable
+    data object Register : AppRoute
+    @Serializable
     data object Home : AppRoute
 
     @Serializable

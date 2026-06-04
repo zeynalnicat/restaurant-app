@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
@@ -32,8 +33,6 @@ fun BaseAppBar(
     leading: (@Composable RowScope.() -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
-
-
 
     Box(
         modifier = modifier
@@ -65,12 +64,11 @@ fun BaseAppBar(
                 ) {
                     leading()
                 }
-            }?: Spacer(modifier = Modifier.weight(1f))
+            } ?: Spacer(modifier = Modifier.weight(1f))
 
 
 
             Box(
-                modifier = Modifier.weight(1f),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -89,7 +87,27 @@ fun BaseAppBar(
                 ) {
                     trailing()
                 }
-            }?: Spacer(modifier = Modifier.weight(1f))
+            } ?: Spacer(modifier = Modifier.weight(1f))
         }
     }
+}
+
+@DefaultPreview
+@Composable
+private fun BaseAppBarPreview() {
+    BaseAppBar(
+        title = "App Bar Title",
+        leading = {
+            Text(
+                text = "Leading",
+                style = BaseTheme.style.s14Regular,
+            )
+        },
+        trailing = {
+            Text(
+                text = "Trailing",
+                style = BaseTheme.style.s14Regular,
+            )
+        },
+    )
 }

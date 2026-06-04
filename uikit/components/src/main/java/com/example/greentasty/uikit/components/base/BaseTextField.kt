@@ -5,6 +5,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -16,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
@@ -23,6 +26,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -42,6 +46,7 @@ fun BaseTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
+    labelSuffix: @Composable (() -> Unit)? = null,
 ) {
 
     var isFocused by remember { mutableStateOf(false) }
@@ -58,7 +63,10 @@ fun BaseTextField(
         verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4)
     ) {
 
-        Text(text = label, style = BaseTheme.style.s14Medium)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text = label, modifier = Modifier.weight(1f), style = BaseTheme.style.s14Medium)
+            labelSuffix?.invoke()
+        }
 
         TextField(
             value = value,
@@ -128,7 +136,7 @@ private fun BaseTextFieldErrorPreview() {
             label = "Label",
             placeholder = "Placeholder",
             subLabel = "Sublabel",
-            error = "Error"
+            error = "Error",
         )
     }
 

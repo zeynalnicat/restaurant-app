@@ -12,12 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.PasswordTextField
+import com.example.greentasty.feature.auth.shared.components.PasswordValidationContent
+import com.example.greentasty.feature.auth.shared.components.PasswordValidationItem
 import com.example.greentasty.uikit.components.BaseAppBar
 import com.example.greentasty.uikit.components.BaseButton
 import com.example.greentasty.uikit.components.BaseScaffold
@@ -44,88 +44,6 @@ fun RegistrationScreen(modifier: Modifier = Modifier) {
         }
     ) {
         RegistrationContent()
-    }
-
-}
-
-@Composable
-fun RegistrationContent(modifier: Modifier = Modifier) {
-    BaseTextField(
-        value = TextFieldValue(),
-        onValueChange = { },
-        label = "First Name",
-        placeholder = "Enter your First Name",
-        subLabel = "e.g. Jonson",
-        modifier = Modifier.fillMaxWidth(),
-    )
-
-    Spacer(Modifier.height(8.dp))
-
-    BaseTextField(
-        value = TextFieldValue(),
-        onValueChange = { },
-        label = "Last Name",
-        placeholder = "Enter your Last Name",
-        subLabel = "e.g. Jonson",
-        modifier = Modifier.fillMaxWidth(),
-    )
-
-    Spacer(Modifier.height(8.dp))
-
-    BaseTextField(
-        value = TextFieldValue(),
-        onValueChange = { },
-        label = "Email",
-        placeholder = "Enter your Email",
-        subLabel = "e.g. username@domain.com",
-        modifier = Modifier.fillMaxWidth(),
-    )
-
-    Spacer(Modifier.height(8.dp))
-
-    PasswordTextField(
-        value = TextFieldValue(),
-        onValueChange = { }
-    )
-
-    Spacer(Modifier.height(8.dp))
-
-    PasswordTextField(
-        value = TextFieldValue(),
-        onValueChange = { }
-    )
-
-    Spacer(Modifier.height(16.dp))
-
-    BaseButton(
-        modifier = Modifier.fillMaxWidth(),
-        text = "Create an Account",
-        onClick = {}
-    )
-
-    Spacer(Modifier.height(16.dp))
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Text(
-            text = "Already have an account?",
-            style = BaseTheme.style.s12Regular,
-        )
-
-        TextWithLink(
-            text = "Login",
-            action = {}
-        )
-
-        Text(
-            text = "instead",
-            style = BaseTheme.style.s12Regular,
-        )
-
-
     }
 
 }

@@ -1,0 +1,132 @@
+package com.example.register
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.dp
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.auth.shared.components.PasswordTextField
+import com.example.greentasty.feature.auth.shared.components.PasswordValidationContent
+import com.example.greentasty.feature.auth.shared.components.PasswordValidationItem
+import com.example.greentasty.uikit.components.BaseButton
+import com.example.greentasty.uikit.components.BaseTextField
+import com.example.greentasty.uikit.components.TextWithLink
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
+
+@Composable
+fun RegistrationContent(modifier: Modifier = Modifier) {
+    BaseTextField(
+        value = TextFieldValue(),
+        onValueChange = { },
+        label = stringResource(Strings.auth_register_first_name_label),
+        placeholder = stringResource(Strings.auth_register_first_name_hint),
+        subLabel = stringResource(Strings.auth_register_first_name_placeholder),
+        modifier = Modifier.fillMaxWidth(),
+    )
+
+    Spacer(Modifier.height(8.dp))
+
+    BaseTextField(
+        value = TextFieldValue(),
+        onValueChange = { },
+        label = stringResource(Strings.auth_register_last_name_label),
+        placeholder = stringResource(Strings.auth_register_last_name_hint),
+        subLabel = stringResource(Strings.auth_register_last_name_placeholder),
+        modifier = Modifier.fillMaxWidth(),
+    )
+
+    Spacer(Modifier.height(8.dp))
+
+    BaseTextField(
+        value = TextFieldValue(),
+        onValueChange = { },
+        label = stringResource(Strings.auth_common_email),
+        placeholder = stringResource(Strings.auth_login_email_hint),
+        subLabel = stringResource(Strings.auth_login_email_placeholder),
+        modifier = Modifier.fillMaxWidth(),
+    )
+
+    Spacer((Modifier.height(8.dp)))
+
+    PasswordTextField(
+        value = TextFieldValue(),
+        onValueChange = { },
+        isStrengthValid = true
+    )
+
+    Spacer(Modifier.height(4.dp))
+
+    PasswordValidationContent()
+
+    Spacer(Modifier.height(8.dp))
+
+    PasswordTextField(
+        value = TextFieldValue(),
+        label = stringResource(Strings.auth_register_confirm_password_label),
+        placeholder = stringResource(Strings.auth_register_confirm_password_label),
+        onValueChange = { }
+    )
+
+    Spacer(Modifier.height(4.dp))
+
+    PasswordValidationItem(
+        text = stringResource(Strings.auth_register_confirm_password_error),
+        isValid = true
+    )
+
+    Spacer(Modifier.height(16.dp))
+
+    BaseButton(
+        modifier = Modifier.fillMaxWidth(),
+        text = stringResource(Strings.auth_register_title),
+        onClick = {}
+    )
+
+    Spacer(Modifier.height(16.dp))
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = stringResource(Strings.auth_register_already_have_account_prompt),
+            style = BaseTheme.style.s12Regular,
+        )
+
+        TextWithLink(
+            text = stringResource(Strings.auth_register_login_button),
+            action = {}
+        )
+
+        Text(
+            text = stringResource(Strings.auth_register_instead),
+            style = BaseTheme.style.s12Regular,
+        )
+
+
+    }
+
+}
+
+@DefaultPreview
+@Composable
+private fun RegistrationContentPreview() {
+        Column(
+            modifier = Modifier.padding(BaseTheme.dimens.dp16),
+            verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
+        ) {
+            RegistrationContent()
+        }
+}

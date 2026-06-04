@@ -34,6 +34,9 @@ dependencies {
     implementation(project(":feature:dashboard:book_table"))
     implementation(project(":feature:dashboard:reservations"))
     implementation(project(":feature:dashboard:profile"))
+    implementation(project(":feature:auth:register"))
+    implementation(project(":feature:restaurant"))
+    implementation(project(":feature:reservation"))
 
     // UI Kit Modules
     implementation(project(":uikit:foundation"))
