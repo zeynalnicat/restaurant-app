@@ -44,6 +44,7 @@
     <string name="auth_validation_password_min_length">At least 8 characters</string>
     <string name="auth_validation_password_strength_strong">Strong</string>
 
+
     <string name="home">Home</string>
     <string name="book_table">Book Table</string>
     <string name="reservations">Reservations</string>
