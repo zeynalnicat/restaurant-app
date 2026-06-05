@@ -2,5 +2,5 @@ package com.example.greentasty.feature.auth.login.domain
 
 interface LoginRepository{
 
-    suspend fun login(email: String, password: String)
+    suspend fun login(email: String, password: String): Result<Unit>
 }

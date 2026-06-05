@@ -30,7 +30,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun LoginContent(
     state: LoginContract.State,
-    postIntent: (LoginContract.Intent) -> Unit = {}
+    postIntent: (LoginContract.Intent) -> Unit = {},
 ) {
 
 
@@ -56,7 +56,7 @@ fun LoginContent(
         }
     ) {
 
-        state.errorMessage?.let {
+        state.errorMessage.ifBlank { null }?.let {
             ErrorMessageContainer(
                 message = it,
                 modifier = Modifier.fillMaxWidth()

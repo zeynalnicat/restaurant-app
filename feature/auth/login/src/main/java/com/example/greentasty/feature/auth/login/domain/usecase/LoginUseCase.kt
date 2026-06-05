@@ -1,6 +1,6 @@
 package com.example.greentasty.feature.auth.login.domain.usecase
 
-import BaseUseCase
+import com.example.greentasty.core.common.BaseUseCase
 import com.example.greentasty.feature.auth.login.domain.LoginRepository
 import org.koin.core.annotation.Factory
 
@@ -8,11 +8,11 @@ import org.koin.core.annotation.Factory
 @Factory
 class LoginUseCase(
     private val loginRepository: LoginRepository
-) : BaseUseCase<LoginUseCase.Params, Unit>() {
+) : BaseUseCase<LoginUseCase.Params, Result<Unit>>() {
 
 
-    override suspend fun execute(params: Params) {
-        loginRepository.login(params.email, params.password)
+    override suspend fun execute(params: Params): Result<Unit> {
+        return loginRepository.login(params.email, params.password)
     }
 
     data class Params(
