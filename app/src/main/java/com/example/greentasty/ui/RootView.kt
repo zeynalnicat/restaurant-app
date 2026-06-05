@@ -69,11 +69,11 @@ fun RootView() {
         AppRoute.Register::class.qualifiedName
     )
 
-    BaseScaffold(
-        modifier = Modifier.navigationBarsPadding(),
-        containerColor = BaseTheme.palette.neutral100,
-        bottomBar = {
-            if (currentRoute !in hiddenRoutes) {
+            BaseScaffold(
+                modifier = Modifier.navigationBarsPadding(),
+                containerColor = BaseTheme.palette.neutral100,
+                bottomBar = {
+                    if (currentRoute !in hiddenRoutes) {
 
                 Box(
                     modifier = Modifier
