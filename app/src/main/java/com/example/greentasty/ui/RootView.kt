@@ -35,8 +35,8 @@ fun RootView() {
     val navController = LocalNavigation.current.navController
 
 
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry?.destination?.route
+            val currentBackStackEntry by navController.currentBackStackEntryAsState()
+            val currentRoute = currentBackStackEntry?.destination?.route
 
     val hiddenRoutes = listOf(
         AppRoute.Login::class.qualifiedName,
