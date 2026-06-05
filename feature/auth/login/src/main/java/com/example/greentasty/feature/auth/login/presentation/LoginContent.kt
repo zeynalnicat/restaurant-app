@@ -44,7 +44,7 @@ fun LoginContent(
         contentPadding = PaddingValues(BaseTheme.dimens.dp16),
         topBar = {
             BaseAppBar(
-                title = stringResource(Strings.sign_in),
+                title = stringResource(Strings.auth_login_title),
                 leading = {
                     Image(
                         modifier = Modifier.size(
@@ -71,10 +71,10 @@ fun LoginContent(
         BaseTextField(
             value = state.email,
             onValueChange = { postIntent(LoginContract.Event.EmailChanged(it)) },
-            label = stringResource(Strings.email),
-            subLabel = stringResource(Strings.email_sublabel),
+            label = stringResource(Strings.auth_common_email),
+            subLabel = stringResource(Strings.auth_login_email_placeholder),
             modifier = Modifier.fillMaxWidth(),
-            placeholder = stringResource(Strings.enter_email)
+            placeholder = stringResource(Strings.auth_login_email_hint)
 
         )
 
@@ -90,7 +90,7 @@ fun LoginContent(
         BaseButton(
             enabled = (state.password.text.isNotEmpty() && state.email.text.isNotEmpty()),
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(Strings.sign_in),
+            text = stringResource(Strings.auth_login_title),
             onClick = {
                 navigateHome()
             }
@@ -104,12 +104,12 @@ fun LoginContent(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = stringResource(Strings.not_have_account),
+                text = stringResource(Strings.auth_login_no_account_prompt),
                 style = BaseTheme.style.s12Regular,
             )
 
             TextWithLink(
-                text = stringResource(Strings.create_account),
+                text = stringResource(Strings.auth_login_create_account_button),
                 action = {}
             )
 

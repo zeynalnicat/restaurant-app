@@ -8,12 +8,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":feature:auth:login"))
-
-    implementation(project(":core:common"))
     implementation(project(":uikit:foundation"))
     implementation(project(":uikit:components"))
-    implementation(project(":core:network"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

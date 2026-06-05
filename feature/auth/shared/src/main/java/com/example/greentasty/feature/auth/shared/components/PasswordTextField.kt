@@ -16,13 +16,17 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.Drawables
 
 @Composable
 fun PasswordTextField(
     value: TextFieldValue,
+    label: String = stringResource(Strings.auth_common_password),
+    placeholder: String = stringResource(Strings.auth_login_password_hint),
     onValueChange: (TextFieldValue) -> Unit,
+    isStrengthValid: Boolean = false
 ) {
 
     var isPasswordVisible by remember { mutableStateOf(false) }
@@ -30,7 +34,7 @@ fun PasswordTextField(
     BaseTextField(
         value = value,
         onValueChange = onValueChange,
-        label = stringResource(Strings.password),
+        label = label,
         visualTransformation = if (isPasswordVisible)
             VisualTransformation.None
         else
@@ -41,13 +45,28 @@ fun PasswordTextField(
                 onClick = { isPasswordVisible = !isPasswordVisible }
             ) {
                 Image(
-                    painter = if(isPasswordVisible) painterResource(Drawables.icon_visible) else painterResource(Drawables.icon_invisible),
+                    painter = if (isPasswordVisible) painterResource(Drawables.icon_visible) else painterResource(
+                        Drawables.icon_invisible
+                    ),
                     contentDescription = null
                 )
             }
 
         },
         modifier = Modifier.fillMaxWidth(),
-        placeholder = stringResource(Strings.enter_password)
+        placeholder = placeholder,
+        labelSuffix = {
+            if (isStrengthValid) PasswordValidationItem(text = stringResource(Strings.auth_validation_password_strength_strong), isValid = true) else null
+        }
+    )
+}
+
+@DefaultPreview
+@Composable
+fun PasswordTextFieldPreview() {
+    PasswordTextField(
+        value = TextFieldValue(),
+        onValueChange = { },
+        isStrengthValid = true
     )
 }
