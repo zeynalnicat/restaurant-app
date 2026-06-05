@@ -6,6 +6,7 @@ import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.http.URLProtocol
+import io.ktor.http.encodedPath
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import org.koin.core.annotation.ComponentScan
@@ -37,13 +38,14 @@ class NetworkModule {
             }
 
             install(Logging) {
-                level = LogLevel.BODY
+                level = LogLevel.ALL
             }
 
             defaultRequest {
                 url {
                     protocol = URLProtocol.HTTPS
-                    host = ApiConstants.BASE_URL
+                    host = ApiConstants.HOST
+                    encodedPath = ApiConstants.BASE_PATH
                 }
             }
         }

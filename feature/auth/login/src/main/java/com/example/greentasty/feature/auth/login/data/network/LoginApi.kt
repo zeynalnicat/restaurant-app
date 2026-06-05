@@ -7,6 +7,9 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import org.koin.core.annotation.Single
 
 
@@ -17,10 +20,13 @@ class LoginApi(
 
     suspend fun login(email: String, password: String): NetworkResponseModel<LoginResponseModel> {
         return httpClient.post(ApiConstants.LOGIN) {
-            url {
-                parameters.append("email", email)
-                parameters.append("password", password)
-            }
+            contentType(ContentType.Application.Json)
+            setBody(
+                mapOf(
+                    "email" to email,
+                    "password" to password
+                )
+            )
         }.body()
 
     }

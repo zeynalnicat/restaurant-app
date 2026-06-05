@@ -27,6 +27,7 @@ abstract class BaseRepository {
                 cause = e
             )
         } catch (e: IOException) {
+            e.printStackTrace()
             throw AppException.NoInternetException(cause = e)
         } catch (e: Exception) {
             throw AppException.UnknownException(cause = e)
