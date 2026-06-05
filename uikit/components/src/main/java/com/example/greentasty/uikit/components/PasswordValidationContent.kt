@@ -47,7 +47,7 @@ enum class ValidationType() {
 fun PasswordValidationContent(modifier: Modifier = Modifier) {
     Column {
         ValidationRule.mockValidationList.forEach { item ->
-            _root_ide_package_.com.example.greentasty.feature.auth.shared.components.PasswordValidationItem(
+            PasswordValidationItem(
                 text = stringResource(item.resId),
                 isValid = item.isValid == ValidationType.STRONG
             )

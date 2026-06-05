@@ -14,6 +14,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import AppRoute
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.navigation.BottomTabs
@@ -37,8 +38,8 @@ fun RootView() {
     )
 
     BaseScaffold(
+        modifier = Modifier.navigationBarsPadding(),
         containerColor = BaseTheme.palette.neutral100,
-        rootScaffold = true,
         bottomBar = {
             if (currentRoute !in hiddenRoutes) {
 
