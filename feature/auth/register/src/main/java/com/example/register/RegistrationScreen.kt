@@ -29,22 +29,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun RegistrationScreen(modifier: Modifier = Modifier) {
-    BaseScaffold(
-        topBar = {
-            BaseAppBar(
-                title = "Create an Account",
-                leading = {
-                    Image(
-                        modifier = Modifier.size(BaseTheme.dimens.dp48),
-                        imageVector = ImageVector.vectorResource(Drawables.logo),
-                        contentDescription = "Logo",
-                    )
-                }
-            )
-        }
-    ) {
-        RegistrationContent()
-    }
+
+    RegistrationContent()
 
 }
 
