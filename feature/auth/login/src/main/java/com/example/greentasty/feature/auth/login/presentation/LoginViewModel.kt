@@ -57,11 +57,6 @@ class LoginViewModel(
                     password = currentState.password.text
                 )
             ).onSuccess {
-                setState {
-                    copy(
-                        errorMessage = AppErrors.UNKNOWN_ERROR
-                    )
-                }
                 sendEffect(LoginContract.Effect.LoginSuccess)
             }.onFailure {
                 setState {
