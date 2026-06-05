@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.profile.data
 
 import BaseRepository
 import com.example.greentasty.feature.dashboard.profile.data.network.ProfileApi
+import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.repository.ProfileRepository
 import org.koin.core.annotation.Single
 
@@ -9,6 +10,11 @@ import org.koin.core.annotation.Single
 class ProfileRepositoryImpl(
     private val profileApi: ProfileApi
 ) : BaseRepository(), ProfileRepository {
+
+
+    override suspend fun getProfile(): Result<ProfileModel> {
+        TODO("Not yet implemented")
+    }
 
 
     override suspend fun changePassword(password: String) {
