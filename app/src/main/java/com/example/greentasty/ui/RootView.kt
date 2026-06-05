@@ -60,8 +60,8 @@ fun RootView() {
         composable<AppRoute.Home> {
             // Home Screen Content
 
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry?.destination?.route
+            val currentBackStackEntry by navController.currentBackStackEntryAsState()
+            val currentRoute = currentBackStackEntry?.destination?.route
 
     val hiddenRoutes = listOf(
         AppRoute.Login::class.qualifiedName,
