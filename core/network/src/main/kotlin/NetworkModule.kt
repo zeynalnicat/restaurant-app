@@ -7,12 +7,18 @@ import io.ktor.client.plugins.logging.Logging
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
+import org.koin.core.annotation.ComponentScan
+import org.koin.core.annotation.Module
+import org.koin.core.annotation.Single
 
 
-// bad practice for now, will be improved with Koin soon...
-object NetworkModule {
-    val client by lazy {
-        HttpClient() {
+@ComponentScan("com.example.greentasty.core.network")
+@Module
+class NetworkModule {
+
+    @Single
+    fun provideHttpClient(): HttpClient {
+        return HttpClient {
             install(ContentNegotiation) {
                 json(
                     Json {
@@ -33,7 +39,7 @@ object NetworkModule {
             }
 
             defaultRequest {
-                // base url will be here
+                // base url here
             }
         }
     }

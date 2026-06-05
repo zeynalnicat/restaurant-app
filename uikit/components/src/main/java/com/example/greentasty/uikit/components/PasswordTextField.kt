@@ -21,16 +21,17 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 
 @Composable
 fun PasswordTextField(
-    value: TextFieldValue,
-    onValueChange: (TextFieldValue) -> Unit,
-) {
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String = stringResource(Strings.password),
+    ) {
 
     var isPasswordVisible by remember { mutableStateOf(false) }
 
     BaseTextField(
         value = value,
         onValueChange = onValueChange,
-        label = stringResource(Strings.password),
+        label = label,
         visualTransformation = if (isPasswordVisible)
             VisualTransformation.None
         else
