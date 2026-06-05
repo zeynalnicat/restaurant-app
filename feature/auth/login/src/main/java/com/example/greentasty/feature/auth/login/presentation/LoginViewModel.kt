@@ -1,12 +1,9 @@
 package com.example.greentasty.feature.auth.login.presentation
 
-import BaseViewModel
-import androidx.lifecycle.ViewModel
+import com.example.greentasty.core.common.BaseViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
@@ -21,13 +18,14 @@ class LoginViewModel(
     override suspend fun handleIntent(intent: LoginContract.Intent) {
         when (intent) {
             is LoginContract.Intent.EmailChanged -> {
-                setState { copy(email = intent.email, emailFieldError = "") }
+                setState { copy(email = intent.email, emailFieldError = "", errorMessage = "") }
 
             }
 
             is LoginContract.Intent.PasswordChanged -> {
-                setState { copy(password = intent.password, passwordFieldError = "") }
+                setState { copy(password = intent.password, passwordFieldError = "", errorMessage = "") }
             }
+
             LoginContract.Intent.Login -> {
                 login()
             }
@@ -45,17 +43,22 @@ class LoginViewModel(
             setState { copy(passwordFieldError = AppErrors.passwordRequired) }
         }
 
-        if (currentState.emailFieldError.isNotEmpty() || currentState.passwordFieldError.isNotEmpty()) {
+        if (currentState.emailFieldError.isNotEmpty() && currentState.passwordFieldError.isNotEmpty()) {
             viewModelScope.launch {
                 loginUseCase(
                     LoginUseCase.Params(
                         email = currentState.email.text,
                         password = currentState.password.text
                     )
-                )
+                ).onSuccess {
+                    sendEffect(LoginContract.Effect.LoginSuccess)
+                }.onFailure {
+                    setState { copy(
+                        errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR
+                    ) }
+                }
 
             }
-
 
 
         }

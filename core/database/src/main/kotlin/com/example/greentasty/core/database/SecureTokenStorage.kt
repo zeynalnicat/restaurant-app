@@ -1,0 +1,40 @@
+package com.example.greentasty.core.database
+
+import android.content.Context
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.first
+import org.koin.core.annotation.Single
+
+
+val Context.dataStore by preferencesDataStore(name = "secure_prefs")
+
+
+@Single
+class SecureTokenStorage(
+    private val context: Context,
+    private val cryptoManager: CryptoManager
+) : TokenStorage {
+
+    private val REFRESH_TOKEN = stringPreferencesKey("refresh_token")
+
+    override suspend fun saveRefreshToken(token: String) {
+        val encrypted = cryptoManager.encrypt(token)
+
+        context.dataStore.edit { prefs ->
+            prefs[REFRESH_TOKEN] = encrypted
+        }
+    }
+
+    override suspend fun getRefreshToken(): String? {
+        val prefs = context.dataStore.data.first()
+        val encrypted = prefs[REFRESH_TOKEN] ?: return null
+
+        return cryptoManager.decrypt(encrypted)
+    }
+
+    override suspend fun clear() {
+        context.dataStore.edit { it.clear() }
+    }
+}

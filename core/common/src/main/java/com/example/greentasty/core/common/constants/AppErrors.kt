@@ -7,4 +7,10 @@ object AppErrors {
     const val incorrectEmailOrPassword = "Incorrect email or password. Try again or create an account."
     const val accountLocked = "Your account is temporarily locked due to multiple failed login attempts. Please try again later."
 
+    const val emptyLoginResponse = "Empty login response"
+
+    const val EMPTY_TOKEN = "Missing tokens"
+
+    const val UNKNOWN_ERROR = "Unknown error"
+
 }

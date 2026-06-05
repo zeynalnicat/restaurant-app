@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":uikit:components"))
     implementation(project(":core:network"))
     implementation(project(":feature:auth:shared"))
+    implementation(project(":core:database"))
 
 
     implementation(libs.ktor.client.core)

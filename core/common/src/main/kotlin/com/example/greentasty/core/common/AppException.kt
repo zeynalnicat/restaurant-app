@@ -1,3 +1,5 @@
+package com.example.greentasty.core.common
+
 sealed class AppException(
     override val message: String,
     override val cause: Throwable? = null
