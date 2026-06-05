@@ -1,11 +1,12 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
-import BaseViewModel
+import com.example.greentasty.core.common.BaseViewModel
 import org.koin.android.annotation.KoinViewModel
 
 
 @KoinViewModel
-class ReservationsViewModel:BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
+class ReservationsViewModel:
+    BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
     ReservationsContract.State()) {
 
 

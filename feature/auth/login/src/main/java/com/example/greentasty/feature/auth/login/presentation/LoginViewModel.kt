@@ -23,7 +23,13 @@ class LoginViewModel(
             }
 
             is LoginContract.Intent.PasswordChanged -> {
-                setState { copy(password = intent.password, passwordFieldError = "", errorMessage = "") }
+                setState {
+                    copy(
+                        password = intent.password,
+                        passwordFieldError = "",
+                        errorMessage = ""
+                    )
+                }
             }
 
             LoginContract.Intent.Login -> {
@@ -43,21 +49,26 @@ class LoginViewModel(
             setState { copy(passwordFieldError = AppErrors.passwordRequired) }
         }
 
-        if (currentState.emailFieldError.isNotEmpty() && currentState.passwordFieldError.isNotEmpty()) {
-            viewModelScope.launch {
-                loginUseCase(
-                    LoginUseCase.Params(
-                        email = currentState.email.text,
-                        password = currentState.password.text
-                    )
-                ).onSuccess {
-                    sendEffect(LoginContract.Effect.LoginSuccess)
-                }.onFailure {
-                    setState { copy(
-                        errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR
-                    ) }
-                }
 
+        viewModelScope.launch {
+            loginUseCase(
+                LoginUseCase.Params(
+                    email = currentState.email.text,
+                    password = currentState.password.text
+                )
+            ).onSuccess {
+                setState {
+                    copy(
+                        errorMessage = AppErrors.UNKNOWN_ERROR
+                    )
+                }
+                sendEffect(LoginContract.Effect.LoginSuccess)
+            }.onFailure {
+                setState {
+                    copy(
+                        errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR
+                    )
+                }
             }
 
 

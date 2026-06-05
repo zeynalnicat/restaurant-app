@@ -1,13 +1,13 @@
 package com.example.greentasty.feature.dashboard.home.presentation
 
-import UiEffect
-import UiIntent
-import UiState
+import com.example.greentasty.core.common.UiEffect
+import com.example.greentasty.core.common.UiIntent
+import com.example.greentasty.core.common.UiState
 
 sealed interface HomeContract {
 
 
-    sealed interface Intent:UiIntent
+    sealed interface Intent: UiIntent
 
 
     sealed interface Effect: UiEffect

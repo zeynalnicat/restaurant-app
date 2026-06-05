@@ -16,28 +16,31 @@ class LoginRepositoryImpl(
 ) : BaseRepository(), LoginRepository {
 
     override suspend fun login(email: String, password: String): Result<Unit> {
-        return safeCall {
+        return try {
+            safeCall {
 
-            val response = loginApi.login(email, password)
+                val response = loginApi.login(email, password)
 
-            val data = response.data
-                ?: throw AppException.UnknownException(
-                    cause = Throwable(AppErrors.emptyLoginResponse)
-                )
+                val data = response.data
+                    ?: throw AppException.UnknownException(
+                        cause = Throwable(AppErrors.emptyLoginResponse)
+                    )
 
-            val accessToken = data.accessToken
-            val refreshToken = data.refreshToken
+                val accessToken = data.accessToken
+                val refreshToken = data.refreshToken
 
-            if (accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) {
-                throw AppException.UnknownException(
-                    cause = Throwable(AppErrors.EMPTY_TOKEN)
-                )
+                if (accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) {
+                    throw AppException.UnknownException(
+                        cause = Throwable(AppErrors.EMPTY_TOKEN)
+                    )
+                }
+
+                tokenStorage.saveRefreshToken(refreshToken)
+                Result.success(Unit)
             }
+        } catch (e: Exception) {
+            Result.failure(e)
 
-            tokenStorage.saveRefreshToken(refreshToken)
-
-
-            Result.success(Unit)
         }
     }
 

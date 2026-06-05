@@ -25,7 +25,7 @@ class GreenTastyApplication : Application() {
                 BookTableModule().module,
                 ReservationsModule().module,
                 ProfileModule().module,
-                HomeModule().module
+                HomeModule().module,
                 NetworkModule().module,
                 DatabaseModule().module
             )
