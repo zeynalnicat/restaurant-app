@@ -16,8 +16,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.feature.auth.shared.components.PasswordValidationItem
 import com.example.greentasty.uikit.components.base.BaseTextField
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+
 import com.example.greentasty.uikit.foundation.constants.Drawables
 
 @Composable
@@ -28,6 +30,7 @@ fun PasswordTextField(
     onValueChange: (String) -> Unit,
     isStrengthValid: Boolean = false
 ) {
+
 
     var isPasswordVisible by remember { mutableStateOf(false) }
 

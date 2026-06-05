@@ -69,6 +69,7 @@ fun BaseTextField(
             textStyle = textStyle,
             placeholder = { Text(text = placeholder) },
             leadingIcon = leadingIcon,
+            maxLines = 1,
             visualTransformation = visualTransformation,
             trailingIcon = trailingIcon,
             keyboardOptions = KeyboardOptions(
