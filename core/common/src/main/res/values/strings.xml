@@ -54,6 +54,8 @@
     <string name="last_name">Last Name</string>
     <string name="first_name_subname">e.g. Jonson</string>
     <string name="old_password">Old Password</string>
+    <string name="new_password">New Password</string>"
+    <string name="confirm_new_password">Confirm New Password</string>
     <string name="last_name_subname">e.g. Doe</string>
     <string name="change_password">Change password</string>
 </resources>

@@ -12,15 +12,14 @@ sealed interface ProfileContract {
     sealed interface Effect: UiEffect
 
     data class State(
-        val firstName: String = "",
-        val email: String = "",
-        val lastName: String = "",
-        val isLoading: Boolean = false
-    ) : UiState {
-        val fullName: String
-            get() = "$firstName $lastName"
-
-    }
+        val profile: ProfileModel = ProfileModel.EMPTY,
+        val isLoading: Boolean = false,
+        val newPassword: String = "",
+        val newFirstName: String = "",
+        val newLastName: String = "",
+        val confirmPassword: String = "",
+        val errorMessage: String = "",
+    ) : UiState
 
 
 }

@@ -13,4 +13,5 @@ object AppErrors {
 
     const val UNKNOWN_ERROR = "Unknown error"
 
+    const val passwordNotMatch = "Passwords do not match"
 }

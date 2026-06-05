@@ -1,14 +1,65 @@
 package com.example.greentasty.feature.dashboard.profile.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveAccountInfoUseCase
+import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 
 @KoinViewModel
-class ProfileViewModel: BaseViewModel<ProfileContract.State, ProfileContract.Intent, ProfileContract.Effect>(
-    ProfileContract.State()) {
+class ProfileViewModel(
+    private val changePasswordUseCase: ChangePasswordUseCase,
+    private val saveAccountInfoUseCase: SaveAccountInfoUseCase
+) :
+    BaseViewModel<ProfileContract.State, ProfileContract.Intent, ProfileContract.Effect>(
+        ProfileContract.State()
+    ) {
 
-    override suspend fun handleIntent(intent: ProfileContract.Intent){
+    override suspend fun handleIntent(intent: ProfileContract.Intent) {
+        when (intent) {
+            is ProfileContract.Intent.ConfirmPasswordChanged -> setState {
+                copy(
+                    confirmPassword = intent.password,
+                    errorMessage = ""
+                )
+            }
 
+            is ProfileContract.Intent.NewPasswordChanged -> setState {
+                copy(
+                    newPassword = intent.password,
+                    errorMessage = ""
+                )
+            }
+
+            ProfileContract.Intent.SavePassword -> {
+
+                savePassword()
+            }
+
+            is ProfileContract.Intent.FirstNameChanged -> {
+                setState { copy(newFirstName = intent.firstName) }
+            }
+
+            is ProfileContract.Intent.LastNameChanged -> {
+                setState { copy(newLastName = intent.lastName) }
+            }
+
+            ProfileContract.Intent.SaveProfile -> {}
+        }
+    }
+
+
+    private fun savePassword() {
+
+        if (currentState.newPassword != currentState.confirmPassword) {
+            setState { copy(errorMessage = AppErrors.passwordNotMatch) }
+        } else {
+            viewModelScope.launch {
+                changePasswordUseCase(ChangePasswordUseCase.Params(currentState.newPassword))
+            }
+        }
     }
 }

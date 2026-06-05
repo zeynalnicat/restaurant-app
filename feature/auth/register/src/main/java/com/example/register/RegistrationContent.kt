@@ -18,12 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.auth.shared.components.PasswordTextField
-import com.example.greentasty.feature.auth.shared.components.PasswordValidationContent
-import com.example.greentasty.feature.auth.shared.components.PasswordValidationItem
+import com.example.greentasty.uikit.components.PasswordTextField
+import com.example.greentasty.uikit.components.PasswordValidationContent
+import com.example.greentasty.uikit.components.PasswordValidationItem
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar
@@ -56,7 +55,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         scrollState = scrollState
     ) {
         BaseTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = { },
             label = stringResource(Strings.auth_register_first_name_label),
             placeholder = stringResource(Strings.auth_register_first_name_hint),
@@ -67,7 +66,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         BaseTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = { },
             label = stringResource(Strings.auth_register_last_name_label),
             placeholder = stringResource(Strings.auth_register_last_name_hint),
@@ -78,7 +77,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(Modifier.height(8.dp))
 
         BaseTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = { },
             label = stringResource(Strings.auth_common_email),
             placeholder = stringResource(Strings.auth_login_email_hint),
@@ -89,7 +88,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = { },
             isStrengthValid = true
         )
@@ -101,7 +100,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            value = TextFieldValue(),
+            value = "",
             label = stringResource(Strings.auth_register_confirm_password_label),
             placeholder = stringResource(Strings.auth_register_confirm_password_label),
             onValueChange = { }
