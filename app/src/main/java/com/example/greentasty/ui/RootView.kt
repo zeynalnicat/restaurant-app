@@ -1,6 +1,11 @@
 package com.example.greentasty.ui
 
+import AppRoute
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -10,17 +15,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.navigation.compose.currentBackStackEntryAsState
-import AppRoute
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.material3.Icon
 import androidx.compose.ui.res.stringResource
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import com.example.greentasty.feature.auth.login.presentation.LoginScreen
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
 import com.example.greentasty.uikit.components.base.BaseScaffold
@@ -32,33 +28,6 @@ fun RootView() {
 
     val navController = LocalNavigation.current.navController
 
-    NavHost(
-        navController = navController,
-        startDestination = AppRoute.Splash,
-        modifier = Modifier
-            .fillMaxSize()
-            .background(BaseTheme.palette.neutral100)
-    ) {
-        composable<AppRoute.Splash> {
-            SplashScreen(
-                onNavigateNext = {
-                    navController.navigate(AppRoute.Login) {
-                        popUpTo(AppRoute.Splash) { inclusive = true }
-                    }
-                }
-            )
-        }
-
-        composable<AppRoute.Register> {
-            RegistrationScreen()
-        }
-
-        composable<AppRoute.Login> {
-            LoginScreen()
-        }
-
-        composable<AppRoute.Home> {
-            // Home Screen Content
 
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry?.destination?.route
@@ -68,11 +37,11 @@ fun RootView() {
         AppRoute.Splash::class.qualifiedName
     )
 
-            BaseScaffold(
-                modifier = Modifier.navigationBarsPadding(),
-                containerColor = BaseTheme.palette.neutral100,
-                bottomBar = {
-                    if (currentRoute !in hiddenRoutes) {
+    BaseScaffold(
+        modifier = Modifier.navigationBarsPadding(),
+        containerColor = BaseTheme.palette.neutral100,
+        bottomBar = {
+            if (currentRoute !in hiddenRoutes) {
 
                 Box(
                     modifier = Modifier
@@ -130,5 +99,4 @@ fun RootView() {
         MainRoutes(navController = navController)
     }
 
-        }
-
+}
