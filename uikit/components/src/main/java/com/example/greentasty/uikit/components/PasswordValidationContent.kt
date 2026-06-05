@@ -1,6 +1,5 @@
 package com.example.greentasty.uikit.components
 
-import PasswordValidationItem
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
