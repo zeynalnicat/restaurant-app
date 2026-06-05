@@ -2,6 +2,10 @@ package com.example.greentasty
 
 import android.app.Application
 import com.example.greentasty.feature.auth.login.injection.LoginModule
+import com.example.greentasty.feature.dashboard.book_table.injection.BookTableModule
+import com.example.greentasty.feature.dashboard.home.injection.HomeModule
+import com.example.greentasty.feature.dashboard.profile.injection.ProfileModule
+import com.example.greentasty.feature.dashboard.reservations.injection.ReservationsModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -15,7 +19,11 @@ class GreenTastyApplication : Application() {
             androidLogger()
             androidContext(this@GreenTastyApplication)
             modules(
-                LoginModule().module
+                LoginModule().module,
+                BookTableModule().module,
+                ReservationsModule().module,
+                ProfileModule().module,
+                HomeModule().module
             )
         }
     }

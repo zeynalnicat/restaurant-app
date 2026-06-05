@@ -2,6 +2,7 @@ package com.example.greentasty.feature.auth.login.presentation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -15,10 +16,10 @@ import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.PasswordTextField
-import com.example.greentasty.uikit.components.BaseAppBar
-import com.example.greentasty.uikit.components.BaseButton
-import com.example.greentasty.uikit.components.BaseScaffold
-import com.example.greentasty.uikit.components.BaseTextField
+import com.example.greentasty.uikit.components.base.BaseAppBar
+import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseScaffold
+import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.components.ErrorMessageContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
@@ -30,7 +31,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun LoginContent(
     state: LoginContract.State,
-    postIntent: (LoginContract.Event) -> Unit = {}
+    postIntent: (LoginContract.Event) -> Unit = {},
+    navigateHome: () -> Unit = {},
 ) {
 
 
@@ -39,6 +41,7 @@ fun LoginContent(
 
     BaseScaffold(
         scrollState = scrollState,
+        contentPadding = PaddingValues(BaseTheme.dimens.dp16),
         topBar = {
             BaseAppBar(
                 title = stringResource(Strings.auth_login_title),
@@ -88,7 +91,9 @@ fun LoginContent(
             enabled = (state.password.text.isNotEmpty() && state.email.text.isNotEmpty()),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_login_title),
-            onClick = {}
+            onClick = {
+                navigateHome()
+            }
         )
 
         Spacer(BaseTheme.dimens.dp8)

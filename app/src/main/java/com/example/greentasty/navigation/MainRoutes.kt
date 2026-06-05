@@ -1,0 +1,71 @@
+package com.example.greentasty.navigation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.auth.login.presentation.LoginScreen
+import com.example.greentasty.feature.dashboard.book_table.presentation.BookTableScreen
+import com.example.greentasty.feature.dashboard.home.presentation.HomeScreen
+import com.example.greentasty.feature.dashboard.profile.presentation.ProfileScreen
+import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsScreen
+import com.example.greentasty.ui.SplashScreen
+import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import AppRoute
+
+enum class BottomTabs(val route: AppRoute, val titleRes: Int, val icon: Int) {
+    Home(AppRoute.Home, Strings.home, Drawables.icon_home),
+    BookTable(AppRoute.BookTable, Strings.book_table, Drawables.icon_book_table),
+    Reservations(AppRoute.Reservations, Strings.reservations, Drawables.icon_reservation),
+    Profile(AppRoute.Profile, Strings.profile, Drawables.icon_profile)
+}
+
+@Composable
+fun MainRoutes(navController: NavHostController){
+
+
+
+    NavHost(
+        navController = navController,
+        startDestination = AppRoute.Splash,
+        modifier = Modifier
+            .fillMaxSize()
+            .background(BaseTheme.palette.neutral100)
+    ) {
+        composable<AppRoute.Splash> {
+            SplashScreen(
+                onNavigateNext = {
+                    navController.navigate(AppRoute.Login) {
+                        popUpTo(AppRoute.Splash) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable<AppRoute.Login> {
+            LoginScreen()
+        }
+
+        composable<AppRoute.Home> {
+            HomeScreen()
+        }
+
+        composable<AppRoute.BookTable> {
+            BookTableScreen()
+        }
+
+        composable<AppRoute.Reservations> {
+            ReservationsScreen()
+        }
+
+        composable<AppRoute.Profile> {
+            ProfileScreen()
+        }
+    }
+}

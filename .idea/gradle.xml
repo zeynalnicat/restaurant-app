@@ -33,8 +33,11 @@
             <option value="$PROJECT_DIR$/feature/auth/login" />
             <option value="$PROJECT_DIR$/feature/auth/register" />
             <option value="$PROJECT_DIR$/feature/auth/shared" />
-            <option value="$PROJECT_DIR$/feature/reservation" />
-            <option value="$PROJECT_DIR$/feature/restaurant" />
+            <option value="$PROJECT_DIR$/feature/dashboard" />
+            <option value="$PROJECT_DIR$/feature/dashboard/book_table" />
+            <option value="$PROJECT_DIR$/feature/dashboard/home" />
+            <option value="$PROJECT_DIR$/feature/dashboard/profile" />
+            <option value="$PROJECT_DIR$/feature/dashboard/reservations" />
             <option value="$PROJECT_DIR$/uikit" />
             <option value="$PROJECT_DIR$/uikit/components" />
             <option value="$PROJECT_DIR$/uikit/foundation" />

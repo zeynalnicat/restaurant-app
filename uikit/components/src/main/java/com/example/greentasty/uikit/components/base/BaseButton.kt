@@ -1,12 +1,9 @@
-package com.example.greentasty.uikit.components
+package com.example.greentasty.uikit.components.base
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -15,8 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
+import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -26,7 +23,7 @@ fun BaseButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    style: ButtonStyle = ButtonStyle.Primary,
+    style: ButtonStyle = ButtonStyle.Companion.Primary,
     enabled: Boolean = true,
     height: Dp = BaseTheme.dimens.dp48
 ) {
@@ -87,7 +84,7 @@ private fun BaseButtonPrimaryPreview() {
     BaseButton(
         onClick = {},
         text = "Button",
-        style = ButtonStyle.Primary,
+        style = ButtonStyle.Companion.Primary,
         enabled = true
     )
 }
@@ -99,7 +96,7 @@ private fun BaseButtonPrimaryDisabledPreview() {
     BaseButton(
         onClick = {},
         text = "Button",
-        style = ButtonStyle.Primary,
+        style = ButtonStyle.Companion.Primary,
         enabled = false
     )
 }
@@ -111,7 +108,7 @@ private fun BaseButtonSecondaryPreview() {
     BaseButton(
         onClick = {},
         text = "Button",
-        style = ButtonStyle.Secondary,
+        style = ButtonStyle.Companion.Secondary,
         enabled = true
     )
 }
@@ -123,7 +120,7 @@ private fun BaseButtonSecondaryDisabledPreview() {
     BaseButton(
         onClick = {},
         text = "Button",
-        style = ButtonStyle.Secondary,
+        style = ButtonStyle.Companion.Secondary,
         enabled = false
     )
 }

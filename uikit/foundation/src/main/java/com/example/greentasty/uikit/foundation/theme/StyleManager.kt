@@ -117,6 +117,15 @@ object StyleManager {
             fontWeight = FontWeight.Companion.W500,
         )
 
+    val s32Medium: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = fontPopPin,
+            lineHeight = 32.sp,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Companion.W500,
+        )
+
+
     val s20SemiBold: TextStyle
         @Composable get() = TextStyle(
             fontFamily = fontPopPin,
