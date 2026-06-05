@@ -23,6 +23,7 @@ import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.PasswordTextField
 import com.example.greentasty.feature.auth.shared.components.PasswordValidationContent
 import com.example.greentasty.feature.auth.shared.components.PasswordValidationItem
+import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
@@ -61,7 +62,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
         )
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(BaseTheme.dimens.dp8)
 
         BaseTextField(
             value = TextFieldValue(),
@@ -83,7 +84,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
         )
 
-        Spacer((Modifier.height(8.dp)))
+        Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
             value = TextFieldValue(),
@@ -91,11 +92,11 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
             isStrengthValid = true
         )
 
-        Spacer(Modifier.height(4.dp))
+        Spacer(BaseTheme.dimens.dp4)
 
         PasswordValidationContent()
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
             value = TextFieldValue(),
@@ -104,14 +105,14 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
             onValueChange = { }
         )
 
-        Spacer(Modifier.height(4.dp))
+        Spacer(BaseTheme.dimens.dp4)
 
         PasswordValidationItem(
             text = stringResource(Strings.auth_register_confirm_password_error),
             isValid = true
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(BaseTheme.dimens.dp16)
 
         BaseButton(
             modifier = Modifier.fillMaxWidth(),
@@ -119,7 +120,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
             onClick = {}
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(BaseTheme.dimens.dp16)
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
