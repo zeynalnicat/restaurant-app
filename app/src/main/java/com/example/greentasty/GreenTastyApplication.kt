@@ -6,6 +6,7 @@ import com.example.greentasty.feature.dashboard.book_table.injection.BookTableMo
 import com.example.greentasty.feature.dashboard.home.injection.HomeModule
 import com.example.greentasty.feature.dashboard.profile.injection.ProfileModule
 import com.example.greentasty.feature.dashboard.reservations.injection.ReservationsModule
+import com.example.register.injection.RegisterModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -19,6 +20,7 @@ class GreenTastyApplication : Application() {
             androidLogger()
             androidContext(this@GreenTastyApplication)
             modules(
+                RegisterModule().module,
                 LoginModule().module,
                 BookTableModule().module,
                 ReservationsModule().module,

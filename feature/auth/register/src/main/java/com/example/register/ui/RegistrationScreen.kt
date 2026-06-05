@@ -1,0 +1,24 @@
+package com.example.register.ui
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.greentasty.uikit.components.providers.LocalNavigation
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import org.koin.androidx.compose.koinViewModel
+
+@Composable
+fun RegistrationScreen(modifier: Modifier = Modifier) {
+    val viewModel = koinViewModel<RegisterViewModel>()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val navController = LocalNavigation.current.navController
+
+    RegistrationContent()
+
+}
+
+@DefaultPreview
+@Composable
+fun RegistrationScreenPreview() {
+    RegistrationScreen()
+}

@@ -1,6 +1,7 @@
 plugins {
     id("greentasty.android.library.compose")
     alias(libs.plugins.android.library)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -26,4 +27,9 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    implementation(libs.koin.androidx.compose)
+    implementation(libs.koin.annotations)
+    implementation(libs.androidx.navigation.runtime.ktx)
+    ksp(libs.koin.ksp.compiler)
 }

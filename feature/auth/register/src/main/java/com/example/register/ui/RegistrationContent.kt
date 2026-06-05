@@ -1,4 +1,4 @@
-package com.example.register
+package com.example.register.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
