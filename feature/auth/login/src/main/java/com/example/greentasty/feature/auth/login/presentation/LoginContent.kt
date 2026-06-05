@@ -91,7 +91,9 @@ fun LoginContent(
             enabled = (state.password.isNotEmpty() && state.email.isNotEmpty()),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_login_title),
-            onClick = {}
+            onClick = {
+                navigateHome()
+            }
         )
 
         Spacer(BaseTheme.dimens.dp8)
