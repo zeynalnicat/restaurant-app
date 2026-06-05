@@ -18,6 +18,7 @@ import com.example.greentasty.ui.SplashScreen
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import AppRoute
+import com.example.register.RegistrationScreen
 
 enum class BottomTabs(val route: AppRoute, val titleRes: Int, val icon: Int) {
     Home(AppRoute.Home, Strings.home, Drawables.icon_home),
@@ -46,6 +47,10 @@ fun MainRoutes(navController: NavHostController){
                     }
                 }
             )
+        }
+
+        composable<AppRoute.Register> {
+            RegistrationScreen()
         }
 
         composable<AppRoute.Login> {

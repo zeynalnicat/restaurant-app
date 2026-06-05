@@ -32,7 +32,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun LoginContent(
     state: LoginContract.State,
-    postIntent: (LoginContract.Intent) -> Unit = {}
+    postIntent: (LoginContract.Intent) -> Unit = {},
+    navigateRegister: () -> Unit = {}
 ) {
 
 
@@ -110,7 +111,9 @@ fun LoginContent(
 
             TextWithLink(
                 text = stringResource(Strings.auth_login_create_account_button),
-                action = {}
+                action = {
+                    navigateRegister()
+                }
             )
 
 

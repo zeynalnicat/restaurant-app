@@ -28,5 +28,8 @@ fun LoginScreen(){
     LoginContent(
         state = state,
         postIntent = viewModel::onIntent,
+        navigateRegister = {
+            navController.navigate(AppRoute.Register)
+        }
     )
 }
