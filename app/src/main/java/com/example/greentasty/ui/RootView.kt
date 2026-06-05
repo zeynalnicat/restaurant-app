@@ -15,6 +15,7 @@ import AppRoute
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
@@ -49,8 +50,8 @@ fun RootView() {
 
 
     BaseScaffold(
+        modifier = Modifier.navigationBarsPadding(),
         containerColor = BaseTheme.palette.neutral100,
-        rootScaffold = true,
         bottomBar = {
             if (currentRoute !in hiddenRoutes) {
 
