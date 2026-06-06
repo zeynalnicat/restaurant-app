@@ -73,6 +73,7 @@ fun BaseTextField(
             placeholder = { Text(text = placeholder) },
             leadingIcon = leadingIcon,
             visualTransformation = visualTransformation,
+            singleLine = true,
             trailingIcon = trailingIcon,
             keyboardOptions = KeyboardOptions(
                 keyboardType = keyboardType

@@ -44,6 +44,11 @@
     <string name="auth_validation_password_min_length">At least 8 characters</string>
     <string name="auth_validation_password_strength_strong">Strong</string>
 
+    <!-- Auth Validation -->
+    <string name="auth_validation_name_length">Must be up to 50 characters</string>
+    <string name="auth_validation_name_invalid">Name must be up to 50 characters. Only Latin letters, hyphens, and apostrophes are allowed.</string>
+    <string name="auth_validation_email_invalid">Invalid email address. Please ensure it follows the format: username@domain.com</string>
+
     <string name="home">Home</string>
     <string name="book_table">Book Table</string>
     <string name="reservations">Reservations</string>

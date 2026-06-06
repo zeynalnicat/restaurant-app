@@ -18,8 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.PasswordTextField
@@ -63,6 +61,7 @@ fun RegistrationContent(
             value = state.firstName,
             onValueChange = { handleIntent(RegistrationContract.Event.FirstNameChanged(it)) },
             label = stringResource(Strings.auth_register_first_name_label),
+            error = state.firstNameError?.let { stringResource(it) },
             placeholder = stringResource(Strings.auth_register_first_name_hint),
             subLabel = stringResource(Strings.auth_register_first_name_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -74,6 +73,7 @@ fun RegistrationContent(
             value = state.lastName,
             onValueChange = { handleIntent(RegistrationContract.Event.LastNameChanged(it)) },
             label = stringResource(Strings.auth_register_last_name_label),
+            error = state.lastNameError?.let { stringResource(it) },
             placeholder = stringResource(Strings.auth_register_last_name_hint),
             subLabel = stringResource(Strings.auth_register_last_name_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -85,6 +85,7 @@ fun RegistrationContent(
             value = state.email,
             onValueChange = { handleIntent(RegistrationContract.Event.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
+            error = state.emailError?.let { stringResource(it) },
             placeholder = stringResource(Strings.auth_login_email_hint),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -123,6 +124,7 @@ fun RegistrationContent(
         BaseButton(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_register_title),
+            enabled = state.isFormValid,
             onClick = {}
         )
 

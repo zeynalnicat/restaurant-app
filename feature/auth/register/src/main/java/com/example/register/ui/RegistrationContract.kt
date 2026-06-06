@@ -23,8 +23,22 @@ sealed interface RegistrationContract {
         val confirmPassword: String = "",
         val errorMessage: String? = null,
         val isRegisterButtonEnabled: Boolean = false,
-        val isPasswordVisible: Boolean = false
-    ) : UiState
+        val isPasswordVisible: Boolean = false,
+        val firstNameError: Int? = null,
+        val lastNameError: Int? = null,
+        val emailError: Int? = null,
+    ) : UiState {
+        val isFormValid: Boolean
+            get() = firstName.isNotBlank() &&
+                    lastName.isNotBlank() &&
+                    email.isNotBlank() &&
+                    password.isNotBlank() &&
+                    confirmPassword.isNotBlank() &&
+                    password == confirmPassword &&
+                    firstNameError == null &&
+                    lastNameError == null &&
+                    emailError == null
+    }
 
     sealed interface Effect : UiEffect {
         object NavigateToLogin : Effect
