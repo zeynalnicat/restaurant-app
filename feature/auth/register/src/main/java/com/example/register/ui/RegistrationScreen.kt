@@ -1,4 +1,5 @@
 package com.example.register.ui
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -8,12 +9,12 @@ import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun RegistrationScreen(modifier: Modifier = Modifier) {
+fun RegistrationScreen() {
     val viewModel = koinViewModel<RegisterViewModel>()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = LocalNavigation.current.navController
 
-    RegistrationContent()
+    RegistrationContent(state = state, handleIntent = viewModel::onIntent)
 
 }
 

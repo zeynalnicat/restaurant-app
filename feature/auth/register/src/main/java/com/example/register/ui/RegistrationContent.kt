@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
@@ -35,7 +36,10 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
-fun RegistrationContent(modifier: Modifier = Modifier) {
+fun RegistrationContent(
+    state: RegistrationContract.State,
+    handleIntent: (RegistrationContract.Event) -> Unit
+) {
 
     val scrollState = rememberScrollState()
 
@@ -56,8 +60,8 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         scrollState = scrollState
     ) {
         BaseTextField(
-            value = TextFieldValue(),
-            onValueChange = { },
+            value = state.firstName,
+            onValueChange = { handleIntent(RegistrationContract.Event.FirstNameChanged(it)) },
             label = stringResource(Strings.auth_register_first_name_label),
             placeholder = stringResource(Strings.auth_register_first_name_hint),
             subLabel = stringResource(Strings.auth_register_first_name_placeholder),
@@ -67,8 +71,8 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         BaseTextField(
-            value = TextFieldValue(),
-            onValueChange = { },
+            value = state.lastName,
+            onValueChange = { handleIntent(RegistrationContract.Event.LastNameChanged(it)) },
             label = stringResource(Strings.auth_register_last_name_label),
             placeholder = stringResource(Strings.auth_register_last_name_hint),
             subLabel = stringResource(Strings.auth_register_last_name_placeholder),
@@ -78,8 +82,8 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(Modifier.height(8.dp))
 
         BaseTextField(
-            value = TextFieldValue(),
-            onValueChange = { },
+            value = state.email,
+            onValueChange = { handleIntent(RegistrationContract.Event.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
             placeholder = stringResource(Strings.auth_login_email_hint),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
@@ -89,8 +93,8 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            value = TextFieldValue(),
-            onValueChange = { },
+            value = state.password,
+            onValueChange = { handleIntent(RegistrationContract.Event.PasswordChanged(it)) },
             isStrengthValid = true
         )
 
@@ -101,10 +105,10 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            value = TextFieldValue(),
+            value = state.confirmPassword,
+            onValueChange = { handleIntent(RegistrationContract.Event.ConfirmPasswordChanged(it)) },
             label = stringResource(Strings.auth_register_confirm_password_label),
             placeholder = stringResource(Strings.auth_register_confirm_password_label),
-            onValueChange = { }
         )
 
         Spacer(BaseTheme.dimens.dp4)
@@ -158,6 +162,6 @@ private fun RegistrationContentPreview() {
         modifier = Modifier.padding(BaseTheme.dimens.dp16),
         verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
     ) {
-        RegistrationContent()
+        RegistrationContent(RegistrationContract.State(firstName = "John"), handleIntent = {})
     }
 }

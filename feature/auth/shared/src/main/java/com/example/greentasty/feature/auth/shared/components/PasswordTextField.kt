@@ -22,10 +22,10 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 
 @Composable
 fun PasswordTextField(
-    value: TextFieldValue,
+    value: String,
     label: String = stringResource(Strings.auth_common_password),
     placeholder: String = stringResource(Strings.auth_login_password_hint),
-    onValueChange: (TextFieldValue) -> Unit,
+    onValueChange: (String) -> Unit,
     isStrengthValid: Boolean = false
 ) {
 
@@ -65,7 +65,7 @@ fun PasswordTextField(
 @Composable
 fun PasswordTextFieldPreview() {
     PasswordTextField(
-        value = TextFieldValue(),
+        value = "   ",
         onValueChange = { },
         isStrengthValid = true
     )
