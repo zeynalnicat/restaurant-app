@@ -1,6 +1,6 @@
 package com.example.greentasty.feature.dashboard.book_table.presentation
 
-import BaseViewModel
+import com.example.greentasty.core.common.BaseViewModel
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel

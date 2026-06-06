@@ -16,13 +16,14 @@ import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.PasswordTextField
+
+import com.example.greentasty.uikit.components.ErrorMessageContainer
+import com.example.greentasty.uikit.components.Spacer
+import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.base.BaseTextField
-import com.example.greentasty.uikit.components.ErrorMessageContainer
-import com.example.greentasty.uikit.components.Spacer
-import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -31,8 +32,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun LoginContent(
     state: LoginContract.State,
-    postIntent: (LoginContract.Event) -> Unit = {},
-    navigateHome: () -> Unit = {},
+    postIntent: (LoginContract.Intent) -> Unit = {},
+    navigateRegister: () -> Unit = {}
 ) {
 
 
@@ -59,7 +60,7 @@ fun LoginContent(
         }
     ) {
 
-        state.errorMessage?.let {
+        state.errorMessage.ifBlank { null }?.let {
             ErrorMessageContainer(
                 message = it,
                 modifier = Modifier.fillMaxWidth()
@@ -70,7 +71,7 @@ fun LoginContent(
 
         BaseTextField(
             value = state.email,
-            onValueChange = { postIntent(LoginContract.Event.EmailChanged(it)) },
+            onValueChange = { postIntent(LoginContract.Intent.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -82,7 +83,7 @@ fun LoginContent(
 
         PasswordTextField(
             value = state.password,
-            onValueChange = { postIntent(LoginContract.Event.PasswordChanged(it)) }
+            onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) }
         )
 
         Spacer(BaseTheme.dimens.dp24)
@@ -92,7 +93,7 @@ fun LoginContent(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_login_title),
             onClick = {
-                navigateHome()
+                postIntent(LoginContract.Intent.Login)
             }
         )
 
@@ -110,7 +111,9 @@ fun LoginContent(
 
             TextWithLink(
                 text = stringResource(Strings.auth_login_create_account_button),
-                action = {}
+                action = {
+                    navigateRegister()
+                }
             )
 
 

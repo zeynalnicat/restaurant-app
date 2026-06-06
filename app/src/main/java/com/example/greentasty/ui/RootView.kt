@@ -33,7 +33,8 @@ fun RootView() {
 
     val hiddenRoutes = listOf(
         AppRoute.Login::class.qualifiedName,
-        AppRoute.Splash::class.qualifiedName
+        AppRoute.Splash::class.qualifiedName,
+        AppRoute.Register::class.qualifiedName
     )
 
     BaseScaffold(

@@ -1,3 +1,5 @@
+package com.example.greentasty.core.common
+
 import kotlinx.coroutines.CancellationException
 import org.apache.http.conn.ConnectTimeoutException
 import java.io.IOException
@@ -25,6 +27,7 @@ abstract class BaseRepository {
                 cause = e
             )
         } catch (e: IOException) {
+            e.printStackTrace()
             throw AppException.NoInternetException(cause = e)
         } catch (e: Exception) {
             throw AppException.UnknownException(cause = e)

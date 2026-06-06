@@ -13,6 +13,14 @@ dependencies {
     implementation(project(":uikit:components"))
     implementation(project(":core:network"))
     implementation(project(":feature:auth:shared"))
+    implementation(project(":core:database"))
+
+
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.logging)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
