@@ -43,6 +43,7 @@
     <string name="auth_validation_password_length">Password must be 8&#8211;16 characters long</string>
     <string name="auth_validation_password_min_length">At least 8 characters</string>
     <string name="auth_validation_password_strength_strong">Strong</string>
+    <string name="auth_validation_password_strength_weak">Weak</string>
 
     <!-- Auth Validation -->
     <string name="auth_validation_name_length">Must be up to 50 characters</string>

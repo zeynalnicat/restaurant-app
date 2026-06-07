@@ -1,6 +1,7 @@
 package com.example.register.ui
 
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.AuthValidator
 import org.koin.android.annotation.KoinViewModel
 
@@ -22,19 +23,52 @@ class RegisterViewModel :
             }
 
             is RegistrationContract.Event.LastNameChanged -> {
-                setState { copy(lastName = intent.value, lastNameError = AuthValidator.validateName(intent.value)) }
+                setState {
+                    copy(
+                        lastName = intent.value,
+                        lastNameError = AuthValidator.validateName(intent.value)
+                    )
+                }
             }
 
             is RegistrationContract.Event.EmailChanged -> {
-                setState { copy(email = intent.value, emailError = AuthValidator.validateEmail(intent.value)) }
+                setState {
+                    copy(
+                        email = intent.value,
+                        emailError = AuthValidator.validateEmail(intent.value)
+                    )
+                }
             }
 
             is RegistrationContract.Event.PasswordChanged -> {
-                setState { copy(password = intent.value) }
+                val newValidationList = AuthValidator.validatePassword(intent.value) // compute once
+                val isPasswordNowValid = newValidationList.all {
+                    it.validationType == AuthValidator.ValidationType.STRONG
+                }
+
+                setState {
+                    copy(
+                        password = intent.value,
+                        passwordValidationList = newValidationList,
+                        confirmPasswordValidation = AuthValidator.validateConfirmPassword(
+                            password = intent.value,
+                            confirmPassword = confirmPassword,
+                            isPasswordValid = isPasswordNowValid
+                        )
+                    )
+                }
             }
 
             is RegistrationContract.Event.ConfirmPasswordChanged -> {
-                setState { copy(confirmPassword = intent.value) }
+                setState {
+                    copy(
+                        confirmPassword = intent.value,
+                        confirmPasswordValidation = AuthValidator.validateConfirmPassword(
+                            password = password,
+                            confirmPassword = intent.value
+                        )
+                    )
+                }
             }
 
             RegistrationContract.Event.TogglePasswordVisibility -> {

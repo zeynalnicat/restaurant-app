@@ -15,11 +15,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.auth.shared.components.AuthValidator
 import com.example.greentasty.feature.auth.shared.components.PasswordTextField
 import com.example.greentasty.feature.auth.shared.components.PasswordValidationContent
 import com.example.greentasty.feature.auth.shared.components.PasswordValidationItem
@@ -96,12 +98,12 @@ fun RegistrationContent(
         PasswordTextField(
             value = state.password,
             onValueChange = { handleIntent(RegistrationContract.Event.PasswordChanged(it)) },
-            isStrengthValid = true
+            passwordStrength = state.passwordStrength
         )
 
         Spacer(BaseTheme.dimens.dp4)
 
-        PasswordValidationContent()
+        PasswordValidationContent(state.passwordValidationList)
 
         Spacer(BaseTheme.dimens.dp8)
 
@@ -110,13 +112,15 @@ fun RegistrationContent(
             onValueChange = { handleIntent(RegistrationContract.Event.ConfirmPasswordChanged(it)) },
             label = stringResource(Strings.auth_register_confirm_password_label),
             placeholder = stringResource(Strings.auth_register_confirm_password_label),
+            showErrorBorder = state.confirmPasswordValidation.validationType == AuthValidator.ValidationType.WEAK
         )
 
         Spacer(BaseTheme.dimens.dp4)
 
         PasswordValidationItem(
             text = stringResource(Strings.auth_register_confirm_password_error),
-            isValid = true
+            textColor = state.confirmPasswordValidation.validationType.color,
+            dotColor = state.confirmPasswordValidation.validationType.color
         )
 
         Spacer(BaseTheme.dimens.dp16)
@@ -164,6 +168,9 @@ private fun RegistrationContentPreview() {
         modifier = Modifier.padding(BaseTheme.dimens.dp16),
         verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
     ) {
-        RegistrationContent(RegistrationContract.State(firstName = "John"), handleIntent = {})
+        RegistrationContent(
+            RegistrationContract.State(
+                firstName = "John",
+            ), handleIntent = {})
     }
 }

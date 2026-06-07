@@ -9,11 +9,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
@@ -26,7 +26,8 @@ fun PasswordTextField(
     label: String = stringResource(Strings.auth_common_password),
     placeholder: String = stringResource(Strings.auth_login_password_hint),
     onValueChange: (String) -> Unit,
-    isStrengthValid: Boolean = false
+    passwordStrength: PasswordStrength? = null,
+    showErrorBorder: Boolean = false
 ) {
 
     var isPasswordVisible by remember { mutableStateOf(false) }
@@ -35,6 +36,7 @@ fun PasswordTextField(
         value = value,
         onValueChange = onValueChange,
         label = label,
+        showErrorBorder = passwordStrength == PasswordStrength.WEAK || showErrorBorder,
         visualTransformation = if (isPasswordVisible)
             VisualTransformation.None
         else
@@ -56,7 +58,12 @@ fun PasswordTextField(
         modifier = Modifier.fillMaxWidth(),
         placeholder = placeholder,
         labelSuffix = {
-            if (isStrengthValid) PasswordValidationItem(text = stringResource(Strings.auth_validation_password_strength_strong), isValid = true) else null
+            passwordStrength?.let { strength ->
+                PasswordValidationItem(
+                    text = stringResource(strength.title),
+                    dotColor = strength.color
+                )
+            }
         }
     )
 }
@@ -67,6 +74,5 @@ fun PasswordTextFieldPreview() {
     PasswordTextField(
         value = "   ",
         onValueChange = { },
-        isStrengthValid = true
     )
 }

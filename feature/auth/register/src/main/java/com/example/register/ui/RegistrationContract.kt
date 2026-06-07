@@ -3,6 +3,9 @@ package com.example.register.ui
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.auth.shared.components.AuthValidator
+import com.example.greentasty.feature.auth.shared.components.PasswordStrength
 
 sealed interface RegistrationContract {
 
@@ -27,17 +30,32 @@ sealed interface RegistrationContract {
         val firstNameError: Int? = null,
         val lastNameError: Int? = null,
         val emailError: Int? = null,
+        val passwordValidationList: List<AuthValidator.PasswordValidationRule> = AuthValidator.PasswordValidationRule.initialValidationList,
+        val confirmPasswordValidation: AuthValidator.PasswordValidationRule = AuthValidator.PasswordValidationRule(titleResId = Strings.auth_register_confirm_password_error)
     ) : UiState {
+
+        val passwordStrength: PasswordStrength?
+            get() {
+                if (passwordValidationList.all { it.validationType == AuthValidator.ValidationType.IDLE })
+                    return null
+                return if (passwordValidationList.all { it.validationType == AuthValidator.ValidationType.STRONG })
+                    PasswordStrength.STRONG
+                else
+                    PasswordStrength.WEAK
+            }
+
         val isFormValid: Boolean
             get() = firstName.isNotBlank() &&
                     lastName.isNotBlank() &&
                     email.isNotBlank() &&
                     password.isNotBlank() &&
                     confirmPassword.isNotBlank() &&
-                    password == confirmPassword &&
                     firstNameError == null &&
                     lastNameError == null &&
-                    emailError == null
+                    emailError == null &&
+                    password == confirmPassword &&
+                    passwordStrength == PasswordStrength.STRONG
+
     }
 
     sealed interface Effect : UiEffect {

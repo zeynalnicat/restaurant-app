@@ -38,6 +38,7 @@ fun BaseTextField(
     label: String,
     placeholder: String,
     error: String? = null,
+    showErrorBorder: Boolean = false,
     subLabel: String? = null,
     textStyle: TextStyle = BaseTheme.style.s14Regular,
     keyboardType: KeyboardType = KeyboardType.Text,
@@ -52,7 +53,7 @@ fun BaseTextField(
     val fieldShape = RoundedCornerShape(BaseTheme.dimens.dp8)
 
     val borderColor = when {
-        error != null -> BaseTheme.palette.red400
+        error != null || showErrorBorder -> BaseTheme.palette.red400
         isFocused -> BaseTheme.palette.green200
         else -> BaseTheme.palette.neutral400
     }
