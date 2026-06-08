@@ -1,9 +1,10 @@
-package com.example.greentasty.feature.auth.shared.components
+package com.example.greentasty.uikit.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.auth.shared.components.AuthValidator
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 
 @Composable

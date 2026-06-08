@@ -6,7 +6,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class NetworkResponseModel<T>(
 
-
     @SerialName("message")
     val message: String? = null,
     @SerialName("data")

@@ -10,6 +10,8 @@ android {
 
 dependencies {
     implementation(project(":core:common"))
+
+    // ktor
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.logging)
@@ -17,7 +19,10 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinx.json)
 
 
+    // koin
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.annotations)
+    implementation(libs.androidx.navigation.runtime.ktx)
     ksp(libs.koin.ksp.compiler)
+
 }

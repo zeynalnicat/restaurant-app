@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import org.koin.core.annotation.Single
 
 
@@ -18,6 +20,12 @@ class SecureTokenStorage(
 ) : TokenStorage {
 
     private val REFRESH_TOKEN = stringPreferencesKey("refresh_token")
+
+    val refreshTokenFlow: Flow<String?> = context.dataStore.data
+        .map { prefs ->
+            val encrypted = prefs[REFRESH_TOKEN]
+            if (encrypted == null) null else cryptoManager.decrypt(encrypted)
+        }
 
     override suspend fun saveRefreshToken(token: String) {
         val encrypted = cryptoManager.encrypt(token)

@@ -1,13 +1,16 @@
 package com.example.greentasty.feature.auth.login.data
 
+import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.database.TokenStorage
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseRepository
+import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.feature.auth.login.data.model.LoginResponseModel
 import com.example.greentasty.feature.auth.login.data.network.LoginApi
 import com.example.greentasty.feature.auth.login.domain.LoginRepository
+import io.ktor.http.isSuccess
 import org.koin.core.annotation.Single
-
 
 @Single
 class LoginRepositoryImpl(
@@ -16,32 +19,36 @@ class LoginRepositoryImpl(
 ) : BaseRepository(), LoginRepository {
 
     override suspend fun login(email: String, password: String): Result<Unit> {
-        return try {
+        return runCatching {
             safeCall {
-
                 val response = loginApi.login(email, password)
+                val networkResponse = response.body
 
-                val data = response.data
-                    ?: throw AppException.UnknownException(
-                        cause = Throwable(AppErrors.emptyLoginResponse)
+                if (response.statusCode != 200) {
+                    throw AppException.HttpException(
+                        code = response.statusCode,
+                        errorBody = networkResponse.message,
+                        cause = Throwable(networkResponse.message)
                     )
+                }
 
-                val accessToken = data.accessToken
-                val refreshToken = data.refreshToken
+                val loginData = networkResponse.data ?: throw AppException.HttpException(
+                    code = response.statusCode,
+                    errorBody = networkResponse.message,
+                    cause = Throwable(networkResponse.message)
+                )
 
-                if (accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) {
+                val accessToken = loginData.accessToken ?: ""
+                val refreshToken = loginData.refreshToken ?: ""
+
+                if (accessToken.isBlank() || refreshToken.isBlank()) {
                     throw AppException.UnknownException(
-                        cause = Throwable(AppErrors.EMPTY_TOKEN)
+                        Throwable(AppErrors.EMPTY_TOKEN)
                     )
                 }
 
                 tokenStorage.saveRefreshToken(refreshToken)
-                Result.success(Unit)
             }
-        } catch (e: Exception) {
-            Result.failure(e)
-
         }
     }
-
 }

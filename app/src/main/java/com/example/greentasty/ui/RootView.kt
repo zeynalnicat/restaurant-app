@@ -12,24 +12,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.compose.currentBackStackEntryAsState
 import AppRoute
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.providers.LocalNavigation
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun RootView() {
 
+    val viewModel = koinViewModel<RootViewModel>()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = LocalNavigation.current.navController
 
 
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry?.destination?.route
+            val currentBackStackEntry by navController.currentBackStackEntryAsState()
+            val currentRoute = currentBackStackEntry?.destination?.route
 
     val hiddenRoutes = listOf(
         AppRoute.Login::class.qualifiedName,
@@ -37,21 +44,27 @@ fun RootView() {
         AppRoute.Register::class.qualifiedName
     )
 
+    LaunchedEffect(Unit) {
+        Log.i("token",state.isAuthorized.toString())
+    }
+
+
     BaseScaffold(
+        modifier = Modifier.navigationBarsPadding(),
         containerColor = BaseTheme.palette.neutral100,
-        rootScaffold = true,
         bottomBar = {
             if (currentRoute !in hiddenRoutes) {
 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(BaseTheme.palette.neutral200)
+                        .background(BaseTheme.palette.neutral0)
                 ) {
 
                     NavigationBar(
-                        modifier = Modifier.background(BaseTheme.palette.neutral200),
-                        containerColor = BaseTheme.palette.neutral200,
+                        tonalElevation = BaseTheme.dimens.dp8,
+                        modifier = Modifier.background(BaseTheme.palette.neutral0),
+                        containerColor = BaseTheme.palette.neutral0,
                     ) {
                         BottomTabs.entries.forEach { route ->
                             val isSelected =
@@ -66,7 +79,7 @@ fun RootView() {
                                 },
                                 icon = {
                                     Icon(
-                                        contentDescription = stringResource(route.titleRes) ,
+                                        contentDescription = stringResource(route.titleRes),
                                         painter = painterResource(route.icon),
                                         tint = if (isSelected)
                                             BaseTheme.palette.green200
@@ -95,7 +108,7 @@ fun RootView() {
             }
         }
     ) {
-        MainRoutes(navController = navController)
+        MainRoutes(isAuthorized = state.isAuthorized, isChecking = state.isChecking ,navController = navController)
     }
 
 }

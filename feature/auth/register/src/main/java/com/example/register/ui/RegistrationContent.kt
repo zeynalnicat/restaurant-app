@@ -23,9 +23,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.AuthValidator
-import com.example.greentasty.feature.auth.shared.components.PasswordTextField
-import com.example.greentasty.feature.auth.shared.components.PasswordValidationContent
-import com.example.greentasty.feature.auth.shared.components.PasswordValidationItem
+import com.example.greentasty.uikit.components.PasswordTextField
+import com.example.greentasty.uikit.components.PasswordValidationContent
+import com.example.greentasty.uikit.components.PasswordValidationItem
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar
@@ -35,6 +35,7 @@ import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import com.example.register.ui.RegistrationContract
 
 @Composable
 fun RegistrationContent(

@@ -15,11 +15,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.auth.shared.components.PasswordTextField
 
 import com.example.greentasty.uikit.components.ErrorMessageContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
+import com.example.greentasty.uikit.components.PasswordTextField
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseScaffold
@@ -86,10 +86,18 @@ fun LoginContent(
             onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) }
         )
 
+        Spacer(BaseTheme.dimens.dp4)
+
+        TextWithLink(
+            text = stringResource(Strings.auth_common_forgot_password),
+            action = {}
+        )
+
         Spacer(BaseTheme.dimens.dp24)
 
         BaseButton(
-            enabled = (state.password.isNotEmpty() && state.email.isNotEmpty()),
+            isLoading = state.isLoading,
+            enabled = (state.password.isNotEmpty() && state.email.isNotEmpty() ),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_login_title),
             onClick = {

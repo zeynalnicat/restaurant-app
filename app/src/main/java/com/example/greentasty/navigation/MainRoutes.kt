@@ -18,17 +18,19 @@ import com.example.greentasty.ui.SplashScreen
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import AppRoute
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.delay
 import com.example.register.ui.RegistrationScreen
 
 enum class BottomTabs(val route: AppRoute, val titleRes: Int, val icon: Int) {
-    Home(AppRoute.Home, Strings.home, Drawables.icon_home),
-    BookTable(AppRoute.BookTable, Strings.book_table, Drawables.icon_book_table),
-    Reservations(AppRoute.Reservations, Strings.reservations, Drawables.icon_reservation),
-    Profile(AppRoute.Profile, Strings.profile, Drawables.icon_profile)
+    Home(AppRoute.Home, Strings.home_title, Drawables.icon_home),
+    BookTable(AppRoute.BookTable, Strings.book_table_title, Drawables.icon_book_table),
+    Reservations(AppRoute.Reservations, Strings.reservations_title, Drawables.icon_reservation),
+    Profile(AppRoute.Profile, Strings.profile_title, Drawables.icon_profile)
 }
 
 @Composable
-fun MainRoutes(navController: NavHostController){
+fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHostController){
 
 
 
@@ -40,12 +42,24 @@ fun MainRoutes(navController: NavHostController){
             .background(BaseTheme.palette.neutral100)
     ) {
         composable<AppRoute.Splash> {
-            SplashScreen(
-                onNavigateNext = {
-                    navController.navigate(AppRoute.Login) {
-                        popUpTo(AppRoute.Splash) { inclusive = true }
+
+            LaunchedEffect(isChecking, isAuthorized) {
+                delay(2000L)
+                if (!isChecking) {
+                    if (isAuthorized) {
+                        navController.navigate(AppRoute.Home) {
+                            popUpTo(AppRoute.Splash) { inclusive = true }
+                        }
+                    } else {
+                        navController.navigate(AppRoute.Login) {
+                            popUpTo(AppRoute.Splash) { inclusive = true }
+                        }
                     }
                 }
+            }
+
+            SplashScreen(
+
             )
         }
 

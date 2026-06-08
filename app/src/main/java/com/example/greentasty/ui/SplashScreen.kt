@@ -24,11 +24,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import kotlinx.coroutines.delay
 
 @Composable
-fun SplashScreen(onNavigateNext: () -> Unit) {
-    LaunchedEffect(key1 = true) {
-        delay(2000L)
-        onNavigateNext()
-    }
+fun SplashScreen() {
 
     Column(
         verticalArrangement = Arrangement.Center,

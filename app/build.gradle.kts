@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.greentasty.android.application.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -58,8 +59,10 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     // Koin DI
-    implementation(libs.koin.android)
+
     implementation(libs.koin.androidx.compose)
+    implementation(libs.koin.annotations)
+    ksp(libs.koin.ksp.compiler)
 
     // AndroidX
     implementation(libs.androidx.core.ktx)
