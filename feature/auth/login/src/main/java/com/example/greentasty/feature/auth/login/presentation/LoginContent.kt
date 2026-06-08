@@ -89,7 +89,8 @@ fun LoginContent(
         Spacer(BaseTheme.dimens.dp24)
 
         BaseButton(
-            enabled = (state.password.isNotEmpty() && state.email.isNotEmpty()),
+            isLoading = state.isLoading,
+            enabled = (state.password.isNotEmpty() && state.email.isNotEmpty() ),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_login_title),
             onClick = {
