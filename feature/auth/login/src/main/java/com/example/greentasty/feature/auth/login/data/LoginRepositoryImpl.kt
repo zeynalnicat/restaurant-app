@@ -1,11 +1,17 @@
 package com.example.greentasty.feature.auth.login.data
 
+import android.util.Log
 import com.example.greentasty.core.database.TokenStorage
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseRepository
+import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.feature.auth.login.data.model.LoginResponseModel
 import com.example.greentasty.feature.auth.login.data.network.LoginApi
 import com.example.greentasty.feature.auth.login.domain.LoginRepository
+import io.ktor.client.call.body
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.isSuccess
 import org.koin.core.annotation.Single
 
 
@@ -16,30 +22,32 @@ class LoginRepositoryImpl(
 ) : BaseRepository(), LoginRepository {
 
     override suspend fun login(email: String, password: String): Result<Unit> {
-        return try {
+        return runCatching {
+
             safeCall {
 
                 val response = loginApi.login(email, password)
 
-                val data = response.data
-                    ?: throw AppException.UnknownException(
-                        cause = Throwable(AppErrors.emptyLoginResponse)
+                if(response.data==null){
+                    throw AppException.UnknownException(
+                        Throwable(response.message)
                     )
+                }
 
-                val accessToken = data.accessToken
-                val refreshToken = data.refreshToken
+                val accessToken = response.data
+                    ?.accessToken
+                val refreshToken = response.data?.refreshToken
+                Log.i("token",refreshToken?:"no refresh token")
 
                 if (accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) {
                     throw AppException.UnknownException(
-                        cause = Throwable(AppErrors.EMPTY_TOKEN)
+                        Throwable(AppErrors.EMPTY_TOKEN)
                     )
                 }
 
                 tokenStorage.saveRefreshToken(refreshToken)
-                Result.success(Unit)
+
             }
-        } catch (e: Exception) {
-            Result.failure(e)
 
         }
     }

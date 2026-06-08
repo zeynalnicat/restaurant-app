@@ -10,6 +10,8 @@ import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import io.ktor.util.reflect.typeInfo
+import kotlinx.serialization.builtins.serializer
 import org.koin.core.annotation.Single
 
 
