@@ -28,7 +28,7 @@ fun AccountPasswordSection(
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(
-            text = stringResource(Strings.change_password),
+            text = stringResource(Strings.profile_change_password),
             style = BaseTheme.style.s16Medium,
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
@@ -49,7 +49,7 @@ fun AccountPasswordSection(
         PasswordTextField(
             value = "",
             label = stringResource(
-                Strings.old_password
+                Strings.profile_old_password
             ),
             onValueChange = {
 
@@ -62,7 +62,7 @@ fun AccountPasswordSection(
         PasswordTextField(
             value = state.newPassword,
             label = stringResource(
-                Strings.new_password
+                Strings.profile_new_password
             ),
             onValueChange = {
                 postIntent(ProfileContract.Intent.NewPasswordChanged(it))
@@ -74,7 +74,7 @@ fun AccountPasswordSection(
         PasswordTextField(
             value = state.confirmPassword,
             label = stringResource(
-                Strings.confirm_new_password
+                Strings.auth_common_confirm_password
             ),
             onValueChange = {
                 postIntent(ProfileContract.Intent.ConfirmPasswordChanged(it))
@@ -84,7 +84,7 @@ fun AccountPasswordSection(
         Spacer(height = BaseTheme.dimens.dp16)
 
         BaseButton(
-            text = stringResource(Strings.save_changes),
+            text = stringResource(Strings.profile_save_changes),
             onClick = {
                 postIntent(ProfileContract.Intent.SavePassword)
             },

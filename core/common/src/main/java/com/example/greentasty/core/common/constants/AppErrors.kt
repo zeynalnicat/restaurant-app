@@ -3,7 +3,7 @@ package com.example.greentasty.core.common.constants
 object AppErrors {
 
     const val emailRequired = "Email address is required. Please enter your email to continue"
-    const val passwordRequird = "Password is required. Please enter your password to continue"
+    const val passwordRequired = "Password is required. Please enter your password to continue"
     const val incorrectEmailOrPassword = "Incorrect email or password. Try again or create an account."
     const val accountLocked = "Your account is temporarily locked due to multiple failed login attempts. Please try again later."
 

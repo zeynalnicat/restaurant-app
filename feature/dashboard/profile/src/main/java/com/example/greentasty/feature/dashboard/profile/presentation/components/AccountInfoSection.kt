@@ -42,7 +42,7 @@ fun AccountInfoSection(
             )
 
             Text(
-                text = stringResource(Strings.upload_photo),
+                text = stringResource(Strings.profile_upload_photo),
                 style = BaseTheme.style.s14Medium.copy(
                     textDecoration = TextDecoration.Underline,
                     lineHeight = BaseTheme.dimens.sp24
@@ -71,8 +71,8 @@ fun AccountInfoSection(
             onValueChange = {
                 postIntent(ProfileContract.Intent.FirstNameChanged(it))
             },
-            label = stringResource(Strings.first_name),
-            subLabel = stringResource(Strings.first_name_subname),
+            label = stringResource(Strings.auth_register_first_name_label),
+            subLabel = stringResource(Strings.profile_first_name_example),
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -83,8 +83,8 @@ fun AccountInfoSection(
             onValueChange = {
                 postIntent(ProfileContract.Intent.LastNameChanged(it))
             },
-            label = stringResource(Strings.last_name),
-            subLabel = stringResource(Strings.last_name_subname),
+            label = stringResource(Strings.auth_register_last_name_label),
+            subLabel = stringResource(Strings.profile_last_name_example),
             modifier = Modifier.fillMaxWidth()
 
         )
@@ -92,7 +92,7 @@ fun AccountInfoSection(
         Spacer(BaseTheme.dimens.dp16)
 
         BaseButton(
-            text = stringResource(Strings.save_changes),
+            text = stringResource(Strings.profile_save_changes),
             onClick = { },
             modifier = Modifier.fillMaxWidth()
         )

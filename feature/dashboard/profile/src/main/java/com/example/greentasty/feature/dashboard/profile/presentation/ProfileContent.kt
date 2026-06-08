@@ -41,7 +41,7 @@ fun ProfileContent(
                 .padding(BaseTheme.dimens.dp16)
         ) {
             Text(
-                text = stringResource(Strings.profile),
+                text = stringResource(Strings.profile_title),
                 style = BaseTheme.style.s32Medium
             )
 
