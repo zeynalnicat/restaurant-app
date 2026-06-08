@@ -3,9 +3,10 @@ package com.example.register.ui
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
-import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.auth.shared.components.AuthValidator
-import com.example.greentasty.feature.auth.shared.components.PasswordStrength
+import com.example.validation.model.PasswordStrength
+import com.example.validation.model.PasswordValidationRule
+import com.example.validation.util.PasswordValidator
+import com.example.validation.model.ValidationStatus
 
 sealed interface RegistrationContract {
 
@@ -15,7 +16,7 @@ sealed interface RegistrationContract {
         data class EmailChanged(val value: String) : Event
         data class PasswordChanged(val value: String) : Event
         data class ConfirmPasswordChanged(val value: String) : Event
-        object OnLoginClicked : Event
+        data object OnLoginClicked : Event
     }
 
     data class State(
@@ -24,43 +25,30 @@ sealed interface RegistrationContract {
         val email: String = "",
         val password: String = "",
         val confirmPassword: String = "",
-        val errorMessage: String? = null,
-        val isRegisterButtonEnabled: Boolean = false,
         val firstNameError: Int? = null,
         val lastNameError: Int? = null,
         val emailError: Int? = null,
-        val passwordError: Int? = null,
         val emailServerError: Int? = null,
-        val passwordValidationList: List<AuthValidator.PasswordValidationRule> = AuthValidator.PasswordValidationRule.initialValidationList,
-        val confirmPasswordValidation: AuthValidator.PasswordValidationRule = AuthValidator.PasswordValidationRule(titleResId = Strings.auth_register_confirm_password_error),
+        val passwordRules: List<PasswordValidationRule> = PasswordValidator.initialRules,
+        val confirmPasswordStatus: ValidationStatus = ValidationStatus.IDLE,
         val isLoading: Boolean = false
     ) : UiState {
 
         val passwordStrength: PasswordStrength?
-            get() {
-                if (passwordValidationList.all { it.validationType == AuthValidator.ValidationType.IDLE })
-                    return null
-                return if (passwordValidationList.all { it.validationType == AuthValidator.ValidationType.STRONG })
-                    PasswordStrength.STRONG
-                else
-                    PasswordStrength.WEAK
-            }
+            get() = PasswordValidator.getStrength(passwordRules)
 
         val isConfirmPasswordEnabled: Boolean
-            get() = passwordStrength == PasswordStrength.STRONG
+            get() = passwordStrength == PasswordStrength.Strong
 
         val isFormValid: Boolean
             get() = firstName.isNotBlank() &&
                     lastName.isNotBlank() &&
                     email.isNotBlank() &&
-                    password.isNotBlank() &&
-                    confirmPassword.isNotBlank() &&
                     firstNameError == null &&
                     lastNameError == null &&
                     emailError == null &&
-                    password == confirmPassword &&
-                    passwordStrength == PasswordStrength.STRONG
-
+                    passwordStrength == PasswordStrength.Strong &&
+                    confirmPasswordStatus == ValidationStatus.PASSED
     }
 
     sealed interface Effect : UiEffect {

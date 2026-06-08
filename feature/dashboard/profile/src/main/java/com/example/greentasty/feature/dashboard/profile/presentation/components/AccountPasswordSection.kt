@@ -6,15 +6,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.profile.presentation.ProfileContract
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.ErrorMessageContainer
-import com.example.greentasty.uikit.components.PasswordTextField
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import com.example.validation.components.PasswordTextField
 
 
 @Composable

@@ -1,9 +1,8 @@
 package com.example.register.ui
 
 import com.example.greentasty.core.common.BaseViewModel
-import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.auth.shared.components.AuthValidator
-import com.example.greentasty.feature.auth.shared.components.PasswordStrength
+import com.example.validation.util.FieldValidator
+import com.example.validation.util.PasswordValidator
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
@@ -18,7 +17,7 @@ class RegisterViewModel :
                 setState {
                     copy(
                         firstName = intent.value,
-                        firstNameError = AuthValidator.validateName(intent.value)
+                        firstNameError = FieldValidator.validateName(intent.value)
                     )
                 }
             }
@@ -27,7 +26,7 @@ class RegisterViewModel :
                 setState {
                     copy(
                         lastName = intent.value,
-                        lastNameError = AuthValidator.validateName(intent.value)
+                        lastNameError = FieldValidator.validateName(intent.value)
                     )
                 }
             }
@@ -36,25 +35,18 @@ class RegisterViewModel :
                 setState {
                     copy(
                         email = intent.value,
-                        emailError = AuthValidator.validateEmail(intent.value)
+                        emailError = FieldValidator.validateEmail(intent.value)
                     )
                 }
             }
 
             is RegistrationContract.Event.PasswordChanged -> {
-                val newList = when {
-                    intent.value.isEmpty() ->
-                        AuthValidator.PasswordValidationRule.initialValidationList.map {
-                            it.copy(validationType = AuthValidator.ValidationType.IDLE)
-                        }
-                    else -> AuthValidator.validatePassword(intent.value)
-                }
+                val rules = PasswordValidator.validate(intent.value)
                 setState {
                     copy(
                         password = intent.value,
-                        passwordError = null,
-                        passwordValidationList = newList,
-                        confirmPasswordValidation = AuthValidator.validateConfirmPassword(
+                        passwordRules = rules,
+                        confirmPasswordStatus = PasswordValidator.validateConfirmPassword(
                             password = intent.value,
                             confirmPassword = confirmPassword
                         )
@@ -66,7 +58,7 @@ class RegisterViewModel :
                 setState {
                     copy(
                         confirmPassword = intent.value,
-                        confirmPasswordValidation = AuthValidator.validateConfirmPassword(
+                        confirmPasswordStatus = PasswordValidator.validateConfirmPassword(
                             password = password,
                             confirmPassword = intent.value
                         )

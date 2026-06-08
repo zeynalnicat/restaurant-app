@@ -14,7 +14,7 @@ dependencies {
     implementation(project(":uikit:foundation"))
     implementation(project(":uikit:components"))
     implementation(project(":core:network"))
-    implementation(project(":feature:auth:shared"))
+    implementation(project(":core:validation"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)

@@ -1,4 +1,4 @@
-package com.example.greentasty.uikit.components
+package com.example.validation.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +23,7 @@ fun PasswordValidationItem(
     dotColor: Color?
 ) {
     Row(
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {

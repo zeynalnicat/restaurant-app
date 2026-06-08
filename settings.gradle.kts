@@ -30,6 +30,7 @@ include(":app")
 include(":core:common")
 include(":core:network")
 include(":core:database")
+include(":core:validation")
 
 // UI Kit modules
 include(":uikit:foundation")
@@ -38,10 +39,10 @@ include(":uikit:components")
 // Feature modules
 include(":feature:auth")
 include(":feature:auth:login")
-include(":feature:auth:shared")
 include(":feature:auth:register")
 include(":feature:dashboard")
 include(":feature:dashboard:home")
 include(":feature:dashboard:book_table")
 include(":feature:dashboard:reservations")
 include(":feature:dashboard:profile")
+

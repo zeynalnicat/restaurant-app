@@ -15,17 +15,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.auth.shared.components.AuthValidator
-import com.example.greentasty.uikit.components.PasswordTextField
-import com.example.greentasty.uikit.components.PasswordValidationContent
-import com.example.greentasty.uikit.components.PasswordValidationItem
+import com.example.validation.components.PasswordTextField
+import com.example.validation.components.PasswordValidationContent
+import com.example.validation.components.PasswordValidationItem
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar
@@ -35,7 +33,7 @@ import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
-import com.example.register.ui.RegistrationContract
+import com.example.validation.model.ValidationStatus
 
 @Composable
 fun RegistrationContent(
@@ -101,12 +99,19 @@ fun RegistrationContent(
             value = state.password,
             onValueChange = { handleIntent(RegistrationContract.Event.PasswordChanged(it)) },
             passwordStrength = state.passwordStrength,
-            error = state.passwordError?.let { stringResource(it) }
+            labelSuffix = state.passwordStrength?.let { strength ->
+                {
+                    PasswordValidationItem(
+                        text = strength.name,
+                        dotColor = strength.color
+                    )
+                }
+            }
         )
 
         Spacer(BaseTheme.dimens.dp4)
 
-        PasswordValidationContent(state.passwordValidationList)
+        PasswordValidationContent(state.passwordRules)
 
         Spacer(BaseTheme.dimens.dp8)
 
@@ -117,15 +122,15 @@ fun RegistrationContent(
             placeholder = stringResource(Strings.auth_register_confirm_password_label),
             enabled = state.isConfirmPasswordEnabled,
             imeAction = ImeAction.Done,
-            showErrorBorder = state.confirmPasswordValidation.validationType == AuthValidator.ValidationType.WEAK,
+            showErrorBorder = state.confirmPasswordStatus == ValidationStatus.FAILED,
         )
 
         Spacer(BaseTheme.dimens.dp4)
 
         PasswordValidationItem(
-            text = stringResource(state.confirmPasswordValidation.titleResId),
-            textColor = state.confirmPasswordValidation.validationType.color,
-            dotColor = state.confirmPasswordValidation.validationType.color
+            text = stringResource(Strings.auth_register_confirm_password_error),
+            textColor = state.confirmPasswordStatus.color,
+            dotColor = state.confirmPasswordStatus.color
         )
 
         Spacer(BaseTheme.dimens.dp16)
@@ -160,12 +165,8 @@ fun RegistrationContent(
                 text = stringResource(Strings.auth_register_instead),
                 style = BaseTheme.style.s12Regular,
             )
-
-
         }
     }
-
-
 }
 
 @DefaultPreview

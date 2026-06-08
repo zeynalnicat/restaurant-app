@@ -1,4 +1,4 @@
-package com.example.greentasty.uikit.components
+package com.example.validation.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -18,11 +17,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.auth.shared.components.PasswordStrength
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
-
 import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.validation.model.PasswordStrength
 
 @Composable
 fun PasswordTextField(
@@ -34,17 +32,18 @@ fun PasswordTextField(
     imeAction: ImeAction = ImeAction.Next,
     error: String? = null,
     passwordStrength: PasswordStrength? = null,
-    showErrorBorder: Boolean = false
+    showErrorBorder: Boolean = false,
+    labelSuffix: (@Composable () -> Unit)? = null,
 ) {
 
 
-    var isPasswordVisible by remember { mutableStateOf(false) }
+    var isPasswordVisible by remember { mutableStateOf(value = false) }
 
     BaseTextField(
         value = value,
         onValueChange = onValueChange,
         label = label,
-        showErrorBorder = passwordStrength == PasswordStrength.WEAK || showErrorBorder,
+        showErrorBorder = (passwordStrength == PasswordStrength.Weak) || showErrorBorder,
         visualTransformation = if (isPasswordVisible)
             VisualTransformation.None
         else
@@ -70,14 +69,7 @@ fun PasswordTextField(
         },
         modifier = Modifier.fillMaxWidth(),
         placeholder = placeholder,
-        labelSuffix = {
-            passwordStrength?.let { strength ->
-                PasswordValidationItem(
-                    text = stringResource(strength.title),
-                    dotColor = strength.color
-                )
-            }
-        }
+        labelSuffix = labelSuffix
     )
 }
 

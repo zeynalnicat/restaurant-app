@@ -45,9 +45,9 @@ fun BaseTextField(
         imeAction = ImeAction.Next
     ),
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    leadingIcon: @Composable (() -> Unit)? = null,
-    trailingIcon: @Composable (() -> Unit)? = null,
-    labelSuffix: @Composable (() -> Unit)? = null,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
+    labelSuffix: (@Composable () -> Unit)? = null,
 ) {
 
     var isFocused by remember { mutableStateOf(false) }
