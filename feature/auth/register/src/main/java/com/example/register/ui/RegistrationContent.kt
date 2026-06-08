@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.AuthValidator
@@ -98,7 +99,8 @@ fun RegistrationContent(
         PasswordTextField(
             value = state.password,
             onValueChange = { handleIntent(RegistrationContract.Event.PasswordChanged(it)) },
-            passwordStrength = state.passwordStrength
+            passwordStrength = state.passwordStrength,
+            error = state.passwordError?.let { stringResource(it) }
         )
 
         Spacer(BaseTheme.dimens.dp4)
@@ -112,13 +114,15 @@ fun RegistrationContent(
             onValueChange = { handleIntent(RegistrationContract.Event.ConfirmPasswordChanged(it)) },
             label = stringResource(Strings.auth_register_confirm_password_label),
             placeholder = stringResource(Strings.auth_register_confirm_password_label),
-            showErrorBorder = state.confirmPasswordValidation.validationType == AuthValidator.ValidationType.WEAK
+            enabled = state.isConfirmPasswordEnabled,
+            imeAction = ImeAction.Done,
+            showErrorBorder = state.confirmPasswordValidation.validationType == AuthValidator.ValidationType.WEAK,
         )
 
         Spacer(BaseTheme.dimens.dp4)
 
         PasswordValidationItem(
-            text = stringResource(Strings.auth_register_confirm_password_error),
+            text = stringResource(state.confirmPasswordValidation.titleResId),
             textColor = state.confirmPasswordValidation.validationType.color,
             dotColor = state.confirmPasswordValidation.validationType.color
         )
@@ -146,7 +150,9 @@ fun RegistrationContent(
 
             TextWithLink(
                 text = stringResource(Strings.auth_register_login_button),
-                action = {}
+                action = {
+                    handleIntent(RegistrationContract.Event.OnLoginClicked)
+                }
             )
 
             Text(

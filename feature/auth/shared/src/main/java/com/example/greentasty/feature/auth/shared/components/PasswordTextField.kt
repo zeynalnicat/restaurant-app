@@ -2,6 +2,7 @@ package com.example.greentasty.feature.auth.shared.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -26,6 +28,9 @@ fun PasswordTextField(
     label: String = stringResource(Strings.auth_common_password),
     placeholder: String = stringResource(Strings.auth_login_password_hint),
     onValueChange: (String) -> Unit,
+    enabled: Boolean = true,
+    imeAction: ImeAction = ImeAction.Next,
+    error: String? = null,
     passwordStrength: PasswordStrength? = null,
     showErrorBorder: Boolean = false
 ) {
@@ -41,7 +46,12 @@ fun PasswordTextField(
             VisualTransformation.None
         else
             PasswordVisualTransformation(),
-        keyboardType = KeyboardType.Password,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = imeAction
+        ),
+        error = error,
+        enabled = enabled,
         trailingIcon = {
             IconButton(
                 onClick = { isPasswordVisible = !isPasswordVisible }

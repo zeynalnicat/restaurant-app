@@ -1,6 +1,7 @@
 package com.example.register.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -13,6 +14,21 @@ fun RegistrationScreen() {
     val viewModel = koinViewModel<RegisterViewModel>()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = LocalNavigation.current.navController
+
+    LaunchedEffect(Unit) {
+        viewModel.effect.collect { effect ->
+            when (effect) {
+                is RegistrationContract.Effect.NavigateToLogin -> {
+                    navController.navigate(AppRoute.Login) {
+                        popUpTo(AppRoute.Register) { inclusive = true }
+                    }
+                }
+                is RegistrationContract.Effect.ShowError -> {
+
+                }
+            }
+        }
+    }
 
     RegistrationContent(state = state, handleIntent = viewModel::onIntent)
 

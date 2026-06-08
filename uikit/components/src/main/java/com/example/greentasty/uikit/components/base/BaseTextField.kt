@@ -21,7 +21,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
@@ -41,7 +43,11 @@ fun BaseTextField(
     showErrorBorder: Boolean = false,
     subLabel: String? = null,
     textStyle: TextStyle = BaseTheme.style.s14Regular,
-    keyboardType: KeyboardType = KeyboardType.Text,
+    enabled: Boolean = true,
+    keyboardOptions: KeyboardOptions = KeyboardOptions(
+        keyboardType = KeyboardType.Text,
+        imeAction = ImeAction.Next
+    ),
     visualTransformation: VisualTransformation = VisualTransformation.None,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
@@ -53,9 +59,10 @@ fun BaseTextField(
     val fieldShape = RoundedCornerShape(BaseTheme.dimens.dp8)
 
     val borderColor = when {
+        !isFocused -> BaseTheme.palette.neutral400
+        value.isEmpty() -> BaseTheme.palette.neutral400
         error != null || showErrorBorder -> BaseTheme.palette.red400
-        isFocused -> BaseTheme.palette.green200
-        else -> BaseTheme.palette.neutral400
+        else  -> BaseTheme.palette.green200
     }
 
     Column(
@@ -75,10 +82,9 @@ fun BaseTextField(
             leadingIcon = leadingIcon,
             visualTransformation = visualTransformation,
             singleLine = true,
+            enabled = enabled,
             trailingIcon = trailingIcon,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = keyboardType
-            ),
+            keyboardOptions = keyboardOptions,
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = BaseTheme.palette.neutral0,
                 unfocusedContainerColor = BaseTheme.palette.neutral0,

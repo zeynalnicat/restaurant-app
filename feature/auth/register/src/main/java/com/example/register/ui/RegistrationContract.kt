@@ -15,7 +15,7 @@ sealed interface RegistrationContract {
         data class EmailChanged(val value: String) : Event
         data class PasswordChanged(val value: String) : Event
         data class ConfirmPasswordChanged(val value: String) : Event
-        object TogglePasswordVisibility : Event
+        object OnLoginClicked : Event
     }
 
     data class State(
@@ -26,12 +26,14 @@ sealed interface RegistrationContract {
         val confirmPassword: String = "",
         val errorMessage: String? = null,
         val isRegisterButtonEnabled: Boolean = false,
-        val isPasswordVisible: Boolean = false,
         val firstNameError: Int? = null,
         val lastNameError: Int? = null,
         val emailError: Int? = null,
+        val passwordError: Int? = null,
+        val emailServerError: Int? = null,
         val passwordValidationList: List<AuthValidator.PasswordValidationRule> = AuthValidator.PasswordValidationRule.initialValidationList,
-        val confirmPasswordValidation: AuthValidator.PasswordValidationRule = AuthValidator.PasswordValidationRule(titleResId = Strings.auth_register_confirm_password_error)
+        val confirmPasswordValidation: AuthValidator.PasswordValidationRule = AuthValidator.PasswordValidationRule(titleResId = Strings.auth_register_confirm_password_error),
+        val isLoading: Boolean = false
     ) : UiState {
 
         val passwordStrength: PasswordStrength?
@@ -43,6 +45,9 @@ sealed interface RegistrationContract {
                 else
                     PasswordStrength.WEAK
             }
+
+        val isConfirmPasswordEnabled: Boolean
+            get() = passwordStrength == PasswordStrength.STRONG
 
         val isFormValid: Boolean
             get() = firstName.isNotBlank() &&

@@ -3,6 +3,7 @@ package com.example.register.ui
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.shared.components.AuthValidator
+import com.example.greentasty.feature.auth.shared.components.PasswordStrength
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
@@ -41,19 +42,21 @@ class RegisterViewModel :
             }
 
             is RegistrationContract.Event.PasswordChanged -> {
-                val newValidationList = AuthValidator.validatePassword(intent.value) // compute once
-                val isPasswordNowValid = newValidationList.all {
-                    it.validationType == AuthValidator.ValidationType.STRONG
+                val newList = when {
+                    intent.value.isEmpty() ->
+                        AuthValidator.PasswordValidationRule.initialValidationList.map {
+                            it.copy(validationType = AuthValidator.ValidationType.IDLE)
+                        }
+                    else -> AuthValidator.validatePassword(intent.value)
                 }
-
                 setState {
                     copy(
                         password = intent.value,
-                        passwordValidationList = newValidationList,
+                        passwordError = null,
+                        passwordValidationList = newList,
                         confirmPasswordValidation = AuthValidator.validateConfirmPassword(
                             password = intent.value,
-                            confirmPassword = confirmPassword,
-                            isPasswordValid = isPasswordNowValid
+                            confirmPassword = confirmPassword
                         )
                     )
                 }
@@ -71,8 +74,8 @@ class RegisterViewModel :
                 }
             }
 
-            RegistrationContract.Event.TogglePasswordVisibility -> {
-                setState { copy(isPasswordVisible = !isPasswordVisible) }
+            is RegistrationContract.Event.OnLoginClicked -> {
+                    sendEffect(RegistrationContract.Effect.NavigateToLogin)
             }
         }
     }

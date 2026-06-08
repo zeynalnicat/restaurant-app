@@ -1,13 +1,15 @@
 package com.example.greentasty.feature.auth.shared.components
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
 // TODO: ValidationType = PasswordStrength -> These two are basically the same idea. Needs an easier solution
 object AuthValidator {
 
-    private val nameRegex = Regex("^[a-zA-Z\\-']{1,50}$")
+    private val nameRegex = Regex("^[a-zA-Z\\-' ]{1,50}$")
     private val emailRegex = Regex("^[\\w.]+@[\\w.]+\\.[a-z]{2,}$")
 
     fun validateName(value: String): Int? {
@@ -19,10 +21,37 @@ object AuthValidator {
     fun validateEmail(value: String): Int? {
         return if (value.isEmpty() || emailRegex.matches(value)) null
         else Strings.auth_validation_email_invalid
+        }
+
+    fun validateConfirmPassword(
+        password: String,
+        confirmPassword: String
+    ): PasswordValidationRule {
+        return when {
+            confirmPassword.isEmpty() -> PasswordValidationRule(
+                titleResId = Strings.auth_register_confirm_password_error,
+                validationType = ValidationType.IDLE
+            )
+            confirmPassword == password -> PasswordValidationRule(
+                titleResId = Strings.auth_register_confirm_password_error,
+                validationType = ValidationType.STRONG
+            )
+            else -> PasswordValidationRule(
+                titleResId = Strings.auth_register_confirm_password_error,
+                validationType = ValidationType.WEAK
+            )
+        }
     }
 
-    enum class ValidationType(val color: Color) {
-        STRONG(Color.Green), IDLE(Color.Gray), WEAK(Color.Red)
+    enum class ValidationType {
+        STRONG, IDLE, WEAK;
+
+        val color: Color
+            @Composable get() = when (this) {
+                STRONG -> BaseTheme.palette.green200
+                IDLE -> BaseTheme.palette.neutral400
+                WEAK -> BaseTheme.palette.red400
+            }
     }
 
     data class PasswordValidationRule(
@@ -32,23 +61,17 @@ object AuthValidator {
         companion object {
             val initialValidationList: List<PasswordValidationRule>
                 get() = listOf(
-                    PasswordValidationRule(Strings.auth_validation_password_uppercase, ValidationType.IDLE),
-                    PasswordValidationRule(Strings.auth_validation_password_lowercase, ValidationType.IDLE),
-                    PasswordValidationRule(Strings.auth_validation_password_number, ValidationType.IDLE),
-                    PasswordValidationRule(
-                        Strings.auth_validation_password_special_char,
-                        ValidationType.IDLE
-                    ),
-                    PasswordValidationRule(Strings.auth_validation_password_length, ValidationType.IDLE)
+                    PasswordValidationRule(Strings.auth_validation_password_uppercase),
+                    PasswordValidationRule(Strings.auth_validation_password_lowercase),
+                    PasswordValidationRule(Strings.auth_validation_password_number),
+                    PasswordValidationRule(Strings.auth_validation_password_special_char),
+                    PasswordValidationRule(Strings.auth_validation_password_length)
                 )
         }
     }
 
     fun validatePassword(value: String): List<PasswordValidationRule> {
-
-        if (value.isEmpty()) {
-            return PasswordValidationRule.initialValidationList
-        }
+        if (value.isEmpty()) return PasswordValidationRule.initialValidationList
 
         return listOf(
             PasswordValidationRule(
@@ -69,34 +92,8 @@ object AuthValidator {
             ),
             PasswordValidationRule(
                 titleResId = Strings.auth_validation_password_length,
-                validationType = if (value.length >= 8) ValidationType.STRONG else ValidationType.WEAK
+                validationType = if (value.length in 8..16) ValidationType.STRONG else ValidationType.WEAK
             )
         )
-    }
-
-    fun validateConfirmPassword(
-        password: String,
-        confirmPassword: String,
-        isPasswordValid: Boolean = true
-    ): PasswordValidationRule {
-        if (!isPasswordValid) return PasswordValidationRule(
-            titleResId = Strings.auth_register_confirm_password_error,
-            validationType = ValidationType.IDLE
-        )
-
-        return when {
-            confirmPassword.isEmpty() -> PasswordValidationRule(
-                titleResId = Strings.auth_register_confirm_password_error,
-                validationType = ValidationType.IDLE
-            )
-            confirmPassword == password -> PasswordValidationRule(
-                titleResId = Strings.auth_register_confirm_password_error,
-                validationType = ValidationType.STRONG
-            )
-            else -> PasswordValidationRule(
-                titleResId = Strings.auth_register_confirm_password_error,
-                validationType = ValidationType.WEAK
-            )
-        }
     }
 }

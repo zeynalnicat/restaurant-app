@@ -19,7 +19,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun PasswordValidationItem(
     modifier: Modifier = Modifier,
     text: String,
-    textColor: Color? = Color.Gray,
+    textColor: Color? = BaseTheme.palette.neutral400,
     dotColor: Color?
 ) {
     Row(
@@ -31,7 +31,7 @@ fun PasswordValidationItem(
         Text(
             text = text,
             color = textColor,
-            style = BaseTheme.style.s12Light
+            style = BaseTheme.style.s12Regular
         )
 
     }
@@ -51,7 +51,7 @@ fun RequirementDot(modifier: Modifier = Modifier, color: Color?) {
 private fun PasswordValidationItemPreview() {
     PasswordValidationItem(
         text = stringResource(Strings.auth_validation_password_min_length),
-        textColor = Color.Red,
-        dotColor = Color.Gray
+        textColor = BaseTheme.palette.red400,
+        dotColor = BaseTheme.palette.neutral400
     )
 }
