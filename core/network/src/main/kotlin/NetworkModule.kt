@@ -45,7 +45,6 @@ class NetworkModule {
                 url {
                     protocol = URLProtocol.HTTPS
                     host = ApiConstants.HOST
-                    encodedPath = ApiConstants.BASE_PATH
                 }
             }
         }

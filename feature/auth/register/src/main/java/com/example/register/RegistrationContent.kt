@@ -56,7 +56,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         scrollState = scrollState
     ) {
         BaseTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = { },
             label = stringResource(Strings.auth_register_first_name_label),
             placeholder = stringResource(Strings.auth_register_first_name_hint),
@@ -67,7 +67,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         BaseTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = { },
             label = stringResource(Strings.auth_register_last_name_label),
             placeholder = stringResource(Strings.auth_register_last_name_hint),
@@ -78,7 +78,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(Modifier.height(8.dp))
 
         BaseTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = { },
             label = stringResource(Strings.auth_common_email),
             placeholder = stringResource(Strings.auth_login_email_hint),
@@ -89,7 +89,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = { },
             isStrengthValid = true
         )
@@ -101,7 +101,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            value = TextFieldValue(),
+            value = "",
             label = stringResource(Strings.auth_register_confirm_password_label),
             placeholder = stringResource(Strings.auth_register_confirm_password_label),
             onValueChange = { }

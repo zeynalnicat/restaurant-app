@@ -86,10 +86,18 @@ fun LoginContent(
             onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) }
         )
 
+        Spacer(BaseTheme.dimens.dp4)
+
+        TextWithLink(
+            text = stringResource(Strings.auth_common_forgot_password),
+            action = {}
+        )
+
         Spacer(BaseTheme.dimens.dp24)
 
         BaseButton(
-            enabled = (state.password.text.isNotEmpty() && state.email.text.isNotEmpty()),
+            isLoading = state.isLoading,
+            enabled = (state.password.isNotEmpty() && state.email.isNotEmpty() ),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_login_title),
             onClick = {
