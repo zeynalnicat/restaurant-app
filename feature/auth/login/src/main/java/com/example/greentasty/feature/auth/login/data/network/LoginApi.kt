@@ -27,19 +27,11 @@ class LoginApi(
             setBody(mapOf("email" to email, "password" to password))
         }
 
-        return try {
-            val body = response.body<NetworkResponseModel<LoginResponseModel>>()
+        return ApiResult(
+            statusCode = response.status.value,
+            body = response.body()
+        )
 
-            ApiResult.Success(
-                statusCode = response.status.value,
-                data = body
-            )
-        } catch (e: Exception) {
-            ApiResult.Error(
-                statusCode = response.status.value,
-                message = e.message
-            )
-        }
 
     }
 }
