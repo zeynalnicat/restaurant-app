@@ -3,11 +3,20 @@ package com.example.greentasty.feature.dashboard.profile.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 
 sealed interface ProfileContract {
 
 
-    sealed interface Intent: UiIntent
+    sealed interface Intent: UiIntent {
+        data class FirstNameChanged(val firstName: String) : Intent
+        data class LastNameChanged(val lastName: String) : Intent
+        data class NewPasswordChanged(val password: String) : Intent
+        data class ConfirmPasswordChanged(val password: String) : Intent
+
+        data object SavePassword : Intent
+        data object SaveProfile : Intent
+    }
 
     sealed interface Effect: UiEffect
 

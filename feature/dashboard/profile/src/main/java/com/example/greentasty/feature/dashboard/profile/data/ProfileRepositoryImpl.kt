@@ -1,6 +1,6 @@
 package com.example.greentasty.feature.dashboard.profile.data
 
-import BaseRepository
+import com.example.greentasty.core.common.BaseRepository
 import com.example.greentasty.feature.dashboard.profile.data.network.ProfileApi
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.repository.ProfileRepository

@@ -64,11 +64,11 @@ fun RootView() {
             val currentBackStackEntry by navController.currentBackStackEntryAsState()
             val currentRoute = currentBackStackEntry?.destination?.route
 
-    val hiddenRoutes = listOf(
-        AppRoute.Login::class.qualifiedName,
-        AppRoute.Splash::class.qualifiedName,
-        AppRoute.Register::class.qualifiedName
-    )
+            val hiddenRoutes = listOf(
+                AppRoute.Login::class.qualifiedName,
+                AppRoute.Splash::class.qualifiedName,
+                AppRoute.Register::class.qualifiedName
+            )
 
             BaseScaffold(
                 modifier = Modifier.navigationBarsPadding(),
@@ -76,60 +76,62 @@ fun RootView() {
                 bottomBar = {
                     if (currentRoute !in hiddenRoutes) {
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(BaseTheme.palette.neutral0)
-                ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(BaseTheme.palette.neutral0)
+                        ) {
 
-                    NavigationBar(
-                        tonalElevation = BaseTheme.dimens.dp8,
-                        modifier = Modifier.background(BaseTheme.palette.neutral0),
-                        containerColor = BaseTheme.palette.neutral0,
-                    ) {
-                        BottomTabs.entries.forEach { route ->
-                            val isSelected =
-                                currentRoute == route.route::class.qualifiedName
+                            NavigationBar(
+                                tonalElevation = BaseTheme.dimens.dp8,
+                                modifier = Modifier.background(BaseTheme.palette.neutral0),
+                                containerColor = BaseTheme.palette.neutral0,
+                            ) {
+                                BottomTabs.entries.forEach { route ->
+                                    val isSelected =
+                                        currentRoute == route.route::class.qualifiedName
 
-                            NavigationBarItem(
-                                selected = isSelected,
-                                onClick = {
-                                    if (!isSelected) {
-                                        navController.navigate(route.route)
-                                    }
-                                },
-                                icon = {
-                                    Icon(
-                                        contentDescription = stringResource(route.titleRes) ,
-                                        painter = painterResource(route.icon),
-                                        tint = if (isSelected)
-                                            BaseTheme.palette.green200
-                                        else
-                                            BaseTheme.palette.neutral600
-                                    )
-                                },
-                                label = {
-                                    Text(
-                                        text = stringResource(route.titleRes),
-                                        style = BaseTheme.style.s12Medium.copy(
-                                            color = if (isSelected)
-                                                BaseTheme.palette.green200
-                                            else BaseTheme.palette.neutral600
+                                    NavigationBarItem(
+                                        selected = isSelected,
+                                        onClick = {
+                                            if (!isSelected) {
+                                                navController.navigate(route.route)
+                                            }
+                                        },
+                                        icon = {
+                                            Icon(
+                                                contentDescription = stringResource(route.titleRes),
+                                                painter = painterResource(route.icon),
+                                                tint = if (isSelected)
+                                                    BaseTheme.palette.green200
+                                                else
+                                                    BaseTheme.palette.neutral600
+                                            )
+                                        },
+                                        label = {
+                                            Text(
+                                                text = stringResource(route.titleRes),
+                                                style = BaseTheme.style.s12Medium.copy(
+                                                    color = if (isSelected)
+                                                        BaseTheme.palette.green200
+                                                    else BaseTheme.palette.neutral600
+                                                )
+                                            )
+                                        },
+                                        alwaysShowLabel = true,
+                                        colors = NavigationBarItemDefaults.colors(
+                                            indicatorColor = Color.Transparent,
                                         )
                                     )
-                                },
-                                alwaysShowLabel = true,
-                                colors = NavigationBarItemDefaults.colors(
-                                    indicatorColor = Color.Transparent,
-                                )
-                            )
+                                }
+                            }
                         }
                     }
                 }
+            ) {
+                MainRoutes(navController = navController)
             }
-        }
-    ) {
-        MainRoutes(navController = navController)
-    }
 
+        }
+    }
 }

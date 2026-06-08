@@ -9,8 +9,8 @@ sealed interface LoginContract {
 
 
     sealed interface Intent : UiIntent {
-        data class EmailChanged(val email: TextFieldValue) : Intent
-        data class PasswordChanged(val password: TextFieldValue) : Intent
+        data class EmailChanged(val email: String) : Intent
+        data class PasswordChanged(val password: String) : Intent
 
         data object Login : Intent
 
@@ -26,7 +26,7 @@ sealed interface LoginContract {
     data class State(
         val email: String = "",
         val password: String = "",
-        val errorMessage: String? = null,
+        val errorMessage: String = "",
         val emailFieldError: String = "",
         val passwordFieldError: String = "",
 
