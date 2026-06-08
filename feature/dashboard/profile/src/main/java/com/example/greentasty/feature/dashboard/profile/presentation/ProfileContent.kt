@@ -16,7 +16,9 @@ import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountInfoSection
 import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountPasswordSection
+import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.Spacer
+import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -58,6 +60,17 @@ fun ProfileContent(
             AccountPasswordSection(
                 state = state,
                 postIntent = postIntent
+            )
+
+            Spacer(BaseTheme.dimens.dp16)
+
+            BaseButton(
+                text = stringResource(Strings.profile_sign_out),
+                style = ButtonStyle.Secondary,
+                onClick = {
+                     postIntent(ProfileContract.Intent.SignOut)
+                },
+                modifier = Modifier.fillMaxWidth()
             )
 
 

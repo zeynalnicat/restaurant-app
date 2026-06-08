@@ -13,7 +13,9 @@ object AppErrors {
 
     const val UNKNOWN_ERROR = "Unknown error"
 
-    const val NAME_FIELD_ERROR = "First name must be up to 50 characters. Only Latin letters, hyphens, and apostrophes are allowed."
+    const val FIRST_NAME_FIELD_ERROR = "First name must be up to 50 characters. Only Latin letters, hyphens, and apostrophes are allowed."
+
+    const val LAST_NAME_FIELD_ERROR = "Last name must be up to 50 characters. Only Latin letters, hyphens, and apostrophes are allowed."
 
     const val passwordNotMatch = "Passwords do not match"
 

@@ -16,6 +16,8 @@ sealed interface ProfileContract {
         data class NewPasswordChanged(val password: String) : Intent
         data class ConfirmPasswordChanged(val password: String) : Intent
 
+        data object SignOut: Intent
+
         data object SavePassword : Intent
         data object SaveProfile : Intent
     }
@@ -33,10 +35,10 @@ sealed interface ProfileContract {
     ) : UiState {
 
         val firstNameFieldError =
-            if (!ProfileValidation.isValidName(newFirstName)) AppErrors.NAME_FIELD_ERROR else ""
+            if (!ProfileValidation.isValidName(newFirstName)) AppErrors.FIRST_NAME_FIELD_ERROR else ""
 
         val lastNameFieldError =
-            if (!ProfileValidation.isValidName(newLastName)) AppErrors.NAME_FIELD_ERROR else ""
+            if (!ProfileValidation.isValidName(newLastName)) AppErrors.LAST_NAME_FIELD_ERROR else ""
     }
 
 

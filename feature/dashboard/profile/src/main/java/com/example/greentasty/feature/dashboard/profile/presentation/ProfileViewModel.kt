@@ -48,6 +48,7 @@ class ProfileViewModel(
             }
 
             ProfileContract.Intent.SaveProfile -> {}
+            ProfileContract.Intent.SignOut -> {}
         }
     }
 
