@@ -4,9 +4,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,6 +27,7 @@ fun BaseButton(
     modifier: Modifier = Modifier,
     style: ButtonStyle = ButtonStyle.Companion.Primary,
     enabled: Boolean = true,
+    isLoading: Boolean = false,
     height: Dp = BaseTheme.dimens.dp48
 ) {
 
@@ -48,11 +51,11 @@ fun BaseButton(
     val borderColor = if (enabled) {
         style.borderColor
     } else {
-       style.disabledColor
+        style.disabledColor
     }
 
     Button(
-        onClick = onClick,
+        onClick = { if (!isLoading) onClick() },
         enabled = enabled,
         shape = shape,
         interactionSource = interactionSource,
@@ -66,11 +69,20 @@ fun BaseButton(
         ),
         modifier = modifier.height(height)
     ) {
-        Text(
-            text = text,
-            style = BaseTheme.style.s14SemiBold,
-            color = contentColor
-        )
+        if (!isLoading) {
+            Text(
+                text = text,
+                style = BaseTheme.style.s14SemiBold,
+                color = contentColor
+            )
+        } else {
+            CircularProgressIndicator(
+                color = BaseTheme.palette.neutral0,
+                strokeWidth = BaseTheme.dimens.dp2,
+                modifier = Modifier.size(BaseTheme.dimens.dp20)
+            )
+        }
+
     }
 
 

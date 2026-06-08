@@ -17,20 +17,19 @@ sealed interface LoginContract {
     }
 
 
-    sealed interface Effect : UiEffect {
-        data object LoginError : Effect
-        data object LoginSuccess : Effect
+    sealed interface Effect: UiEffect {
+        data object LoginError: Effect
+        data object LoginSuccess: Effect
 
     }
 
     data class State(
         val email: String = "",
         val password: String = "",
-        val errorMessage: String = "",
         val emailFieldError: String = "",
         val passwordFieldError: String = "",
-
-
-        ) : UiState
+        val errorMessage: String = "",
+        val isLoading: Boolean = false,
+    ): UiState
 
 }

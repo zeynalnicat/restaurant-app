@@ -39,6 +39,7 @@ fun BaseTextField(
     textStyle: TextStyle = BaseTheme.style.s14Regular,
     keyboardType: KeyboardType = KeyboardType.Text,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    enabled: Boolean = true,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
     labelSuffix: @Composable (() -> Unit)? = null,
@@ -72,6 +73,7 @@ fun BaseTextField(
             maxLines = 1,
             visualTransformation = visualTransformation,
             trailingIcon = trailingIcon,
+            enabled = enabled,
             keyboardOptions = KeyboardOptions(
                 keyboardType = keyboardType
             ),

@@ -26,7 +26,8 @@ fun PasswordTextField(
     label: String = stringResource(Strings.auth_common_password),
     placeholder: String = stringResource(Strings.auth_login_password_hint),
     onValueChange: (String) -> Unit,
-    isStrengthValid: Boolean = false
+    isStrengthValid: Boolean = false,
+    enabled: Boolean = true
 ) {
 
 
@@ -36,6 +37,7 @@ fun PasswordTextField(
         value = value,
         onValueChange = onValueChange,
         label = label,
+        enabled = enabled,
         visualTransformation = if (isPasswordVisible)
             VisualTransformation.None
         else
