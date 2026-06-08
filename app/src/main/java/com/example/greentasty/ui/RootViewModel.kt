@@ -1,6 +1,5 @@
 package com.example.greentasty.ui
 
-import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.database.SecureTokenStorage
@@ -31,7 +30,6 @@ class RootViewModel(
                         isAuthorized = !token.isNullOrBlank(),
                         isChecking = false)
                 }
-                Log.e("token", "token not found")
             }
         }
     }
