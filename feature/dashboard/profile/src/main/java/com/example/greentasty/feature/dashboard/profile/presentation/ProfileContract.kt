@@ -35,10 +35,10 @@ sealed interface ProfileContract {
     ) : UiState {
 
         val firstNameFieldError =
-            if (!ProfileValidation.isValidName(newFirstName)) AppErrors.FIRST_NAME_FIELD_ERROR else ""
+            if (newFirstName.isNotBlank() && !ProfileValidation.isValidName(newFirstName)) AppErrors.FIRST_NAME_FIELD_ERROR else ""
 
         val lastNameFieldError =
-            if (!ProfileValidation.isValidName(newLastName)) AppErrors.LAST_NAME_FIELD_ERROR else ""
+            if (newLastName.isNotBlank() && !ProfileValidation.isValidName(newLastName)) AppErrors.LAST_NAME_FIELD_ERROR else ""
     }
 
 
