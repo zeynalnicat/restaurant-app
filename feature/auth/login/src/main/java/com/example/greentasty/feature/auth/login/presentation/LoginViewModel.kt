@@ -40,12 +40,12 @@ class LoginViewModel(
 
     private fun login() {
 
-        if (currentState.email.text.isEmpty()) {
+        if (currentState.email.isEmpty()) {
             setState { copy(emailFieldError = AppErrors.emailRequired) }
 
         }
 
-        if (currentState.password.text.isEmpty()) {
+        if (currentState.password.isEmpty()) {
             setState { copy(passwordFieldError = AppErrors.passwordRequired) }
         }
 
@@ -53,8 +53,8 @@ class LoginViewModel(
         viewModelScope.launch {
             loginUseCase(
                 LoginUseCase.Params(
-                    email = currentState.email.text,
-                    password = currentState.password.text
+                    email = currentState.email,
+                    password = currentState.password
                 )
             ).onSuccess {
                 sendEffect(LoginContract.Effect.LoginSuccess)

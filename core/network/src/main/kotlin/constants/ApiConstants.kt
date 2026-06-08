@@ -2,8 +2,7 @@ package constants
 
 
 object ApiConstants {
-    const val HOST = "1wk8z86hzk.execute-api.eu-west-1.amazonaws.com"
-    const val BASE_PATH = "/dev"
+    const val HOST = "14hmujl0v1.execute-api.eu-west-1.amazonaws.com/api"
     const val LOGIN = "/auth/signin"
 
 }

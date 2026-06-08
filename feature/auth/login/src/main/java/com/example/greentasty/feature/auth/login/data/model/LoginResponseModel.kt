@@ -7,6 +7,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class LoginResponseModel(
 
+    @SerialName("username")
+    val username: String? = null,
     @SerialName("accessToken")
     val accessToken: String? = null,
     @SerialName("idToken")

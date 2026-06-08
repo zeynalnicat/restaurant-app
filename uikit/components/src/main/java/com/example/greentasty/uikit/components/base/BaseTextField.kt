@@ -33,8 +33,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun BaseTextField(
     modifier: Modifier = Modifier,
-    value: TextFieldValue,
-    onValueChange: (TextFieldValue) -> Unit,
+    value: String,
+    onValueChange: (String) -> Unit,
     label: String,
     placeholder: String,
     error: String? = null,
@@ -128,7 +128,7 @@ private fun BaseTextFieldErrorPreview() {
         modifier = Modifier.padding(BaseTheme.dimens.dp8)
     ) {
         BaseTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = {},
             label = "Label",
             placeholder = "Placeholder",
@@ -149,7 +149,7 @@ private fun BaseTextFieldPreview() {
         modifier = Modifier.padding(BaseTheme.dimens.dp8)
     ) {
         BaseTextField(
-            value = TextFieldValue(),
+            value = "",
             onValueChange = {},
             label = "Label",
             placeholder = "Placeholder",

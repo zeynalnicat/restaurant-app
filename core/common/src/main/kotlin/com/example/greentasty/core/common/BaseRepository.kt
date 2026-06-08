@@ -1,5 +1,6 @@
 package com.example.greentasty.core.common
 
+import android.util.Log
 import kotlinx.coroutines.CancellationException
 import org.apache.http.conn.ConnectTimeoutException
 import java.io.IOException
@@ -13,20 +14,27 @@ abstract class BaseRepository {
         try {
             return block()
         } catch (e: CancellationException) {
+
             throw e
         } catch (e: AppException.SerializationException) {
+
             throw AppException.SerializationException(cause = e)
         } catch (e: SocketTimeoutException) {
+
             throw AppException.TimeoutException(
                 timeoutType = AppException.TimeoutException.TimeoutType.SOCKET,
                 cause = e
             )
-        } catch (e: ConnectTimeoutException) {
+        }
+
+        catch (e: ConnectTimeoutException) {
+
             throw AppException.TimeoutException(
                 timeoutType = AppException.TimeoutException.TimeoutType.CONNECT,
                 cause = e
             )
         } catch (e: IOException) {
+
             e.printStackTrace()
             throw AppException.NoInternetException(cause = e)
         } catch (e: Exception) {
