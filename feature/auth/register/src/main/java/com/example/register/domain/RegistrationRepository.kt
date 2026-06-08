@@ -1,10 +1,10 @@
 package com.example.register.domain
 
 interface RegistrationRepository {
-
-    suspend fun createAccount(
+    suspend fun signUp(
+        firstName: String,
+        lastName: String,
         email: String,
-        password: String,
-        name: String
+        password: String
     ): Result<Unit>
 }
