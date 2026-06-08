@@ -87,6 +87,13 @@ fun LoginContent(
             onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) }
         )
 
+        Spacer(BaseTheme.dimens.dp4)
+
+        TextWithLink(
+            text = stringResource(Strings.auth_common_forgot_password),
+            action = {}
+        )
+
         Spacer(BaseTheme.dimens.dp24)
 
         BaseButton(
