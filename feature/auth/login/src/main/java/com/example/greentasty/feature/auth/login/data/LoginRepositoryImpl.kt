@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.auth.login.data
 
 import android.util.Log
+import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.database.TokenStorage
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseRepository
@@ -26,26 +27,35 @@ class LoginRepositoryImpl(
 
             safeCall {
 
-                val response = loginApi.login(email, password)
+                when(val response = loginApi.login(email, password)){
+                    is ApiResult.Error -> {
+                        throw AppException.HttpException(
+                            code = response.statusCode,
+                            cause = Throwable(response.message)
+                        )
+                    }
+                    is ApiResult.Success<NetworkResponseModel<LoginResponseModel>> -> {
+                        val accessToken = response.data.data?.accessToken
+                        val refreshToken = response.data.data?.refreshToken
 
-                if(response.data==null){
-                    throw AppException.UnknownException(
-                        Throwable(response.message)
-                    )
+                        if(response.data.data == null){
+                            throw AppException.HttpException(
+                                code = response.statusCode,
+                                errorBody = response.data.message,
+                                cause = Throwable(response.data.message)
+                            )
+                        }
+
+                        if (accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) {
+                            throw AppException.UnknownException(
+                                Throwable(AppErrors.EMPTY_TOKEN)
+                            )
+                        }
+
+                        tokenStorage.saveRefreshToken(refreshToken)
+                    }
                 }
 
-                val accessToken = response.data
-                    ?.accessToken
-                val refreshToken = response.data?.refreshToken
-                Log.i("token",refreshToken?:"no refresh token")
-
-                if (accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) {
-                    throw AppException.UnknownException(
-                        Throwable(AppErrors.EMPTY_TOKEN)
-                    )
-                }
-
-                tokenStorage.saveRefreshToken(refreshToken)
 
             }
 

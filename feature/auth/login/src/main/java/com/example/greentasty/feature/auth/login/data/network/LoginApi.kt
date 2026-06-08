@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.auth.login.data.network
 
+import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.feature.auth.login.data.model.LoginResponseModel
 import constants.ApiConstants
@@ -20,16 +21,25 @@ class LoginApi(
     private val httpClient: HttpClient
 ) {
 
-    suspend fun login(email: String, password: String): NetworkResponseModel<LoginResponseModel> {
-        return httpClient.post(ApiConstants.LOGIN) {
+    suspend fun login(email: String, password: String): ApiResult<NetworkResponseModel<LoginResponseModel>> {
+        val response = httpClient.post(ApiConstants.LOGIN) {
             contentType(ContentType.Application.Json)
-            setBody(
-                mapOf(
-                    "email" to email,
-                    "password" to password
-                )
+            setBody(mapOf("email" to email, "password" to password))
+        }
+
+        return try {
+            val body = response.body<NetworkResponseModel<LoginResponseModel>>()
+
+            ApiResult.Success(
+                statusCode = response.status.value,
+                data = body
             )
-        }.body()
+        } catch (e: Exception) {
+            ApiResult.Error(
+                statusCode = response.status.value,
+                message = e.message
+            )
+        }
 
     }
 }

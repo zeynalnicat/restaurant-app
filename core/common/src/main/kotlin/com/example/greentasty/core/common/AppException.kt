@@ -10,7 +10,7 @@ sealed class AppException(
         val errorBody: String? = null,
         override val cause: Throwable? = null
     ) : AppException(
-        message = "HTTP $code: ${errorBody ?: getDefaultMessage(code)}",
+        message = errorBody ?: getDefaultMessage(code),
         cause = cause
     ) {
         val isClientError: Boolean get() = code in 400..499
@@ -27,12 +27,13 @@ sealed class AppException(
 
         companion object {
             private fun getDefaultMessage(code: Int): String = when (code) {
-                400 -> "Bad request"
-                401 -> "Unauthorized"
+                400 -> "Invalid email address. Please ensure it follows the format: username@domain.com"
+                401 -> "Incorrect email or password. Try again or create an account."
                 403 -> "Forbidden"
                 404 -> "Not found"
                 409 -> "Conflict"
                 422 -> "Validation error"
+                423 -> "Your account is temporarily locked..."
                 429 -> "Too many requests"
                 500 -> "Internal server error"
                 502 -> "Bad gateway"
