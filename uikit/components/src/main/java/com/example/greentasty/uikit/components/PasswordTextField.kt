@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.auth.shared.components
+package com.example.greentasty.uikit.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,11 +13,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.components.base.BaseTextField
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+
 import com.example.greentasty.uikit.foundation.constants.Drawables
 
 @Composable
@@ -29,6 +29,7 @@ fun PasswordTextField(
     isStrengthValid: Boolean = false,
     enabled: Boolean = true
 ) {
+
 
     var isPasswordVisible by remember { mutableStateOf(false) }
 

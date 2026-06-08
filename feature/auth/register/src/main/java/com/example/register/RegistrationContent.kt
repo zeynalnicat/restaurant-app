@@ -18,12 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.auth.shared.components.PasswordTextField
-import com.example.greentasty.feature.auth.shared.components.PasswordValidationContent
-import com.example.greentasty.feature.auth.shared.components.PasswordValidationItem
+import com.example.greentasty.uikit.components.PasswordTextField
+import com.example.greentasty.uikit.components.PasswordValidationContent
+import com.example.greentasty.uikit.components.PasswordValidationItem
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar

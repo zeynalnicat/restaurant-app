@@ -23,10 +23,10 @@ import com.example.register.RegistrationScreen
 import kotlinx.coroutines.delay
 
 enum class BottomTabs(val route: AppRoute, val titleRes: Int, val icon: Int) {
-    Home(AppRoute.Home, Strings.home, Drawables.icon_home),
-    BookTable(AppRoute.BookTable, Strings.book_table, Drawables.icon_book_table),
-    Reservations(AppRoute.Reservations, Strings.reservations, Drawables.icon_reservation),
-    Profile(AppRoute.Profile, Strings.profile, Drawables.icon_profile)
+    Home(AppRoute.Home, Strings.home_title, Drawables.icon_home),
+    BookTable(AppRoute.BookTable, Strings.book_table_title, Drawables.icon_book_table),
+    Reservations(AppRoute.Reservations, Strings.reservations_title, Drawables.icon_reservation),
+    Profile(AppRoute.Profile, Strings.profile_title, Drawables.icon_profile)
 }
 
 @Composable

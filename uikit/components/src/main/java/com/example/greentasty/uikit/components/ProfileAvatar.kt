@@ -20,18 +20,17 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun ProfileAvatar(
     uri: String?,
-    modifier: Modifier = Modifier,
     size: Dp = BaseTheme.dimens.dp32,
     ) {
 
     Box(
-        modifier = modifier
+        modifier = Modifier
             .background(color = BaseTheme.palette.neutral400, CircleShape)
             .clip(CircleShape),
     ) {
 
         Box(
-            modifier = modifier.padding(BaseTheme.dimens.dp12)
+            modifier = Modifier.padding(BaseTheme.dimens.dp12)
         ) {
             if (uri.isNullOrEmpty()) {
                 Image(

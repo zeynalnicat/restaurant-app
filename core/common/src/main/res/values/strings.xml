@@ -46,8 +46,30 @@
     <string name="auth_validation_password_min_length">At least 8 characters</string>
     <string name="auth_validation_password_strength_strong">Strong</string>
 
-    <string name="home">Home</string>
-    <string name="book_table">Book Table</string>
-    <string name="reservations">Reservations</string>
-    <string name="profile">Profile</string>
+
+    <!-- Profile -->
+    <string name="profile_upload_photo">Upload Photo</string>
+    <string name="profile_first_name_example">e.g. Jonson</string>
+    <string name="profile_old_password">Old Password</string>
+    <string name="profile_new_password">New Password</string>"
+    <string name="profile_confirm_new_password">Confirm New Password</string>
+    <string name="profile_last_name_example">e.g. Doe</string>
+    <string name="profile_change_password">Change password</string>
+    <string name="profile_save_changes">Save Changes</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_sign_out">Sign Out</string>
+
+    <!-- Home -->
+    <string name="home_title">Home</string>
+
+    <!-- Book Table -->
+    <string name="book_table_title">Book Table</string>
+
+    <!-- Reservations -->
+    <string name="reservations_title">Reservations</string>
+
+
+
+
+
 </resources>

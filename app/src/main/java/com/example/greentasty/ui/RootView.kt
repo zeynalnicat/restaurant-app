@@ -15,6 +15,7 @@ import AppRoute
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
@@ -34,8 +35,8 @@ fun RootView() {
     val navController = LocalNavigation.current.navController
 
 
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry?.destination?.route
+            val currentBackStackEntry by navController.currentBackStackEntryAsState()
+            val currentRoute = currentBackStackEntry?.destination?.route
 
     val hiddenRoutes = listOf(
         AppRoute.Login::class.qualifiedName,
@@ -49,20 +50,21 @@ fun RootView() {
 
 
     BaseScaffold(
+        modifier = Modifier.navigationBarsPadding(),
         containerColor = BaseTheme.palette.neutral100,
-        rootScaffold = true,
         bottomBar = {
             if (currentRoute !in hiddenRoutes) {
 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(BaseTheme.palette.neutral200)
+                        .background(BaseTheme.palette.neutral0)
                 ) {
 
                     NavigationBar(
-                        modifier = Modifier.background(BaseTheme.palette.neutral200),
-                        containerColor = BaseTheme.palette.neutral200,
+                        tonalElevation = BaseTheme.dimens.dp8,
+                        modifier = Modifier.background(BaseTheme.palette.neutral0),
+                        containerColor = BaseTheme.palette.neutral0,
                     ) {
                         BottomTabs.entries.forEach { route ->
                             val isSelected =
