@@ -2,6 +2,7 @@ package com.example.greentasty.core.common
 
 import android.util.Log
 import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.SerializationException
 import org.apache.http.conn.ConnectTimeoutException
 import java.io.IOException
 import java.net.SocketTimeoutException
@@ -16,7 +17,7 @@ abstract class BaseRepository {
         } catch (e: CancellationException) {
 
             throw e
-        } catch (e: AppException.SerializationException) {
+        } catch (e: SerializationException) {
 
             throw AppException.SerializationException(cause = e)
         } catch (e: SocketTimeoutException) {
