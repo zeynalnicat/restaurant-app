@@ -3,12 +3,14 @@ package com.example.greentasty.feature.dashboard.profile.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
+import com.example.greentasty.feature.dashboard.profile.domain.validation.ProfileValidation
 
 sealed interface ProfileContract {
 
 
-    sealed interface Intent: UiIntent {
+    sealed interface Intent : UiIntent {
         data class FirstNameChanged(val firstName: String) : Intent
         data class LastNameChanged(val lastName: String) : Intent
         data class NewPasswordChanged(val password: String) : Intent
@@ -18,7 +20,7 @@ sealed interface ProfileContract {
         data object SaveProfile : Intent
     }
 
-    sealed interface Effect: UiEffect
+    sealed interface Effect : UiEffect
 
     data class State(
         val profile: ProfileModel = ProfileModel.EMPTY,
@@ -28,8 +30,14 @@ sealed interface ProfileContract {
         val newLastName: String = "",
         val confirmPassword: String = "",
         val errorMessage: String = "",
-    ) : UiState
+    ) : UiState {
 
+        val firstNameFieldError =
+            if (!ProfileValidation.isValidName(newFirstName)) AppErrors.NAME_FIELD_ERROR else ""
+
+        val lastNameFieldError =
+            if (!ProfileValidation.isValidName(newLastName)) AppErrors.NAME_FIELD_ERROR else ""
+    }
 
 
 }

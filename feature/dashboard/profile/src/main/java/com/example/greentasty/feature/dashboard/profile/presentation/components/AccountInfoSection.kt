@@ -71,6 +71,7 @@ fun AccountInfoSection(
             onValueChange = {
                 postIntent(ProfileContract.Intent.FirstNameChanged(it))
             },
+            error = state.firstNameFieldError.ifEmpty { null },
             label = stringResource(Strings.auth_register_first_name_label),
             subLabel = stringResource(Strings.profile_first_name_example),
             modifier = Modifier.fillMaxWidth()
@@ -83,6 +84,7 @@ fun AccountInfoSection(
             onValueChange = {
                 postIntent(ProfileContract.Intent.LastNameChanged(it))
             },
+            error = state.lastNameFieldError.ifEmpty { null },
             label = stringResource(Strings.auth_register_last_name_label),
             subLabel = stringResource(Strings.profile_last_name_example),
             modifier = Modifier.fillMaxWidth()
