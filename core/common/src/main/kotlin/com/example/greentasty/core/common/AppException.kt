@@ -29,7 +29,7 @@ sealed class AppException(
             private fun getDefaultMessage(code: Int): String = when (code) {
                 400 -> "Bad request"
                 401 -> "Unauthorized"
-                403 -> "not forbidden"
+                403 -> "Forbidden"
                 404 -> "Not found"
                 409 -> "Conflict"
                 422 -> "Validation error"
