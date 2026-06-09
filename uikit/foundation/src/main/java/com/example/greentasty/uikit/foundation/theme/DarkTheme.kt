@@ -1,5 +1,7 @@
 package com.example.greentasty.uikit.foundation.theme
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.example.greentasty.uikit.foundation.palette.Palette
 
@@ -21,7 +23,24 @@ class DarkTheme : BaseTheme() {
             orange100 = Color(0xFFFFF2D4),
             orange400 = Color(0xFFFFAE00),
             red100 = Color(0xFFFCE9ED),
-            red400 = Color(0xFFB70B0B)
+            red400 = Color(0xFFB70B0B),
+            homeGradient = Brush.linearGradient(
+                colors = listOf(
+                    Color(0xFF0E0E10),
+                    Color(0xFF0E0E10)
+                )
+            ),
+            homeRadialGradient = Brush.radialGradient(
+                colors = listOf(
+                    Color(0xFF151516),
+                    Color(0xFF201E21),
+                    Color(0xFF302B2F)
+                ),
+                center = Offset.Unspecified,
+                radius = Float.POSITIVE_INFINITY
+            )
 
         )
+
 }
+

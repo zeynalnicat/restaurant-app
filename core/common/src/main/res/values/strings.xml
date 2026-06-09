@@ -61,15 +61,16 @@
 
     <!-- Home -->
     <string name="home_title">Home</string>
+    <string name="home_description">A network of restaurants in Tbilisi, Georgia, offering fresh, locally sourced dishes with a focus on health and sustainability. </string>
+    <string name="home_description2">Our diverse menu includes vegetarian and vegan options, crafted to highlight the rich flavors of Georgian cuisine with a modern twist. </string>
+    <string name="home_view_menu">View Menu</string>
+    <string name="home_popular_dishes">Most Popular Dishes</string>
 
     <!-- Book Table -->
     <string name="book_table_title">Book Table</string>
 
     <!-- Reservations -->
     <string name="reservations_title">Reservations</string>
-
-
-
 
 
 </resources>
