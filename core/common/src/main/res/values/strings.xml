@@ -65,6 +65,7 @@
     <string name="home_description2">Our diverse menu includes vegetarian and vegan options, crafted to highlight the rich flavors of Georgian cuisine with a modern twist. </string>
     <string name="home_view_menu">View Menu</string>
     <string name="home_popular_dishes">Most Popular Dishes</string>
+    <string name="home_menu">Menu</string>
 
     <!-- Book Table -->
     <string name="book_table_title">Book Table</string>

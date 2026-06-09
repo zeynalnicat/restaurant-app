@@ -27,7 +27,7 @@ class HomeViewModel(
         }
     }
 
-    private fun  loadInitial() {
+    private fun loadInitial() {
         if (currentState.popularDishes.isNotEmpty()) return
         loadNextPage()
     }

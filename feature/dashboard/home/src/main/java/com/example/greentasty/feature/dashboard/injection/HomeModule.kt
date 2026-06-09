@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.home.injection
+package com.example.greentasty.feature.dashboard.injection
 
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module

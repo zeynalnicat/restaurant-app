@@ -19,7 +19,7 @@ fun LoginScreen(){
             when (effect) {
                 LoginContract.Effect.LoginError -> {}
                 LoginContract.Effect.LoginSuccess -> {
-                     navController.navigate(AppRoute.Home)
+                     navController.navigate(AppRoute.HomeGraph.Home)
                 }
             }
         }

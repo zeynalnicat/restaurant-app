@@ -35,8 +35,8 @@ fun RootView() {
     val navController = LocalNavigation.current.navController
 
 
-            val currentBackStackEntry by navController.currentBackStackEntryAsState()
-            val currentRoute = currentBackStackEntry?.destination?.route
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = currentBackStackEntry?.destination?.route
 
     val hiddenRoutes = listOf(
         AppRoute.Login::class.qualifiedName,
@@ -45,7 +45,7 @@ fun RootView() {
     )
 
     LaunchedEffect(Unit) {
-        Log.i("token",state.isAuthorized.toString())
+        Log.i("token", state.isAuthorized.toString())
     }
 
 
@@ -67,8 +67,11 @@ fun RootView() {
                         containerColor = BaseTheme.palette.neutral0,
                     ) {
                         BottomTabs.entries.forEach { route ->
-                            val isSelected =
+                            val isSelected = if (route.graphRoutes.isEmpty()) {
                                 currentRoute == route.route::class.qualifiedName
+                            } else {
+                                route.graphRoutes.any { it.qualifiedName == currentRoute }
+                            }
 
                             NavigationBarItem(
                                 selected = isSelected,
@@ -108,7 +111,11 @@ fun RootView() {
             }
         }
     ) {
-        MainRoutes(isAuthorized = state.isAuthorized, isChecking = state.isChecking ,navController = navController)
+        MainRoutes(
+            isAuthorized = state.isAuthorized,
+            isChecking = state.isChecking,
+            navController = navController
+        )
     }
 
 }

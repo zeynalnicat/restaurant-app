@@ -26,8 +26,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun HomeHeader(
-    navigateMenu : ()->Unit
-){
+    navigateMenu: () -> Unit
+) {
 
 
     Column(
@@ -35,17 +35,20 @@ fun HomeHeader(
             .fillMaxWidth()
     ) {
         Box(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
                 .background(
-                brush = BaseTheme.palette.homeGradient
-            )
+                    brush = BaseTheme.palette.homeGradient
+                )
                 .background(
                     brush = BaseTheme.palette.homeRadialGradient
                 )
-        ){
+        ) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp12),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = BaseTheme.dimens.dp16)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = BaseTheme.dimens.dp16)
             ) {
                 Spacer(BaseTheme.dimens.dp16)
 
@@ -73,10 +76,8 @@ fun HomeHeader(
                 BaseButton(
                     text = stringResource(Strings.home_view_menu),
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = {}
+                    onClick = navigateMenu
                 )
-
-
 
 
             }
