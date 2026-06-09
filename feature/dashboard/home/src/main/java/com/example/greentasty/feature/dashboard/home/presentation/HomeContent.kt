@@ -1,5 +1,7 @@
 package com.example.greentasty.feature.dashboard.home.presentation
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -20,7 +22,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun HomeContent(
     state: HomeContract.State,
-    postIntent: (HomeContract.Intent) -> Unit
+    postIntent: (HomeContract.Intent) -> Unit,
+    navigateMenu: () -> Unit,
 ) {
 
 
@@ -39,15 +42,13 @@ fun HomeContent(
 
 
 
-
-
     LazyVerticalGrid(
         state = gridState,
         columns = GridCells.Fixed(2),
     ) {
         item(span = { GridItemSpan(2) }) {
             HomeHeader(
-                navigateMenu = {}
+                navigateMenu = navigateMenu
             )
         }
 
