@@ -1,6 +1,6 @@
 package com.example.register.data
 
-import com.example.greentasty.core.common.BaseRepository
+import com.example.greentasty.core.network.BaseRepository
 import com.example.register.domain.RegistrationRepository
 import org.koin.core.annotation.Single
 
@@ -15,18 +15,14 @@ class RegistrationRepositoryImpl(
         email: String,
         password: String
     ): Result<Unit> {
-        return runCatching {
-            safeCall {
-                apiService.signUp(
-                    firstName = firstName,
-                    lastName = lastName,
-                    email = email,
-                    password = password
-                )
-
-                //if (response.data == null)  throw Exception("Registration failed: No tokens provided")
-            }
-        }.map { Unit }
+        return safeResult {
+            apiService.signUp(
+                firstName,
+                lastName,
+                email,
+                password
+            )
+        }.map { it.message.orEmpty() }
     }
 
 }

@@ -1,12 +1,15 @@
 package com.example.register.ui
 
+import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
+import com.example.register.domain.SignUpUseCase
 import com.example.validation.util.FieldValidator
 import com.example.validation.util.PasswordValidator
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
-class RegisterViewModel :
+class RegisterViewModel(private val useCase: SignUpUseCase) :
     BaseViewModel<RegistrationContract.State, RegistrationContract.Event, RegistrationContract.Effect>(
         RegistrationContract.State()
     ) {
@@ -35,7 +38,7 @@ class RegisterViewModel :
                 setState {
                     copy(
                         email = intent.value,
-                        emailError = FieldValidator.validateEmail(intent.value)
+                        emailError = FieldValidator.validateEmail(intent.value)?.let { UiText.StringResource(it) }
                     )
                 }
             }
@@ -66,9 +69,39 @@ class RegisterViewModel :
                 }
             }
 
-            is RegistrationContract.Event.OnLoginClicked -> {
+            is RegistrationContract.Event.OnLoginLinkClicked -> {
                     sendEffect(RegistrationContract.Effect.NavigateToLogin)
             }
+
+            is RegistrationContract.Event.OnCreateAccountClicked -> signUp()
         }
+    }
+
+    private suspend fun signUp(){
+        if (currentState.isLoading) return //prevent double-click
+
+        setState { copy(isLoading = true) }
+
+        val result = useCase(
+            SignUpUseCase.Params(
+                firstName = currentState.firstName,
+                lastName = currentState.lastName,
+                email = currentState.email,
+                password = currentState.password
+            )
+        )
+
+        setState { copy(isLoading = false) }
+
+        result.fold(
+            onSuccess = {
+                sendEffect(RegistrationContract.Effect.NavigateToLogin)
+            },
+            onFailure = { error ->
+                if (error is AppException.HttpException && error.isAccountAlreadyExists) {
+                    setState { copy(emailError = UiText.DynamicString(error.message)) }
+                }
+            }
+        )
     }
 }

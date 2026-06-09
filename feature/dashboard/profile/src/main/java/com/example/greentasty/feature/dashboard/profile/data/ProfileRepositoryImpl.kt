@@ -1,6 +1,6 @@
 package com.example.greentasty.feature.dashboard.profile.data
 
-import com.example.greentasty.core.common.BaseRepository
+import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.profile.data.network.ProfileApi
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.repository.ProfileRepository
@@ -18,7 +18,7 @@ class ProfileRepositoryImpl(
 
 
     override suspend fun changePassword(password: String) {
-        safeCall {
+        safeResult {
             profileApi.changePassword(password)
 
         }
@@ -29,7 +29,7 @@ class ProfileRepositoryImpl(
         lastName: String,
         profileUri: String
     ) {
-        safeCall {
+        safeResult {
             profileApi.saveAccountInfo(firstName, lastName, profileUri)
 
         }

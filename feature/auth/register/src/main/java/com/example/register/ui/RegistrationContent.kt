@@ -87,7 +87,7 @@ fun RegistrationContent(
             value = state.email,
             onValueChange = { handleIntent(RegistrationContract.Event.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
-            error = state.emailError?.let { stringResource(it) },
+            error = state.emailError?.asString(),
             placeholder = stringResource(Strings.auth_login_email_hint),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -139,7 +139,8 @@ fun RegistrationContent(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_register_title),
             enabled = state.isFormValid,
-            onClick = {}
+            onClick = { handleIntent(RegistrationContract.Event.OnCreateAccountClicked) },
+            isLoading = state.isLoading
         )
 
         Spacer(BaseTheme.dimens.dp16)
@@ -157,7 +158,7 @@ fun RegistrationContent(
             TextWithLink(
                 text = stringResource(Strings.auth_register_login_button),
                 action = {
-                    handleIntent(RegistrationContract.Event.OnLoginClicked)
+                    handleIntent(RegistrationContract.Event.OnLoginLinkClicked)
                 }
             )
 

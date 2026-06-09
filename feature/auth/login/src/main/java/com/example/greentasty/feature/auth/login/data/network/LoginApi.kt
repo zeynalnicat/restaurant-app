@@ -23,7 +23,6 @@ class LoginApi(
 
     suspend fun login(email: String, password: String): ApiResult<NetworkResponseModel<LoginResponseModel>> {
         val response = httpClient.post(ApiConstants.LOGIN) {
-            contentType(ContentType.Application.Json)
             setBody(mapOf("email" to email, "password" to password))
         }
 

@@ -6,6 +6,10 @@ plugins {
 
 android {
     namespace = "com.example.greentasty.core.network"
+
+    buildFeatures{
+        buildConfig = true
+    }
 }
 
 dependencies {
