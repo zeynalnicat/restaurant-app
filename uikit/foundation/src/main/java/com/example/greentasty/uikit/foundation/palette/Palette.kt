@@ -1,8 +1,12 @@
 package com.example.greentasty.uikit.foundation.palette
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
-data class Palette (
+data class Palette(
+
+    val homeGradient: Brush,
+    val homeRadialGradient: Brush,
 
     val neutral0: Color,
     val neutral100: Color,
