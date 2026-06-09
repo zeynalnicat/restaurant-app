@@ -76,9 +76,7 @@ fun BaseButton(
                 color = contentColor
             )
         } else {
-            CircularProgressIndicator(
-                color = BaseTheme.palette.neutral0,
-                strokeWidth = BaseTheme.dimens.dp2,
+            BaseCircularProgress(
                 modifier = Modifier.size(BaseTheme.dimens.dp20)
             )
         }
