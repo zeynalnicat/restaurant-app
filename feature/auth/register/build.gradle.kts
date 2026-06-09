@@ -1,6 +1,7 @@
 plugins {
     id("greentasty.android.library.compose")
     alias(libs.plugins.android.library)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -13,10 +14,11 @@ dependencies {
     implementation(project(":uikit:foundation"))
     implementation(project(":uikit:components"))
     implementation(project(":core:network"))
-    implementation(project(":feature:auth:shared"))
+    implementation(project(":core:validation"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.firebase.crashlytics.buildtools)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -26,4 +28,15 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    implementation(libs.koin.androidx.compose)
+    implementation(libs.koin.annotations)
+    implementation(libs.androidx.navigation.runtime.ktx)
+    ksp(libs.koin.ksp.compiler)
+
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.logging)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
 }

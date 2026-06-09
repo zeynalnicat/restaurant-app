@@ -1,4 +1,4 @@
-package com.example.register
+package com.example.register.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -18,11 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.uikit.components.PasswordTextField
-import com.example.greentasty.uikit.components.PasswordValidationContent
-import com.example.greentasty.uikit.components.PasswordValidationItem
+import com.example.validation.components.PasswordTextField
+import com.example.validation.components.PasswordValidationContent
+import com.example.validation.components.PasswordValidationItem
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar
@@ -32,9 +33,13 @@ import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import com.example.validation.model.ValidationStatus
 
 @Composable
-fun RegistrationContent(modifier: Modifier = Modifier) {
+fun RegistrationContent(
+    state: RegistrationContract.State,
+    handleIntent: (RegistrationContract.Event) -> Unit
+) {
 
     val scrollState = rememberScrollState()
 
@@ -55,9 +60,10 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         scrollState = scrollState
     ) {
         BaseTextField(
-            value = "",
-            onValueChange = { },
+            value = state.firstName,
+            onValueChange = { handleIntent(RegistrationContract.Event.FirstNameChanged(it)) },
             label = stringResource(Strings.auth_register_first_name_label),
+            error = state.firstNameError?.let { stringResource(it) },
             placeholder = stringResource(Strings.auth_register_first_name_hint),
             subLabel = stringResource(Strings.auth_register_first_name_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -66,9 +72,10 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         BaseTextField(
-            value = "",
-            onValueChange = { },
+            value = state.lastName,
+            onValueChange = { handleIntent(RegistrationContract.Event.LastNameChanged(it)) },
             label = stringResource(Strings.auth_register_last_name_label),
+            error = state.lastNameError?.let { stringResource(it) },
             placeholder = stringResource(Strings.auth_register_last_name_hint),
             subLabel = stringResource(Strings.auth_register_last_name_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -77,9 +84,10 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(Modifier.height(8.dp))
 
         BaseTextField(
-            value = "",
-            onValueChange = { },
+            value = state.email,
+            onValueChange = { handleIntent(RegistrationContract.Event.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
+            error = state.emailError?.let { stringResource(it) },
             placeholder = stringResource(Strings.auth_login_email_hint),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -88,29 +96,41 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            value = "",
-            onValueChange = { },
-            isStrengthValid = true
+            value = state.password,
+            onValueChange = { handleIntent(RegistrationContract.Event.PasswordChanged(it)) },
+            passwordStrength = state.passwordStrength,
+            labelSuffix = state.passwordStrength?.let { strength ->
+                {
+                    PasswordValidationItem(
+                        text = strength.name,
+                        dotColor = strength.color
+                    )
+                }
+            }
         )
 
         Spacer(BaseTheme.dimens.dp4)
 
-        PasswordValidationContent()
+        PasswordValidationContent(state.passwordRules)
 
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            value = "",
+            value = state.confirmPassword,
+            onValueChange = { handleIntent(RegistrationContract.Event.ConfirmPasswordChanged(it)) },
             label = stringResource(Strings.auth_register_confirm_password_label),
             placeholder = stringResource(Strings.auth_register_confirm_password_label),
-            onValueChange = { }
+            enabled = state.isConfirmPasswordEnabled,
+            imeAction = ImeAction.Done,
+            showErrorBorder = state.confirmPasswordStatus == ValidationStatus.FAILED,
         )
 
         Spacer(BaseTheme.dimens.dp4)
 
         PasswordValidationItem(
             text = stringResource(Strings.auth_register_confirm_password_error),
-            isValid = true
+            textColor = state.confirmPasswordStatus.color,
+            dotColor = state.confirmPasswordStatus.color
         )
 
         Spacer(BaseTheme.dimens.dp16)
@@ -118,6 +138,7 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
         BaseButton(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_register_title),
+            enabled = state.isFormValid,
             onClick = {}
         )
 
@@ -135,19 +156,17 @@ fun RegistrationContent(modifier: Modifier = Modifier) {
 
             TextWithLink(
                 text = stringResource(Strings.auth_register_login_button),
-                action = {}
+                action = {
+                    handleIntent(RegistrationContract.Event.OnLoginClicked)
+                }
             )
 
             Text(
                 text = stringResource(Strings.auth_register_instead),
                 style = BaseTheme.style.s12Regular,
             )
-
-
         }
     }
-
-
 }
 
 @DefaultPreview
@@ -157,6 +176,9 @@ private fun RegistrationContentPreview() {
         modifier = Modifier.padding(BaseTheme.dimens.dp16),
         verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
     ) {
-        RegistrationContent()
+        RegistrationContent(
+            RegistrationContract.State(
+                firstName = "John",
+            ), handleIntent = {})
     }
 }

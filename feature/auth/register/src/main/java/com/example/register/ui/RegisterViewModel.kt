@@ -1,0 +1,74 @@
+package com.example.register.ui
+
+import com.example.greentasty.core.common.BaseViewModel
+import com.example.validation.util.FieldValidator
+import com.example.validation.util.PasswordValidator
+import org.koin.android.annotation.KoinViewModel
+
+@KoinViewModel
+class RegisterViewModel :
+    BaseViewModel<RegistrationContract.State, RegistrationContract.Event, RegistrationContract.Effect>(
+        RegistrationContract.State()
+    ) {
+
+    override suspend fun handleIntent(intent: RegistrationContract.Event) {
+        when (intent) {
+            is RegistrationContract.Event.FirstNameChanged -> {
+                setState {
+                    copy(
+                        firstName = intent.value,
+                        firstNameError = FieldValidator.validateName(intent.value)
+                    )
+                }
+            }
+
+            is RegistrationContract.Event.LastNameChanged -> {
+                setState {
+                    copy(
+                        lastName = intent.value,
+                        lastNameError = FieldValidator.validateName(intent.value)
+                    )
+                }
+            }
+
+            is RegistrationContract.Event.EmailChanged -> {
+                setState {
+                    copy(
+                        email = intent.value,
+                        emailError = FieldValidator.validateEmail(intent.value)
+                    )
+                }
+            }
+
+            is RegistrationContract.Event.PasswordChanged -> {
+                val rules = PasswordValidator.validate(intent.value)
+                setState {
+                    copy(
+                        password = intent.value,
+                        passwordRules = rules,
+                        confirmPasswordStatus = PasswordValidator.validateConfirmPassword(
+                            password = intent.value,
+                            confirmPassword = confirmPassword
+                        )
+                    )
+                }
+            }
+
+            is RegistrationContract.Event.ConfirmPasswordChanged -> {
+                setState {
+                    copy(
+                        confirmPassword = intent.value,
+                        confirmPasswordStatus = PasswordValidator.validateConfirmPassword(
+                            password = password,
+                            confirmPassword = intent.value
+                        )
+                    )
+                }
+            }
+
+            is RegistrationContract.Event.OnLoginClicked -> {
+                    sendEffect(RegistrationContract.Effect.NavigateToLogin)
+            }
+        }
+    }
+}

@@ -7,8 +7,6 @@ import org.apache.http.conn.ConnectTimeoutException
 import java.io.IOException
 import java.net.SocketTimeoutException
 
-// still some exceptions are missing, will be extended after implementing Ktor client
-
 abstract class BaseRepository {
 
     protected suspend fun <T> safeCall(block: suspend () -> T): T {

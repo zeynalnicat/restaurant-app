@@ -1,7 +1,8 @@
-package com.example.greentasty.uikit.components
+package com.example.validation.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,14 +12,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
-
 import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.validation.model.PasswordStrength
 
 @Composable
 fun PasswordTextField(
@@ -26,23 +28,32 @@ fun PasswordTextField(
     label: String = stringResource(Strings.auth_common_password),
     placeholder: String = stringResource(Strings.auth_login_password_hint),
     onValueChange: (String) -> Unit,
-    isStrengthValid: Boolean = false,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    imeAction: ImeAction = ImeAction.Next,
+    error: String? = null,
+    passwordStrength: PasswordStrength? = null,
+    showErrorBorder: Boolean = false,
+    labelSuffix: (@Composable () -> Unit)? = null,
 ) {
 
 
-    var isPasswordVisible by remember { mutableStateOf(false) }
+    var isPasswordVisible by remember { mutableStateOf(value = false) }
 
     BaseTextField(
         value = value,
         onValueChange = onValueChange,
         label = label,
-        enabled = enabled,
+        showErrorBorder = (passwordStrength == PasswordStrength.Weak) || showErrorBorder,
         visualTransformation = if (isPasswordVisible)
             VisualTransformation.None
         else
             PasswordVisualTransformation(),
-        keyboardType = KeyboardType.Password,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = imeAction
+        ),
+        error = error,
+        enabled = enabled,
         trailingIcon = {
             IconButton(
                 onClick = { isPasswordVisible = !isPasswordVisible }
@@ -58,9 +69,7 @@ fun PasswordTextField(
         },
         modifier = Modifier.fillMaxWidth(),
         placeholder = placeholder,
-        labelSuffix = {
-            if (isStrengthValid) PasswordValidationItem(text = stringResource(Strings.auth_validation_password_strength_strong), isValid = true) else null
-        }
+        labelSuffix = labelSuffix
     )
 }
 
@@ -70,6 +79,5 @@ fun PasswordTextFieldPreview() {
     PasswordTextField(
         value = "",
         onValueChange = { },
-        isStrengthValid = true
     )
 }

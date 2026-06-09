@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
@@ -35,14 +36,18 @@ fun BaseTextField(
     label: String,
     placeholder: String = "",
     error: String? = null,
+    showErrorBorder: Boolean = false,
     subLabel: String? = null,
     textStyle: TextStyle = BaseTheme.style.s14Regular,
-    keyboardType: KeyboardType = KeyboardType.Text,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
     enabled: Boolean = true,
-    leadingIcon: @Composable (() -> Unit)? = null,
-    trailingIcon: @Composable (() -> Unit)? = null,
-    labelSuffix: @Composable (() -> Unit)? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions(
+        keyboardType = KeyboardType.Text,
+        imeAction = ImeAction.Next
+    ),
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
+    labelSuffix: (@Composable () -> Unit)? = null,
 ) {
 
     var isFocused by remember { mutableStateOf(false) }
@@ -50,9 +55,10 @@ fun BaseTextField(
     val fieldShape = RoundedCornerShape(BaseTheme.dimens.dp8)
 
     val borderColor = when {
-        error != null -> BaseTheme.palette.red400
-        isFocused -> BaseTheme.palette.green200
-        else -> BaseTheme.palette.neutral400
+        !isFocused -> BaseTheme.palette.neutral400
+        value.isEmpty() -> BaseTheme.palette.neutral400
+        error != null || showErrorBorder -> BaseTheme.palette.red400
+        else  -> BaseTheme.palette.green200
     }
 
     Column(
@@ -72,11 +78,10 @@ fun BaseTextField(
             leadingIcon = leadingIcon,
             maxLines = 1,
             visualTransformation = visualTransformation,
-            trailingIcon = trailingIcon,
+            singleLine = true,
             enabled = enabled,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = keyboardType
-            ),
+            trailingIcon = trailingIcon,
+            keyboardOptions = keyboardOptions,
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = BaseTheme.palette.neutral0,
                 unfocusedContainerColor = BaseTheme.palette.neutral0,

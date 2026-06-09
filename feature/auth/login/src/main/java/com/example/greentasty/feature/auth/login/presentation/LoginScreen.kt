@@ -29,7 +29,9 @@ fun LoginScreen(){
         state = state,
         postIntent = viewModel::onIntent,
         navigateRegister = {
-            navController.navigate(AppRoute.Register)
+            navController.navigate(AppRoute.Register) {
+                popUpTo(AppRoute.Login) { inclusive = true }
+            }
         }
     )
 }

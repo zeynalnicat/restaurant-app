@@ -19,8 +19,8 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import AppRoute
 import androidx.compose.runtime.LaunchedEffect
-import com.example.register.RegistrationScreen
 import kotlinx.coroutines.delay
+import com.example.register.ui.RegistrationScreen
 
 enum class BottomTabs(val route: AppRoute, val titleRes: Int, val icon: Int) {
     Home(AppRoute.Home, Strings.home_title, Drawables.icon_home),
