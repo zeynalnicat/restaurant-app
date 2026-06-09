@@ -72,6 +72,8 @@
     <string name="home_view_menu">View Menu</string>
     <string name="home_popular_dishes">Most Popular Dishes</string>
     <string name="home_menu">Menu</string>
+    <string name="home_total_capacity">Total Capacity: </string>
+    <string name="home_average_occupancy">Average Occupancy: </string>"
 
     <!-- Book Table -->
     <string name="book_table_title">Book Table</string>
