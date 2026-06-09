@@ -55,6 +55,7 @@ class HomeViewModel(
                      )
                  }
             }.onFailure {
+                setState { copy(isLoadingMore = false) }
                 Log.i("dishes",it.toString())
             }
         }
