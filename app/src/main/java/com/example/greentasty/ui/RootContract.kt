@@ -15,6 +15,7 @@ sealed interface RootContract {
 
     data class State(
         val isAuthorized: Boolean = false,
-        val isChecking: Boolean = true
+        val isChecking: Boolean = true,
+        val isLoading: Boolean = false
     ): UiState
 }

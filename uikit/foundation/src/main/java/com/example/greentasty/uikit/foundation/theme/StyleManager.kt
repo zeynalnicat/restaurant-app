@@ -66,7 +66,7 @@ object StyleManager {
             lineHeight = 16.sp,
             fontSize = 14.sp,
             fontWeight = FontWeight.Companion.W400,
-
+            color = BaseTheme.palette.neutral900
             )
 
     val s14Medium: TextStyle
@@ -75,6 +75,7 @@ object StyleManager {
             lineHeight = 16.sp,
             fontSize = 14.sp,
             fontWeight = FontWeight.Companion.W500,
+            color = BaseTheme.palette.neutral900
         )
 
     val s14SemiBold: TextStyle
@@ -83,6 +84,7 @@ object StyleManager {
             lineHeight = 16.sp,
             fontSize = 14.sp,
             fontWeight = FontWeight.Companion.W600,
+            color = BaseTheme.palette.neutral900
         )
 
     val s16Regular: TextStyle
@@ -91,6 +93,7 @@ object StyleManager {
             lineHeight = 20.sp,
             fontSize = 16.sp,
             fontWeight = FontWeight.Companion.W400,
+            color = BaseTheme.palette.neutral900
         )
 
     val s16Medium: TextStyle
@@ -99,6 +102,7 @@ object StyleManager {
             lineHeight = 20.sp,
             fontSize = 16.sp,
             fontWeight = FontWeight.Companion.W500,
+            color = BaseTheme.palette.neutral900
         )
 
     val s16SemiBold: TextStyle
@@ -107,6 +111,7 @@ object StyleManager {
             lineHeight = 20.sp,
             fontSize = 16.sp,
             fontWeight = FontWeight.Companion.W600,
+            color = BaseTheme.palette.neutral900
         )
 
     val s20Medium: TextStyle
@@ -115,14 +120,16 @@ object StyleManager {
             lineHeight = 24.sp,
             fontSize = 20.sp,
             fontWeight = FontWeight.Companion.W500,
+            color = BaseTheme.palette.neutral900
         )
 
     val s32Medium: TextStyle
         @Composable get() = TextStyle(
             fontFamily = fontPopPin,
             lineHeight = 32.sp,
-            fontSize = 20.sp,
+            fontSize = 32.sp,
             fontWeight = FontWeight.Companion.W500,
+            color = BaseTheme.palette.neutral900
         )
 
 

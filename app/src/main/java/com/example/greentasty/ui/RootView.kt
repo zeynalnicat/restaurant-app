@@ -15,13 +15,18 @@ import AppRoute
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
+import com.example.greentasty.uikit.components.base.BaseCircularProgress
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.providers.LocalNavigation
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -35,8 +40,8 @@ fun RootView() {
     val navController = LocalNavigation.current.navController
 
 
-            val currentBackStackEntry by navController.currentBackStackEntryAsState()
-            val currentRoute = currentBackStackEntry?.destination?.route
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = currentBackStackEntry?.destination?.route
 
     val hiddenRoutes = listOf(
         AppRoute.Login::class.qualifiedName,
@@ -45,13 +50,23 @@ fun RootView() {
     )
 
     LaunchedEffect(Unit) {
-        Log.i("token",state.isAuthorized.toString())
+        Log.i("token", state.isAuthorized.toString())
     }
 
 
     BaseScaffold(
         modifier = Modifier.navigationBarsPadding(),
         containerColor = BaseTheme.palette.neutral100,
+        topBar = {
+            if (state.isLoading) {
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = BaseTheme.palette.green200,
+                    trackColor = BaseTheme.palette.neutral100
+                )
+            }
+
+        },
         bottomBar = {
             if (currentRoute !in hiddenRoutes) {
 
@@ -67,8 +82,11 @@ fun RootView() {
                         containerColor = BaseTheme.palette.neutral0,
                     ) {
                         BottomTabs.entries.forEach { route ->
-                            val isSelected =
+                            val isSelected = if (route.graphRoutes.isEmpty()) {
                                 currentRoute == route.route::class.qualifiedName
+                            } else {
+                                route.graphRoutes.any { it.qualifiedName == currentRoute }
+                            }
 
                             NavigationBarItem(
                                 selected = isSelected,
@@ -108,7 +126,13 @@ fun RootView() {
             }
         }
     ) {
-        MainRoutes(isAuthorized = state.isAuthorized, isChecking = state.isChecking ,navController = navController)
+
+        MainRoutes(
+            isAuthorized = state.isAuthorized,
+            isChecking = state.isChecking,
+            navController = navController
+        )
     }
+
 
 }

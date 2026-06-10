@@ -38,7 +38,7 @@ class LoginViewModel(
         }
     }
 
-    private fun login() {
+    private suspend fun login() {
         setState { copy(isLoading = true) }
 
         if (currentState.email.isEmpty()) {
@@ -47,35 +47,30 @@ class LoginViewModel(
         }
 
         if (currentState.password.isEmpty()) {
-            setState { copy(passwordFieldError = AppErrors.passwordRequired,isLoading = false) }
+            setState { copy(passwordFieldError = AppErrors.passwordRequired, isLoading = false) }
         }
 
 
-
-        viewModelScope.launch {
-            loginUseCase(
-                LoginUseCase.Params(
-                    email = currentState.email,
-                    password = currentState.password
+        loginUseCase(
+            LoginUseCase.Params(
+                email = currentState.email,
+                password = currentState.password
+            )
+        ).onSuccess {
+            sendEffect(LoginContract.Effect.LoginSuccess)
+            setState {
+                copy(
+                    errorMessage = "",
+                    isLoading = false
                 )
-            ).onSuccess {
-                sendEffect(LoginContract.Effect.LoginSuccess)
-                setState {
-                    copy(
-                        errorMessage = "",
-                        isLoading = false
-                    )
-                }
-            }.onFailure {
-                setState {
-                    copy(
-                        errorMessage =  it.message  ?: AppErrors.UNKNOWN_ERROR,
-                        isLoading = false,
-                    )
-                }
             }
-
-
+        }.onFailure {
+            setState {
+                copy(
+                    errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR,
+                    isLoading = false,
+                )
+            }
         }
 
 
