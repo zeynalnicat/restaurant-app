@@ -74,7 +74,7 @@
     <string name="home_menu">Menu</string>
     <string name="home_total_capacity">Total Capacity: </string>
     <string name="home_average_occupancy">Average Occupancy: </string>"
-
+    <string name="home_locations">Locations</string>
     <!-- Book Table -->
     <string name="book_table_title">Book Table</string>
 

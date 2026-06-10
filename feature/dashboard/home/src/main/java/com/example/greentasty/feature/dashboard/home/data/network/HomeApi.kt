@@ -3,6 +3,7 @@ package com.example.greentasty.feature.dashboard.home.data.network
 import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.common.pagination.PaginationResponseModel
 import com.example.greentasty.feature.dashboard.shared.data.model.DishResponseModel
+import com.example.greentasty.feature.dashboard.shared.data.model.LocationResponseModel
 import constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -26,6 +27,12 @@ class HomeApi(
             contentType(ContentType.Application.Json)
             parameter("page", page)
             parameter("size", size)
+        }.body()
+    }
+
+    suspend fun fetchLocations(
+    ): NetworkResponseModel<List<LocationResponseModel>> {
+        return http.get(ApiConstants.LOCATIONS){
         }.body()
     }
 }

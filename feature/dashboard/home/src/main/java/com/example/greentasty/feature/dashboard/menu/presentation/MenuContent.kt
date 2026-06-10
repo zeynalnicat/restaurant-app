@@ -1,7 +1,7 @@
 package com.example.greentasty.feature.dashboard.menu.presentation
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -44,12 +44,13 @@ fun MenuContent(
                 navigateBack()
             }
         },
-        contentPadding = PaddingValues(BaseTheme.dimens.dp16),
     ) {
 
         LazyVerticalGrid(
             state = gridState,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = BaseTheme.dimens.dp12),
             columns = GridCells.Fixed(2)
         ) {
 

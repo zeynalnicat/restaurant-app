@@ -47,7 +47,15 @@ abstract class BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialSta
     }
 
     protected fun onError(exception: Exception) {
-        // implement in child viewmodel if needed
+
+    }
+
+    protected fun showLoading() {
+        LoadingManager.showLoading()
+    }
+
+    protected fun hideLoading() {
+        LoadingManager.hideLoading()
     }
 
     // protected for safe usage only inside the ViewModel, not from outside

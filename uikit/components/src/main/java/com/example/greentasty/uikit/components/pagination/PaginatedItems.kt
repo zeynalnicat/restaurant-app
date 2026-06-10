@@ -35,8 +35,8 @@ fun <T> LazyGridScope.paginatedItems(
 
         Box(
             modifier = Modifier.padding(
-                start = if (isLeft) 0.dp else itemSpacing / 2,
-                end = if (isRight) 0.dp else itemSpacing / 2,
+                start = if (isLeft) BaseTheme.dimens.dp16 else itemSpacing / 2,
+                end = if (isRight) BaseTheme.dimens.dp16 else itemSpacing / 2,
                 top = if (index < columns) 0.dp else itemSpacing,
             )
         ) {

@@ -9,4 +9,6 @@ object ApiConstants {
     const val LOGIN = "$BASE_PATH/auth/signin"
     const val POPULAR_DISHES = "$BASE_PATH/dishes/popular"
 
+    const val LOCATIONS = "$BASE_PATH/locations"
+
 }
