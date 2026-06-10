@@ -48,34 +48,36 @@ class HomeViewModel(
     }
 
     private suspend fun loadInitial() {
-        if (currentState.popularDishes.isNotEmpty()) return
+        if (currentState.popularDishes.items.isNotEmpty()) return
         loadNextPage()
     }
 
 
     private suspend fun loadNextPage() {
 
-        if (currentState.isLast || currentState.isLoadingMore) return
+        if (currentState.popularDishes.isLast || currentState.popularDishes.isLoading) return
 
-        setState { copy(isLoadingMore = true) }
+        setState { copy(popularDishes = popularDishes.copy(isLoading = true)) }
         showLoading()
         fetchPopularDishUseCase(
             params = FetchPopularDishUseCase.Params(
-                page = currentState.page,
+                page = currentState.popularDishes.page,
             )
         ).onSuccess { page ->
-            Log.i("dishes", page.toString())
             setState {
                 copy(
-                    popularDishes = popularDishes + page.items,
-                    page = page.page + 1,
-                    isLast = page.isLast,
-                    isLoadingMore = false
+                    popularDishes = popularDishes.copy(
+                        items = popularDishes.items + page.items,
+                        page = page.page + 1,
+                        isLast = page.isLast,
+                        isLoading = false
+                    )
                 )
+
             }
         }.onFailure {
-            setState { copy(isLoadingMore = false) }
-            Log.i("dishes", it.toString())
+            setState {copy(popularDishes = popularDishes.copy(isLoading = false)) }
+
         }
         hideLoading()
 

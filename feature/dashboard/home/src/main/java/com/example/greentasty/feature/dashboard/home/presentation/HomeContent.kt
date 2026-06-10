@@ -25,6 +25,7 @@ fun HomeContent(
     state: HomeContract.State,
     postIntent: (HomeContract.Intent) -> Unit,
     navigateMenu: () -> Unit,
+    navigateDetail: (String)->Unit,
 ) {
 
 
@@ -32,9 +33,9 @@ fun HomeContent(
 
     rememberPaginationTrigger(
         gridState = gridState,
-        isLast = state.isLast,
-        isLoadingMore = state.isLoadingMore,
-        onLoadMore = { postIntent(HomeContract.Intent.FetchPopularDishes) }
+        isLast = state.popularDishes.isLast,
+        isLoadingMore = state.popularDishes.isLoading,
+        onLoadMore = { postIntent(HomeContract.Intent.LoadNextPage) }
     )
 
     LaunchedEffect(Unit) {
@@ -57,7 +58,7 @@ fun HomeContent(
 
         item(span = { GridItemSpan(maxLineSpan) }) {
 
-            state.popularDishes.ifEmpty { null }?.let {
+            state.popularDishes.items.ifEmpty { null }?.let {
                 BaseText(
                     text = stringResource(Strings.home_popular_dishes),
                     style = BaseTheme.style.s20Medium,
@@ -71,8 +72,8 @@ fun HomeContent(
         }
 
         paginatedItems(
-            contentItems = state.popularDishes,
-            isLoadingMore = state.isLoadingMore,
+            contentItems = state.popularDishes.items,
+            isLoadingMore = state.popularDishes.isLoading,
             key = { it.id },
             columns = 2
         ) { item, _ ->
@@ -112,6 +113,7 @@ fun HomeContent(
                     .padding(horizontal = BaseTheme.dimens.dp16)
             ) {
                 LocationContainer(
+                    navigateDetail = navigateDetail,
                     location = state.locations[it],
                 )
             }

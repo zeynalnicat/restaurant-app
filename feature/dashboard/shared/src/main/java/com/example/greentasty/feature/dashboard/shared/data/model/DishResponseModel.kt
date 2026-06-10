@@ -7,16 +7,16 @@ import kotlinx.serialization.Serializable
 data class DishResponseModel(
 
     @SerialName("dishId")
-    val id:String,
+    val id:String? = null,
     @SerialName("name")
-    val name:String,
+    val name:String? = null,
     @SerialName("price")
-    val price:Double,
+    val price:Double? = null,
     @SerialName("weight")
-    val weight: Double,
+    val weight: Double? = null,
     @SerialName("imageUrl")
-    val imageUrl:String,
+    val imageUrl:String? = null,
 
     @SerialName("locationId")
-    val locationId:String
+    val locationId:String?= null
 )

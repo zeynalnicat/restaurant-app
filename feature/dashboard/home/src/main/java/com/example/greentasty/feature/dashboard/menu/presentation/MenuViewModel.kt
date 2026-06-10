@@ -26,28 +26,33 @@ class MenuViewModel(
     }
 
     private suspend fun loadInitial() {
-        if (currentState.dishes.isNotEmpty()) return
+        if (currentState.dishes.items.isNotEmpty()) return
         loadNextPage()
     }
 
 
     private suspend fun loadNextPage() {
-        if (currentState.isLast || currentState.isLoadingMore) return
-        setState { copy(isLoadingMore = true) }
+        if (currentState.dishes.isLast || currentState.dishes.isLoading) return
+        setState { copy(dishes = dishes.copy(isLoading = true)) }
 
 
         showLoading()
-        fetchMenuDishesUseCase(FetchMenuDishesUseCase.Params(currentState.page)).onSuccess { page ->
+        fetchMenuDishesUseCase(FetchMenuDishesUseCase.Params(currentState.dishes.page)).onSuccess { page ->
             setState {
+
                 copy(
-                    page = page.page + 1,
-                    isLast = page.isLast,
-                    dishes = dishes + page.items,
-                    isLoadingMore = false
+                    dishes = dishes.copy(
+                        items = dishes.items + page.items,
+                        page = page.page + 1,
+                        isLast = page.isLast,
+                        isLoading = false
+                    )
                 )
+
+
             }
         }.onFailure {
-            setState { copy(isLoadingMore = false) }
+            setState { copy(dishes = dishes.copy(isLoading = false)) }
 
         }
         hideLoading()

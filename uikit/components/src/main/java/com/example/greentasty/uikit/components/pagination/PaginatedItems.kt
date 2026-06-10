@@ -20,12 +20,14 @@ fun <T> LazyGridScope.paginatedItems(
     isLoadingMore: Boolean,
     key: (T) -> Any,
     columns: Int = 2,
+    spans: Int = 1,
     itemSpacing: Dp = BaseTheme.dimens.dp12,
     bottomContent: (@Composable () -> Unit)? = null,
     content: @Composable (T, Int) -> Unit
 ) {
 
     items(
+        span = { GridItemSpan(spans) },
         count = contentItems.size,
         key = { index -> key(contentItems[index]) }
     ) { index ->

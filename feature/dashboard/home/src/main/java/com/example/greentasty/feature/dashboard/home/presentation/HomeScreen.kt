@@ -20,7 +20,8 @@ fun HomeScreen() {
     HomeContent(
         state = state,
         postIntent = viewModel::onIntent,
-        navigateMenu = { navigation.navigate(AppRoute.HomeGraph.Menu) }
+        navigateMenu = { navigation.navigate(AppRoute.HomeGraph.Menu) },
+        navigateDetail = { navigation.navigate(AppRoute.HomeGraph.Location(it)) }
     )
 
 }

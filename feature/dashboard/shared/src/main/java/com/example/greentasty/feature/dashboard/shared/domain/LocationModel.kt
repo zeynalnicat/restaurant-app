@@ -12,6 +12,17 @@ data class LocationModel(
 ) {
 
     companion object {
+
+        val empty = LocationModel(
+            id = "",
+            address = "",
+            name = "",
+            description = "",
+            totalCapacity = 0,
+            averageOccupancy = 0.0,
+            rating = 0.0,
+            imageUrl = ""
+        )
         val mock = LocationModel(
             id = "1",
             address = "Tbilisi, Georgia",

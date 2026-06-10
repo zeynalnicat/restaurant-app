@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.shared.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,17 +25,26 @@ import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.modifier.applyIf
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
 @Composable
 fun LocationContainer(
     location: LocationModel,
+    navigateDetail: ((String) -> Unit)? = null
 ) {
 
     CardContainer(
+
         vertical = Arrangement.spacedBy(BaseTheme.dimens.dp8),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().applyIf(
+            navigateDetail!=null
+        ){
+            clickable {
+                navigateDetail?.invoke(location.id)
+            }
+        },
         contentPadding = PaddingValues(
             bottom = BaseTheme.dimens.dp16,
         )
@@ -47,7 +57,12 @@ fun LocationContainer(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(BaseTheme.dimens.dish_image_height)
-                .clip(RoundedCornerShape(topStart = BaseTheme.dimens.dp16, topEnd = BaseTheme.dimens.dp16))
+                .clip(
+                    RoundedCornerShape(
+                        topStart = BaseTheme.dimens.dp16,
+                        topEnd = BaseTheme.dimens.dp16
+                    )
+                )
 
         )
 
@@ -57,7 +72,9 @@ fun LocationContainer(
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = BaseTheme.dimens.dp16),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = BaseTheme.dimens.dp16),
             horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
 
         ) {
@@ -74,7 +91,9 @@ fun LocationContainer(
 
 
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = BaseTheme.dimens.dp16),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = BaseTheme.dimens.dp16),
         ) {
             BaseText(
                 style = BaseTheme.style.s14Medium,
