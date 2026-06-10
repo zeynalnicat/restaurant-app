@@ -25,35 +25,34 @@ class MenuViewModel(
         }
     }
 
-    private fun loadInitial() {
+    private suspend fun loadInitial() {
         if (currentState.dishes.isNotEmpty()) return
         loadNextPage()
     }
 
 
-    private fun loadNextPage() {
+    private suspend fun loadNextPage() {
         if (currentState.isLast || currentState.isLoadingMore) return
         setState { copy(isLoadingMore = true) }
 
-        viewModelScope.launch {
-            showLoading()
-            fetchMenuDishesUseCase(FetchMenuDishesUseCase.Params(currentState.page)).onSuccess { page ->
-                setState {
-                    copy(
-                        page = page.page + 1,
-                        isLast = page.isLast,
-                        dishes = dishes + page.items,
-                        isLoadingMore = false
-                    )
-                }
-            }.onFailure {
-                setState { copy(isLoadingMore = false) }
 
+        showLoading()
+        fetchMenuDishesUseCase(FetchMenuDishesUseCase.Params(currentState.page)).onSuccess { page ->
+            setState {
+                copy(
+                    page = page.page + 1,
+                    isLast = page.isLast,
+                    dishes = dishes + page.items,
+                    isLoadingMore = false
+                )
             }
-            hideLoading()
-
+        }.onFailure {
+            setState { copy(isLoadingMore = false) }
 
         }
+        hideLoading()
+
+
     }
 
 

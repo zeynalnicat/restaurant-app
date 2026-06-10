@@ -34,54 +34,51 @@ class HomeViewModel(
         }
     }
 
-    private fun fetchLocations() {
-        viewModelScope.launch {
-            showLoading()
-            fetchLocationsUseCase(Unit).onSuccess {
-                Log.i("locations", it.toString())
-                setState { copy(locations = it) }
-            }.onFailure {
-                Log.i("locations", it.toString())
-            }
-
-            hideLoading()
+    private suspend fun fetchLocations() {
+        showLoading()
+        fetchLocationsUseCase(Unit).onSuccess {
+            Log.i("locations", it.toString())
+            setState { copy(locations = it) }
+        }.onFailure {
+            Log.i("locations", it.toString())
         }
+
+        hideLoading()
 
     }
 
-    private fun loadInitial() {
+    private suspend fun loadInitial() {
         if (currentState.popularDishes.isNotEmpty()) return
         loadNextPage()
     }
 
 
-    private fun loadNextPage() {
+    private suspend fun loadNextPage() {
 
         if (currentState.isLast || currentState.isLoadingMore) return
 
         setState { copy(isLoadingMore = true) }
-        viewModelScope.launch {
-            showLoading()
-            fetchPopularDishUseCase(
-                params = FetchPopularDishUseCase.Params(
-                    page = currentState.page,
+        showLoading()
+        fetchPopularDishUseCase(
+            params = FetchPopularDishUseCase.Params(
+                page = currentState.page,
+            )
+        ).onSuccess { page ->
+            Log.i("dishes", page.toString())
+            setState {
+                copy(
+                    popularDishes = popularDishes + page.items,
+                    page = page.page + 1,
+                    isLast = page.isLast,
+                    isLoadingMore = false
                 )
-            ).onSuccess { page ->
-                Log.i("dishes", page.toString())
-                setState {
-                    copy(
-                        popularDishes = popularDishes + page.items,
-                        page = page.page + 1,
-                        isLast = page.isLast,
-                        isLoadingMore = false
-                    )
-                }
-            }.onFailure {
-                setState { copy(isLoadingMore = false) }
-                Log.i("dishes", it.toString())
             }
-            hideLoading()
+        }.onFailure {
+            setState { copy(isLoadingMore = false) }
+            Log.i("dishes", it.toString())
         }
+        hideLoading()
+
     }
 
 
