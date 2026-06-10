@@ -36,6 +36,7 @@ class MenuViewModel(
         setState { copy(isLoadingMore = true) }
 
         viewModelScope.launch {
+            showLoading()
             fetchMenuDishesUseCase(FetchMenuDishesUseCase.Params(currentState.page)).onSuccess { page ->
                 setState {
                     copy(
@@ -47,7 +48,10 @@ class MenuViewModel(
                 }
             }.onFailure {
                 setState { copy(isLoadingMore = false) }
+
             }
+            hideLoading()
+
 
         }
     }

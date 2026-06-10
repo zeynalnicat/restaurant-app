@@ -7,23 +7,23 @@ import kotlinx.serialization.Serializable
 data class LocationResponseModel(
 
     @SerialName("id")
-    val id: String,
+    val id: String? = null,
     @SerialName("address")
-    val address: String,
+    val address: String?= null,
     @SerialName("name")
-    val name: String,
+    val name: String?= null,
     @SerialName("description")
-    val description: String,
+    val description: String?= null,
     @SerialName("totalCapacity")
-    val totalCapacity: Int,
+    val totalCapacity: Int?= null,
     @SerialName("averageOccupancy")
-    val averageOccupancy: Double,
+    val averageOccupancy: Double?= null,
     @SerialName("imageUrl")
-    val imageUrl: String,
+    val imageUrl: String?= null,
     @SerialName("rating")
-    val rating: Double,
+    val rating: Double?= null,
     @SerialName("createdAt")
-    val createdAt: String,
+    val createdAt: String?= null,
 
 
     )

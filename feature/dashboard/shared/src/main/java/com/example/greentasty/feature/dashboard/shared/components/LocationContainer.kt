@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -36,8 +37,6 @@ fun LocationContainer(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(
             bottom = BaseTheme.dimens.dp16,
-            start = BaseTheme.dimens.dp16,
-            end = BaseTheme.dimens.dp16
         )
     ) {
 
@@ -48,7 +47,7 @@ fun LocationContainer(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(BaseTheme.dimens.dish_image_height)
-                .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
+                .clip(RoundedCornerShape(topStart = BaseTheme.dimens.dp16, topEnd = BaseTheme.dimens.dp16))
 
         )
 
@@ -58,7 +57,7 @@ fun LocationContainer(
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = BaseTheme.dimens.dp16),
             horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
 
         ) {
@@ -75,7 +74,7 @@ fun LocationContainer(
 
 
         Column(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = BaseTheme.dimens.dp16),
         ) {
             BaseText(
                 style = BaseTheme.style.s14Medium,
