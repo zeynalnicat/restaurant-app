@@ -1,9 +1,9 @@
 package com.example.greentasty.feature.dashboard.menu.data.repository
 
 import com.example.greentasty.core.common.AppException
-import com.example.greentasty.core.common.BaseRepository
 import com.example.greentasty.core.common.pagination.Page
 import com.example.greentasty.core.common.pagination.mapper.toPageModel
+import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.menu.domain.network.MenuApi
 import com.example.greentasty.feature.dashboard.menu.domain.repository.MenuRepository
 import com.example.greentasty.feature.dashboard.shared.data.mapper.toModel

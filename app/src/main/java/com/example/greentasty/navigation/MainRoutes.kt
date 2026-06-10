@@ -20,6 +20,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import AppRoute
 import androidx.compose.runtime.LaunchedEffect
 import com.example.greentasty.feature.dashboard.menu.presentation.MenuScreen
+import com.example.register.ui.RegistrationScreen
 import kotlinx.coroutines.delay
 import kotlin.reflect.KClass
 

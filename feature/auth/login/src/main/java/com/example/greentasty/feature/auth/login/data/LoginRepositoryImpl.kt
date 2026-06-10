@@ -15,36 +15,35 @@ class LoginRepositoryImpl(
 ) : BaseRepository(), LoginRepository {
 
     override suspend fun login(email: String, password: String): Result<Unit> {
-        return runCatching {
-            safeResult {
-                val response = loginApi.login(email, password)
-                val networkResponse = response.body
+        return safeResult {
+            val response = loginApi.login(email, password)
+            val networkResponse = response.body
 
-                if (response.statusCode != 200) {
-                    throw AppException.HttpException(
-                        code = response.statusCode,
-                        errorBody = networkResponse.message,
-                        cause = Throwable(networkResponse.message)
-                    )
-                }
-
-                val loginData = networkResponse.data ?: throw AppException.HttpException(
+            if (response.statusCode != 200) {
+                throw AppException.HttpException(
                     code = response.statusCode,
                     errorBody = networkResponse.message,
                     cause = Throwable(networkResponse.message)
                 )
-
-                val accessToken = loginData.accessToken ?: ""
-                val refreshToken = loginData.refreshToken ?: ""
-
-                if (accessToken.isBlank() || refreshToken.isBlank()) {
-                    throw AppException.UnknownException(
-                        Throwable(AppErrors.EMPTY_TOKEN)
-                    )
-                }
-
-                tokenStorage.saveRefreshToken(refreshToken)
             }
+
+            val loginData = networkResponse.data ?: throw AppException.HttpException(
+                code = response.statusCode,
+                errorBody = networkResponse.message,
+                cause = Throwable(networkResponse.message)
+            )
+
+            val accessToken = loginData.accessToken ?: ""
+            val refreshToken = loginData.refreshToken ?: ""
+
+            if (accessToken.isBlank() || refreshToken.isBlank()) {
+                throw AppException.UnknownException(
+                    Throwable(AppErrors.EMPTY_TOKEN)
+                )
+            }
+
+            tokenStorage.saveRefreshToken(refreshToken)
         }
+
     }
 }

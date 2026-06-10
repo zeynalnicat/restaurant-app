@@ -61,14 +61,18 @@ fun HomeContent(
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) {
-            BaseText(
-                text = stringResource(Strings.home_popular_dishes),
-                style = BaseTheme.style.s20Medium,
-                modifier = Modifier.padding(
-                    horizontal = BaseTheme.dimens.dp16,
-                    vertical = BaseTheme.dimens.dp16
+
+            state.popularDishes.ifEmpty { null }?.let {
+                BaseText(
+                    text = stringResource(Strings.home_popular_dishes),
+                    style = BaseTheme.style.s20Medium,
+                    modifier = Modifier.padding(
+                        horizontal = BaseTheme.dimens.dp16,
+                        vertical = BaseTheme.dimens.dp16
+                    )
                 )
-            )
+            }
+
         }
 
         paginatedItems(
