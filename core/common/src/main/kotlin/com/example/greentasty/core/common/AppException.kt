@@ -20,7 +20,7 @@ sealed class AppException(
         val isForbidden: Boolean get() = code == 403
         val isNotFound: Boolean get() = code == 404
         val isConflict: Boolean get() = code == 409
-        val isTooManyRequests: Boolean get() = code == 429
+        val isAccountAlreadyExists: Boolean get() = code == 429
 
         val isInternalServer: Boolean get() = code == 500
         val isServiceUnavailable: Boolean get() = code == 503
@@ -34,7 +34,7 @@ sealed class AppException(
                 409 -> "Conflict"
                 422 -> "Validation error"
                 423 -> "Your account is temporarily locked..."
-                429 -> "Too many requests"
+                429 -> "Account already exists"
                 500 -> "Internal server error"
                 502 -> "Bad gateway"
                 503 -> "Service unavailable"

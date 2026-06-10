@@ -7,15 +7,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
-
 import com.example.greentasty.uikit.components.ErrorMessageContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
@@ -75,6 +77,7 @@ fun LoginContent(
             label = stringResource(Strings.auth_common_email),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
             modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
             placeholder = stringResource(Strings.auth_login_email_hint)
 
         )
@@ -83,7 +86,8 @@ fun LoginContent(
 
         PasswordTextField(
             value = state.password,
-            onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) }
+            onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) },
+            imeAction = ImeAction.Done
         )
 
         Spacer(BaseTheme.dimens.dp4)
