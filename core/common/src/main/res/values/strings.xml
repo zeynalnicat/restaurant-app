@@ -81,6 +81,9 @@
     <string name="location_customer_reviews">Customer Reviews</string>
     <string name="location_no_reviews">No Reviews</string>
     <string name="location_no_reviews_description">Looks like no one has yet to leave a review for this restaurant.</string>
+    <string name="location_filter_service">Service</string>
+    <string name="location_filter_cuisine">Cuisine Experience</string>
+    <string name="location_sort_by">Sort by: </string>
     <!-- Book Table -->
     <string name="book_table_title">Book a Table</string>
     <string name="reservation_select_location">Select Location</string>

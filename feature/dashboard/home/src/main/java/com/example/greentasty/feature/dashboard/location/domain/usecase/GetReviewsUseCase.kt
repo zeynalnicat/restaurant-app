@@ -2,6 +2,8 @@ package com.example.greentasty.feature.dashboard.location.domain.usecase
 
 import com.example.greentasty.core.common.BaseUseCase
 import com.example.greentasty.core.common.pagination.Page
+import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
+import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
 import com.example.greentasty.feature.dashboard.location.domain.repository.LocationRepository
 import com.example.greentasty.feature.dashboard.shared.domain.ReviewModel
 import org.koin.core.annotation.Factory
@@ -26,10 +28,10 @@ class GetReviewsUseCase(
 
     data class Params(
         val locationId: String,
-        val type: String,
+        val type: ReviewUiType,
         val page: Int,
-        val sortBy: String,
-        val size: Int =2 ,
+        val sortBy: SortUiType,
+        val size: Int =3  ,
 
         )
 }
