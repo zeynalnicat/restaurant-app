@@ -25,6 +25,7 @@ import coil3.compose.AsyncImage
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.location.presentation.components.ReviewContainer
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
+import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.components.RatingText
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseAppBar
@@ -196,8 +197,29 @@ fun LocationContent(
 
                 item(span = { GridItemSpan(maxLineSpan) }) {
 
+                    if(state.reviews.items.isEmpty()){
 
-                    state.reviews.items.ifEmpty { null }?.let {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            BaseText(
+                                text = stringResource(Strings.location_customer_reviews),
+                                style = BaseTheme.style.s20Medium,
+                                modifier = Modifier
+                                    .padding(horizontal = BaseTheme.dimens.dp16)
+                                    .padding(bottom = BaseTheme.dimens.dp16)
+                            )
+                            androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(top = BaseTheme.dimens.dp12))
+                            NoContentContainer(
+                                title = stringResource(Strings.location_no_reviews),
+                                description = stringResource(Strings.location_no_reviews_description),
+                                iconRes = Drawables.icon_no_reservation
+                            )
+                        }
+
+
+                    }
+                    else{
                         BaseText(
                             text = stringResource(Strings.location_customer_reviews),
                             style = BaseTheme.style.s20Medium,
