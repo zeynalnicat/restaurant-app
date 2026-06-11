@@ -21,8 +21,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun BaseAppBar(
-    title: String,
     modifier: Modifier = Modifier,
+    title: String = "",
     paddingHorizontal: PaddingValues = PaddingValues(
         horizontal = BaseTheme.dimens.dp16,
     ),
@@ -33,17 +33,12 @@ fun BaseAppBar(
     leading: (@Composable RowScope.() -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
-
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(
-                color = backgroundColor,
-            ),
+            .background(color = backgroundColor),
         contentAlignment = Alignment.Center,
     ) {
-
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -67,30 +62,40 @@ fun BaseAppBar(
             } ?: Spacer(modifier = Modifier.weight(1f))
 
 
-
-            Box(
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = title,
-                    maxLines = 1,
-                    style = BaseTheme.style.s20Medium
-                )
-            }
-
-
-
-            trailing?.let {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    horizontalArrangement = trailingArrangement,
-                    verticalAlignment = verticalAlignment,
+            if (title.isNotEmpty()) {
+                Box(
+                    contentAlignment = Alignment.Center
                 ) {
-                    trailing()
+                    Text(
+                        text = title,
+                        maxLines = 1,
+                        style = BaseTheme.style.s20Medium
+                    )
                 }
-            } ?: Spacer(modifier = Modifier.weight(1f))
+
+                Box(
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = title,
+                        maxLines = 1,
+                        style = BaseTheme.style.s20Medium
+                    )
+                }
+
+                trailing?.let {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        horizontalArrangement = trailingArrangement,
+                        verticalAlignment = verticalAlignment,
+                    ) {
+                        trailing()
+                    }
+                } ?: if (title.isNotEmpty()) Spacer(modifier = Modifier.weight(1f)) else Unit
+            }
         }
     }
+
 }
 
 @DefaultPreview
