@@ -31,8 +31,8 @@ fun MenuContent(
 
     rememberPaginationTrigger(
         gridState = gridState,
-        isLoadingMore = state.isLoadingMore,
-        isLast = state.isLast,
+        isLoadingMore = state.dishes.isLoading,
+        isLast = state.dishes.isLast,
         onLoadMore = {
             postIntent(MenuContract.Intent.LoadNextPage)
         }
@@ -55,8 +55,8 @@ fun MenuContent(
         ) {
 
             paginatedItems(
-                contentItems = state.dishes,
-                isLoadingMore = state.isLoadingMore,
+                contentItems = state.dishes.items,
+                isLoadingMore = state.dishes.isLoading,
                 key = { it.id },
                 content = { dish, _ ->
                     DishContainer(

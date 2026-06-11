@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.feature.dashboard.shared.domain.LocationModel
 import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
+import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
 
 sealed interface HomeContract {
 
@@ -21,11 +22,8 @@ sealed interface HomeContract {
     sealed interface Effect: UiEffect
 
     data class State(
-        val popularDishes: List<MenuDishModel> = emptyList(),
+        val popularDishes: PagingState<MenuDishModel> = PagingState(),
         val locations: List<LocationModel> = emptyList(),
-        val page: Int = 0,
-        val isLast: Boolean = false,
-        val isLoadingMore: Boolean = false,
         val error: String? = null
     ) : UiState
 }

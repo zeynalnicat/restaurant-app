@@ -17,7 +17,7 @@ sealed interface AppRoute {
     data object Reservations : AppRoute
 
 
-    sealed interface HomeGraph:AppRoute {
+    sealed interface HomeGraph : AppRoute {
         @Serializable
         data object Home : HomeGraph
 
@@ -25,6 +25,8 @@ sealed interface AppRoute {
         @Serializable
         data object Menu : HomeGraph
 
+        @Serializable
+        data class Location(val locationId: String) : HomeGraph
 
     }
 

@@ -19,6 +19,7 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import AppRoute
 import androidx.compose.runtime.LaunchedEffect
+import com.example.greentasty.feature.dashboard.location.presentation.LocationScreen
 import com.example.greentasty.feature.dashboard.menu.presentation.MenuScreen
 import com.example.register.ui.RegistrationScreen
 import kotlinx.coroutines.delay
@@ -36,7 +37,8 @@ enum class BottomTabs(
         icon = Drawables.icon_home,
         graphRoutes = listOf(
             AppRoute.HomeGraph.Home::class,
-            AppRoute.HomeGraph.Menu::class
+            AppRoute.HomeGraph.Menu::class,
+            AppRoute.HomeGraph.Location::class
         )
     ),
     BookTable(AppRoute.BookTable, Strings.book_table_title, Drawables.icon_book_table),
@@ -103,6 +105,12 @@ fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHos
 
         composable<AppRoute.HomeGraph.Menu> {
             MenuScreen()
+        }
+
+        composable<AppRoute.HomeGraph.Location> {
+            LocationScreen(
+                locationId = it.arguments?.getString("locationId") ?: ""
+            )
         }
     }
 }

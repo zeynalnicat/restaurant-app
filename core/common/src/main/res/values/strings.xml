@@ -75,6 +75,10 @@
     <string name="home_total_capacity">Total Capacity: </string>
     <string name="home_average_occupancy">Average Occupancy: </string>"
     <string name="home_locations">Locations</string>
+    <string name="home_location_specialty_dishes">Specialty Dishes</string>
+    <string name="location_customer_reviews">Customer Reviews</string>
+    <string name="location_no_reviews">No Reviews</string>
+    <string name="location_no_reviews_description">Looks like no one has yet to leave a review for this restaurant.</string>
     <!-- Book Table -->
     <string name="book_table_title">Book Table</string>
 

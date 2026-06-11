@@ -11,6 +11,9 @@ data object Dimens {
 
     val menu_header_image = 150.dp
 
+    val no_content_image_size = 88.dp
+    val location_restaurant_image_height = 251.dp
+
     val dish_image_height = 144.dp
     val sp12 = 12.sp
     val sp14 = 14.sp
@@ -37,6 +40,8 @@ data object Dimens {
     val dp36 = 36.dp
     val dp40 = 40.dp
     val dp48 = 48.dp
+
+    val dp60 = 60.dp
 
     val dp96 = 96.dp
 

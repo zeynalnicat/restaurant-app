@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
+import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
 
 sealed interface MenuContract {
 
@@ -16,10 +17,7 @@ sealed interface MenuContract {
     sealed interface Effect: UiEffect
 
     data class State(
-        val dishes: List<MenuDishModel> = emptyList(),
-        val page: Int = 0,
-        val isLast: Boolean = false,
-        val isLoadingMore: Boolean = false,
+        val dishes: PagingState<MenuDishModel> = PagingState(),
         val error: String? = null
     ) : UiState
 

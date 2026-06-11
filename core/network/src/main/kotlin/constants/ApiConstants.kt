@@ -12,4 +12,10 @@ object ApiConstants {
 
     const val LOCATIONS = "$BASE_PATH/locations"
 
+    const val LOCATION_DETAIL = "$BASE_PATH/locations/{locationId}"
+
+    const val SPECIALTY_DISHES = "$BASE_PATH/locations/{locationId}/speciality-dishes"
+
+    const val LOCATION_FEEDBACKS = "$BASE_PATH/locations/{locationId}/feedbacks"
+
 }

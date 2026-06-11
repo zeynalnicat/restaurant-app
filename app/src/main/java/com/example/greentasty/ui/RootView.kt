@@ -24,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hierarchy
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
 import com.example.greentasty.uikit.components.base.BaseCircularProgress
@@ -82,12 +83,15 @@ fun RootView() {
                         containerColor = BaseTheme.palette.neutral0,
                     ) {
                         BottomTabs.entries.forEach { route ->
+
                             val isSelected = if (route.graphRoutes.isEmpty()) {
                                 currentRoute == route.route::class.qualifiedName
                             } else {
-                                route.graphRoutes.any { it.qualifiedName == currentRoute }
+                                route.graphRoutes.any { graphRoute ->
+                                    val baseRoute = graphRoute.qualifiedName ?: ""
+                                    currentRoute?.startsWith(baseRoute) == true
+                                }
                             }
-
                             NavigationBarItem(
                                 selected = isSelected,
                                 onClick = {

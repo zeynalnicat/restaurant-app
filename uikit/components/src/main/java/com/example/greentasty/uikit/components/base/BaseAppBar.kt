@@ -73,6 +73,7 @@ fun BaseAppBar(
             ) {
                 Text(
                     text = title,
+                    maxLines = 1,
                     style = BaseTheme.style.s20Medium
                 )
             }
