@@ -14,10 +14,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -42,6 +46,11 @@ import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 @Composable
 fun BookTableContent(
@@ -49,6 +58,20 @@ fun BookTableContent(
     modifier: Modifier = Modifier,
     postIntent: (BookTableContract.Intent) -> Unit = {}
 ) {
+    var showDatePicker by remember { mutableStateOf(false) }
+
+    if (showDatePicker) {
+        BookTableDatePicker(
+            state = state,
+            onDateSelected = { millis ->
+                millis?.let {
+                    postIntent(BookTableContract.Intent.DateChanged(it))
+                }
+            },
+            onDismiss = { showDatePicker = false }
+        )
+    }
+
     BaseScaffold(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(BaseTheme.dimens.dp16),
@@ -67,7 +90,6 @@ fun BookTableContent(
         },
         containerColor = BaseTheme.palette.neutral900
     ) {
-        // Location Dropdown
         BaseDropdown(
             items = state.locations,
             selectedItem = state.selectedLocation.ifEmpty { null },
@@ -77,21 +99,19 @@ fun BookTableContent(
             modifier = Modifier.fillMaxWidth()
         )
 
-        // Date Picker Placeholder
         ReservationFieldPlaceholder(
             label = state.selectedDate.ifEmpty { stringResource(Strings.reservation_select_date) },
             icon = ImageVector.vectorResource(Drawables.icon_calendar),
-            onClick = { /* TODO: Show Date Picker */ }
+            onClick = { showDatePicker = true },
+            isDropdown = false
         )
 
-        // Time Picker Placeholder
         ReservationFieldPlaceholder(
             label = state.selectedTime.ifEmpty { stringResource(Strings.reservation_select_time) },
             icon = ImageVector.vectorResource(Drawables.icon_clock),
-            onClick = { /* TODO: Show Time Picker */ }
+            onClick = { }
         )
 
-        // Guest Picker
         GuestPicker(
             count = state.guestCount,
             onCountChanged = { postIntent(BookTableContract.Intent.GuestsChanged(it)) }
@@ -107,12 +127,14 @@ fun BookTableContent(
     }
 }
 
+
 @Composable
 private fun ReservationFieldPlaceholder(
     label: String,
     icon: ImageVector,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isDropdown: Boolean = true
 ) {
     Row(
         modifier = modifier
@@ -141,11 +163,13 @@ private fun ReservationFieldPlaceholder(
             color = BaseTheme.palette.neutral900,
             modifier = Modifier.weight(1f)
         )
-        Icon(
-            imageVector = ImageVector.vectorResource(Drawables.icon_arrow_down),
-            contentDescription = null,
-            tint = BaseTheme.palette.neutral900
-        )
+        if (isDropdown) {
+            Icon(
+                imageVector = ImageVector.vectorResource(Drawables.icon_arrow_down),
+                contentDescription = null,
+                tint = BaseTheme.palette.neutral900
+            )
+        }
     }
 }
 

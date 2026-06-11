@@ -2,14 +2,14 @@ package com.example.greentasty.feature.dashboard.book_table.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
 import org.koin.android.annotation.KoinViewModel
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @KoinViewModel
 class BookTableViewModel : BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
     BookTableContract.State(
         locations = listOf("48 Rustaveli Avenue", "14 Baratashvili Street", "9 Abashidze Street"),
-        selectedLocation = "48 Rustaveli Avenue",
-        selectedDate = "Mar 14, 2028",
-        selectedTime = "12:15 p.m.",
         guestCount = 4
     )
 ) {
@@ -20,7 +20,9 @@ class BookTableViewModel : BaseViewModel<BookTableContract.State, BookTableContr
                 setState { copy(selectedLocation = intent.location) }
             }
             is BookTableContract.Intent.DateChanged -> {
-                setState { copy(selectedDate = intent.date) }
+                val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                val formattedDate = formatter.format(Date(intent.date))
+                setState { copy(selectedDate = formattedDate) }
             }
             is BookTableContract.Intent.TimeChanged -> {
                 setState { copy(selectedTime = intent.time) }

@@ -2,6 +2,8 @@
 <resources>
     <!-- General -->
     <string name="app_name">Green&amp;Tasty</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>

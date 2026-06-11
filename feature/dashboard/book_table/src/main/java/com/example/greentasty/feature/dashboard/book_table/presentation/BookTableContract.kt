@@ -8,7 +8,7 @@ sealed interface BookTableContract {
 
     sealed interface Intent : UiIntent {
         data class LocationChanged(val location: String) : Intent
-        data class DateChanged(val date: String) : Intent
+        data class DateChanged(val date: Long) : Intent
         data class TimeChanged(val time: String) : Intent
         data class GuestsChanged(val count: Int) : Intent
         data object FindTable : Intent
