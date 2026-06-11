@@ -18,9 +18,10 @@ fun FilterTag(
     BaseButton(
         text = tag,
         onClick = onSelected,
+        height = BaseTheme.dimens.dp32,
         style = if (isSelected) ButtonStyle.Primary else ButtonStyle.Secondary,
         shape = RoundedCornerShape(BaseTheme.dimens.dp96)
-        )
+    )
 
 }
 

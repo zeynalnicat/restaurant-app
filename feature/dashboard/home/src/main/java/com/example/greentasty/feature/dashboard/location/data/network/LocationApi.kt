@@ -3,6 +3,8 @@ package com.example.greentasty.feature.dashboard.location.data.network
 import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.common.pagination.PaginationResponseModel
 import com.example.greentasty.feature.dashboard.location.data.model.LocationDetailResponseModel
+import com.example.greentasty.feature.dashboard.location.data.model.ReviewType
+import com.example.greentasty.feature.dashboard.location.data.model.SortType
 import com.example.greentasty.feature.dashboard.shared.data.model.DishResponseModel
 import com.example.greentasty.feature.dashboard.shared.data.model.ReviewResponseModel
 import constants.ApiConstants
@@ -39,10 +41,10 @@ class LocationApi(
 
     suspend fun getReviews(
         locationId: String,
-        type: String,
+        type: ReviewType,
         page: Int,
         size: Int,
-        sortBy: String
+        sortBy: SortType,
     ): NetworkResponseModel<PaginationResponseModel<ReviewResponseModel>> {
         return httpClient.get(ApiConstants.LOCATION_FEEDBACKS.replace("{locationId}", locationId)) {
             parameter("type", type)

@@ -58,5 +58,10 @@ abstract class BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialSta
         LoadingManager.hideLoading()
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        LoadingManager.clearLoading()
+    }
+
     // protected for safe usage only inside the ViewModel, not from outside
 }
