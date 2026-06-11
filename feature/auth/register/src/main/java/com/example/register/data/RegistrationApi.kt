@@ -20,7 +20,6 @@ class RegistrationApi(private val httpClient: HttpClient) {
         password: String
     ): NetworkResponseModel<Unit> {
         return httpClient.post(ApiConstants.REGISTER) {
-            contentType(ContentType.Application.Json)
             setBody(
                 RegistrationRequestDto(
                     firstName = firstName,

@@ -1,0 +1,121 @@
+package com.example.greentasty.feature.dashboard.location.presentation
+
+import android.util.Log
+import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.feature.dashboard.location.domain.usecase.GetLocationDetailUseCase
+import com.example.greentasty.feature.dashboard.location.domain.usecase.GetReviewsUseCase
+import com.example.greentasty.feature.dashboard.location.domain.usecase.GetSpecialtyDishesUseCase
+import org.koin.android.annotation.KoinViewModel
+
+
+@KoinViewModel
+class LocationViewModel(
+    private val getLocationDetailUseCase: GetLocationDetailUseCase,
+    private val getSpecialtyDishesUseCase: GetSpecialtyDishesUseCase,
+    private val getReviewsUseCase: GetReviewsUseCase,
+) :
+    BaseViewModel<LocationContract.State, LocationContract.Intent, LocationContract.Effect>(
+        LocationContract.State()
+    ) {
+    override suspend fun handleIntent(intent: LocationContract.Intent) {
+        when (intent) {
+            is LocationContract.Intent.GetLocationDetail -> {
+                getLocationDetail(intent.locationId)
+            }
+
+            is LocationContract.Intent.GetSpecialtyDishes -> {
+                loadInitialDishes(intent.locationId)
+            }
+
+            LocationContract.Intent.LoadNextPage -> {
+                loadNextDishes(currentState.location.id)
+            }
+
+            is LocationContract.Intent.GetReviews -> {
+                loadInitialReviews(intent.locationId)
+            }
+            LocationContract.Intent.LoadNextPageReviews -> {
+                loadNextReviews(currentState.location.id)
+            }
+        }
+    }
+
+    private suspend fun getLocationDetail(locationId: String) {
+        showLoading()
+        getLocationDetailUseCase(GetLocationDetailUseCase.Params(locationId)).onSuccess {
+            setState { copy(location = it) }
+        }.onFailure {
+
+        }
+        hideLoading()
+    }
+
+    private suspend fun loadInitialDishes(locationId: String) {
+        if (currentState.dishes.items.isNotEmpty()) return
+        loadNextDishes(locationId)
+    }
+
+    private suspend fun loadNextDishes(locationId: String) {
+        if (currentState.dishes.isLast || currentState.dishes.isLoading) return
+        showLoading()
+        setState { copy(dishes = dishes.copy(isLoading = true)) }
+
+        getSpecialtyDishesUseCase(
+            GetSpecialtyDishesUseCase.Params(
+                locationId,
+                currentState.dishes.page
+            )
+        ).onSuccess { page ->
+            setState {
+                copy(
+                    dishes = dishes.copy(
+                        items = dishes.items + page.items,
+                        page = dishes.page + 1,
+                        isLast = page.isLast,
+                        isLoading = false
+                    )
+                )
+            }
+
+            Log.e("dishes", "loadNextPage: ${currentState.dishes.items}")
+        }.onFailure {
+            setState { copy(dishes = dishes.copy(isLoading = false)) }
+        }
+        hideLoading()
+    }
+
+    private suspend fun loadInitialReviews(locationId: String) {
+        if (currentState.reviews.items.isNotEmpty()) return
+        loadNextReviews(locationId)
+    }
+
+    private suspend fun loadNextReviews(locationId: String) {
+        if (currentState.reviews.isLast || currentState.reviews.isLoading) return
+
+        showLoading()
+        setState {
+            copy(reviews = reviews.copy(isLoading = true))
+
+        }
+
+        getReviewsUseCase(GetReviewsUseCase.Params(locationId, "", currentState.reviews.page, "")).onSuccess { page->
+            setState {
+                copy(
+                    reviews = reviews.copy(
+                        items = reviews.items + page.items,
+                        page = reviews.page + 1,
+                        isLast = page.isLast,
+                        isLoading = false
+                    )
+                )
+            }
+        }.onFailure {
+            setState { copy(reviews = reviews.copy(isLoading = false)) }
+
+        }
+
+        hideLoading()
+    }
+
+
+}

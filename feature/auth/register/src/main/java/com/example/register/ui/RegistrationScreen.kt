@@ -23,9 +23,6 @@ fun RegistrationScreen() {
                         popUpTo(AppRoute.Register) { inclusive = true }
                     }
                 }
-                is RegistrationContract.Effect.ShowError -> {
-
-                }
             }
         }
     }

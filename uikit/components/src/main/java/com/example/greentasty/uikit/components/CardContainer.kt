@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,6 +20,7 @@ fun CardContainer(
     modifier: Modifier = Modifier,
     horizontal: Alignment.Horizontal = Alignment.Start,
     vertical: Arrangement.Vertical = Arrangement.Top,
+    contentPadding: PaddingValues = PaddingValues(BaseTheme.dimens.dp16),
     content: @Composable ColumnScope.() -> Unit
 ) {
 
@@ -36,7 +38,7 @@ fun CardContainer(
             horizontalAlignment = horizontal,
             modifier = modifier
                 .fillMaxWidth()
-                .padding(BaseTheme.dimens.dp16),
+                .padding(contentPadding),
             content = content
         )
 

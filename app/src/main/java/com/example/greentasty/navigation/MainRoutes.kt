@@ -19,19 +19,35 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import AppRoute
 import androidx.compose.runtime.LaunchedEffect
-import kotlinx.coroutines.delay
+import com.example.greentasty.feature.dashboard.location.presentation.LocationScreen
+import com.example.greentasty.feature.dashboard.menu.presentation.MenuScreen
 import com.example.register.ui.RegistrationScreen
+import kotlinx.coroutines.delay
+import kotlin.reflect.KClass
 
-enum class BottomTabs(val route: AppRoute, val titleRes: Int, val icon: Int) {
-    Home(AppRoute.Home, Strings.home_title, Drawables.icon_home),
+enum class BottomTabs(
+    val route: AppRoute,
+    val titleRes: Int,
+    val icon: Int,
+    val graphRoutes: List<KClass<out AppRoute>> = emptyList()
+) {
+    Home(
+        route = AppRoute.HomeGraph.Home,
+        titleRes = Strings.home_title,
+        icon = Drawables.icon_home,
+        graphRoutes = listOf(
+            AppRoute.HomeGraph.Home::class,
+            AppRoute.HomeGraph.Menu::class,
+            AppRoute.HomeGraph.Location::class
+        )
+    ),
     BookTable(AppRoute.BookTable, Strings.book_table_title, Drawables.icon_book_table),
     Reservations(AppRoute.Reservations, Strings.reservations_title, Drawables.icon_reservation),
     Profile(AppRoute.Profile, Strings.profile_title, Drawables.icon_profile)
 }
 
 @Composable
-fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHostController){
-
+fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHostController) {
 
 
     NavHost(
@@ -47,7 +63,7 @@ fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHos
                 delay(2000L)
                 if (!isChecking) {
                     if (isAuthorized) {
-                        navController.navigate(AppRoute.Home) {
+                        navController.navigate(AppRoute.HomeGraph.Home) {
                             popUpTo(AppRoute.Splash) { inclusive = true }
                         }
                     } else {
@@ -71,7 +87,7 @@ fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHos
             LoginScreen()
         }
 
-        composable<AppRoute.Home> {
+        composable<AppRoute.HomeGraph.Home> {
             HomeScreen()
         }
 
@@ -85,6 +101,16 @@ fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHos
 
         composable<AppRoute.Profile> {
             ProfileScreen()
+        }
+
+        composable<AppRoute.HomeGraph.Menu> {
+            MenuScreen()
+        }
+
+        composable<AppRoute.HomeGraph.Location> {
+            LocationScreen(
+                locationId = it.arguments?.getString("locationId") ?: ""
+            )
         }
     }
 }

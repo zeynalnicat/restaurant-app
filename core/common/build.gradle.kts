@@ -12,6 +12,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.koin.android)
     implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.ui)
 
     // Serialization
     implementation(libs.kotlinx.serialization.json)

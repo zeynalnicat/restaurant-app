@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
@@ -28,10 +29,10 @@ fun BaseButton(
     style: ButtonStyle = ButtonStyle.Companion.Primary,
     enabled: Boolean = true,
     isLoading: Boolean = false,
-    height: Dp = BaseTheme.dimens.dp48
+    height: Dp = BaseTheme.dimens.dp48,
+    shape: Shape = RoundedCornerShape(BaseTheme.dimens.dp8)
 ) {
 
-    val shape = RoundedCornerShape(BaseTheme.dimens.dp8)
 
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -76,9 +77,7 @@ fun BaseButton(
                 color = contentColor
             )
         } else {
-            CircularProgressIndicator(
-                color = BaseTheme.palette.neutral0,
-                strokeWidth = BaseTheme.dimens.dp2,
+            BaseCircularProgress(
                 modifier = Modifier.size(BaseTheme.dimens.dp20)
             )
         }

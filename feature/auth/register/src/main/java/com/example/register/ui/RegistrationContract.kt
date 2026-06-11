@@ -3,6 +3,8 @@ package com.example.register.ui
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.core.common.UiText
+import com.example.register.domain.SignUpUseCase
 import com.example.validation.model.PasswordStrength
 import com.example.validation.model.PasswordValidationRule
 import com.example.validation.util.PasswordValidator
@@ -16,7 +18,9 @@ sealed interface RegistrationContract {
         data class EmailChanged(val value: String) : Event
         data class PasswordChanged(val value: String) : Event
         data class ConfirmPasswordChanged(val value: String) : Event
-        data object OnLoginClicked : Event
+
+        data object OnCreateAccountClicked: Event
+        data object OnLoginLinkClicked : Event
     }
 
     data class State(
@@ -27,8 +31,7 @@ sealed interface RegistrationContract {
         val confirmPassword: String = "",
         val firstNameError: Int? = null,
         val lastNameError: Int? = null,
-        val emailError: Int? = null,
-        val emailServerError: Int? = null,
+        val emailError: UiText? = null,
         val passwordRules: List<PasswordValidationRule> = PasswordValidator.initialRules,
         val confirmPasswordStatus: ValidationStatus = ValidationStatus.IDLE,
         val isLoading: Boolean = false
@@ -53,6 +56,5 @@ sealed interface RegistrationContract {
 
     sealed interface Effect : UiEffect {
         object NavigateToLogin : Effect
-        data class ShowError(val message: String) : Effect
     }
 }

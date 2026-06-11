@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,6 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
 import com.example.validation.components.PasswordTextField
@@ -87,9 +89,10 @@ fun RegistrationContent(
             value = state.email,
             onValueChange = { handleIntent(RegistrationContract.Event.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
-            error = state.emailError?.let { stringResource(it) },
+            error = state.emailError?.asString(),
             placeholder = stringResource(Strings.auth_login_email_hint),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -139,7 +142,8 @@ fun RegistrationContent(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_register_title),
             enabled = state.isFormValid,
-            onClick = {}
+            onClick = { handleIntent(RegistrationContract.Event.OnCreateAccountClicked) },
+            isLoading = state.isLoading
         )
 
         Spacer(BaseTheme.dimens.dp16)
@@ -157,7 +161,7 @@ fun RegistrationContent(
             TextWithLink(
                 text = stringResource(Strings.auth_register_login_button),
                 action = {
-                    handleIntent(RegistrationContract.Event.OnLoginClicked)
+                    handleIntent(RegistrationContract.Event.OnLoginLinkClicked)
                 }
             )
 

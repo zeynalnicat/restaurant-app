@@ -12,6 +12,7 @@ dependencies {
     implementation(project(":uikit:foundation"))
     implementation(project(":uikit:components"))
     implementation(project(":core:network"))
+    implementation(project(":feature:dashboard:shared"))
     implementation(project(":core:validation"))
 
     implementation(platform(libs.androidx.compose.bom))
