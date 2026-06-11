@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -24,7 +22,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -33,8 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
@@ -52,6 +47,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BookTableContent(
     state: BookTableContract.State,
@@ -59,6 +55,7 @@ fun BookTableContent(
     postIntent: (BookTableContract.Intent) -> Unit = {}
 ) {
     var showDatePicker by remember { mutableStateOf(false) }
+    var showTimePicker by remember { mutableStateOf(false) }
 
     if (showDatePicker) {
         BookTableDatePicker(
@@ -69,6 +66,17 @@ fun BookTableContent(
                 }
             },
             onDismiss = { showDatePicker = false }
+        )
+    }
+
+    if (showTimePicker) {
+        BookTableTimePicker(
+            selectedTime = state.selectedTime,
+            times = state.availableTimeSlots,
+            onTimeSelected = { time ->
+                postIntent(BookTableContract.Intent.TimeChanged(time))
+            },
+            onDismiss = { showTimePicker = false }
         )
     }
 
@@ -102,14 +110,14 @@ fun BookTableContent(
         ReservationFieldPlaceholder(
             label = state.selectedDate.ifEmpty { stringResource(Strings.reservation_select_date) },
             icon = ImageVector.vectorResource(Drawables.icon_calendar),
-            onClick = { showDatePicker = true },
-            isDropdown = false
+            onClick = { showDatePicker = true }
         )
 
         ReservationFieldPlaceholder(
             label = state.selectedTime.ifEmpty { stringResource(Strings.reservation_select_time) },
             icon = ImageVector.vectorResource(Drawables.icon_clock),
-            onClick = { }
+            enabled = state.selectedDate.isNotEmpty(),
+            onClick = { showTimePicker = true }
         )
 
         GuestPicker(
@@ -134,8 +142,12 @@ private fun ReservationFieldPlaceholder(
     icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    isDropdown: Boolean = true
+    enabled: Boolean = true
 ) {
+    val contentColor = if (enabled) BaseTheme.palette.neutral900 else BaseTheme.palette.neutral400
+    val backgroundColor = if (enabled) BaseTheme.palette.neutral0 else BaseTheme.palette.neutral100
+    val borderColor = if (enabled) BaseTheme.palette.neutral200 else BaseTheme.palette.neutral200 // Keep it same or lighter? Let's use neutral200
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -143,11 +155,11 @@ private fun ReservationFieldPlaceholder(
             .clip(RoundedCornerShape(BaseTheme.dimens.dp8))
             .border(
                 width = BaseTheme.dimens.dp1,
-                color = BaseTheme.palette.neutral200,
+                color = borderColor,
                 shape = RoundedCornerShape(BaseTheme.dimens.dp8)
             )
-            .background(BaseTheme.palette.neutral0)
-            .clickable(onClick = onClick)
+            .background(backgroundColor)
+            .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = BaseTheme.dimens.dp12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
@@ -155,21 +167,19 @@ private fun ReservationFieldPlaceholder(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = BaseTheme.palette.neutral900,
+            tint = contentColor,
         )
         Text(
             text = label,
             style = BaseTheme.style.s14Regular,
-            color = BaseTheme.palette.neutral900,
+            color = contentColor,
             modifier = Modifier.weight(1f)
         )
-        if (isDropdown) {
-            Icon(
-                imageVector = ImageVector.vectorResource(Drawables.icon_arrow_down),
-                contentDescription = null,
-                tint = BaseTheme.palette.neutral900
-            )
-        }
+        Icon(
+            imageVector = ImageVector.vectorResource(Drawables.icon_arrow_down),
+            contentDescription = null,
+            tint = contentColor
+        )
     }
 }
 

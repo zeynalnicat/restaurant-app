@@ -87,6 +87,8 @@
     <string name="reservation_all_locations">All Locations</string>
     <string name="reservation_select_date">Select a Date</string>
     <string name="reservation_select_time">Select a Time</string>
+    <string name="reservation_select_time_title">Select time</string>
+    <string name="reservation_time_interval_subtitle">Times are available in 30 minute intervals</string>
     <string name="reservation_guests">Guests</string>
     <string name="reservation_find_table">Find a Table</string>
 

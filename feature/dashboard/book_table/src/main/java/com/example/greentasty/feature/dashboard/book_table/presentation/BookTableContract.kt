@@ -24,6 +24,7 @@ sealed interface BookTableContract {
         val selectedLocation: String = "",
         val selectedDate: String = "",
         val selectedTime: String = "",
+        val availableTimeSlots: List<String> = emptyList(),
         val guestCount: Int = 2,
         val isLocationDropdownExpanded: Boolean = false
     ) : UiState
