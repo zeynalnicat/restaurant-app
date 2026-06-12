@@ -23,14 +23,12 @@ class LoginRepositoryImpl(
                 throw AppException.HttpException(
                     code = response.statusCode,
                     errorBody = networkResponse.message,
-                    cause = Throwable(networkResponse.message)
                 )
             }
 
             val loginData = networkResponse.data ?: throw AppException.HttpException(
                 code = response.statusCode,
                 errorBody = networkResponse.message,
-                cause = Throwable(networkResponse.message)
             )
 
             val accessToken = loginData.accessToken ?: ""
