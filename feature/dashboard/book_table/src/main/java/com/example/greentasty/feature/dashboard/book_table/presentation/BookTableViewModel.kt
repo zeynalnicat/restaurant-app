@@ -2,15 +2,99 @@ package com.example.greentasty.feature.dashboard.book_table.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
 import org.koin.android.annotation.KoinViewModel
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 @KoinViewModel
-class BookTableViewModel :
-    BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
-        BookTableContract.State()
-    ) {
-    override suspend fun handleIntent(intent: BookTableContract.Intent) {
-        TODO("Not yet implemented")
+class BookTableViewModel : BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
+    BookTableContract.State(
+        locations = listOf("48 Rustaveli Avenue", "14 Baratashvili Street", "9 Abashidze Street"),
+        guestCount = 4,
+    )
+) {
+
+    init {
+        updateAvailableTimeSlots()
     }
 
+    override suspend fun handleIntent(intent: BookTableContract.Intent) {
+        when (intent) {
+            is BookTableContract.Intent.LocationChanged -> {
+                setState { copy(selectedLocation = intent.location) }
+            }
+            is BookTableContract.Intent.DateChanged -> {
+                val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                val formattedDate = formatter.format(Date(intent.date))
+                val slots = generateTimeSlots(formattedDate)
 
+                setState {
+                    // Check if the current time exists in the newly generated slots
+                    val isTimeStillAvailable = slots.contains(selectedTime)
+                    copy(
+                        selectedDate = formattedDate,
+                        availableTimeSlots = slots,
+                        selectedTime = if (isTimeStillAvailable) selectedTime else ""
+                    )
+                }
+            }
+            is BookTableContract.Intent.TimeChanged -> {
+                setState { copy(selectedTime = intent.time) }
+            }
+            is BookTableContract.Intent.GuestsChanged -> {
+                setState { copy(guestCount = intent.count) }
+            }
+            BookTableContract.Intent.FindTable -> {
+                sendEffect(BookTableContract.Effect.NavigateToConfirmation)
+            }
+        }
+    }
+
+    private fun updateAvailableTimeSlots() {
+        val slots = generateTimeSlots(currentState.selectedDate)
+        setState { copy(availableTimeSlots = slots) }
+    }
+
+    private fun generateTimeSlots(selectedDate: String): List<String> {
+        val times = mutableListOf<String>()
+        val formatter = SimpleDateFormat("h:mm a", Locale.US)
+        val todayStr = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+        val isToday = selectedDate.isEmpty() || selectedDate == todayStr
+
+        val calendar = Calendar.getInstance().apply {
+            if (isToday) {
+                // Show times after current time with proper 30-minute intervals
+                val minutes = get(Calendar.MINUTE)
+                if (minutes < 30) {
+                    set(Calendar.MINUTE, 30)
+                } else {
+                    add(Calendar.HOUR_OF_DAY, 1)
+                    set(Calendar.MINUTE, 0)
+                }
+            } else {
+                // Show all timeslots while restaurant is open (Assuming 9:00 AM - 12:00 AM)
+                set(Calendar.HOUR_OF_DAY, 9)
+                set(Calendar.MINUTE, 0)
+            }
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+
+        // Restaurant closes at 12:00 AM, last reservation at 11:00 PM
+        val endCalendar = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 23)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+
+        if (calendar.after(endCalendar)) return emptyList()
+
+        while (calendar.before(endCalendar) || (calendar == endCalendar)) {
+            times.add(formatter.format(calendar.time))
+            calendar.add(Calendar.MINUTE, 30)
+        }
+        return times
+    }
 }

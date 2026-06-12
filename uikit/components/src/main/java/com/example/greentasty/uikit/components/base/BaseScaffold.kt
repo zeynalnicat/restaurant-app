@@ -2,6 +2,7 @@ package com.example.greentasty.uikit.components.base
 
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,6 +26,7 @@ fun BaseScaffold(
     containerColor: Color = BaseTheme.palette.neutral100,
     contentColor: Color = BaseTheme.palette.neutral900,
     contentPadding: PaddingValues = PaddingValues(0.dp),
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
     rootScaffold: Boolean = false,
     topBar: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
@@ -58,7 +60,8 @@ fun BaseScaffold(
                     scrollState!=null
                 ){
                     verticalScroll(scrollState!!)
-                }
+                },
+            verticalArrangement = verticalArrangement
         ) {
             content()
         }

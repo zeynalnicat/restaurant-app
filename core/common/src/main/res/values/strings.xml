@@ -2,6 +2,8 @@
 <resources>
     <!-- General -->
     <string name="app_name">Green&amp;Tasty</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -80,7 +82,15 @@
     <string name="location_no_reviews">No Reviews</string>
     <string name="location_no_reviews_description">Looks like no one has yet to leave a review for this restaurant.</string>
     <!-- Book Table -->
-    <string name="book_table_title">Book Table</string>
+    <string name="book_table_title">Book a Table</string>
+    <string name="reservation_select_location">Select Location</string>
+    <string name="reservation_all_locations">All Locations</string>
+    <string name="reservation_select_date">Select a Date</string>
+    <string name="reservation_select_time">Select a Time</string>
+    <string name="reservation_select_time_title">Select time</string>
+    <string name="reservation_time_interval_subtitle">Times are available in 30 minute intervals</string>
+    <string name="reservation_guests">Guests</string>
+    <string name="reservation_find_table">Find a Table</string>
 
     <!-- Reservations -->
     <string name="reservations_title">Reservations</string>

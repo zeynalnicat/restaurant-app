@@ -53,7 +53,6 @@ object StyleManager {
 
     val s12Light: TextStyle
         @Composable get() = TextStyle(
-            color = BaseTheme.palette.neutral400,
             fontFamily = fontPopPin,
             lineHeight = 16.sp,
             fontSize = 12.sp,
@@ -126,7 +125,7 @@ object StyleManager {
     val s32Medium: TextStyle
         @Composable get() = TextStyle(
             fontFamily = fontPopPin,
-            lineHeight = 32.sp,
+            lineHeight = 40.sp,
             fontSize = 32.sp,
             fontWeight = FontWeight.Companion.W500,
             color = BaseTheme.palette.neutral900
