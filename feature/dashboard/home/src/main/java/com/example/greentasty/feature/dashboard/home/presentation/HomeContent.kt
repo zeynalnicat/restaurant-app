@@ -1,7 +1,12 @@
 package com.example.greentasty.feature.dashboard.home.presentation
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -9,7 +14,9 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.home.presentation.components.HomeHeader
@@ -18,6 +25,8 @@ import com.example.greentasty.feature.dashboard.shared.components.LocationContai
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.pagination.paginatedItems
 import com.example.greentasty.uikit.components.pagination.rememberPaginationTrigger
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
@@ -25,7 +34,7 @@ fun HomeContent(
     state: HomeContract.State,
     postIntent: (HomeContract.Intent) -> Unit,
     navigateMenu: () -> Unit,
-    navigateDetail: (String)->Unit,
+    navigateDetail: (String) -> Unit,
 ) {
 
 
@@ -115,13 +124,59 @@ fun HomeContent(
                 LocationContainer(
                     navigateDetail = navigateDetail,
                     location = state.locations[it],
-                )
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = BaseTheme.dimens.dp16),
+                        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
+
+                    ) {
+                        Image(
+                            painter = painterResource(Drawables.icon_location),
+                            contentDescription = ""
+                        )
+
+                        BaseText(
+                            text = state.locations[it].address,
+                            style = BaseTheme.style.s14Medium
+                        )
+                    }
+
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = BaseTheme.dimens.dp16),
+                    ) {
+                        BaseText(
+                            style = BaseTheme.style.s14Medium,
+                            text = stringResource(Strings.home_total_capacity) + "   " + state.locations[it].totalCapacity.toString(),
+                        )
+
+                        BaseText(
+                            style = BaseTheme.style.s14Medium,
+                            text = stringResource(Strings.home_average_occupancy) + "   " + state.locations[it].averageOccupancy.toInt()
+                                .toString() + "%",
+                        )
+
+                    }
+                }
             }
 
 
         }
-
-
     }
-
 }
+
+@DefaultPreview
+@Composable
+fun HomeContentPreview() {
+    HomeContent(
+        state = HomeContract.State(),
+        postIntent = {},
+        navigateMenu = {}
+    ) { }
+}
+
