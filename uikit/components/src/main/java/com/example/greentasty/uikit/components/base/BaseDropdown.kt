@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
@@ -98,6 +99,7 @@ fun <T> BaseDropdown(
             ) {
                 leadingIcon?.let {
                     Icon(
+                        modifier = Modifier.size(BaseTheme.dimens.dp24),
                         imageVector = it,
                         contentDescription = null,
                         tint = BaseTheme.palette.neutral900,
@@ -107,7 +109,7 @@ fun <T> BaseDropdown(
                 Text(
                     text = selectedItem?.let { itemLabel(it) } ?: placeholder,
                     style = BaseTheme.style.s14Regular,
-                    color = if (selectedItem != null) BaseTheme.palette.neutral900 else BaseTheme.palette.neutral400,
+                    color = BaseTheme.palette.neutral900,
                     modifier = Modifier.weight(1f)
                 )
 

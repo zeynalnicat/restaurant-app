@@ -14,6 +14,7 @@ data class Palette(
     val neutral400: Color,
     val neutral600: Color,
     val neutral900: Color,
+    val neutral950: Color,
 
     val green100: Color,
     val green200: Color,

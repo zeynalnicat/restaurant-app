@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation
+package com.example.greentasty.feature.dashboard.book_table.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,6 +21,7 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,6 +35,7 @@ import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,6 +47,7 @@ fun BookTableTimePicker(
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberModalBottomSheetState(),
 ) {
+    val scope = rememberCoroutineScope()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -99,7 +102,12 @@ fun BookTableTimePicker(
                     fontSize = 18.sp,
                     color = BaseTheme.palette.neutral900,
                     modifier = Modifier
-                        .clickable { onDismiss() }
+                        .clickable {
+                            scope.launch {
+                                sheetState.hide()
+                                onDismiss()
+                            }
+                        }
                         .padding(BaseTheme.dimens.dp8)
                 )
             }
@@ -118,7 +126,10 @@ fun BookTableTimePicker(
                         isSelected = time == selectedTime,
                     ) {
                         onTimeSelected(time)
-                        onDismiss()
+                        scope.launch {
+                            sheetState.hide()
+                            onDismiss()
+                        }
                     }
                     HorizontalDivider(color = BaseTheme.palette.neutral100)
                 }
