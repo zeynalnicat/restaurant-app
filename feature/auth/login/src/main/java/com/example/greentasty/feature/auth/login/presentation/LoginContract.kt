@@ -4,6 +4,9 @@ import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import androidx.compose.ui.text.input.TextFieldValue
+import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.constants.Strings
+import com.example.validation.util.FieldValidator
 
 sealed interface LoginContract {
 
@@ -17,9 +20,9 @@ sealed interface LoginContract {
     }
 
 
-    sealed interface Effect: UiEffect {
-        data object LoginError: Effect
-        data object LoginSuccess: Effect
+    sealed interface Effect : UiEffect {
+        data object LoginError : Effect
+        data object LoginSuccess : Effect
 
     }
 
@@ -30,6 +33,9 @@ sealed interface LoginContract {
         val passwordFieldError: String = "",
         val errorMessage: String = "",
         val isLoading: Boolean = false,
-    ): UiState
+    ) : UiState {
+
+
+    }
 
 }

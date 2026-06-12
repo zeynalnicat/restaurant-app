@@ -1,10 +1,10 @@
 package com.example.greentasty.feature.auth.login.presentation
 
+import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
-import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
-import kotlinx.coroutines.launch
+import com.example.validation.util.FieldValidator
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -41,14 +41,11 @@ class LoginViewModel(
     private suspend fun login() {
         setState { copy(isLoading = true) }
 
-        if (currentState.email.isEmpty()) {
-            setState { copy(emailFieldError = AppErrors.emailRequired, isLoading = false) }
-
+        if(FieldValidator.validateEmail(currentState.email)!=null){
+            setState { copy(emailFieldError = AppErrors.INVALID_EMAIL, isLoading = false) }
+            return
         }
 
-        if (currentState.password.isEmpty()) {
-            setState { copy(passwordFieldError = AppErrors.passwordRequired, isLoading = false) }
-        }
 
 
         loginUseCase(
@@ -65,12 +62,48 @@ class LoginViewModel(
                 )
             }
         }.onFailure {
-            setState {
-                copy(
-                    errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR,
-                    isLoading = false,
-                )
+
+            when (it) {
+
+                is AppException.HttpException if it.isInvalidEmail -> {
+                    setState {
+                        copy(
+                            emailFieldError = it.message,
+                            isLoading = false
+                        )
+                    }
+                }
+
+                is AppException.HttpException if it.isForbidden -> {
+                    setState {
+                        copy(
+                            emailFieldError = it.message,
+                            isLoading = false
+                        )
+                    }
+                }
+
+                is AppException.HttpException if it.isUnauthorized -> {
+                    setState {
+                        copy(
+                            emailFieldError = AppErrors.incorrectEmailOrPassword,
+                            passwordFieldError = AppErrors.incorrectEmailOrPassword,
+                            isLoading = false
+                        )
+                    }
+                }
+
+                else -> {
+                    setState {
+                        copy(
+                            errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR,
+                            isLoading = false
+                        )
+                    }
+                }
             }
+
+
         }
 
 
