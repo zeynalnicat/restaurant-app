@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation
+package com.example.greentasty.feature.dashboard.book_table.presentation.components
 
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.book_table.presentation.BookTableContract
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import java.text.SimpleDateFormat
