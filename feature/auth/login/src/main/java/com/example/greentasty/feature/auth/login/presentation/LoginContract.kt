@@ -12,6 +12,8 @@ sealed interface LoginContract {
         data class EmailChanged(val email: String) : Intent
         data class PasswordChanged(val password: String) : Intent
 
+        data object LoginAsGuest: Intent
+
         data object Login : Intent
 
     }

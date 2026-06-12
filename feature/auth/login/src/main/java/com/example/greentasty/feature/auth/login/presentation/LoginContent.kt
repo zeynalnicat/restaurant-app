@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.ErrorMessageContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
@@ -107,6 +108,19 @@ fun LoginContent(
             onClick = {
                 postIntent(LoginContract.Intent.Login)
             }
+        )
+
+
+        Spacer(BaseTheme.dimens.dp8)
+
+        BaseButton(
+            text = stringResource(Strings.auth_login_as_guest),
+            onClick = {
+                postIntent(LoginContract.Intent.LoginAsGuest)
+            }
+            ,
+            modifier = Modifier.fillMaxWidth(),
+            style = ButtonStyle.Secondary,
         )
 
         Spacer(BaseTheme.dimens.dp8)

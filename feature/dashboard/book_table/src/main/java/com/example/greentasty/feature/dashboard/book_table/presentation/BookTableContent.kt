@@ -21,6 +21,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.navigation.NavHostController
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableDatePicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableTimePicker
@@ -30,6 +32,9 @@ import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseDropdown
 import com.example.greentasty.uikit.components.base.BaseScaffold
+import com.example.greentasty.uikit.components.providers.LocalAccountInfo
+import com.example.greentasty.uikit.components.providers.LocalNavigation
+import com.example.greentasty.uikit.components.rememberAuthGuard
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -44,6 +49,13 @@ fun BookTableContent(
 ) {
     var showDatePicker by remember { mutableStateOf(false) }
     var showTimePicker by remember { mutableStateOf(false) }
+
+    val navHostController = LocalNavigation.current.navController
+
+    val authGuard = rememberAuthGuard(navHostController)
+    authGuard.AuthSheet()
+
+    val accountInfo = LocalAccountInfo.current
 
     if (showDatePicker) {
         BookTableDatePicker(
