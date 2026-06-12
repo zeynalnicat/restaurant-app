@@ -314,7 +314,7 @@ fun LocationContent(
                     isLoadingMore = state.reviews.isLoading,
                     key = { it.id },
                     columns = 1,
-                    spans = 2,
+                    spans = 2
 
                     ) { review, _ ->
                     ReviewContainer(review)
