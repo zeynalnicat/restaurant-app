@@ -45,6 +45,12 @@ class LocationViewModel(
                 setState { copy(reviewType = intent.type, reviews = PagingState()) }
                 loadInitialReviews(currentState.location.id)
             }
+
+            is LocationContract.Intent.SortReviews -> {
+                if(intent.type == currentState.sortType) return
+                setState { copy(sortType = intent.type, reviews = PagingState()) }
+                loadInitialReviews(currentState.location.id)
+            }
         }
     }
 

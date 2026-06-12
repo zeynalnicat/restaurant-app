@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
+import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
 import com.example.greentasty.feature.dashboard.location.presentation.components.ReviewContainer
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
 import com.example.greentasty.uikit.components.CardContainer
@@ -33,6 +34,7 @@ import com.example.greentasty.uikit.components.RatingText
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseDropdown
 import com.example.greentasty.uikit.components.base.BaseIconButton
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.base.BaseText
@@ -270,6 +272,32 @@ fun LocationContent(
                                     }
                                 )
 
+
+                            }
+
+                            Spacer(BaseTheme.dimens.dp16)
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp12)
+                            ) {
+                                BaseText(
+                                    text = stringResource(Strings.location_sort_by),
+                                    style = BaseTheme.style.s14Medium
+                                )
+
+                                BaseDropdown(
+                                    borderColor = BaseTheme.palette.green200,
+                                    itemColor = BaseTheme.palette.green200,
+                                    items = SortUiType.entries,
+                                    selectedItem = state.sortType,
+
+                                    onItemSelected = {
+                                        postIntent(LocationContract.Intent.SortReviews(it as SortUiType))
+
+                                    }
+                                )
                             }
 
                             Spacer(BaseTheme.dimens.dp12)
@@ -288,7 +316,7 @@ fun LocationContent(
                     columns = 1,
                     spans = 2,
 
-                ) { review, _ ->
+                    ) { review, _ ->
                     ReviewContainer(review)
                 }
 

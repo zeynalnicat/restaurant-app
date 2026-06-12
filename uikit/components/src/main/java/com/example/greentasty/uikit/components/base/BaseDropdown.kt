@@ -46,22 +46,24 @@ fun <T> BaseDropdown(
     label: String? = null,
     itemLabel: (T) -> String = { it.toString() },
     placeholder: String = "",
+    borderColor: Color = BaseTheme.palette.neutral200,
+    itemColor: Color = BaseTheme.palette.neutral900,
     leadingIcon: ImageVector? = null,
     enabled: Boolean = true,
 ) {
     var expanded by remember { mutableStateOf(false) }
     var textFieldWidth by remember { mutableIntStateOf(0) }
-    
+
     val rotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         label = "rotation"
     )
 
     val fieldShape = RoundedCornerShape(BaseTheme.dimens.dp8)
-    
+
     val borderColor = when {
         expanded -> BaseTheme.palette.green200
-        else -> BaseTheme.palette.neutral200
+        else -> borderColor
     }
 
     Column(
@@ -107,14 +109,14 @@ fun <T> BaseDropdown(
                 Text(
                     text = selectedItem?.let { itemLabel(it) } ?: placeholder,
                     style = BaseTheme.style.s14Regular,
-                    color = if (selectedItem != null) BaseTheme.palette.neutral900 else BaseTheme.palette.neutral400,
+                    color = if (selectedItem != null) itemColor else BaseTheme.palette.neutral400,
                     modifier = Modifier.weight(1f)
                 )
 
                 Icon(
                     imageVector = ImageVector.vectorResource(id = Drawables.icon_arrow_down),
                     contentDescription = null,
-                    tint = BaseTheme.palette.neutral900,
+                    tint = itemColor,
                     modifier = Modifier
                         .rotate(rotation)
                 )
@@ -135,7 +137,7 @@ fun <T> BaseDropdown(
                         onClick = {
                             onItemSelected(item)
                             expanded = false
-                        }
+                        },
                     )
                 }
             }
@@ -149,6 +151,8 @@ fun BaseDropdownItem(
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
+
+
 ) {
     DropdownMenuItem(
         text = {
@@ -170,7 +174,7 @@ fun BaseDropdownItem(
 private fun BaseDropdownPreview() {
     val items = listOf("Option 1", "Option 2", "Option 3")
     var selectedItem by remember { mutableStateOf<String?>(null) }
-    
+
     Box(modifier = Modifier.padding(16.dp)) {
         BaseDropdown(
             label = "Location",

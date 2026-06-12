@@ -21,6 +21,8 @@ sealed interface LocationContract {
 
         data class FilterReviews(val type: ReviewUiType) : Intent
 
+        data class SortReviews(val type: SortUiType) : Intent
+
         data object LoadNextPageReviews : Intent
 
         data object LoadNextPage : Intent

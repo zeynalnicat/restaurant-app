@@ -84,6 +84,10 @@
     <string name="location_filter_service">Service</string>
     <string name="location_filter_cuisine">Cuisine Experience</string>
     <string name="location_sort_by">Sort by: </string>
+    <string name="location_popularity_descending">Popularity Descending</string>
+    <string name="location_popularity_ascending">Popularity Ascending</string>
+    <string name="location_oldest">Oldest</string>
+    <string name="location_newest">Newest</string>
     <!-- Book Table -->
     <string name="book_table_title">Book a Table</string>
     <string name="reservation_select_location">Select Location</string>

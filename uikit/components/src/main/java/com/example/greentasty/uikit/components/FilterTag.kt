@@ -2,6 +2,7 @@ package com.example.greentasty.uikit.components
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Shape
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -11,7 +12,10 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun FilterTag(
     tag: String,
     isSelected: Boolean,
-    onSelected: () -> Unit
+    selectedStyle: ButtonStyle = ButtonStyle.Primary,
+    unselectedStyle: ButtonStyle = ButtonStyle.Tertiary,
+    onSelected: () -> Unit,
+    shape: Shape = RoundedCornerShape(BaseTheme.dimens.dp96)
 
 ) {
 
@@ -19,8 +23,8 @@ fun FilterTag(
         text = tag,
         onClick = onSelected,
         height = BaseTheme.dimens.dp32,
-        style = if (isSelected) ButtonStyle.Primary else ButtonStyle.Secondary,
-        shape = RoundedCornerShape(BaseTheme.dimens.dp96)
+        style = if (isSelected) selectedStyle else unselectedStyle,
+        shape = shape
     )
 
 }
