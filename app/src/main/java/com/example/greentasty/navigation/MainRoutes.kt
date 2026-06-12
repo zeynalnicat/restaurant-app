@@ -18,36 +18,31 @@ import com.example.greentasty.ui.SplashScreen
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import AppRoute
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.feature.dashboard.location.presentation.LocationScreen
 import com.example.greentasty.feature.dashboard.menu.presentation.MenuScreen
+import com.example.greentasty.uikit.components.AuthRequiredBottomSheet
+import com.example.greentasty.uikit.components.providers.LocalAccountInfo
 import com.example.register.ui.RegistrationScreen
 import kotlinx.coroutines.delay
 import kotlin.reflect.KClass
 
-enum class BottomTabs(
-    val route: AppRoute,
-    val titleRes: Int,
-    val icon: Int,
-    val graphRoutes: List<KClass<out AppRoute>> = emptyList()
-) {
-    Home(
-        route = AppRoute.HomeGraph.Home,
-        titleRes = Strings.home_title,
-        icon = Drawables.icon_home,
-        graphRoutes = listOf(
-            AppRoute.HomeGraph.Home::class,
-            AppRoute.HomeGraph.Menu::class,
-            AppRoute.HomeGraph.Location::class
-        )
-    ),
-    BookTable(AppRoute.BookTable, Strings.book_table_title, Drawables.icon_book_table),
-    Reservations(AppRoute.Reservations, Strings.reservations_title, Drawables.icon_reservation),
-    Profile(AppRoute.Profile, Strings.profile_title, Drawables.icon_profile)
-}
 
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHostController) {
+fun MainRoutes(isChecking: Boolean, navController: NavHostController) {
+
+
+    val accountInfo = LocalAccountInfo.current
+
+
 
 
     NavHost(
@@ -59,10 +54,10 @@ fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHos
     ) {
         composable<AppRoute.Splash> {
 
-            LaunchedEffect(isChecking, isAuthorized) {
+            LaunchedEffect(isChecking, accountInfo.role) {
                 delay(2000L)
                 if (!isChecking) {
-                    if (isAuthorized) {
+                    if (accountInfo.role == AuthenticationRole.AUTHENTICATED || accountInfo.role == AuthenticationRole.GUEST) {
                         navController.navigate(AppRoute.HomeGraph.Home) {
                             popUpTo(AppRoute.Splash) { inclusive = true }
                         }
@@ -74,9 +69,7 @@ fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHos
                 }
             }
 
-            SplashScreen(
-
-            )
+            SplashScreen()
         }
 
         composable<AppRoute.Register> {
@@ -101,6 +94,7 @@ fun MainRoutes(isAuthorized: Boolean, isChecking: Boolean, navController: NavHos
 
         composable<AppRoute.Profile> {
             ProfileScreen()
+
         }
 
         composable<AppRoute.HomeGraph.Menu> {
