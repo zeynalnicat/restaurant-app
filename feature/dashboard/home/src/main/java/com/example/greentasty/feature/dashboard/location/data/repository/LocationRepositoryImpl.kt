@@ -5,8 +5,11 @@ import com.example.greentasty.core.common.pagination.Page
 import com.example.greentasty.core.common.pagination.mapper.toPageModel
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.location.data.mapper.toModel
+import com.example.greentasty.feature.dashboard.location.data.mapper.toResponseType
 import com.example.greentasty.feature.dashboard.location.data.network.LocationApi
 import com.example.greentasty.feature.dashboard.location.domain.model.LocationDetailModel
+import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
+import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
 import com.example.greentasty.feature.dashboard.location.domain.repository.LocationRepository
 import com.example.greentasty.feature.dashboard.shared.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
@@ -46,13 +49,13 @@ class LocationRepositoryImpl(
 
     override suspend fun getReviews(
         locationId: String,
-        type: String,
+        type: ReviewUiType,
         page: Int,
         size: Int,
-        sortBy: String
+        sortBy: SortUiType
     ): Result<Page<ReviewModel>> {
         return safeResult {
-            val response = locationApi.getReviews(locationId, type, page, size, sortBy)
+            val response = locationApi.getReviews(locationId, type.toResponseType(), page, size, sortBy.toResponseType())
             val data = response.data ?: throw AppException.HttpException(code = 500)
 
             data.toPageModel {

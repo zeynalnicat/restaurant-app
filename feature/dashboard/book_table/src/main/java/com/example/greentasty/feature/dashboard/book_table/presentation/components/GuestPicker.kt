@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation
+package com.example.greentasty.feature.dashboard.book_table.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -51,7 +51,7 @@ fun GuestPicker(
         Icon(
             imageVector = ImageVector.vectorResource(Drawables.icon_people),
             contentDescription = null,
-            tint = BaseTheme.palette.neutral600,
+            tint = BaseTheme.palette.neutral900,
             modifier = Modifier.size(BaseTheme.dimens.dp24)
         )
 

@@ -34,5 +34,17 @@ data class ButtonStyle(
                 pressedColor = BaseTheme.palette.green100,
                 disabledColor = BaseTheme.palette.neutral400
             )
+
+        val Tertiary: ButtonStyle
+            @Composable
+            get() = ButtonStyle(
+                containerColor = Color(0xFFEEF3EE),
+                contentColor = Color(0xFF3C3F4A),
+                borderColor = Color(0xFFEEF3EE),
+                pressedColor = BaseTheme.palette.green100,
+                disabledColor = BaseTheme.palette.neutral400
+            )
+
+
     }
 }

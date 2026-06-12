@@ -23,4 +23,9 @@ object LoadingManager {
             _isLoading.update { false }
         }
     }
+
+    fun clearLoading(){
+        loadingCount = 0
+        _isLoading.update { false }
+    }
 }
