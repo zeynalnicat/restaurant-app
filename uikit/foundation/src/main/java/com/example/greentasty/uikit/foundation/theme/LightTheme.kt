@@ -16,6 +16,7 @@ class LightTheme : BaseTheme() {
             neutral400 = Color(0xFF898989),
             neutral600 = Color(0xFF575757),
             neutral900 = Color(0xFF232323),
+            neutral950 = Color(0xFF231E22),
             green100 = Color(0xFFE9FFEA),
             green200 = Color(0xFF00AD0C),
             green300 = Color(0xFF008209),
