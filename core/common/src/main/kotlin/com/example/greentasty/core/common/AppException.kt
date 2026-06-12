@@ -17,10 +17,13 @@ sealed class AppException(
         val isServerError: Boolean get() = code in 500..599
 
         val isUnauthorized: Boolean get() = code == 401
+
+        val isInvalidEmail: Boolean get() = code == 400
         val isForbidden: Boolean get() = code == 403
         val isNotFound: Boolean get() = code == 404
         val isConflict: Boolean get() = code == 409
         val isAccountAlreadyExists: Boolean get() = code == 429
+        val isAccountLocked: Boolean get() = code == 423
 
         val isInternalServer: Boolean get() = code == 500
         val isServiceUnavailable: Boolean get() = code == 503

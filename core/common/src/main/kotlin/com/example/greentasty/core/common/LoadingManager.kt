@@ -25,7 +25,7 @@ object LoadingManager {
     }
 
     fun clearLoading(){
-        loadingCount = 0
+        loadingCount = AtomicInteger(0)
         _isLoading.update { false }
     }
 }
