@@ -2,6 +2,8 @@ package com.example.greentasty.feature.dashboard.location.domain.repository
 
 import com.example.greentasty.core.common.pagination.Page
 import com.example.greentasty.feature.dashboard.location.domain.model.LocationDetailModel
+import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
+import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
 import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
 import com.example.greentasty.feature.dashboard.shared.domain.ReviewModel
 
@@ -17,10 +19,10 @@ interface LocationRepository {
 
     suspend fun getReviews(
         locationId: String,
-        type: String,
+        type: ReviewUiType,
         page: Int,
         size: Int,
-        sortBy: String
+        sortBy: SortUiType
     ): Result<Page<ReviewModel>>
 
 }

@@ -23,13 +23,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
+import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
 import com.example.greentasty.feature.dashboard.location.presentation.components.ReviewContainer
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
+import com.example.greentasty.uikit.components.CardContainer
+import com.example.greentasty.uikit.components.FilterTag
 import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.components.RatingText
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseDropdown
 import com.example.greentasty.uikit.components.base.BaseIconButton
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.base.BaseText
@@ -64,7 +69,8 @@ fun LocationContent(
             postIntent(LocationContract.Intent.LoadNextPageReviews)
         },
         isLast = state.reviews.isLast,
-        isLoadingMore = state.reviews.isLoading
+        isLoadingMore = state.reviews.isLoading,
+        loadMoreThreshold = 1
 
     )
 
@@ -197,19 +203,25 @@ fun LocationContent(
 
                 item(span = { GridItemSpan(maxLineSpan) }) {
 
-                    if(state.reviews.items.isEmpty()){
+                    if (state.reviews.items.isEmpty() && state.reviews.hasLoaded && !state.reviews.isLoading) {
 
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
+                        CardContainer(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = BaseTheme.dimens.dp16)
+                                .padding(bottom = BaseTheme.dimens.dp16),
                         ) {
+
                             BaseText(
                                 text = stringResource(Strings.location_customer_reviews),
                                 style = BaseTheme.style.s20Medium,
                                 modifier = Modifier
-                                    .padding(horizontal = BaseTheme.dimens.dp16)
-                                    .padding(bottom = BaseTheme.dimens.dp16)
                             )
-                            androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(top = BaseTheme.dimens.dp12))
+                            androidx.compose.foundation.layout.Spacer(
+                                modifier = Modifier.padding(
+                                    top = BaseTheme.dimens.dp12
+                                )
+                            )
                             NoContentContainer(
                                 title = stringResource(Strings.location_no_reviews),
                                 description = stringResource(Strings.location_no_reviews_description),
@@ -218,15 +230,81 @@ fun LocationContent(
                         }
 
 
-                    }
-                    else{
-                        BaseText(
-                            text = stringResource(Strings.location_customer_reviews),
-                            style = BaseTheme.style.s20Medium,
+                    } else {
+                        Column(
                             modifier = Modifier
+                                .fillMaxWidth()
                                 .padding(horizontal = BaseTheme.dimens.dp16)
-                                .padding(bottom = BaseTheme.dimens.dp16)
-                        )
+                        ) {
+                            BaseText(
+                                text = stringResource(Strings.location_customer_reviews),
+                                style = BaseTheme.style.s20Medium,
+                            )
+
+                            Spacer(BaseTheme.dimens.dp20)
+
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8),
+                            ) {
+
+                                FilterTag(
+                                    tag = stringResource(Strings.location_filter_service),
+                                    isSelected = state.reviewType == ReviewUiType.SERVICE_QUALITY,
+                                    onSelected = {
+                                        postIntent(
+                                            LocationContract.Intent.FilterReviews(
+                                                ReviewUiType.SERVICE_QUALITY
+                                            )
+                                        )
+
+                                    }
+                                )
+
+                                FilterTag(
+                                    tag = stringResource(Strings.location_filter_cuisine),
+                                    isSelected = state.reviewType == ReviewUiType.CUISINE_EXPERIENCE,
+                                    onSelected = {
+                                        postIntent(
+                                            LocationContract.Intent.FilterReviews(
+                                                ReviewUiType.CUISINE_EXPERIENCE
+                                            )
+                                        )
+                                    }
+                                )
+
+
+                            }
+
+                            Spacer(BaseTheme.dimens.dp16)
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp12)
+                            ) {
+                                BaseText(
+                                    text = stringResource(Strings.location_sort_by),
+                                    style = BaseTheme.style.s14Medium
+                                )
+
+                                BaseDropdown(
+                                    borderColor = BaseTheme.palette.green200,
+                                    itemColor = BaseTheme.palette.green200,
+                                    items = SortUiType.entries,
+                                    selectedItem = state.sortType,
+
+                                    onItemSelected = {
+                                        postIntent(LocationContract.Intent.SortReviews(it as SortUiType))
+
+                                    }
+                                )
+                            }
+
+                            Spacer(BaseTheme.dimens.dp12)
+
+
+                        }
+
                     }
 
                 }
@@ -238,7 +316,7 @@ fun LocationContent(
                     columns = 1,
                     spans = 2
 
-                ) { review, _ ->
+                    ) { review, _ ->
                     ReviewContainer(review)
                 }
 
@@ -253,8 +331,6 @@ fun LocationContent(
                 text = stringResource(Strings.book_table_title),
                 onClick = {}
             )
-
-
 
 
         }

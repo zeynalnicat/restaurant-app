@@ -2,9 +2,11 @@ package com.example.greentasty.feature.dashboard.location.presentation
 
 import android.util.Log
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetLocationDetailUseCase
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetReviewsUseCase
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetSpecialtyDishesUseCase
+import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -36,6 +38,18 @@ class LocationViewModel(
             }
             LocationContract.Intent.LoadNextPageReviews -> {
                 loadNextReviews(currentState.location.id)
+            }
+
+            is LocationContract.Intent.FilterReviews -> {
+                if(intent.type == currentState.reviewType) return
+                setState { copy(reviewType = intent.type, reviews = PagingState()) }
+                loadInitialReviews(currentState.location.id)
+            }
+
+            is LocationContract.Intent.SortReviews -> {
+                if(intent.type == currentState.sortType) return
+                setState { copy(sortType = intent.type, reviews = PagingState()) }
+                loadInitialReviews(currentState.location.id)
             }
         }
     }
@@ -98,19 +112,20 @@ class LocationViewModel(
 
         }
 
-        getReviewsUseCase(GetReviewsUseCase.Params(locationId, "", currentState.reviews.page, "")).onSuccess { page->
+        getReviewsUseCase(GetReviewsUseCase.Params(locationId, currentState.reviewType, currentState.reviews.page, currentState.sortType)).onSuccess { page->
             setState {
                 copy(
                     reviews = reviews.copy(
                         items = reviews.items + page.items,
                         page = reviews.page + 1,
                         isLast = page.isLast,
-                        isLoading = false
+                        isLoading = false,
+                        hasLoaded = true
                     )
                 )
             }
         }.onFailure {
-            setState { copy(reviews = reviews.copy(isLoading = false)) }
+            setState { copy(reviews = reviews.copy(isLoading = false, hasLoaded = true)) }
 
         }
 
