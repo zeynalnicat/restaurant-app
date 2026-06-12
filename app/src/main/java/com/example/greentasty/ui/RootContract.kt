@@ -3,6 +3,7 @@ package com.example.greentasty.ui
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.core.common.AuthenticationRole
 
 sealed interface RootContract {
 
@@ -16,6 +17,8 @@ sealed interface RootContract {
     data class State(
         val isAuthorized: Boolean = false,
         val isChecking: Boolean = true,
+        val role: AuthenticationRole = AuthenticationRole.UNAUTHENTICATED,
+        val token: String = "",
         val isLoading: Boolean = false
     ): UiState
 }

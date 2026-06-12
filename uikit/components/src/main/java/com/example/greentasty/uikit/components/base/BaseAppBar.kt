@@ -85,6 +85,7 @@ fun BaseAppBar(
                     trailing()
                 }
             } ?: if (title.isNotEmpty()) Spacer(modifier = Modifier.weight(1f)) else Unit
+
         }
     }
 

@@ -46,11 +46,10 @@ fun RegistrationContent(
     val scrollState = rememberScrollState()
 
     BaseScaffold(
+        contentPadding = PaddingValues(BaseTheme.dimens.dp16),
         topBar = {
             BaseAppBar(
-                modifier = Modifier.padding(bottom = 8.dp),
                 title = stringResource(Strings.auth_register_title),
-                paddingHorizontal = PaddingValues(0.dp),
                 leading = {
                     Image(
                         modifier = Modifier.size(BaseTheme.dimens.dp48),
