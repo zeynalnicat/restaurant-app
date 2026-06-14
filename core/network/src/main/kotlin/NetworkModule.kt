@@ -1,12 +1,19 @@
 import android.util.Log
-import io.ktor.client.*
-import io.ktor.client.plugins.logging.* import io.ktor.client.plugins.contentnegotiation.*
-import io.ktor.client.plugins.*
-import io.ktor.http.*
-import io.ktor.serialization.kotlinx.json.*
-import kotlinx.serialization.json.Json
-import constants.ApiConstants
+import com.example.greentasty.core.database.TokenStorage
 import com.example.greentasty.core.network.BuildConfig
+import constants.ApiConstants
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.DefaultRequest
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
+import io.ktor.client.plugins.logging.Logging
+import io.ktor.http.ContentType
+import io.ktor.http.URLProtocol
+import io.ktor.http.contentType
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.json.Json
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single

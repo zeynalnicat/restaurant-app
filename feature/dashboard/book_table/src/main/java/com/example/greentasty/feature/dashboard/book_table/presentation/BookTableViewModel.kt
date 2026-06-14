@@ -3,6 +3,7 @@ package com.example.greentasty.feature.dashboard.book_table.presentation
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.feature.dashboard.book_table.domain.FetchRestaurantLocationsUseCase
+import com.example.greentasty.feature.dashboard.book_table.domain.SearchAvailableTablesUseCase
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
@@ -12,14 +13,15 @@ import java.util.Locale
 
 @KoinViewModel
 class BookTableViewModel(
-    private val fetchLocationsUseCase: FetchRestaurantLocationsUseCase
+    private val fetchLocationsUseCase: FetchRestaurantLocationsUseCase,
+    private val searchTablesUseCase: SearchAvailableTablesUseCase
 ) : BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
     BookTableContract.State()
 ) {
 
     init {
         updateAvailableTimeSlots()
-        fetchRestaurantLocations()
+        viewModelScope.launch { fetchRestaurantLocations() }
     }
 
     override suspend fun handleIntent(intent: BookTableContract.Intent) {
@@ -53,20 +55,34 @@ class BookTableViewModel(
             }
 
             BookTableContract.Intent.FindTable -> {
-                sendEffect(BookTableContract.Effect.NavigateToConfirmation)
+                searchAvailableTables()
             }
         }
     }
 
-    private fun fetchRestaurantLocations(){
-        viewModelScope.launch {
-          fetchLocationsUseCase(Unit)
-              .onSuccess {
-                  setState { copy(locations = it) }
-              }.onFailure {
-                  // TODO: errors will be handled globally soon...
-              }
-        }
+    private suspend fun searchAvailableTables() {
+        val result = searchTablesUseCase(
+            SearchAvailableTablesUseCase.Params(
+                locationId = currentState.selectedLocation?.id,
+                date = currentState.selectedDate,
+                time = currentState.selectedTime,
+                guests = currentState.guestCount
+            )
+        )
+
+        result.fold(
+            onSuccess = {},
+            onFailure = {}
+        )
+    }
+
+    private suspend fun fetchRestaurantLocations() {
+        fetchLocationsUseCase(Unit)
+            .onSuccess {
+                setState { copy(locations = it) }
+            }.onFailure {
+                // TODO: errors will be handled globally soon...
+            }
     }
 
     private fun updateAvailableTimeSlots() {
