@@ -35,14 +35,17 @@ class LoginRepositoryImpl(
 
             val accessToken = loginData.accessToken ?: ""
             val refreshToken = loginData.refreshToken ?: ""
+            val idToken = loginData.idToken ?: ""
 
-            if (accessToken.isBlank() || refreshToken.isBlank()) {
+            if (accessToken.isBlank() || refreshToken.isBlank() || idToken.isBlank()) {
                 throw AppException.UnknownException(
                     Throwable(AppErrors.EMPTY_TOKEN)
                 )
             }
 
+            tokenStorage.saveAccessToken(accessToken)
             tokenStorage.saveRefreshToken(refreshToken)
+            tokenStorage.saveIdToken(idToken)
         }
 
     }
