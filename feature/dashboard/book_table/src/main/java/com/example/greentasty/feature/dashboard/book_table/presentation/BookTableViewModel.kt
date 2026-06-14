@@ -1,6 +1,9 @@
 package com.example.greentasty.feature.dashboard.book_table.presentation
 
+import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.feature.dashboard.book_table.domain.FetchRestaurantLocationsUseCase
+import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -8,15 +11,15 @@ import java.util.Date
 import java.util.Locale
 
 @KoinViewModel
-class BookTableViewModel : BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
-    BookTableContract.State(
-        locations = listOf("48 Rustaveli Avenue", "14 Baratashvili Street", "9 Abashidze Street"),
-        guestCount = 4,
-    )
+class BookTableViewModel(
+    private val fetchLocationsUseCase: FetchRestaurantLocationsUseCase
+) : BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
+    BookTableContract.State()
 ) {
 
     init {
         updateAvailableTimeSlots()
+        fetchRestaurantLocations()
     }
 
     override suspend fun handleIntent(intent: BookTableContract.Intent) {
@@ -24,6 +27,7 @@ class BookTableViewModel : BaseViewModel<BookTableContract.State, BookTableContr
             is BookTableContract.Intent.LocationChanged -> {
                 setState { copy(selectedLocation = intent.location) }
             }
+
             is BookTableContract.Intent.DateChanged -> {
                 val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
                 val formattedDate = formatter.format(Date(intent.date))
@@ -39,15 +43,29 @@ class BookTableViewModel : BaseViewModel<BookTableContract.State, BookTableContr
                     )
                 }
             }
+
             is BookTableContract.Intent.TimeChanged -> {
                 setState { copy(selectedTime = intent.time) }
             }
+
             is BookTableContract.Intent.GuestsChanged -> {
                 setState { copy(guestCount = intent.count) }
             }
+
             BookTableContract.Intent.FindTable -> {
                 sendEffect(BookTableContract.Effect.NavigateToConfirmation)
             }
+        }
+    }
+
+    private fun fetchRestaurantLocations(){
+        viewModelScope.launch {
+          fetchLocationsUseCase(Unit)
+              .onSuccess {
+                  setState { copy(locations = it) }
+              }.onFailure {
+                  // TODO: errors will be handled globally soon...
+              }
         }
     }
 

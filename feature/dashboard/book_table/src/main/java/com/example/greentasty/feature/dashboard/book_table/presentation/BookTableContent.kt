@@ -5,8 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableDatePicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableTimePicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.GuestPicker
@@ -68,9 +71,11 @@ fun BookTableContent(
         )
     }
 
-    Box(modifier = modifier
-        .fillMaxSize()
-        .background(color = BaseTheme.palette.neutral950)) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(color = BaseTheme.palette.neutral950)
+    ) {
         Image(
             painter = painterResource(Drawables.book_table_background),
             contentDescription = null,
@@ -99,9 +104,10 @@ fun BookTableContent(
         ) {
             BaseDropdown(
                 items = state.locations,
-                selectedItem = state.selectedLocation.ifEmpty { null },
+                selectedItem = state.selectedLocation,
                 onItemSelected = { postIntent(BookTableContract.Intent.LocationChanged(it)) },
                 placeholder = stringResource(Strings.reservation_all_locations),
+                itemLabel = { it.name },
                 leadingIcon = ImageVector.vectorResource(Drawables.icon_location),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -129,6 +135,9 @@ fun BookTableContent(
                 onClick = { postIntent(BookTableContract.Intent.FindTable) },
                 modifier = Modifier.fillMaxWidth()
             )
+
+            Spacer(Modifier.height(BaseTheme.dimens.dp16))
+
         }
     }
 }
@@ -139,11 +148,23 @@ fun BookTableContentPreview() {
     BookTableContent(
         state = BookTableContract.State(
             locations = listOf(
-                "48 Rustaveli Avenue",
-                "14 Baratashvili Street",
-                "9 Abashidze Street"
+                LocationModel(
+                    id = "1",
+                    name = "Khatai strict, 52"
+                ),
+                LocationModel(
+                    id = "2",
+                    name = "Nakchivan street, 152"
+                ),
+                LocationModel(
+                    id = "3",
+                    name = "Hazi aslanov streer, 29"
+                )
             ),
-            selectedLocation = "48 Rustaveli Avenue",
+            selectedLocation = LocationModel(
+                id = "1",
+                name = "Khatai strict, 52"
+            ),
             selectedDate = "Mar 14, 2028",
             selectedTime = "12:15 p.m.",
             guestCount = 4
