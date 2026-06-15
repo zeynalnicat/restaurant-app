@@ -24,7 +24,7 @@ data object Dimens {
 
     val sp40 = 40.sp
 
-
+    val dp0 = 0.dp
     val dp1 = 1.dp
     val dp2 = 2.dp
 

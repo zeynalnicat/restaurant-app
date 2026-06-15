@@ -292,9 +292,10 @@ fun LocationContent(
                                     itemColor = BaseTheme.palette.green200,
                                     items = SortUiType.entries,
                                     selectedItem = state.sortType,
+                                    itemLabel = { it.title },
 
                                     onItemSelected = {
-                                        postIntent(LocationContract.Intent.SortReviews(it as SortUiType))
+                                        postIntent(LocationContract.Intent.SortReviews(it))
 
                                     }
                                 )

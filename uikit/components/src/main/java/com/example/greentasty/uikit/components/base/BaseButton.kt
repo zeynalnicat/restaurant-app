@@ -3,6 +3,7 @@ package com.example.greentasty.uikit.components.base
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -64,6 +66,7 @@ fun BaseButton(
             containerColor = containerColor,
             contentColor = contentColor
         ),
+        contentPadding = PaddingValues(horizontal = BaseTheme.dimens.dp12, vertical = BaseTheme.dimens.dp0),
         border = BorderStroke(
             BaseTheme.dimens.dp1,
             borderColor
