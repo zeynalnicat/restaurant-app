@@ -11,8 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme

@@ -1,7 +1,7 @@
-package com.example.greentasty.feature.dashboard.book_table.data
+package com.example.greentasty.feature.dashboard.book_table.data.remote.model
 
 import com.example.greentasty.core.common.util.DateTimeUtils
-import com.example.greentasty.feature.dashboard.book_table.domain.ConfirmedReservationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.ConfirmedReservationModel
 import kotlinx.serialization.Serializable
 
 @Serializable

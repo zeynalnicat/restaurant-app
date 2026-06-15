@@ -26,7 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.book_table.domain.ConfirmedReservationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.ConfirmedReservationModel
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseText

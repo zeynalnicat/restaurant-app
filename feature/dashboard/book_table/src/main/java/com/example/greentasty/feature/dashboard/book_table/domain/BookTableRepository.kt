@@ -1,4 +1,7 @@
 package com.example.greentasty.feature.dashboard.book_table.domain
+import com.example.greentasty.feature.dashboard.book_table.domain.model.ConfirmedReservationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.LocationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
 
 interface BookTableRepository {
 

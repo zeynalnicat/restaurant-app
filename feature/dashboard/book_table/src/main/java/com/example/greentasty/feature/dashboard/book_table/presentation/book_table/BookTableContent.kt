@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation
+package com.example.greentasty.feature.dashboard.book_table.presentation.book_table
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -35,9 +35,9 @@ import com.example.greentasty.core.common.LoadingManager
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.model.AccountInfo
-import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.LocationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableDatePicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableResults
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableTimePicker

@@ -8,9 +8,9 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.greentasty.feature.dashboard.book_table.domain.ConfirmedReservationModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.ConfirmedReservationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 
 @Composable

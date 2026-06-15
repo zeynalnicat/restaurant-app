@@ -1,11 +1,15 @@
-package com.example.greentasty.feature.dashboard.book_table.data
+package com.example.greentasty.feature.dashboard.book_table.data.repository
 
 import com.example.greentasty.core.common.util.DateTimeUtils
 import com.example.greentasty.core.network.BaseRepository
+import com.example.greentasty.feature.dashboard.book_table.data.mapper.toModel
+import com.example.greentasty.feature.dashboard.book_table.data.remote.BookTableApi
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.AvailableTablesRequest
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.MakeReservationRequest
 import com.example.greentasty.feature.dashboard.book_table.domain.BookTableRepository
- import com.example.greentasty.feature.dashboard.book_table.domain.ConfirmedReservationModel
-import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.ConfirmedReservationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.LocationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
 import org.koin.core.annotation.Single
 
 @Single
