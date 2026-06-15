@@ -22,4 +22,6 @@ object ApiConstants {
     const val SEARCH_TABLES = "$BASE_PATH/bookings/tables"
     const val MAKE_RESERVATION = "$BASE_PATH/bookings/reservations"
 
+    const val RESERVATIONS = "$BASE_PATH/bookings/my-reservations"
+
 }
