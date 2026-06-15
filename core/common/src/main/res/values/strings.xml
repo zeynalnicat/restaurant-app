@@ -108,7 +108,7 @@
     <string name="reservation_modal_summary_table_prefix">"Table "</string>
     <string name="reservation_modal_summary_date_prefix">", for "</string>
     <string name="reservation_modal_guests_title">Guests</string>
-    <string name="reservation_modal_guests_description">Please specify the number of guests. Table seating capacity: %1$d people</string>
+    <string name="reservation_modal_guests_description">Please specify the number of guests.</string>
     <string name="reservation_modal_time_title">Time</string>
     <string name="reservation_modal_time_description">Please choose your preferred time from the dropdowns below</string>
     <string name="reservation_modal_from_label">From</string>

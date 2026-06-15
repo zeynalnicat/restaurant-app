@@ -85,7 +85,8 @@ fun ReservationModal(
 
         ModalSectionHeader(
             title = stringResource(Strings.reservation_modal_guests_title),
-            description = stringResource(Strings.reservation_modal_guests_description, table.capacity)
+            description = stringResource(Strings.reservation_modal_guests_description),
+            subDescription = stringResource(Strings.reservation_table_capacity, table.capacity)
         )
 
         Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))

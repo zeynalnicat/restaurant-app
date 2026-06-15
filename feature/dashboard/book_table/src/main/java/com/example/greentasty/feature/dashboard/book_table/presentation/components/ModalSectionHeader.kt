@@ -14,7 +14,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun ModalSectionHeader(
     title: String,
     description: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    subDescription: String? = null
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         BaseText(
@@ -28,6 +29,14 @@ fun ModalSectionHeader(
             style = BaseTheme.style.s14Regular,
             color = BaseTheme.palette.neutral900
         )
+        subDescription?.let {
+            Spacer(modifier = Modifier.height(BaseTheme.dimens.dp2))
+            BaseText(
+                text = it,
+                style = BaseTheme.style.s14Regular,
+                color = BaseTheme.palette.neutral900
+            )
+        }
     }
 }
 
@@ -36,6 +45,7 @@ fun ModalSectionHeader(
 fun ModalSectionHeaderPreview() {
     ModalSectionHeader(
         title = "Guests",
-        description = "Please specify the number of guests. Table seating capacity: 4 people"
+        description = "Please specify the number of guests.",
+        subDescription = "Table seating capacity: 4 people"
     )
 }
