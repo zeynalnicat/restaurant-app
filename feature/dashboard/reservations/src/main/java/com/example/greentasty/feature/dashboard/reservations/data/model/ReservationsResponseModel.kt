@@ -1,0 +1,45 @@
+package com.example.greentasty.feature.dashboard.reservations.data.model
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class ReservationsResponseModel(
+
+    @SerialName("reservationId")
+    val reservationId: String?=null,
+    @SerialName("locationName")
+    val locationName: String?=null,
+    @SerialName("date")
+    val date: String?=null,
+    @SerialName("timeFrom")
+    val timeFrom: String?=null,
+    @SerialName("timeTo")
+    val timeTo: String?=null,
+    @SerialName("guests")
+    val guests: Int?=null,
+    @SerialName("tableNumber")
+    val tableNumber: Int?=null,
+    @SerialName("status")
+    val status: Status?=null,
+    @SerialName("availableActions")
+    val availableActions: List<AvailableActions>?=null
+
+)
+
+@Serializable
+enum class Status{
+    RESERVED,
+    CANCELLED,
+    COMPLETED,
+    IN_PROGRESS
+}
+
+@Serializable
+
+enum class AvailableActions{
+    CANCEL,
+    EDIT
+}
+
+

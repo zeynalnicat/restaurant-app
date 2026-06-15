@@ -1,0 +1,54 @@
+package com.example.greentasty.feature.dashboard.reservations.presentation.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
+import com.example.greentasty.uikit.components.base.BaseText
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
+
+
+@Composable
+fun StatusContainer(
+    status: ReservationStatus
+) {
+    Surface(
+        modifier = Modifier
+            .clip(RoundedCornerShape(BaseTheme.dimens.dp8)),
+        color = when (status) {
+            ReservationStatus.RESERVED -> BaseTheme.palette.orange100
+            ReservationStatus.CANCELLED -> BaseTheme.palette.red100
+            ReservationStatus.COMPLETED -> BaseTheme.palette.green100
+            ReservationStatus.IN_PROGRESS -> BaseTheme.palette.blue100
+        }
+    ) {
+        BaseText(
+            modifier = Modifier.padding(
+                horizontal = BaseTheme.dimens.dp12
+            ),
+            text = status.title,
+            style = BaseTheme.style.s12Light,
+        )
+
+    }
+}
+
+
+@DefaultPreview
+@Composable
+private fun StatusContainerPreview() {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
+    ) {
+        StatusContainer(status = ReservationStatus.RESERVED)
+        StatusContainer(status = ReservationStatus.CANCELLED)
+        StatusContainer(status = ReservationStatus.COMPLETED)
+        StatusContainer(status = ReservationStatus.IN_PROGRESS)
+    }
+}
