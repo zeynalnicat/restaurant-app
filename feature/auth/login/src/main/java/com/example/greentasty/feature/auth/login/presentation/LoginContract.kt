@@ -3,7 +3,6 @@ package com.example.greentasty.feature.auth.login.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
-import androidx.compose.ui.text.input.TextFieldValue
 
 sealed interface LoginContract {
 
@@ -12,14 +11,16 @@ sealed interface LoginContract {
         data class EmailChanged(val email: String) : Intent
         data class PasswordChanged(val password: String) : Intent
 
+        data object LoginAsGuest: Intent
+
         data object Login : Intent
 
     }
 
 
-    sealed interface Effect: UiEffect {
-        data object LoginError: Effect
-        data object LoginSuccess: Effect
+    sealed interface Effect : UiEffect {
+        data object LoginError : Effect
+        data object LoginSuccess : Effect
 
     }
 
@@ -28,8 +29,12 @@ sealed interface LoginContract {
         val password: String = "",
         val emailFieldError: String = "",
         val passwordFieldError: String = "",
+        val isEmailValid: Boolean = false,
         val errorMessage: String = "",
         val isLoading: Boolean = false,
-    ): UiState
+    ) : UiState {
+
+
+    }
 
 }

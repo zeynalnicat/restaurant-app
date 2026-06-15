@@ -1,9 +1,20 @@
 package com.example.greentasty.core.database.injection
 
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import com.example.greentasty.core.database.dataStore
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
+import org.koin.core.annotation.Single
 
 
 @Module
 @ComponentScan("com.example.greentasty.core.database")
-class DatabaseModule
+class DatabaseModule {
+
+    @Single
+    fun provideDataStore(context: Context): DataStore<Preferences> {
+        return context.dataStore
+    }
+}

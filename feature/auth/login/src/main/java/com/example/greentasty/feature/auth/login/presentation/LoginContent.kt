@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.ErrorMessageContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
@@ -73,6 +74,8 @@ fun LoginContent(
 
         BaseTextField(
             value = state.email,
+            error = state.emailFieldError.ifEmpty { null },
+            showErrorBorder = state.emailFieldError.isNotEmpty(),
             onValueChange = { postIntent(LoginContract.Intent.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
@@ -85,6 +88,8 @@ fun LoginContent(
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
+            showErrorBorder = state.passwordFieldError.isNotEmpty(),
+            error = state.passwordFieldError.ifEmpty { null },
             value = state.password,
             onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) },
             imeAction = ImeAction.Done
@@ -101,12 +106,25 @@ fun LoginContent(
 
         BaseButton(
             isLoading = state.isLoading,
-            enabled = (state.password.isNotEmpty() && state.email.isNotEmpty() ),
+            enabled = state.emailFieldError != AppErrors.INVALID_EMAIL && (state.email.isNotEmpty() && state.password.isNotEmpty()),
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_login_title),
             onClick = {
                 postIntent(LoginContract.Intent.Login)
             }
+        )
+
+
+        Spacer(BaseTheme.dimens.dp8)
+
+        BaseButton(
+            text = stringResource(Strings.auth_login_as_guest),
+            onClick = {
+                postIntent(LoginContract.Intent.LoginAsGuest)
+            }
+            ,
+            modifier = Modifier.fillMaxWidth(),
+            style = ButtonStyle.Secondary,
         )
 
         Spacer(BaseTheme.dimens.dp8)

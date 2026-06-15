@@ -73,26 +73,19 @@ fun BaseAppBar(
                     )
                 }
 
-                Box(
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = title,
-                        maxLines = 1,
-                        style = BaseTheme.style.s20Medium
-                    )
-                }
 
-                trailing?.let {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        horizontalArrangement = trailingArrangement,
-                        verticalAlignment = verticalAlignment,
-                    ) {
-                        trailing()
-                    }
-                } ?: if (title.isNotEmpty()) Spacer(modifier = Modifier.weight(1f)) else Unit
             }
+
+            trailing?.let {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = trailingArrangement,
+                    verticalAlignment = verticalAlignment,
+                ) {
+                    trailing()
+                }
+            } ?: if (title.isNotEmpty()) Spacer(modifier = Modifier.weight(1f)) else Unit
+
         }
     }
 

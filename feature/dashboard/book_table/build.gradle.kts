@@ -25,6 +25,7 @@ dependencies {
 
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.annotations)
+    implementation(libs.androidx.navigation.runtime.ktx)
     ksp(libs.koin.ksp.compiler)
 
     // Ktor

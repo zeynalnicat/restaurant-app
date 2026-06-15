@@ -55,9 +55,9 @@ fun BaseTextField(
     val fieldShape = RoundedCornerShape(BaseTheme.dimens.dp8)
 
     val borderColor = when {
-        !isFocused -> BaseTheme.palette.neutral400
         value.isEmpty() -> BaseTheme.palette.neutral400
         error != null || showErrorBorder -> BaseTheme.palette.red400
+        !isFocused -> BaseTheme.palette.neutral400
         else  -> BaseTheme.palette.green200
     }
 

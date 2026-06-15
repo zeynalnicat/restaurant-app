@@ -1,11 +1,11 @@
 package com.example.greentasty.ui
 
 import AppRoute
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.NavigationBar
@@ -13,29 +13,31 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.example.greentasty.core.common.AuthenticationRole
+import com.example.greentasty.core.common.model.AccountInfo
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
 import com.example.greentasty.uikit.components.base.BaseScaffold
+import com.example.greentasty.uikit.components.providers.AccountProvider
 import com.example.greentasty.uikit.components.providers.LocalNavigation
+import com.example.greentasty.uikit.components.rememberAuthGuard
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import org.koin.androidx.compose.koinViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RootView() {
 
     val viewModel = koinViewModel<RootViewModel>()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = LocalNavigation.current.navController
-
 
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry?.destination?.route
@@ -46,10 +48,8 @@ fun RootView() {
         AppRoute.Register::class.qualifiedName
     )
 
-    LaunchedEffect(Unit) {
-        Log.i("token", state.isAuthorized.toString())
-    }
-
+    val authGuard = rememberAuthGuard(navController)
+    authGuard.AuthSheet()
 
     BaseScaffold(
         modifier = Modifier.navigationBarsPadding(),
@@ -92,12 +92,19 @@ fun RootView() {
                                 selected = isSelected,
                                 onClick = {
                                     if (!isSelected) {
-                                        navController.navigate(route.route) {
-                                            popUpTo<AppRoute.HomeGraph.Home> {
-                                                saveState = true   // saving backstack
+                                        if (
+                                            (route.route == AppRoute.Profile || route.route == AppRoute.Reservations) &&
+                                            state.role == AuthenticationRole.GUEST
+                                        ) {
+                                                authGuard.toggleShowSheet()
+                                        } else {
+                                            navController.navigate(route.route) {
+                                                popUpTo<AppRoute.HomeGraph.Home> {
+                                                    saveState = true   // saving backstack
+                                                }
+                                                launchSingleTop = true
+                                                restoreState = true  // restore backstack for target tab
                                             }
-                                            launchSingleTop = true
-                                            restoreState = true  // restore backstack for target tab
                                         }
                                     }
                                 },
@@ -133,11 +140,20 @@ fun RootView() {
         }
     ) {
 
-        MainRoutes(
-            isAuthorized = state.isAuthorized,
-            isChecking = state.isChecking,
-            navController = navController
-        )
+
+        AccountProvider(
+            accountInfo = AccountInfo(
+                token = state.token,
+                role = state.role,
+            )
+        ).Content {
+            MainRoutes(
+                isChecking = state.isChecking,
+                navController = navController
+            )
+        }
+
+
     }
 
 

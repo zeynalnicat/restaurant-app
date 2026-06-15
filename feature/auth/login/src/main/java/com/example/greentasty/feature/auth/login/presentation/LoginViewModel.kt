@@ -1,16 +1,18 @@
 package com.example.greentasty.feature.auth.login.presentation
 
+import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
-import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.feature.auth.login.domain.usecase.LoginAsGuestUseCase
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
-import kotlinx.coroutines.launch
+import com.example.validation.util.FieldValidator
 import org.koin.android.annotation.KoinViewModel
 
 
 @KoinViewModel
 class LoginViewModel(
-    private val loginUseCase: LoginUseCase
+    private val loginUseCase: LoginUseCase,
+    private val loginAsUseCase: LoginAsGuestUseCase,
 ) :
     BaseViewModel<LoginContract.State, LoginContract.Intent, LoginContract.Effect>(LoginContract.State()) {
 
@@ -18,7 +20,15 @@ class LoginViewModel(
     override suspend fun handleIntent(intent: LoginContract.Intent) {
         when (intent) {
             is LoginContract.Intent.EmailChanged -> {
-                setState { copy(email = intent.email, emailFieldError = "", errorMessage = "") }
+                val validateMail = FieldValidator.validateEmail(intent.email)
+                val invalidEmail = if (validateMail == null) "" else AppErrors.INVALID_EMAIL
+                setState {
+                    copy(
+                        email = intent.email,
+                        emailFieldError = invalidEmail,
+                        errorMessage = ""
+                    )
+                }
 
             }
 
@@ -35,20 +45,22 @@ class LoginViewModel(
             LoginContract.Intent.Login -> {
                 login()
             }
+
+            LoginContract.Intent.LoginAsGuest -> {
+                loginAsGuest()
+            }
         }
     }
 
     private suspend fun login() {
         setState { copy(isLoading = true) }
+        showLoading()
 
-        if (currentState.email.isEmpty()) {
-            setState { copy(emailFieldError = AppErrors.emailRequired, isLoading = false) }
-
+        if (FieldValidator.validateEmail(currentState.email) != null) {
+            setState { copy(emailFieldError = AppErrors.INVALID_EMAIL, isLoading = false) }
+            return
         }
 
-        if (currentState.password.isEmpty()) {
-            setState { copy(passwordFieldError = AppErrors.passwordRequired, isLoading = false) }
-        }
 
 
         loginUseCase(
@@ -65,15 +77,71 @@ class LoginViewModel(
                 )
             }
         }.onFailure {
-            setState {
-                copy(
-                    errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR,
-                    isLoading = false,
-                )
+
+            when (it) {
+
+                is AppException.HttpException if it.isInvalidEmail -> {
+                    setState {
+                        copy(
+                            emailFieldError = it.message,
+                            isLoading = false
+                        )
+                    }
+                }
+
+                is AppException.HttpException if it.isForbidden -> {
+                    setState {
+                        copy(
+                            emailFieldError = it.message,
+                            isLoading = false
+                        )
+                    }
+                }
+
+                is AppException.HttpException if it.isUnauthorized -> {
+
+                    if (it.message == AppErrors.INVALID_WARNING) {
+                        setState {
+                            copy(
+                                errorMessage = it.message,
+                                isLoading = false
+                            )
+                        }
+                    } else {
+                        setState {
+                            copy(
+                                emailFieldError = AppErrors.incorrectEmailOrPassword,
+                                passwordFieldError = AppErrors.incorrectEmailOrPassword,
+                                isLoading = false
+                            )
+                        }
+                    }
+
+                }
+
+                else -> {
+                    setState {
+                        copy(
+                            errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR,
+                            isLoading = false
+                        )
+                    }
+                }
             }
+
+
         }
+        hideLoading()
 
 
+    }
+
+    private suspend fun loginAsGuest() {
+        loginAsUseCase(Unit).onSuccess {
+            sendEffect(LoginContract.Effect.LoginSuccess)
+        }.onFailure {
+            sendEffect(LoginContract.Effect.LoginError)
+        }
     }
 
 

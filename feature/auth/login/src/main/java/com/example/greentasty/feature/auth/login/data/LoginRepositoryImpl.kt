@@ -2,8 +2,10 @@ package com.example.greentasty.feature.auth.login.data
 
 import com.example.greentasty.core.database.TokenStorage
 import com.example.greentasty.core.common.AppException
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.database.UserPreferencesDataSource
 import com.example.greentasty.feature.auth.login.data.network.LoginApi
 import com.example.greentasty.feature.auth.login.domain.LoginRepository
 import org.koin.core.annotation.Single
@@ -11,7 +13,8 @@ import org.koin.core.annotation.Single
 @Single
 class LoginRepositoryImpl(
     private val loginApi: LoginApi,
-    private val tokenStorage: TokenStorage
+    private val tokenStorage: TokenStorage,
+    private val userPreferencesDataSource: UserPreferencesDataSource,
 ) : BaseRepository(), LoginRepository {
 
     override suspend fun login(email: String, password: String): Result<Unit> {
@@ -23,14 +26,12 @@ class LoginRepositoryImpl(
                 throw AppException.HttpException(
                     code = response.statusCode,
                     errorBody = networkResponse.message,
-                    cause = Throwable(networkResponse.message)
                 )
             }
 
             val loginData = networkResponse.data ?: throw AppException.HttpException(
                 code = response.statusCode,
                 errorBody = networkResponse.message,
-                cause = Throwable(networkResponse.message)
             )
 
             val accessToken = loginData.accessToken ?: ""
@@ -46,7 +47,14 @@ class LoginRepositoryImpl(
             tokenStorage.saveAccessToken(accessToken)
             tokenStorage.saveRefreshToken(refreshToken)
             tokenStorage.saveIdToken(idToken)
+            userPreferencesDataSource.setRole(AuthenticationRole.AUTHENTICATED)
         }
 
+    }
+
+    override suspend fun loginAsGuest(): Result<Unit> {
+        return safeResult {
+            userPreferencesDataSource.setRole(AuthenticationRole.GUEST)
+        }
     }
 }
