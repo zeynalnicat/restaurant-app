@@ -27,7 +27,8 @@ fun BaseBottomSheet(
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberModalBottomSheetState(),
     containerColor: Color = BaseTheme.palette.neutral0,
-    dragHandle: @Composable (() -> Unit)? = { DefaultDragHandle() },
+    dragHandleColor: Color = BaseTheme.palette.neutral200,
+    dragHandle: @Composable (() -> Unit)? = { DefaultDragHandle(color = dragHandleColor) },
     content: @Composable ColumnScope.() -> Unit
 ) {
     ModalBottomSheet(
@@ -41,7 +42,7 @@ fun BaseBottomSheet(
 }
 
 @Composable
-private fun DefaultDragHandle() {
+private fun DefaultDragHandle(color: Color = BaseTheme.palette.neutral200) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -52,7 +53,7 @@ private fun DefaultDragHandle() {
             modifier = Modifier
                 .size(width = 32.dp, height = 4.dp)
                 .clip(RoundedCornerShape(100.dp))
-                .background(BaseTheme.palette.neutral200)
+                .background(color)
         )
     }
 }

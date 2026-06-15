@@ -49,6 +49,7 @@ fun <T> BaseDropdown(
     placeholder: String = "",
     borderColor: Color = BaseTheme.palette.neutral200,
     itemColor: Color = BaseTheme.palette.neutral900,
+    disabledTextColor: Color = BaseTheme.palette.neutral400,
     leadingIcon: ImageVector? = null,
     enabled: Boolean = true,
 ) {
@@ -111,7 +112,7 @@ fun <T> BaseDropdown(
                 Text(
                     text = selectedItem?.let { itemLabel(it) } ?: placeholder,
                     style = BaseTheme.style.s14Regular,
-                    color = if (selectedItem != null) itemColor else BaseTheme.palette.neutral400,
+                    color = if (selectedItem != null) itemColor else disabledTextColor,
                     modifier = Modifier.weight(1f)
                 )
 

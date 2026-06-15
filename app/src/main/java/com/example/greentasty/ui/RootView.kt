@@ -98,7 +98,13 @@ fun RootView() {
                                         ) {
                                                 authGuard.toggleShowSheet()
                                         } else {
-                                            navController.navigate(route.route)
+                                            navController.navigate(route.route) {
+                                                popUpTo<AppRoute.HomeGraph.Home> {
+                                                    saveState = true   // saving backstack
+                                                }
+                                                launchSingleTop = true
+                                                restoreState = true  // restore backstack for target tab
+                                            }
                                         }
                                     }
                                 },

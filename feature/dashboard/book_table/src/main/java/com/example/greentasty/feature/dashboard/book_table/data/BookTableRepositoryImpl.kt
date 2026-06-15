@@ -1,0 +1,58 @@
+package com.example.greentasty.feature.dashboard.book_table.data
+
+import com.example.greentasty.core.common.util.DateTimeUtils
+import com.example.greentasty.core.network.BaseRepository
+import com.example.greentasty.feature.dashboard.book_table.domain.BookTableRepository
+import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
+import org.koin.core.annotation.Single
+
+@Single
+class BookTableRepositoryImpl(
+    private val apiService: BookTableApi
+) : BaseRepository(), BookTableRepository {
+
+    override suspend fun fetchRestaurantLocations(): Result<List<LocationModel>> {
+        return safeResult {
+            apiService.fetchRestaurantLocations().data?.map { it.toModel() } ?: emptyList()
+        }
+    }
+
+    override suspend fun searchAvailableTables(
+        locationId: String?,
+        date: String,
+        time: String,
+        guests: Int?
+    ): Result<List<TableModel>> {
+        return safeResult {
+            val isoTime = DateTimeUtils.formatToIsoTime(time)
+            val request = AvailableTablesRequest(
+                locationId = locationId,
+                date = date,
+                time = isoTime,
+                guests = guests
+            )
+            apiService.searchAvailableTables(request).data?.map { it.toModel() } ?: emptyList()
+        }
+    }
+
+    override suspend fun makeReservation(
+        tableId: String,
+        timeSlotId: String,
+        locationId: String,
+        date: String,
+        guests: Int
+    ): Result<Unit> {
+        return safeResult {
+            val request = MakeReservationRequest(
+                tableId = tableId,
+                timeSlotId = timeSlotId,
+                locationId = locationId,
+                date = date,
+                guests = guests
+            )
+            apiService.makeReservation(request)
+            Unit
+        }
+    }
+}

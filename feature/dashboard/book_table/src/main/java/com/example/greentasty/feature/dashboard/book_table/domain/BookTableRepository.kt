@@ -1,0 +1,21 @@
+package com.example.greentasty.feature.dashboard.book_table.domain
+
+interface BookTableRepository {
+
+    suspend fun fetchRestaurantLocations(): Result<List<LocationModel>>
+
+    suspend fun searchAvailableTables(
+        locationId: String?,
+        date: String,
+        time: String,
+        guests: Int?
+    ): Result<List<TableModel>>
+
+    suspend fun makeReservation(
+        tableId: String,
+        timeSlotId: String,
+        locationId: String,
+        date: String,
+        guests: Int
+    ): Result<Unit>
+}

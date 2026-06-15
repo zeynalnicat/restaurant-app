@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -30,8 +31,10 @@ fun GuestPicker(
     count: Int,
     onCountChanged: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    borderColor: Color = BaseTheme.palette.neutral400,
+    iconColor: Color = BaseTheme.palette.neutral900,
     minCount: Int = 1,
-    maxCount: Int = 20,
+    maxCount: Int = 10,
 ) {
     Row(
         modifier = modifier
@@ -40,7 +43,7 @@ fun GuestPicker(
             .clip(RoundedCornerShape(BaseTheme.dimens.dp8))
             .border(
                 width = BaseTheme.dimens.dp1,
-                color = BaseTheme.palette.neutral400,
+                color = borderColor,
                 shape = RoundedCornerShape(BaseTheme.dimens.dp8)
             )
             .background(BaseTheme.palette.neutral0)
@@ -51,7 +54,7 @@ fun GuestPicker(
         Icon(
             imageVector = ImageVector.vectorResource(Drawables.icon_people),
             contentDescription = null,
-            tint = BaseTheme.palette.neutral900,
+            tint = iconColor,
             modifier = Modifier.size(BaseTheme.dimens.dp24)
         )
 

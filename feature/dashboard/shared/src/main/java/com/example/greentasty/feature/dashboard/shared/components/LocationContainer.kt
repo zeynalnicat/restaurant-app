@@ -32,19 +32,23 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun LocationContainer(
     location: LocationModel,
-    navigateDetail: ((String) -> Unit)? = null
+    modifier: Modifier = Modifier,
+    navigateDetail: ((String) -> Unit)? = null,
+    content: (@Composable () -> Unit) = {}
 ) {
 
     CardContainer(
 
         vertical = Arrangement.spacedBy(BaseTheme.dimens.dp8),
-        modifier = Modifier.fillMaxWidth().applyIf(
-            navigateDetail!=null
-        ){
-            clickable {
-                navigateDetail?.invoke(location.id)
-            }
-        },
+        modifier = modifier
+            .fillMaxWidth()
+            .applyIf(
+                navigateDetail != null
+            ) {
+                clickable {
+                    navigateDetail?.invoke(location.id)
+                }
+            },
         contentPadding = PaddingValues(
             bottom = BaseTheme.dimens.dp16,
         )
@@ -68,45 +72,7 @@ fun LocationContainer(
 
         Spacer(BaseTheme.dimens.dp16)
 
-
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = BaseTheme.dimens.dp16),
-            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
-
-        ) {
-            Image(
-                painter = painterResource(Drawables.icon_location),
-                contentDescription = ""
-            )
-
-            BaseText(
-                text = location.address,
-                style = BaseTheme.style.s14Medium
-            )
-        }
-
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = BaseTheme.dimens.dp16),
-        ) {
-            BaseText(
-                style = BaseTheme.style.s14Medium,
-                text = stringResource(Strings.home_total_capacity) + "   " + location.totalCapacity.toString() + " tables",
-            )
-
-            BaseText(
-                style = BaseTheme.style.s14Medium,
-                text = stringResource(Strings.home_average_occupancy) + "   " + location.averageOccupancy.toInt()
-                    .toString() + "%",
-            )
-
-        }
+        content()
     }
 
 
