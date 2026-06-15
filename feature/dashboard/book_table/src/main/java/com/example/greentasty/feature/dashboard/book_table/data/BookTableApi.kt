@@ -8,6 +8,8 @@ import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import org.koin.core.annotation.Single
 
 @Single
@@ -24,6 +26,13 @@ class BookTableApi(private val httpClient: HttpClient, private val tokenStorage:
             parameter("date", request.date)
             parameter("time", request.time)
             parameter("guests", request.guests)
+        }.body()
+    }
+
+    suspend fun makeReservation(request: MakeReservationRequest): NetworkResponseModel<ReservationResponseDto> {
+        return httpClient.post(ApiConstants.MAKE_RESERVATION) {
+            bearerAuth(tokenStorage.getIdToken() ?: "")
+            setBody(request)
         }.body()
     }
 }

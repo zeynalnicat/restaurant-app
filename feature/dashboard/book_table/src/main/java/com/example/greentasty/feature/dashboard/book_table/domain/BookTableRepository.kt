@@ -10,4 +10,12 @@ interface BookTableRepository {
         time: String,
         guests: Int?
     ): Result<List<TableModel>>
+
+    suspend fun makeReservation(
+        tableId: String,
+        timeSlotId: String,
+        locationId: String,
+        date: String,
+        guests: Int
+    ): Result<Unit>
 }

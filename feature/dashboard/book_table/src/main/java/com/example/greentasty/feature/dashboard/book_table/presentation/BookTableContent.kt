@@ -216,7 +216,9 @@ fun BookTableContent(
                     style = BaseTheme.style.s20Medium,
                     textAlign = TextAlign.Center,
                     color = BaseTheme.palette.neutral0,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = BaseTheme.dimens.dp16)
                 )
             }
         }

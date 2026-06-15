@@ -1,8 +1,10 @@
 package com.example.greentasty.feature.dashboard.book_table.presentation
 
+import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.feature.dashboard.book_table.domain.FetchRestaurantLocationsUseCase
+import com.example.greentasty.feature.dashboard.book_table.domain.MakeReservationUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.SearchAvailableTablesUseCase
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
@@ -14,7 +16,8 @@ import java.util.Locale
 @KoinViewModel
 class BookTableViewModel(
     private val fetchLocationsUseCase: FetchRestaurantLocationsUseCase,
-    private val searchTablesUseCase: SearchAvailableTablesUseCase
+    private val searchTablesUseCase: SearchAvailableTablesUseCase,
+    private val makeReservationUseCase: MakeReservationUseCase,
 ) : BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
     BookTableContract.State()
 ) {
@@ -62,10 +65,12 @@ class BookTableViewModel(
             }
 
             is BookTableContract.Intent.SelectSlot -> {
+                val location = currentState.locations.find { it.name == intent.table.locationAddress }
                 setState {
                     copy(
                         selectedTable = intent.table,
                         selectedSlot = intent.slot,
+                        selectedLocation = location ?: selectedLocation,
                         reservationGuestCount = guestCount,
                         reservationStartTime = intent.slot.from,
                         reservationEndTime = intent.slot.to,
@@ -93,11 +98,37 @@ class BookTableViewModel(
             }
 
             BookTableContract.Intent.MakeReservation -> {
-                // TODO: Implement reservation logic
+                Log.d("reserv","make reser")
+                viewModelScope.launch { makeReservation() }
+            }
+        }
+    }
+
+    private suspend fun makeReservation() {
+        val selectedTable = currentState.selectedTable ?: return
+        val selectedSlot = currentState.selectedSlot ?: return
+        val selectedLocation = currentState.selectedLocation ?: return
+
+        showLoading()
+        val result = makeReservationUseCase(
+            MakeReservationUseCase.Params(
+                tableId = selectedTable.tableId,
+                timeSlotId = selectedSlot.timeSlotId,
+                locationId = selectedLocation.id,
+                date = currentState.selectedDate,
+                guests = currentState.reservationGuestCount
+            )
+        )
+
+        result.fold(
+            onSuccess = {
                 sendEffect(BookTableContract.Effect.NavigateToConfirmation)
                 setState { copy(isReservationModalVisible = false) }
             }
+        ) {
+            // TODO: Handle error
         }
+        hideLoading()
     }
 
     private suspend fun searchAvailableTables() {

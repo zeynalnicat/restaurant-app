@@ -35,4 +35,24 @@ class BookTableRepositoryImpl(
             apiService.searchAvailableTables(request).data?.map { it.toModel() } ?: emptyList()
         }
     }
+
+    override suspend fun makeReservation(
+        tableId: String,
+        timeSlotId: String,
+        locationId: String,
+        date: String,
+        guests: Int
+    ): Result<Unit> {
+        return safeResult {
+            val request = MakeReservationRequest(
+                tableId = tableId,
+                timeSlotId = timeSlotId,
+                locationId = locationId,
+                date = date,
+                guests = guests
+            )
+            apiService.makeReservation(request)
+            Unit
+        }
+    }
 }
