@@ -3,10 +3,6 @@ package com.example.greentasty.feature.auth.login.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
-import androidx.compose.ui.text.input.TextFieldValue
-import com.example.greentasty.core.common.UiText
-import com.example.greentasty.core.common.constants.Strings
-import com.example.validation.util.FieldValidator
 
 sealed interface LoginContract {
 
@@ -33,6 +29,7 @@ sealed interface LoginContract {
         val password: String = "",
         val emailFieldError: String = "",
         val passwordFieldError: String = "",
+        val isEmailValid: Boolean = false,
         val errorMessage: String = "",
         val isLoading: Boolean = false,
     ) : UiState {
