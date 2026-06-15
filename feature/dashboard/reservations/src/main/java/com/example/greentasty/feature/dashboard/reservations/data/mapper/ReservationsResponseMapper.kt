@@ -34,8 +34,11 @@ fun Status.toDomain(): ReservationStatus {
 }
 
 fun AvailableActions.toDomain(): ReservationActions {
-    return when(this){
+    return when (this) {
         AvailableActions.CANCEL -> ReservationActions.CANCEL
         AvailableActions.EDIT -> ReservationActions.EDIT
+        AvailableActions.LEAVE_FEEDBACK -> ReservationActions.LEAVE_FEEDBACK
+        AvailableActions.UPDATE_FEEDBACK -> ReservationActions.UPDATE_FEEDBACK
     }
+
 }

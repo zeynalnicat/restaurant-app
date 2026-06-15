@@ -31,7 +31,9 @@ data class ReservationsModel(
 
 enum class ReservationActions(val title: String) {
     CANCEL("Cancel"),
-    EDIT("Edit")
+    EDIT("Edit"),
+    LEAVE_FEEDBACK("Leave feedback"),
+    UPDATE_FEEDBACK("Update feedback")
 }
 
 enum class ReservationStatus(val title: String) {

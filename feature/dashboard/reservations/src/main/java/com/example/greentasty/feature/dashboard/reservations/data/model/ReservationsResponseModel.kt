@@ -39,7 +39,9 @@ enum class Status{
 
 enum class AvailableActions{
     CANCEL,
-    EDIT
+    EDIT,
+    LEAVE_FEEDBACK,
+    UPDATE_FEEDBACK
 }
 
 

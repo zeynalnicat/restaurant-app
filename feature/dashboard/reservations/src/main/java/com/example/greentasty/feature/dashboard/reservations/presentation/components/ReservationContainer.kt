@@ -101,6 +101,24 @@ fun ReservationContainer(
                                onClick = {}
                            )
                        }
+
+                       ReservationActions.LEAVE_FEEDBACK -> {
+                           BaseButton(
+                               style = ButtonStyle.Secondary,
+                               modifier = Modifier.fillMaxWidth(),
+                               text = it.title,
+                               onClick = {}
+                           )
+
+                       }
+                       ReservationActions.UPDATE_FEEDBACK -> {
+                           BaseButton(
+                               style = ButtonStyle.Secondary,
+                               modifier = Modifier.fillMaxWidth(),
+                               text = it.title,
+                               onClick = {}
+                           )
+                       }
                    }
 
             }
