@@ -18,4 +18,6 @@ object ApiConstants {
 
     const val LOCATION_FEEDBACKS = "$BASE_PATH/locations/{locationId}/feedbacks"
 
+    const val RESERVATIONS = "$BASE_PATH/bookings/my-reservations"
+
 }
