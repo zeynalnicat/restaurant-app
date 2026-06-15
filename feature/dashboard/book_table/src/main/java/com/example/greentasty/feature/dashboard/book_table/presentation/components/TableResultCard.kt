@@ -40,7 +40,7 @@ fun TableResultCard(
             totalCapacity = table.capacity,
             averageOccupancy = 0.0,
             rating = 0.0,
-            imageUrl = "https://loremflickr.com/400/300/restaurant,interior" // waiting for backend
+            imageUrl = "https://media.istockphoto.com/id/2149219718/photo/3d-render-of-cafe-restaurant-interior.jpg?s=612x612&w=0&k=20&c=IbJ_aLNJPLFkvPlDDEQIbcvR12gXx3nf8lthj4YDgVo=" // waiting for backend
         ),
         modifier = modifier.shadow(
             elevation = BaseTheme.dimens.dp2,
