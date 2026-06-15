@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation
+package com.example.greentasty.feature.dashboard.book_table.presentation.book_table
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

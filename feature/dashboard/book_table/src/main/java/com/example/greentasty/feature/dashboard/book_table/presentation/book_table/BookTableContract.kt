@@ -1,11 +1,12 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation
+package com.example.greentasty.feature.dashboard.book_table.presentation.book_table
 
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
-import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.ConfirmedReservationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.LocationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 
 sealed interface BookTableContract {
 
@@ -42,7 +43,8 @@ sealed interface BookTableContract {
         val reservationGuestCount: Int = 2,
         val reservationStartTime: String = "",
         val reservationEndTime: String = "",
-        val isReservationModalVisible: Boolean = false
+        val isReservationModalVisible: Boolean = false,
+        val confirmedReservation: ConfirmedReservationModel? = null
     ) : UiState {
         val isFindTableEnabled: Boolean
             get() = selectedDate.isNotEmpty() && selectedTime.isNotEmpty()

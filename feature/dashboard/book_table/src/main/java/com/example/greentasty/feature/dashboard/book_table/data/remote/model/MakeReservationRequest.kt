@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.data
+package com.example.greentasty.feature.dashboard.book_table.data.remote.model
 
 import kotlinx.serialization.Serializable
 

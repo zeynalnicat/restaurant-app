@@ -19,8 +19,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.shared.components.LocationContainer
 import com.example.greentasty.feature.dashboard.shared.domain.LocationModel
 import com.example.greentasty.uikit.components.base.BaseText

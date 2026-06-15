@@ -1,7 +1,12 @@
-package com.example.greentasty.feature.dashboard.book_table.data
+package com.example.greentasty.feature.dashboard.book_table.data.remote
 
 import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.database.TokenStorage
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.AvailableTablesRequest
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.LocationDto
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.MakeReservationRequest
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.ReservationResponseDto
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.TableDto
 import constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body

@@ -1,11 +1,11 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation
+package com.example.greentasty.feature.dashboard.book_table.presentation.book_table
 
 import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
-import com.example.greentasty.feature.dashboard.book_table.domain.FetchRestaurantLocationsUseCase
-import com.example.greentasty.feature.dashboard.book_table.domain.MakeReservationUseCase
-import com.example.greentasty.feature.dashboard.book_table.domain.SearchAvailableTablesUseCase
+import com.example.greentasty.feature.dashboard.book_table.domain.usecase.FetchRestaurantLocationsUseCase
+import com.example.greentasty.feature.dashboard.book_table.domain.usecase.MakeReservationUseCase
+import com.example.greentasty.feature.dashboard.book_table.domain.usecase.SearchAvailableTablesUseCase
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
@@ -80,7 +80,7 @@ class BookTableViewModel(
             }
 
             BookTableContract.Intent.CloseReservationModal -> {
-                setState { copy(isReservationModalVisible = false) }
+                setState { copy(isReservationModalVisible = false, confirmedReservation = null) }
             }
 
             is BookTableContract.Intent.ReservationGuestsChanged -> {
@@ -98,7 +98,6 @@ class BookTableViewModel(
             }
 
             BookTableContract.Intent.MakeReservation -> {
-                Log.d("reserv","make reser")
                 viewModelScope.launch { makeReservation() }
             }
         }
@@ -122,8 +121,7 @@ class BookTableViewModel(
 
         result.fold(
             onSuccess = {
-                sendEffect(BookTableContract.Effect.NavigateToConfirmation)
-                setState { copy(isReservationModalVisible = false) }
+                setState { copy(confirmedReservation = it) }
             }
         ) {
             // TODO: Handle error

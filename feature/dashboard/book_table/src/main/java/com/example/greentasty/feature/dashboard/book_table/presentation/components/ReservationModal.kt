@@ -1,149 +1,63 @@
 package com.example.greentasty.feature.dashboard.book_table.presentation.components
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
-import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
-import com.example.greentasty.uikit.components.base.BaseButton
-import com.example.greentasty.uikit.components.base.BaseDropdown
-import com.example.greentasty.uikit.components.base.BaseText
+import com.example.greentasty.feature.dashboard.book_table.domain.model.ConfirmedReservationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
-import com.example.greentasty.uikit.foundation.constants.Drawables
-import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun ReservationModal(
-    table: TableModel,
+    table: TableModel?,
     guestCount: Int,
     endTime: String,
     selectedSlot: TimeSlotModel?,
+    confirmedReservation: ConfirmedReservationModel?,
     onClose: () -> Unit,
     onGuestsChanged: (Int) -> Unit,
     onSlotChanged: (TimeSlotModel) -> Unit,
     onMakeReservation: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = BaseTheme.dimens.dp16)
-            .padding(bottom = BaseTheme.dimens.dp32)
-    ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            BaseText(
-                text = stringResource(Strings.reservation_modal_title),
-                style = BaseTheme.style.s20Medium,
-                color = BaseTheme.palette.neutral900,
-                modifier = Modifier.align(Alignment.CenterStart)
-            )
-
-            IconButton(
-                onClick = onClose,
-                modifier = Modifier.align(Alignment.CenterEnd)
-            ) {
-                Icon(
-                    painter = painterResource(Drawables.icon_plus),
-                    contentDescription = stringResource(Strings.reservation_modal_close_content_description),
-                    tint = BaseTheme.palette.neutral900,
-                    modifier = Modifier
-                        .size(BaseTheme.dimens.dp24)
-                        .rotate(45f)
-
-                )
+    AnimatedContent(
+        targetState = confirmedReservation,
+        transitionSpec = {
+            if (targetState != null) {
+                (slideInHorizontally { width -> width } + fadeIn()).togetherWith(
+                    slideOutHorizontally { width -> -width } + fadeOut())
+            } else {
+                (slideInHorizontally { width -> -width } + fadeIn()).togetherWith(
+                    slideOutHorizontally { width -> width } + fadeOut())
             }
+        },
+        label = "ReservationModalContentTransition"
+    ) { confirmed ->
+        if (confirmed != null) {
+            ReservationConfirmedContent(
+                reservation = confirmed,
+                onClose = onClose,
+                modifier = modifier
+            )
+        } else if (table != null) {
+            MakeReservationContent(
+                table = table,
+                guestCount = guestCount,
+                endTime = endTime,
+                selectedSlot = selectedSlot,
+                onClose = onClose,
+                onGuestsChanged = onGuestsChanged,
+                onSlotChanged = onSlotChanged,
+                onMakeReservation = onMakeReservation,
+                modifier = modifier
+            )
         }
-
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-
-        ReservationSummary(
-            locationAddress = table.locationAddress,
-            tableNumber = table.tableNumber,
-            date = table.date
-        )
-
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp24))
-
-        ModalSectionHeader(
-            title = stringResource(Strings.reservation_modal_guests_title),
-            description = stringResource(Strings.reservation_modal_guests_description),
-            subDescription = stringResource(Strings.reservation_table_capacity, table.capacity)
-        )
-
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-
-        GuestPicker(
-            count = guestCount,
-            onCountChanged = onGuestsChanged,
-            borderColor = BaseTheme.palette.neutral200,
-            iconColor = BaseTheme.palette.green200,
-            maxCount = table.capacity
-        )
-
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp24))
-
-        ModalSectionHeader(
-            title = stringResource(Strings.reservation_modal_time_title),
-            description = stringResource(Strings.reservation_modal_time_description)
-        )
-
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-
-        BaseText(
-            text = stringResource(Strings.reservation_modal_from_label),
-            style = BaseTheme.style.s14Medium,
-            color = BaseTheme.palette.neutral900
-        )
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp8))
-        BaseDropdown(
-            items = table.availableSlots,
-            selectedItem = selectedSlot,
-            onItemSelected = onSlotChanged,
-            itemLabel = { it.from },
-            leadingIcon = ImageVector.vectorResource(Drawables.icon_clock)
-        )
-
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-
-        BaseText(
-            text = stringResource(Strings.reservation_modal_to_label),
-            style = BaseTheme.style.s14Medium,
-            color = BaseTheme.palette.neutral900
-        )
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp8))
-        ReservationFieldPlaceholder(
-            label = endTime,
-            icon = ImageVector.vectorResource(Drawables.icon_clock),
-            enabled = false,
-            onClick = {}
-        )
-
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp32))
-
-        BaseButton(
-            text = stringResource(Strings.reservation_modal_title),
-            onClick = onMakeReservation,
-            modifier = Modifier.fillMaxWidth()
-        )
     }
 }
 
@@ -164,6 +78,33 @@ fun ReservationModalPreview() {
         guestCount = 4,
         endTime = "1:45 p.m.",
         selectedSlot = mockSlot,
+        confirmedReservation = null,
+        onClose = {},
+        onGuestsChanged = {},
+        onSlotChanged = {},
+        onMakeReservation = {}
+    )
+}
+
+@DefaultPreview
+@Composable
+fun ReservationModalConfirmedPreview() {
+    ReservationModal(
+        table = null,
+        guestCount = 4,
+        endTime = "1:45 p.m.",
+        selectedSlot = null,
+        confirmedReservation = ConfirmedReservationModel(
+            reservationId = "1",
+            locationName = "Green & Tasty",
+            locationAddress = "48 Rustaveli Avenue",
+            date = "Oct 14, 2024",
+            timeFrom = "12:15 p.m.",
+            timeTo = "1:45 p.m.",
+            guests = 4,
+            tableNumber = 1,
+            status = "Confirmed"
+        ),
         onClose = {},
         onGuestsChanged = {},
         onSlotChanged = {},

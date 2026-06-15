@@ -30,6 +30,7 @@ data object Dimens {
 
     val dp4 = 4.dp
     val dp8 = 8.dp
+    val dp10 = 10.dp
     val dp12 = 12.dp
     val dp16 = 16.dp
 

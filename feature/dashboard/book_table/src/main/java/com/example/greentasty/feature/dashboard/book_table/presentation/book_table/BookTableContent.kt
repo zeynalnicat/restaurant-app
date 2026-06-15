@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation
+package com.example.greentasty.feature.dashboard.book_table.presentation.book_table
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,12 +30,14 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.LoadingManager
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
+import com.example.greentasty.core.common.model.AccountInfo
+import com.example.greentasty.feature.dashboard.book_table.domain.model.LocationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableDatePicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableResults
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableTimePicker
@@ -99,10 +101,11 @@ fun BookTableContent(
         )
     }
 
-    if (state.isReservationModalVisible && state.selectedTable != null) {
+    if (state.isReservationModalVisible && (state.selectedTable != null || state.confirmedReservation != null)) {
         BaseBottomSheet(
             onDismissRequest = { postIntent(BookTableContract.Intent.CloseReservationModal) },
             sheetState = sheetState,
+            containerColor = BaseTheme.palette.neutral100,
             dragHandleColor = BaseTheme.palette.neutral600
         ) {
             ReservationModal(
@@ -110,6 +113,7 @@ fun BookTableContent(
                 guestCount = state.reservationGuestCount,
                 endTime = state.reservationEndTime,
                 selectedSlot = state.selectedSlot,
+                confirmedReservation = state.confirmedReservation,
                 onClose = {
                     scope.launch {
                         sheetState.hide()
@@ -194,7 +198,13 @@ fun BookTableContent(
 
             BaseButton(
                 text = stringResource(Strings.reservation_find_table),
-                onClick = { postIntent(BookTableContract.Intent.FindTable) },
+                onClick = {
+                    authGuard.requireAuth(
+                        accountInfo.role == AuthenticationRole.GUEST
+                    ) {
+                        postIntent(BookTableContract.Intent.FindTable)
+                    }
+                },
                 enabled = state.isFindTableEnabled && !isLoading,
                 modifier = Modifier
                     .fillMaxWidth()

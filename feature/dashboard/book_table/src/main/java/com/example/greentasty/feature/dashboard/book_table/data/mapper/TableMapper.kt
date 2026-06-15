@@ -1,8 +1,10 @@
-package com.example.greentasty.feature.dashboard.book_table.data
+package com.example.greentasty.feature.dashboard.book_table.data.mapper
 
 import com.example.greentasty.core.common.util.DateTimeUtils
-import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
-import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.TableDto
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.TimeSlotDto
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 
 fun TableDto.toModel(): TableModel {
     return TableModel(

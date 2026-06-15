@@ -1,11 +1,9 @@
-package com.example.greentasty.feature.dashboard.book_table.data
+package com.example.greentasty.feature.dashboard.book_table.domain.model
 
-import kotlinx.serialization.Serializable
-
-@Serializable
-data class ReservationResponseDto(
+data class ConfirmedReservationModel(
     val reservationId: String,
     val locationName: String,
+    val locationAddress: String,
     val date: String,
     val timeFrom: String,
     val timeTo: String,
