@@ -52,7 +52,8 @@
 
     <!-- Auth Validation -->
     <string name="auth_validation_name_length">Must be up to 50 characters</string>
-    <string name="auth_validation_name_invalid">Name must be up to 50 characters. Only Latin letters, hyphens, and apostrophes are allowed.</string>
+    <string name="auth_validation_first_name_invalid">First name must contain only Latin letters, hyphens, and apostrophes are allowed.</string>
+    <string name="auth_validation_last_name_invalid">Last name must contain only Latin letters, hyphens, and apostrophes are allowed.</string>
     <string name="auth_validation_email_invalid">Invalid email address. Please ensure it follows the format: username@domain.com</string>
 
 

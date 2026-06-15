@@ -20,7 +20,7 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
                 setState {
                     copy(
                         firstName = intent.value,
-                        firstNameError = FieldValidator.validateName(intent.value)
+                        firstNameError = FieldValidator.validateFirstName(intent.value)
                     )
                 }
             }
@@ -29,7 +29,7 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
                 setState {
                     copy(
                         lastName = intent.value,
-                        lastNameError = FieldValidator.validateName(intent.value)
+                        lastNameError = FieldValidator.validateLastName(intent.value)
                     )
                 }
             }

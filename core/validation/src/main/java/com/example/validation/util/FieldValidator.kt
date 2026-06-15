@@ -7,11 +7,20 @@ object FieldValidator {
     private val nameRegex = Regex("^[a-zA-Z\\-' ]{1,50}$")
     private val emailRegex = Regex("^[\\w.]+@[\\w.]+\\.[a-z]{2,}$")
 
-    fun validateName(value: String): Int? {
+    fun validateFirstName(value: String): Int? {
         return when {
             value.isEmpty() -> null
             value.length > 50 -> Strings.auth_validation_name_length
-            !nameRegex.matches(value) -> Strings.auth_validation_name_invalid
+            !nameRegex.matches(value) -> Strings.auth_validation_first_name_invalid
+            else -> null
+        }
+    }
+
+    fun validateLastName(value: String): Int? {
+        return when {
+            value.isEmpty() -> null
+            value.length > 50 -> Strings.auth_validation_name_length
+            !nameRegex.matches(value) -> Strings.auth_validation_last_name_invalid
             else -> null
         }
     }
