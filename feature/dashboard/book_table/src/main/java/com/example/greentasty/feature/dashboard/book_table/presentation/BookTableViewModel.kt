@@ -60,6 +60,43 @@ class BookTableViewModel(
             BookTableContract.Intent.FindTable -> {
                 searchAvailableTables()
             }
+
+            is BookTableContract.Intent.SelectSlot -> {
+                setState {
+                    copy(
+                        selectedTable = intent.table,
+                        selectedSlot = intent.slot,
+                        reservationGuestCount = guestCount,
+                        reservationStartTime = intent.slot.from,
+                        reservationEndTime = intent.slot.to,
+                        isReservationModalVisible = true
+                    )
+                }
+            }
+
+            BookTableContract.Intent.CloseReservationModal -> {
+                setState { copy(isReservationModalVisible = false) }
+            }
+
+            is BookTableContract.Intent.ReservationGuestsChanged -> {
+                setState { copy(reservationGuestCount = intent.count) }
+            }
+
+            is BookTableContract.Intent.ReservationSlotChanged -> {
+                setState {
+                    copy(
+                        reservationStartTime = intent.slot.from,
+                        reservationEndTime = intent.slot.to,
+                        selectedSlot = intent.slot
+                    )
+                }
+            }
+
+            BookTableContract.Intent.MakeReservation -> {
+                // TODO: Implement reservation logic
+                sendEffect(BookTableContract.Effect.NavigateToConfirmation)
+                setState { copy(isReservationModalVisible = false) }
+            }
         }
     }
 

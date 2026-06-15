@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
 import com.example.greentasty.uikit.components.base.BaseText
@@ -18,6 +20,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun BookTableResults(
     tables: List<TableModel>,
+    onSlotClick: (TableModel, TimeSlotModel) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -29,7 +32,7 @@ fun BookTableResults(
             .padding(vertical = BaseTheme.dimens.dp20)
     ) {
         BaseText(
-            text = "${tables.size} tables available",
+            text = stringResource(Strings.reservation_tables_available, tables.size),
             style = BaseTheme.style.s14Regular,
             modifier = Modifier.padding(BaseTheme.dimens.dp16)
         )
@@ -42,7 +45,10 @@ fun BookTableResults(
             verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp16)
         ) {
             tables.forEach { table ->
-                TableResultCard(table = table)
+                TableResultCard(
+                    table = table,
+                    onSlotClick = { slot -> onSlotClick(table, slot) }
+                )
             }
         }
     }
@@ -80,6 +86,7 @@ private fun BookTableResultsPreview() {
                     TimeSlotModel("2", "12:15 p.m.", "1:45 p.m.")
                 )
             )
-        )
+        ),
+        onSlotClick = { _, _ -> }
     )
 }

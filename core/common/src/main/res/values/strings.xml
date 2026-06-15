@@ -101,6 +101,22 @@
     <string name="reservation_find_table">Find a Table</string>
     <string name="book_table_show_all">Show all</string>
 
+    <!-- Reservation Modal -->
+    <string name="reservation_modal_title">Make a Reservation</string>
+    <string name="reservation_modal_close_content_description">Close</string>
+    <string name="reservation_modal_summary_prefix">"You are making a reservation at "</string>
+    <string name="reservation_modal_summary_table_prefix">"Table "</string>
+    <string name="reservation_modal_summary_date_prefix">", for "</string>
+    <string name="reservation_modal_guests_title">Guests</string>
+    <string name="reservation_modal_guests_description">Please specify the number of guests. Table seating capacity: %1$d people</string>
+    <string name="reservation_modal_time_title">Time</string>
+    <string name="reservation_modal_time_description">Please choose your preferred time from the dropdowns below</string>
+    <string name="reservation_modal_from_label">From</string>
+    <string name="reservation_modal_to_label">To</string>
+    <string name="reservation_tables_available">%1$d tables available</string>
+    <string name="reservation_table_capacity">Table seating capacity: %1$d people</string>
+    <string name="reservation_slots_available">%1$d slots available for %2$s:</string>
+
     <!-- Reservations -->
     <string name="reservations_title">Reservations</string>
 

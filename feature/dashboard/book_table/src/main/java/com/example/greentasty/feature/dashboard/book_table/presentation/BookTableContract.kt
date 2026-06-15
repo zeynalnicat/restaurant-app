@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
 import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
 
 sealed interface BookTableContract {
 
@@ -14,6 +15,12 @@ sealed interface BookTableContract {
         data class TimeChanged(val time: String) : Intent
         data class GuestsChanged(val count: Int) : Intent
         data object FindTable : Intent
+
+        data class SelectSlot(val table: TableModel, val slot: TimeSlotModel) : Intent
+        data object CloseReservationModal : Intent
+        data class ReservationGuestsChanged(val count: Int) : Intent
+        data class ReservationSlotChanged(val slot: TimeSlotModel) : Intent
+        data object MakeReservation : Intent
     }
 
     sealed interface Effect : UiEffect {
@@ -28,7 +35,14 @@ sealed interface BookTableContract {
         val availableTimeSlots: List<String> = emptyList(),
         val guestCount: Int = 2,
         val tables: List<TableModel> = emptyList(),
-        val isSearchPerformed: Boolean = false
+        val isSearchPerformed: Boolean = false,
+
+        val selectedTable: TableModel? = null,
+        val selectedSlot: TimeSlotModel? = null,
+        val reservationGuestCount: Int = 2,
+        val reservationStartTime: String = "",
+        val reservationEndTime: String = "",
+        val isReservationModalVisible: Boolean = false
     ) : UiState {
         val isFindTableEnabled: Boolean
             get() = selectedDate.isNotEmpty() && selectedTime.isNotEmpty()

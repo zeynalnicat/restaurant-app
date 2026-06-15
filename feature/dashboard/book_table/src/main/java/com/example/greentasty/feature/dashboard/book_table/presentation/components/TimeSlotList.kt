@@ -21,6 +21,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun TimeSlotList(
     slots: List<TimeSlotModel>,
+    onSlotClick: (TimeSlotModel) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var isExpanded by remember(slots) { mutableStateOf(false) }
@@ -36,7 +37,8 @@ fun TimeSlotList(
     ) {
         displaySlots.forEach { slot ->
             TimeSlotItem(
-                text = "${slot.from} - ${slot.to}"
+                text = "${slot.from} - ${slot.to}",
+                onClick = { onSlotClick(slot) }
             )
         }
 
@@ -62,6 +64,7 @@ private fun TimeSlotListPreview() {
             TimeSlotModel("1", "10:30 a.m.", "12:00 p.m."),
             TimeSlotModel("2", "12:15 p.m.", "1:45 p.m."),
             TimeSlotModel("3", "2:00 p.m.", "3:30 p.m.")
-        )
+        ),
+        onSlotClick = {}
     )
 }

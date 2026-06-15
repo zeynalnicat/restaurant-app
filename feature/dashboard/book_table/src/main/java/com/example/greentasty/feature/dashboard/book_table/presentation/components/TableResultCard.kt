@@ -17,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
 import com.example.greentasty.feature.dashboard.shared.components.LocationContainer
@@ -29,6 +31,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun TableResultCard(
     table: TableModel,
+    onSlotClick: (TimeSlotModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LocationContainer(
@@ -73,20 +76,20 @@ fun TableResultCard(
                     BaseText(text = table.locationAddress)
                 }
 
-                BaseText(text = "Table ${table.tableNumber}")
+                BaseText(text = stringResource(Strings.reservation_modal_summary_table_prefix) + table.tableNumber)
             }
 
             Spacer(Modifier.height(BaseTheme.dimens.dp16))
 
-            BaseText(text = "Table seating capacity: ${table.capacity} people")
+            BaseText(text = stringResource(Strings.reservation_table_capacity, table.capacity))
 
             Spacer(Modifier.height(BaseTheme.dimens.dp16))
 
-            BaseText(text = "${table.availableSlots.size} slots available for ${table.date}:")
+            BaseText(text = stringResource(Strings.reservation_slots_available, table.availableSlots.size, table.date))
 
             Spacer(Modifier.height(BaseTheme.dimens.dp12))
 
-            TimeSlotList(slots = table.availableSlots)
+            TimeSlotList(slots = table.availableSlots, onSlotClick = onSlotClick)
         }
     }
 }
@@ -109,6 +112,7 @@ private fun TableResultCardPreview() {
                 TimeSlotModel("4", "3:45 p.m.", "5:15 p.m."),
                 TimeSlotModel("5", "5:30 p.m.", "7:00 p.m.")
             )
-        )
+        ),
+        onSlotClick = {}
     )
 }
