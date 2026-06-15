@@ -30,9 +30,11 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.LoadingManager
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.model.AccountInfo
 import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
 import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
@@ -196,7 +198,13 @@ fun BookTableContent(
 
             BaseButton(
                 text = stringResource(Strings.reservation_find_table),
-                onClick = { postIntent(BookTableContract.Intent.FindTable) },
+                onClick = {
+                    authGuard.requireAuth(
+                        accountInfo.role == AuthenticationRole.GUEST
+                    ) {
+                        postIntent(BookTableContract.Intent.FindTable)
+                    }
+                },
                 enabled = state.isFindTableEnabled && !isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
