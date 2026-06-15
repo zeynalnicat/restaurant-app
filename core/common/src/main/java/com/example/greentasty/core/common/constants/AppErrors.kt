@@ -9,7 +9,6 @@ object AppErrors {
     const val accountLocked =
         "Your account is temporarily locked due to multiple failed login attempts. Please try again later."
 
-    const val emptyLoginResponse = "Empty login response"
 
     const val EMPTY_TOKEN = "Missing tokens"
 
@@ -25,6 +24,8 @@ object AppErrors {
 
     const val INVALID_EMAIL =
         "Invalid email address. Please ensure it follows the format: username@domain.com"
+
+    const val INVALID_WARNING = "Invalid credentials. You have 1 attempt remaining before your account is temporarily locked."
 
 
 }

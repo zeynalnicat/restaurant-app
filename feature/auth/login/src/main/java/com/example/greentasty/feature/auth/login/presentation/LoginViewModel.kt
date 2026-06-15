@@ -20,7 +20,15 @@ class LoginViewModel(
     override suspend fun handleIntent(intent: LoginContract.Intent) {
         when (intent) {
             is LoginContract.Intent.EmailChanged -> {
-                setState { copy(email = intent.email, emailFieldError = "", errorMessage = "") }
+                val validateMail = FieldValidator.validateEmail(intent.email)
+                val invalidEmail = if (validateMail == null) "" else AppErrors.INVALID_EMAIL
+                setState {
+                    copy(
+                        email = intent.email,
+                        emailFieldError = invalidEmail,
+                        errorMessage = ""
+                    )
+                }
 
             }
 
@@ -46,8 +54,9 @@ class LoginViewModel(
 
     private suspend fun login() {
         setState { copy(isLoading = true) }
+        showLoading()
 
-        if(FieldValidator.validateEmail(currentState.email)!=null){
+        if (FieldValidator.validateEmail(currentState.email) != null) {
             setState { copy(emailFieldError = AppErrors.INVALID_EMAIL, isLoading = false) }
             return
         }
@@ -90,13 +99,24 @@ class LoginViewModel(
                 }
 
                 is AppException.HttpException if it.isUnauthorized -> {
-                    setState {
-                        copy(
-                            emailFieldError = AppErrors.incorrectEmailOrPassword,
-                            passwordFieldError = AppErrors.incorrectEmailOrPassword,
-                            isLoading = false
-                        )
+
+                    if (it.message == AppErrors.INVALID_WARNING) {
+                        setState {
+                            copy(
+                                errorMessage = it.message,
+                                isLoading = false
+                            )
+                        }
+                    } else {
+                        setState {
+                            copy(
+                                emailFieldError = AppErrors.incorrectEmailOrPassword,
+                                passwordFieldError = AppErrors.incorrectEmailOrPassword,
+                                isLoading = false
+                            )
+                        }
                     }
+
                 }
 
                 else -> {
@@ -111,6 +131,7 @@ class LoginViewModel(
 
 
         }
+        hideLoading()
 
 
     }
