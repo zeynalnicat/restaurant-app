@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,9 +25,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.style.TextAlign
+import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
+import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableDatePicker
+import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableResults
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableTimePicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.GuestPicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.ReservationFieldPlaceholder
@@ -33,6 +40,7 @@ import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseDropdown
 import com.example.greentasty.uikit.components.base.BaseScaffold
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -86,12 +94,13 @@ fun BookTableContent(
 
         BaseScaffold(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(BaseTheme.dimens.dp16),
+            contentPadding = PaddingValues(top = BaseTheme.dimens.dp16),
             verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp12),
+            scrollState = rememberScrollState(),
             topBar = {
                 BaseAppBar(
                     leading = {
-                        Text(
+                        BaseText(
                             text = stringResource(Strings.book_table_title),
                             style = BaseTheme.style.s32Medium,
                             color = BaseTheme.palette.green200
@@ -109,34 +118,52 @@ fun BookTableContent(
                 placeholder = stringResource(Strings.reservation_all_locations),
                 itemLabel = { it.name },
                 leadingIcon = ImageVector.vectorResource(Drawables.icon_location),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = BaseTheme.dimens.dp16)
             )
 
             ReservationFieldPlaceholder(
                 label = state.selectedDate.ifEmpty { stringResource(Strings.reservation_select_date) },
                 icon = ImageVector.vectorResource(Drawables.icon_calendar),
-                onClick = { showDatePicker = true }
+                onClick = { showDatePicker = true },
+                modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)
             )
 
             ReservationFieldPlaceholder(
                 label = state.selectedTime.ifEmpty { stringResource(Strings.reservation_select_time) },
                 icon = ImageVector.vectorResource(Drawables.icon_clock),
                 enabled = state.selectedDate.isNotEmpty(),
-                onClick = { showTimePicker = true }
+                onClick = { showTimePicker = true },
+                modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)
             )
 
             GuestPicker(
                 count = state.guestCount,
-                onCountChanged = { postIntent(BookTableContract.Intent.GuestsChanged(it)) }
+                onCountChanged = { postIntent(BookTableContract.Intent.GuestsChanged(it)) },
+                modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)
             )
 
             BaseButton(
                 text = stringResource(Strings.reservation_find_table),
                 onClick = { postIntent(BookTableContract.Intent.FindTable) },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = BaseTheme.dimens.dp16)
             )
 
             Spacer(Modifier.height(BaseTheme.dimens.dp16))
+
+            if (state.tables.isNotEmpty()) {
+                BookTableResults(tables = state.tables)
+            } else if (state.isSearchPerformed) {
+                Text(
+                    text = AppErrors.noTablesAvailable,
+                    style = BaseTheme.style.s20Medium,
+                    textAlign = TextAlign.Center,
+                    color = BaseTheme.palette.neutral0
+                )
+            }
 
         }
     }
@@ -167,7 +194,24 @@ fun BookTableContentPreview() {
             ),
             selectedDate = "Mar 14, 2028",
             selectedTime = "12:15 p.m.",
-            guestCount = 4
+            guestCount = 4,
+            tables = listOf(
+                TableModel(
+                    tableId = "1",
+                    tableNumber = 1,
+                    capacity = 4,
+                    locationAddress = "43 Rustaveli Avenue",
+                    imageUrl = "https://upload.wikimedia.org/wikipedia/commons/4/45/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg",
+                    date = "Oct 14, 2024",
+                    availableSlots = listOf(
+                        TimeSlotModel("1", "10:30 a.m.", "12:00 p.m."),
+                        TimeSlotModel("2", "12:15 p.m.", "1:45 p.m."),
+                        TimeSlotModel("3", "2:00 p.m.", "3:30 p.m."),
+                        TimeSlotModel("4", "3:45 p.m.", "5:15 p.m."),
+                        TimeSlotModel("5", "5:30 p.m.", "7:00 p.m.")
+                    )
+                )
+            )
         )
     )
 }

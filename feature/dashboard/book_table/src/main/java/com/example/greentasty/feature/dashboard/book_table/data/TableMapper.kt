@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.book_table.data
 
+import com.example.greentasty.core.common.util.DateTimeUtils
 import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.TimeSlotModel
 
@@ -10,7 +11,7 @@ fun TableDto.toModel(): TableModel {
         capacity = capacity,
         locationAddress = locationAddress,
         imageUrl = imageUrl,
-        date = date,
+        date = DateTimeUtils.formatToDisplayDate(date),
         availableSlots = availableSlots.map { it.toModel() }
     )
 }

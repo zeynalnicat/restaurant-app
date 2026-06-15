@@ -91,6 +91,7 @@
     <string name="reservation_time_interval_subtitle">Times are available in 30 minute intervals</string>
     <string name="reservation_guests">Guests</string>
     <string name="reservation_find_table">Find a Table</string>
+    <string name="book_table_show_all">Show all</string>
 
     <!-- Reservations -->
     <string name="reservations_title">Reservations</string>

@@ -31,7 +31,7 @@ fun GuestPicker(
     onCountChanged: (Int) -> Unit,
     modifier: Modifier = Modifier,
     minCount: Int = 1,
-    maxCount: Int = 20,
+    maxCount: Int = 10,
 ) {
     Row(
         modifier = modifier

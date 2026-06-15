@@ -19,5 +19,6 @@ object AppErrors {
 
     const val passwordNotMatch = "Passwords do not match"
 
+    const val noTablesAvailable = "No tables available for the selected criteria."
 
 }

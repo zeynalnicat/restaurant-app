@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
+import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
 
 sealed interface BookTableContract {
 
@@ -27,6 +28,7 @@ sealed interface BookTableContract {
         val selectedTime: String = "",
         val availableTimeSlots: List<String> = emptyList(),
         val guestCount: Int = 2,
-        val isLocationDropdownExpanded: Boolean = false
+        val tables: List<TableModel> = emptyList(),
+        val isSearchPerformed: Boolean = false
     ) : UiState
 }

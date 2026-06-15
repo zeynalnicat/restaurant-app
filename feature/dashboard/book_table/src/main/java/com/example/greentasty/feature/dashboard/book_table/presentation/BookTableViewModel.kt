@@ -27,7 +27,7 @@ class BookTableViewModel(
     override suspend fun handleIntent(intent: BookTableContract.Intent) {
         when (intent) {
             is BookTableContract.Intent.LocationChanged -> {
-                setState { copy(selectedLocation = intent.location) }
+                setState { copy(selectedLocation = intent.location, isSearchPerformed = false) }
             }
 
             is BookTableContract.Intent.DateChanged -> {
@@ -41,17 +41,18 @@ class BookTableViewModel(
                     copy(
                         selectedDate = formattedDate,
                         availableTimeSlots = slots,
-                        selectedTime = if (isTimeStillAvailable) selectedTime else ""
+                        selectedTime = if (isTimeStillAvailable) selectedTime else "",
+                        isSearchPerformed = false
                     )
                 }
             }
 
             is BookTableContract.Intent.TimeChanged -> {
-                setState { copy(selectedTime = intent.time) }
+                setState { copy(selectedTime = intent.time, isSearchPerformed = false) }
             }
 
             is BookTableContract.Intent.GuestsChanged -> {
-                setState { copy(guestCount = intent.count) }
+                setState { copy(guestCount = intent.count, isSearchPerformed = false) }
             }
 
             BookTableContract.Intent.FindTable -> {
@@ -61,6 +62,7 @@ class BookTableViewModel(
     }
 
     private suspend fun searchAvailableTables() {
+        showLoading()
         val result = searchTablesUseCase(
             SearchAvailableTablesUseCase.Params(
                 locationId = currentState.selectedLocation?.id,
@@ -71,9 +73,10 @@ class BookTableViewModel(
         )
 
         result.fold(
-            onSuccess = {},
-            onFailure = {}
+            onSuccess = { setState { copy(tables = it, isSearchPerformed = true) } },
+            onFailure = { setState { copy(isSearchPerformed = true) } }
         )
+        hideLoading()
     }
 
     private suspend fun fetchRestaurantLocations() {

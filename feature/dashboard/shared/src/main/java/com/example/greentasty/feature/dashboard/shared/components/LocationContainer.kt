@@ -32,6 +32,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun LocationContainer(
     location: LocationModel,
+    modifier: Modifier = Modifier,
     navigateDetail: ((String) -> Unit)? = null,
     content: (@Composable () -> Unit) = {}
 ) {
@@ -39,7 +40,7 @@ fun LocationContainer(
     CardContainer(
 
         vertical = Arrangement.spacedBy(BaseTheme.dimens.dp8),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .applyIf(
                 navigateDetail != null
