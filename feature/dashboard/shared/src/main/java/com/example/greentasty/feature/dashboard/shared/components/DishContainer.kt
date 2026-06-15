@@ -17,6 +17,7 @@ import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import util.toCleanString
 
 
 @Composable
@@ -53,13 +54,13 @@ fun DishContainer(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "${dish.price} $",
+                text = "${dish.price.toCleanString()} $",
                 style = BaseTheme.style.s14Regular
 
             )
 
             Text(
-                text = "${dish.weight} g",
+                text = "${dish.weight.toCleanString()} g",
                 style = BaseTheme.style.s14Regular
 
             )

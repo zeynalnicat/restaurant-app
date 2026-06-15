@@ -97,7 +97,7 @@ fun LocationContainer(
         ) {
             BaseText(
                 style = BaseTheme.style.s14Medium,
-                text = stringResource(Strings.home_total_capacity) + "   " + location.totalCapacity.toString(),
+                text = stringResource(Strings.home_total_capacity) + "   " + location.totalCapacity.toString() + " tables",
             )
 
             BaseText(
