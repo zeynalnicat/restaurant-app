@@ -1,8 +1,10 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
+import AppRoute
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.greentasty.uikit.components.providers.LocalNavigation
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -11,8 +13,15 @@ fun ReservationsScreen() {
     val viewModel = koinViewModel<ReservationsViewModel>()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val navHostController = LocalNavigation.current.navController
+
     ReservationsContent(
         state = state,
-        postIntent = viewModel::onIntent
+        postIntent = viewModel::onIntent,
+        navigateBookTable = {
+            navHostController.navigate(AppRoute.BookTable){
+                popUpTo(navHostController.graph.id)
+            }
+        }
     )
 }

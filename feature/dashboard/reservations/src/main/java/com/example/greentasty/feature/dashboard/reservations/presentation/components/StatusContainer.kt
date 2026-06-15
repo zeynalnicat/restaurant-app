@@ -33,7 +33,7 @@ fun StatusContainer(
                 horizontal = BaseTheme.dimens.dp12
             ),
             text = status.title,
-            style = BaseTheme.style.s12Light,
+            style = BaseTheme.style.s12Regular,
         )
 
     }
