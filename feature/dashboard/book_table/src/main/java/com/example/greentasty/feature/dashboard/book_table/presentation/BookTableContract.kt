@@ -21,7 +21,6 @@ sealed interface BookTableContract {
     }
 
     data class State(
-        val isLoading: Boolean = false,
         val locations: List<LocationModel> = emptyList(),
         val selectedLocation: LocationModel? = null,
         val selectedDate: String = "",
@@ -30,5 +29,8 @@ sealed interface BookTableContract {
         val guestCount: Int = 2,
         val tables: List<TableModel> = emptyList(),
         val isSearchPerformed: Boolean = false
-    ) : UiState
+    ) : UiState {
+        val isFindTableEnabled: Boolean
+            get() = selectedDate.isNotEmpty() && selectedTime.isNotEmpty()
+    }
 }

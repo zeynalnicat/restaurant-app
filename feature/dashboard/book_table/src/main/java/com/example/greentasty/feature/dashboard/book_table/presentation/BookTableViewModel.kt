@@ -27,7 +27,9 @@ class BookTableViewModel(
     override suspend fun handleIntent(intent: BookTableContract.Intent) {
         when (intent) {
             is BookTableContract.Intent.LocationChanged -> {
-                setState { copy(selectedLocation = intent.location, isSearchPerformed = false) }
+                val newLocation =
+                    if (currentState.selectedLocation?.id == intent.location.id) null else intent.location
+                setState { copy(selectedLocation = newLocation, isSearchPerformed = false) }
             }
 
             is BookTableContract.Intent.DateChanged -> {

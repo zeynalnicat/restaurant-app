@@ -26,6 +26,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.greentasty.core.common.LoadingManager
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
@@ -55,6 +57,7 @@ fun BookTableContent(
 ) {
     var showDatePicker by remember { mutableStateOf(false) }
     var showTimePicker by remember { mutableStateOf(false) }
+    val isLoading by LoadingManager.isLoading.collectAsStateWithLifecycle()
 
     if (showDatePicker) {
         BookTableDatePicker(
@@ -147,6 +150,7 @@ fun BookTableContent(
             BaseButton(
                 text = stringResource(Strings.reservation_find_table),
                 onClick = { postIntent(BookTableContract.Intent.FindTable) },
+                enabled = state.isFindTableEnabled && !isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = BaseTheme.dimens.dp16)
