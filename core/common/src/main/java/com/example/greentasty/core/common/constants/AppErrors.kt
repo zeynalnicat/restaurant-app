@@ -22,7 +22,9 @@ object AppErrors {
 
     const val passwordNotMatch = "Passwords do not match"
 
-    const val noTablesAvailable = "No tables available for the selected criteria."
+    const val noTablesAvailable = "No available reservations found.\n" +
+            "\n" +
+            "Please adjust your location, date, time, or guest count and try again"
 
     const val INVALID_EMAIL =
         "Invalid email address. Please ensure it follows the format: username@domain.com"
