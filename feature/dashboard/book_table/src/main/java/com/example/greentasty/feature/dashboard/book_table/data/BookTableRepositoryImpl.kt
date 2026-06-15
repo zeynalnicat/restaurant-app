@@ -3,6 +3,7 @@ package com.example.greentasty.feature.dashboard.book_table.data
 import com.example.greentasty.core.common.util.DateTimeUtils
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.book_table.domain.BookTableRepository
+ import com.example.greentasty.feature.dashboard.book_table.domain.ConfirmedReservationModel
 import com.example.greentasty.feature.dashboard.book_table.domain.LocationModel
 import com.example.greentasty.feature.dashboard.book_table.domain.TableModel
 import org.koin.core.annotation.Single
@@ -42,7 +43,7 @@ class BookTableRepositoryImpl(
         locationId: String,
         date: String,
         guests: Int
-    ): Result<Unit> {
+    ): Result<ConfirmedReservationModel> {
         return safeResult {
             val request = MakeReservationRequest(
                 tableId = tableId,
@@ -51,8 +52,8 @@ class BookTableRepositoryImpl(
                 date = date,
                 guests = guests
             )
-            apiService.makeReservation(request)
-            Unit
+            val response = apiService.makeReservation(request)
+            response.data?.toModel() ?: throw Exception("Data is null")
         }
     }
 }

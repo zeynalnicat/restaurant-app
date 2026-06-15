@@ -80,7 +80,7 @@ class BookTableViewModel(
             }
 
             BookTableContract.Intent.CloseReservationModal -> {
-                setState { copy(isReservationModalVisible = false) }
+                setState { copy(isReservationModalVisible = false, confirmedReservation = null) }
             }
 
             is BookTableContract.Intent.ReservationGuestsChanged -> {
@@ -98,7 +98,6 @@ class BookTableViewModel(
             }
 
             BookTableContract.Intent.MakeReservation -> {
-                Log.d("reserv","make reser")
                 viewModelScope.launch { makeReservation() }
             }
         }
@@ -122,8 +121,7 @@ class BookTableViewModel(
 
         result.fold(
             onSuccess = {
-                sendEffect(BookTableContract.Effect.NavigateToConfirmation)
-                setState { copy(isReservationModalVisible = false) }
+                setState { copy(confirmedReservation = it) }
             }
         ) {
             // TODO: Handle error

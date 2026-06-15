@@ -99,10 +99,11 @@ fun BookTableContent(
         )
     }
 
-    if (state.isReservationModalVisible && state.selectedTable != null) {
+    if (state.isReservationModalVisible && (state.selectedTable != null || state.confirmedReservation != null)) {
         BaseBottomSheet(
             onDismissRequest = { postIntent(BookTableContract.Intent.CloseReservationModal) },
             sheetState = sheetState,
+            containerColor = BaseTheme.palette.neutral100,
             dragHandleColor = BaseTheme.palette.neutral600
         ) {
             ReservationModal(
@@ -110,6 +111,7 @@ fun BookTableContent(
                 guestCount = state.reservationGuestCount,
                 endTime = state.reservationEndTime,
                 selectedSlot = state.selectedSlot,
+                confirmedReservation = state.confirmedReservation,
                 onClose = {
                     scope.launch {
                         sheetState.hide()

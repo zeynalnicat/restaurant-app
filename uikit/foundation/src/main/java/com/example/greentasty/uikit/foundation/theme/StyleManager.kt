@@ -141,6 +141,15 @@ object StyleManager {
 
             )
 
+    val s24Medium: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = fontPopPin,
+            lineHeight = 24.sp,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Companion.W500,
+            color = BaseTheme.palette.neutral900
+        )
+
 
     val span12Light: SpanStyle
         @Composable get() = SpanStyle(

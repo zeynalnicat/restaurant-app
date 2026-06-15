@@ -17,5 +17,5 @@ interface BookTableRepository {
         locationId: String,
         date: String,
         guests: Int
-    ): Result<Unit>
+    ): Result<ConfirmedReservationModel>
 }
