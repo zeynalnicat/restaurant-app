@@ -80,7 +80,18 @@ class BookTableViewModel(
             }
 
             BookTableContract.Intent.CloseReservationModal -> {
-                setState { copy(isReservationModalVisible = false, confirmedReservation = null) }
+                val wasConfirmed = currentState.confirmedReservation != null
+                setState {
+                    copy(
+                        isReservationModalVisible = false,
+                        confirmedReservation = null,
+                        selectedTable = null,
+                        selectedSlot = null
+                    )
+                }
+                if (wasConfirmed) {
+                    viewModelScope.launch { searchAvailableTables() }
+                }
             }
 
             is BookTableContract.Intent.ReservationGuestsChanged -> {
