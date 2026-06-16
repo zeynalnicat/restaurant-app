@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetProfileUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveAccountInfoUseCase
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
@@ -11,6 +12,7 @@ import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
 class ProfileViewModel(
+    private val getProfileUseCase: GetProfileUseCase,
     private val changePasswordUseCase: ChangePasswordUseCase,
     private val saveAccountInfoUseCase: SaveAccountInfoUseCase
 ) :
@@ -49,9 +51,22 @@ class ProfileViewModel(
 
             ProfileContract.Intent.SaveProfile -> {}
             ProfileContract.Intent.SignOut -> {}
+            ProfileContract.Intent.GetProfile -> {
+                getProfile()
+            }
         }
     }
 
+
+    private suspend fun getProfile(){
+        showLoading()
+        getProfileUseCase(Unit).onSuccess {
+            setState { copy(profile = it, isLoading = false) }
+        }.onFailure {
+            setState { copy(isLoading = false) }
+        }
+        hideLoading()
+    }
 
     private fun savePassword() {
 

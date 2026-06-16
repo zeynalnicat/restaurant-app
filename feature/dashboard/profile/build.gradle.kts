@@ -1,6 +1,7 @@
 plugins {
     id("greentasty.android.library.compose")
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -14,6 +15,7 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":feature:dashboard:shared"))
     implementation(project(":core:validation"))
+    implementation(project(":core:database"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

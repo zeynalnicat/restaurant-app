@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
@@ -29,6 +30,10 @@ fun ProfileContent(
 ) {
 
     val scrollState = rememberScrollState()
+
+    LaunchedEffect(Unit) {
+        postIntent(ProfileContract.Intent.GetProfile)
+    }
 
     Box(
         modifier = Modifier

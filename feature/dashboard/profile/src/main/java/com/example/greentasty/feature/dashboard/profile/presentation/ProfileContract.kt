@@ -11,6 +11,8 @@ sealed interface ProfileContract {
 
 
     sealed interface Intent : UiIntent {
+
+        data object GetProfile: Intent
         data class FirstNameChanged(val firstName: String) : Intent
         data class LastNameChanged(val lastName: String) : Intent
         data class NewPasswordChanged(val password: String) : Intent

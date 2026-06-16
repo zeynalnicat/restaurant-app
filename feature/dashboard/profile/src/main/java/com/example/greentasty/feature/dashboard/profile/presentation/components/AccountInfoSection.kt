@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.profile.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,6 +18,7 @@ import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.ProfileAvatar
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -52,17 +54,37 @@ fun AccountInfoSection(
 
         Spacer(BaseTheme.dimens.dp12)
 
-        Text(
-            modifier = Modifier.align(Alignment.Start),
-            text = state.profile.fulName,
-            style = BaseTheme.style.s14Medium
-        )
 
-        Text(
-            modifier = Modifier.align(Alignment.Start),
-            text = "nijat@gmail.com",
-            style = BaseTheme.style.s14Regular
-        )
+        Row(
+            verticalAlignment = Alignment.Top,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column {
+                Text(
+                    modifier = Modifier.align(Alignment.Start),
+                    text = state.profile.fulName,
+                    style = BaseTheme.style.s14Medium
+                )
+
+                Text(
+                    modifier = Modifier.align(Alignment.Start),
+                    text = state.profile.email,
+                    style = BaseTheme.style.s14Regular
+                )
+
+            }
+
+            Spacer(BaseTheme.dimens.dp16)
+
+
+            BaseText(
+                text = state.profile.accountRole.title,
+                style = BaseTheme.style.s14Medium,
+                color = BaseTheme.palette.green200
+
+            )
+        }
+
 
         Spacer(BaseTheme.dimens.dp12)
 
