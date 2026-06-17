@@ -1,4 +1,4 @@
-package com.example.greentasty.core.common
+package com.example.greentasty.core.common.manager
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,9 +17,9 @@ object LoadingManager {
     }
 
     fun hideLoading() {
-        loadingCount = AtomicInteger(loadingCount.get() - 1 )
+        loadingCount = AtomicInteger(loadingCount.get() - 1)
         if (loadingCount.get() <=0) {
-            loadingCount =  AtomicInteger(0)
+            loadingCount = AtomicInteger(0)
             _isLoading.update { false }
         }
     }

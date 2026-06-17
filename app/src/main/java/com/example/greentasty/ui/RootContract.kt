@@ -9,6 +9,8 @@ sealed interface RootContract {
 
 
     sealed interface Intent: UiIntent{
+        data object ClearError: Intent
+        data object ClearSuccess: Intent
     }
 
     sealed interface Effect: UiEffect
@@ -19,6 +21,8 @@ sealed interface RootContract {
         val isChecking: Boolean = true,
         val role: AuthenticationRole = AuthenticationRole.UNAUTHENTICATED,
         val token: String = "",
-        val isLoading: Boolean = false
+        val isLoading: Boolean = false,
+        val error:String? = null,
+        val success: String? = null,
     ): UiState
 }

@@ -2,6 +2,10 @@ package com.example.greentasty.core.common
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.manager.ErrorManager
+import com.example.greentasty.core.common.manager.LoadingManager
+import com.example.greentasty.core.common.manager.SuccessManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,7 +15,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-abstract class BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialState: S) :
+abstract class
+BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialState: S) :
     ViewModel() {
 
     val currentState: S get() = uiState.value
@@ -28,7 +33,7 @@ abstract class BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialSta
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                onError(exception = e)
+                showError(message = e.message ?: AppErrors.UNKNOWN_ERROR)
             }
         }
     }
@@ -46,8 +51,12 @@ abstract class BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialSta
         }
     }
 
-    protected fun onError(exception: Exception) {
+    protected suspend fun showError(message: String) {
+        ErrorManager.emitError(message)
+    }
 
+    protected suspend fun showSuccess(message: String) {
+        SuccessManager.emitSuccess(message)
     }
 
     protected fun showLoading() {

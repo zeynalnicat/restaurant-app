@@ -31,10 +31,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.greentasty.core.common.AuthenticationRole
-import com.example.greentasty.core.common.LoadingManager
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.core.common.model.AccountInfo
+import com.example.greentasty.core.common.manager.LoadingManager
 import com.example.greentasty.feature.dashboard.book_table.domain.model.LocationModel
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
