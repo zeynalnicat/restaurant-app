@@ -19,7 +19,7 @@ sealed interface RootContract {
     data class State(
         val isAuthorized: Boolean = false,
         val isChecking: Boolean = true,
-        val role: AuthenticationRole = AuthenticationRole.UNAUTHENTICATED,
+        val role: AuthenticationRole = AuthenticationRole.GUEST,
         val token: String = "",
         val isLoading: Boolean = false,
         val error:String? = null,

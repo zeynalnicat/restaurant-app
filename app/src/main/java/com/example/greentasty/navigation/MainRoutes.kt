@@ -10,7 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.feature.dashboard.book_table.presentation.book_table.BookTableScreen
 import com.example.greentasty.feature.dashboard.home.presentation.HomeScreen
@@ -23,6 +22,7 @@ import com.example.greentasty.uikit.components.providers.LocalAccountInfo
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import com.example.register.ui.RegistrationScreen
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,16 +45,10 @@ fun MainRoutes(isChecking: Boolean, navController: NavHostController) {
         composable<AppRoute.Splash> {
 
             LaunchedEffect(isChecking, accountInfo.role) {
-                delay(2000L)
+                delay(2000L.milliseconds)
                 if (!isChecking) {
-                    if (accountInfo.role == AuthenticationRole.AUTHENTICATED || accountInfo.role == AuthenticationRole.GUEST) {
-                        navController.navigate(AppRoute.HomeGraph.Home) {
-                            popUpTo(AppRoute.Splash) { inclusive = true }
-                        }
-                    } else {
-                        navController.navigate(AppRoute.Login) {
-                            popUpTo(AppRoute.Splash) { inclusive = true }
-                        }
+                    navController.navigate(AppRoute.HomeGraph.Home) {
+                        popUpTo(AppRoute.Splash) { inclusive = true }
                     }
                 }
             }
