@@ -13,6 +13,7 @@ import androidx.navigation.compose.composable
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.feature.dashboard.book_table.presentation.book_table.BookTableScreen
+import com.example.greentasty.feature.dashboard.cart.presentation.CartScreen
 import com.example.greentasty.feature.dashboard.home.presentation.HomeScreen
 import com.example.greentasty.feature.dashboard.location.presentation.LocationScreen
 import com.example.greentasty.feature.dashboard.menu.presentation.MenuScreen
@@ -85,5 +86,11 @@ fun MainRoutes(isChecking: Boolean, role: AuthenticationRole, navController: Nav
                 locationId = it.arguments?.getString("locationId") ?: ""
             )
         }
+
+        composable<AppRoute.Cart> {
+            CartScreen()
+        }
+
+
     }
 }

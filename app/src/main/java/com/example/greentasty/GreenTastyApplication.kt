@@ -6,6 +6,7 @@ import com.example.greentasty.core.database.injection.DatabaseModule
 import com.example.greentasty.di.RootModule
 import com.example.greentasty.feature.auth.login.injection.LoginModule
 import com.example.greentasty.feature.dashboard.book_table.injection.BookTableModule
+import com.example.greentasty.feature.dashboard.cart.injection.CartModule
 import com.example.greentasty.feature.dashboard.injection.HomeModule
 import com.example.greentasty.feature.dashboard.profile.injection.ProfileModule
 import com.example.greentasty.feature.dashboard.reservations.injection.ReservationsModule
@@ -31,7 +32,8 @@ class GreenTastyApplication : Application() {
                 HomeModule().module,
                 NetworkModule().module,
                 DatabaseModule().module,
-                RootModule().module
+                RootModule().module,
+                CartModule().module
             )
         }
     }
