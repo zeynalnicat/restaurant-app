@@ -1,15 +1,16 @@
 package com.example.greentasty.feature.dashboard.menu.presentation
 
-import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.feature.dashboard.menu.domain.model.DishDetailsModel
+import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesUseCase
-import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 
 @KoinViewModel
 class MenuViewModel(
-    private val fetchMenuDishesUseCase: FetchMenuDishesUseCase
+    private val fetchMenuDishesUseCase: FetchMenuDishesUseCase,
+    private val fetchDishDetailByIdUseCase: FetchDishDetailByIdUseCase,
 ) : BaseViewModel<MenuContract.State, MenuContract.Intent, MenuContract.Effect>(
     MenuContract.State()
 ) {
@@ -21,6 +22,27 @@ class MenuViewModel(
 
             MenuContract.Intent.LoadNextPage -> {
                 loadNextPage()
+            }
+
+            is MenuContract.Intent.FilerByType -> {
+                setState { copy(filterType = intent.type) }
+            }
+
+            is MenuContract.Intent.SortBy -> {
+                setState { copy(sortType = intent.sortType) }
+            }
+
+            is MenuContract.Intent.SelectDish -> {
+                setState {
+                    copy(selectedDishId = intent.id)
+                }
+                fetchDishDetailById()
+            }
+
+            MenuContract.Intent.ClearDish -> {
+                setState {
+                    copy(selectedDishId = "", selectedDish = DishDetailsModel.empty)
+                }
             }
         }
     }
@@ -55,6 +77,23 @@ class MenuViewModel(
             setState { copy(dishes = dishes.copy(isLoading = false)) }
 
         }
+        hideLoading()
+
+
+    }
+
+    private suspend fun fetchDishDetailById() {
+        showLoading()
+
+        fetchDishDetailByIdUseCase(FetchDishDetailByIdUseCase.Params(currentState.selectedDishId)).onSuccess {
+            setState {
+                copy(
+                    selectedDish = it
+                )
+            }
+
+        }
+
         hideLoading()
 
 

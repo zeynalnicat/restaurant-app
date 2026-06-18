@@ -1,8 +1,8 @@
 package com.example.greentasty.feature.dashboard.shared.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
@@ -17,15 +17,22 @@ import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
-import util.toCleanString
+import com.example.greentasty.core.common.util.toCleanString
 
 
 @Composable
 fun DishContainer(
     dish: MenuDishModel,
+    onClick: (String) -> Unit = {}
 ) {
 
-    CardContainer {
+    CardContainer(
+        modifier = Modifier.clickable(
+            onClick = {
+                onClick(dish.id)
+            }
+        )
+    ) {
 
         AsyncImage(
             model = dish.imageUrl,
