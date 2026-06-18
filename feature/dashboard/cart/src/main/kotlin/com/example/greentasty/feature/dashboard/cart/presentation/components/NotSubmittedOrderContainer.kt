@@ -1,0 +1,109 @@
+package com.example.greentasty.feature.dashboard.cart.presentation.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.cart.presentation.CartContract
+import com.example.greentasty.uikit.components.ButtonStyle
+import com.example.greentasty.uikit.components.Spacer
+import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseText
+import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import util.toCleanString
+
+
+@Composable
+fun NotSubmittedOrderContainer(
+    state: CartContract.State,
+    postIntent: (CartContract.Intent) -> Unit,
+) {
+
+    state.notSubmittedOrders.forEach { cartModel ->
+        Column(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+
+
+            BaseText(
+                text = stringResource(Strings.cart_not_submitted_order_no, cartModel.orderNumber),
+            )
+
+            Spacer(BaseTheme.dimens.dp12)
+
+            BaseText(
+                style = BaseTheme.style.s14Medium,
+                text = stringResource(
+                    Strings.cart_pre_order_details,
+                    cartModel.orderNumber,
+                    cartModel.locationAddress,
+                    cartModel.tableNumber,
+                    cartModel.date,
+                    cartModel.timeFrom,
+                    cartModel.timeTo
+                ),
+            )
+
+            Spacer(BaseTheme.dimens.dp16)
+
+            cartModel.dishes.forEach {
+                OrderDishContainer(cartDishModel = it, postIntent = postIntent)
+                Spacer(BaseTheme.dimens.dp8)
+
+            }
+
+
+            Spacer(BaseTheme.dimens.dp8)
+            BaseButton(
+                modifier = Modifier.fillMaxWidth(),
+                style = ButtonStyle.Secondary,
+                leadingIconRes = Drawables.icon_plus,
+                text = stringResource(Strings.cart_add_dishes),
+                onClick = {}
+            )
+
+            Spacer(BaseTheme.dimens.dp10)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                BaseText(
+                    text = stringResource(Strings.cart_total_payment),
+                    style = BaseTheme.style.s14Medium,
+                )
+
+                Spacer(BaseTheme.dimens.dp16)
+
+                BaseText(
+                    text = "${cartModel.totalPayment.toCleanString()} $",
+                    style = BaseTheme.style.s20Medium,
+                )
+            }
+
+            Spacer(BaseTheme.dimens.dp16)
+
+            BaseButton(
+                modifier = Modifier.fillMaxWidth(),
+                style = ButtonStyle.Primary,
+                leadingIconRes = Drawables.icon_plus,
+                text = stringResource(Strings.cart_submit_pre_order),
+                onClick = {}
+            )
+
+        }
+
+
+
+    }
+
+
+}
+

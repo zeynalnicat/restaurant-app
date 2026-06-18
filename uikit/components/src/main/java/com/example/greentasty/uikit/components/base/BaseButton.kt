@@ -1,6 +1,7 @@
 package com.example.greentasty.uikit.components.base
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,15 +10,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -29,6 +29,7 @@ fun BaseButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     style: ButtonStyle = ButtonStyle.Companion.Primary,
+    leadingIconRes: Int? = null,
     enabled: Boolean = true,
     isLoading: Boolean = false,
     height: Dp = BaseTheme.dimens.dp48,
@@ -78,6 +79,13 @@ fun BaseButton(
         modifier = modifier.height(height)
     ) {
         if (!isLoading) {
+            leadingIconRes?.let {
+                Image(
+                    painter = painterResource(it),
+                    contentDescription = "",
+                    modifier = Modifier.size(BaseTheme.dimens.dp24)
+                )
+            }
             Text(
                 text = text,
                 style = BaseTheme.style.s14SemiBold,
