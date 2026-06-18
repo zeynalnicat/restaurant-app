@@ -162,5 +162,8 @@
     <string name="cart_empty_description">Looks like you haven’t added any dishes to your cart yet.</string>
     <string name="cart_go_reservations">Go to Reservations</string>
 
+
+    <!-- Cart-->
+    <string name="cart_title">Cart</string>
 </resources>
 
