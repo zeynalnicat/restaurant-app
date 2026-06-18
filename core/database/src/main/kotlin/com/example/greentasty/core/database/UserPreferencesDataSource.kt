@@ -20,7 +20,7 @@ class UserPreferencesDataSource(
     }
 
     val role: Flow<AuthenticationRole> = dataStore.data.map { prefs ->
-        prefs[ROLE_KEY]?.let { AuthenticationRole.valueOf(it) } ?: AuthenticationRole.UNAUTHENTICATED
+        prefs[ROLE_KEY]?.let { AuthenticationRole.valueOf(it) } ?: AuthenticationRole.GUEST
     }
 
     suspend fun setRole(role: AuthenticationRole) {
