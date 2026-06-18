@@ -53,7 +53,7 @@ fun NotSubmittedOrderContainer(
             Spacer(BaseTheme.dimens.dp16)
 
             cartModel.dishes.forEach {
-                NotSubmittedDishContainer(cartDishModel = it, postIntent = postIntent)
+                OrderDishContainer(cartDishModel = it, postIntent = postIntent)
                 Spacer(BaseTheme.dimens.dp8)
 
             }
