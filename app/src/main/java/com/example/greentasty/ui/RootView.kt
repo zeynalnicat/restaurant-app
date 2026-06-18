@@ -88,8 +88,8 @@ fun RootView() {
                                 selected = isSelected,
                                 onClick = {
                                     if (!isSelected) {
-                                        if (
-                                            (route.route == AppRoute.Profile || route.route == AppRoute.Reservations) &&
+                                        val authenticatedRoutes = listOf(AppRoute.Profile,AppRoute.Reservations,AppRoute.Cart)
+                                        if ( route.route in authenticatedRoutes &&
                                             state.role == AuthenticationRole.GUEST
                                         ) {
                                             authGuard.toggleShowSheet()

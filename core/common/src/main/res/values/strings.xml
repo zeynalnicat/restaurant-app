@@ -132,5 +132,18 @@
 
     <!-- Cart-->
     <string name="cart_title">Cart</string>
+    <string name="cart_not_submitted_orders">Not submitted pre-orders</string>
+    <string name="cart_submitted_orders">Submitted pre-orders</string>
+    <string name="cart_submitted_orders_description">You can modify or cancel your pre-orders up to 30 minutes before your reserved table time.</string>
+    <string name="cart_not_submitted_order_no">You have not submitted your pre-order %1$d.</string>
+    <string name="cart_pre_order_details">Pre-order #%1$d (%2$s, Table %3$d, %4$s , %5$s - %6$s)  </string>
+    <string name="cart_expected_time">Expected ready time - %1$d minutes</string>
+    <string name="cart_add_dishes">Add Dishes</string>
+    <string name="cart_total_payment">Total Payment</string>
+    <string name="cart_submit_pre_order">Submit Pre-Order</string>
+    <string name="cart_empty_title">Your cart is empty</string>
+    <string name="cart_empty_description">Looks like you haven’t added any dishes to your cart yet.</string>
+    <string name="cart_go_reservations">Go to Reservations</string>
+
 </resources>
 
