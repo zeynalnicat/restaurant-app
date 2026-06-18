@@ -31,5 +31,8 @@ sealed interface AppRoute {
     }
 
     @Serializable
+    data object Cart:AppRoute
+
+    @Serializable
     data object Profile : AppRoute
 }
