@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.greentasty.core.common.AuthenticationRole
@@ -116,6 +117,8 @@ fun RootView() {
                                 },
                                 label = {
                                     Text(
+                                        overflow = TextOverflow.Ellipsis,
+                                        maxLines = 1,
                                         text = stringResource(route.titleRes),
                                         style = BaseTheme.style.s12Medium.copy(
                                             color = if (isSelected)

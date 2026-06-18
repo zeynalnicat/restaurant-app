@@ -129,5 +129,8 @@
     <string name="reservations_title">Reservations</string>
     <string name="reservation_no_content">No Reservations </string>
     <string name="reservation_no_content_description">Looks like you haven’t made any reservations yet.</string>
+
+    <!-- Cart-->
+    <string name="cart_title">Cart</string>
 </resources>
 
