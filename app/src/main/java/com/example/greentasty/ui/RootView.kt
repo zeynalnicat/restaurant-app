@@ -3,8 +3,11 @@ package com.example.greentasty.ui
 import AppRoute
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -14,6 +17,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -24,6 +28,8 @@ import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.model.AccountInfo
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
+import com.example.greentasty.uikit.components.ErrorContainer
+import com.example.greentasty.uikit.components.SuccessContainer
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.providers.AccountProvider
 import com.example.greentasty.uikit.components.providers.LocalNavigation
@@ -54,16 +60,6 @@ fun RootView() {
     BaseScaffold(
         modifier = Modifier.navigationBarsPadding(),
         containerColor = BaseTheme.palette.neutral100,
-        topBar = {
-            if (state.isLoading) {
-                LinearProgressIndicator(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = BaseTheme.palette.green200,
-                    trackColor = BaseTheme.palette.neutral100
-                )
-            }
-
-        },
         bottomBar = {
             if (currentRoute !in hiddenRoutes) {
 
@@ -96,14 +92,15 @@ fun RootView() {
                                             (route.route == AppRoute.Profile || route.route == AppRoute.Reservations) &&
                                             state.role == AuthenticationRole.GUEST
                                         ) {
-                                                authGuard.toggleShowSheet()
+                                            authGuard.toggleShowSheet()
                                         } else {
                                             navController.navigate(route.route) {
                                                 popUpTo<AppRoute.HomeGraph.Home> {
                                                     saveState = true   // saving backstack
                                                 }
                                                 launchSingleTop = true
-                                                restoreState = true  // restore backstack for target tab
+                                                restoreState =
+                                                    true  // restore backstack for target tab
                                             }
                                         }
                                     }
@@ -147,10 +144,55 @@ fun RootView() {
                 role = state.role,
             )
         ).Content {
-            MainRoutes(
-                isChecking = state.isChecking,
-                navController = navController
-            )
+
+            Box(
+                modifier = Modifier.fillMaxSize()
+            ) {
+
+                MainRoutes(
+                    isChecking = state.isChecking,
+                    navController = navController
+                )
+
+                if (state.isLoading) {
+                    LinearProgressIndicator(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .offset(y = BaseTheme.dimens.dp28),
+                        color = BaseTheme.palette.green200,
+                        trackColor = BaseTheme.palette.neutral100
+                    )
+                }
+
+
+                if (state.error != null) {
+                    ErrorContainer(
+                        modifier = Modifier
+                            .width(BaseTheme.dimens.message_container_width)
+                            .align(Alignment.TopCenter)
+                            .offset(y = BaseTheme.dimens.dp28),
+                        message = state.error!!,
+                        onDismiss = { viewModel.onIntent(RootContract.Intent.ClearError) }
+
+                    )
+                }
+
+
+                if (state.success != null) {
+                    SuccessContainer(
+                        modifier = Modifier
+                            .width(BaseTheme.dimens.message_container_width)
+                            .align(Alignment.TopCenter)
+                            .offset(y = BaseTheme.dimens.dp28),
+                        message = state.success!!,
+                        onDismiss = { viewModel.onIntent(RootContract.Intent.ClearSuccess) }
+                    )
+                }
+
+
+            }
+
+
         }
 
 

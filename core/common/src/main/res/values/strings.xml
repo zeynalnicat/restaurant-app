@@ -4,6 +4,8 @@
     <string name="app_name">Green&amp;Tasty</string>
     <string name="common_ok">OK</string>
     <string name="common_cancel">Cancel</string>
+    <string name="common_success">Success</string>
+    <string name="common_error">Error</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>

@@ -18,12 +18,12 @@ fun BaseIconButton(
     enabled: Boolean = true,
     contentDescription: String? = null,
     onClick: () -> Unit,
-    ) {
+) {
     IconButton(
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = Color.Transparent,
 
-        )
+            )
         ,
         modifier = modifier,
         onClick = onClick,
