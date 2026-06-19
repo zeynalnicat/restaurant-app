@@ -1,11 +1,31 @@
+import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.greentasty.android.application.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
+    id("com.google.gms.google-services")
+    id("com.google.firebase.appdistribution")
 }
+
 
 android {
     namespace = "com.example.greentasty"
+
+
+    signingConfigs {
+        create("release") {
+            val ciProjectDir = System.getenv("CI_PROJECT_DIR")
+            if (ciProjectDir != null) {
+                storeFile = file("$ciProjectDir/keystore.jks")
+                storePassword = System.getenv("KEY_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
 
     defaultConfig {
         applicationId = "com.example.greentasty"
@@ -16,12 +36,42 @@ android {
     }
 
     buildTypes {
+
+        debug {}
+
         release {
-            isMinifyEnabled = false
+            signingConfigs.findByName("release")?.let { config ->
+                if (config.storeFile?.exists() == true) {
+                    signingConfig = config
+                }
+            }
+            isMinifyEnabled = true          
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+
+            firebaseAppDistribution {
+                val serviceAccountJson = System.getenv("FIREBASE_SERVICE_ACCOUNT")
+
+                if (serviceAccountJson != null) {
+                    val file = rootProject.file("firebase-key.json")
+                    file.writeText(serviceAccountJson)
+
+                    serviceCredentialsFile = file.absolutePath
+                }
+
+                releaseNotes = "New release from CI/CD"
+            }
+        }
+
+        create("qa") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".qa"
+            versionNameSuffix = "-qa"
+            isDebuggable = true
+            matchingFallbacks += listOf("debug")
         }
     }
 }
@@ -73,4 +123,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+
+    //Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
 }

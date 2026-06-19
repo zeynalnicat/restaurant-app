@@ -1,0 +1,46 @@
+stages:
+  - build
+  - distribute
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+before_script:
+  - chmod +x ./gradlew
+
+# -------------------------
+# BUILD QA APK
+# -------------------------
+build_qa:
+  stage: build
+  script:
+    - ./gradlew assembleQa
+  artifacts:
+    paths:
+      - app/build/outputs/apk/qa/
+  only:
+    - merge_requests
+    - develop
+    - feature/app-distribution
+
+# -------------------------
+# FIREBASE DISTRIBUTION
+# -------------------------
+firebase_qa:
+  stage: distribute
+  script:
+    # 🔐 decode keystore ONLY here
+    - echo "$KEYSTORE_BASE64" | base64 -d > keystore.jks
+
+    # 🔐 recreate firebase service account file
+    - echo "$FIREBASE_SERVICE_ACCOUNT" > firebase-key.json
+
+    # 🔐 set Firebase auth
+    - export GOOGLE_APPLICATION_CREDENTIALS=$CI_PROJECT_DIR/firebase-key.json
+
+    # 🔐 run release + upload
+    - ./gradlew assembleQa appDistributionUploadQa
+
+  only:
+    - develop
+    - feature/app-distribution
