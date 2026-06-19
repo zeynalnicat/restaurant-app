@@ -9,6 +9,8 @@ sealed interface CartContract {
 
     sealed interface Intent: UiIntent{
         data object FetchNotSubmittedOrders: Intent
+
+        data object FetchSubmittedOrders:Intent
     }
 
 
