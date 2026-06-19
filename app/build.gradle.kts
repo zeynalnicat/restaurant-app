@@ -82,6 +82,9 @@ android {
 
         }
     }
+    sourceSets {
+        getByName("qa").setRoot("src/main")
+    }
 }
 
 dependencies {
