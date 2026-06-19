@@ -24,7 +24,7 @@ build_debug:
   artifacts:
     paths:
       - app/build/outputs/apk/debug/
-    expire_in: 1 hour  # Don't bloat artifact storage
+    expire_in: 1 hour
   only:
     - merge_requests
     - develop
@@ -34,13 +34,13 @@ build_debug:
 # -------------------------
 firebase_debug:
   stage: distribute
-  image: ghcr.io/cirruslabs/android-sdk:34  # was missing — inherits nothing
+  image: ghcr.io/cirruslabs/android-sdk:34
   before_script:
     - chmod +x ./gradlew
   script:
     - echo "$FIREBASE_SERVICE_ACCOUNT" > firebase-key.json
     - export GOOGLE_APPLICATION_CREDENTIALS=$CI_PROJECT_DIR/firebase-key.json
-    - ./gradlew appDistributionUploadDebug  # reuse artifact, don't rebuild
+    - ./gradlew appDistributionUploadDebug
   dependencies:
     - build_debug  # pulls the APK artifact from the build stage
   cache:
