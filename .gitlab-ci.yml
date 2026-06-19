@@ -28,7 +28,6 @@ build_debug:
   only:
     - merge_requests
     - develop
-    - feature/app-distribution
 
 # -------------------------
 # FIREBASE DISTRIBUTION
@@ -50,4 +49,3 @@ firebase_debug:
       - .gradle/
   only:
     - develop
-    - feature/app-distribution
