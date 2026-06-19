@@ -18,7 +18,9 @@ before_script:
 # -------------------------
 build_qa:
   stage: build
+  image: ghcr.io/cirruslabs/android-sdk:34
   script:
+    - chmod +x ./gradlew
     - ./gradlew assembleQa
   artifacts:
     paths:
