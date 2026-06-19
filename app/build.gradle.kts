@@ -1,6 +1,4 @@
 import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
-import java.io.FileInputStream
-import java.util.Properties
 
 plugins {
     alias(libs.plugins.greentasty.android.application.compose)
@@ -8,6 +6,19 @@ plugins {
     alias(libs.plugins.ksp)
     id("com.google.gms.google-services")
     id("com.google.firebase.appdistribution")
+}
+
+firebaseAppDistribution {
+    val serviceAccountJson = System.getenv("FIREBASE_SERVICE_ACCOUNT")
+
+    if (serviceAccountJson != null) {
+        val file = File(System.getProperty("java.io.tmpdir"), "firebase-key.json")
+        file.writeText(serviceAccountJson)
+
+        serviceCredentialsFile = file.absolutePath
+    }
+
+    releaseNotes = "New release from CI/CD"
 }
 
 
@@ -37,7 +48,10 @@ android {
 
     buildTypes {
 
-        debug {}
+
+        debug {
+
+        }
 
         release {
             signingConfigs.findByName("release")?.let { config ->
@@ -52,18 +66,9 @@ android {
                 "proguard-rules.pro"
             )
 
-            firebaseAppDistribution {
-                val serviceAccountJson = System.getenv("FIREBASE_SERVICE_ACCOUNT")
 
-                if (serviceAccountJson != null) {
-                    val file = rootProject.file("firebase-key.json")
-                    file.writeText(serviceAccountJson)
 
-                    serviceCredentialsFile = file.absolutePath
-                }
 
-                releaseNotes = "New release from CI/CD"
-            }
         }
 
         create("qa") {
@@ -72,6 +77,9 @@ android {
             versionNameSuffix = "-qa"
             isDebuggable = true
             matchingFallbacks += listOf("debug")
+
+
+
         }
     }
 }
