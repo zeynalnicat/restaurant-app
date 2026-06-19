@@ -55,9 +55,7 @@ class LightTheme : BaseTheme() {
             ),
             label = Color(0x3C3C4399)
 
-            ),
-            label = Color(0x3C3C4399)
-
+            )
 
         )
 
