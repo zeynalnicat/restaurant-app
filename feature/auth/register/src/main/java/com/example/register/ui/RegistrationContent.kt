@@ -1,5 +1,6 @@
 package com.example.register.ui
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,10 +11,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -36,7 +41,10 @@ import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import com.example.validation.model.ValidationStatus
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun RegistrationContent(
     state: RegistrationContract.State,
@@ -44,6 +52,8 @@ fun RegistrationContent(
 ) {
 
     val scrollState = rememberScrollState()
+    val coroutineScope = rememberCoroutineScope()
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
 
     BaseScaffold(
         contentPadding = PaddingValues(BaseTheme.dimens.dp16),
@@ -102,6 +112,12 @@ fun RegistrationContent(
             value = state.password,
             onValueChange = { handleIntent(RegistrationContract.Event.PasswordChanged(it)) },
             passwordStrength = state.passwordStrength,
+            onFocused = {
+                coroutineScope.launch {
+                    delay(300) // waiting for keyboard to open fully
+                    bringIntoViewRequester.bringIntoView()
+                }
+            },
             labelSuffix = state.passwordStrength?.let { strength ->
                 {
                     PasswordValidationItem(
@@ -114,7 +130,10 @@ fun RegistrationContent(
 
         Spacer(BaseTheme.dimens.dp4)
 
-        PasswordValidationContent(state.passwordRules)
+        PasswordValidationContent(
+            rules = state.passwordRules,
+            modifier = Modifier.bringIntoViewRequester(bringIntoViewRequester)
+        )
 
         Spacer(BaseTheme.dimens.dp8)
 
@@ -126,11 +145,18 @@ fun RegistrationContent(
             enabled = state.isConfirmPasswordEnabled,
             imeAction = ImeAction.Done,
             showErrorBorder = state.confirmPasswordStatus == ValidationStatus.FAILED,
+            onFocused = {
+                coroutineScope.launch {
+                    delay(300)
+                    bringIntoViewRequester.bringIntoView()
+                }
+            }
         )
 
         Spacer(BaseTheme.dimens.dp4)
 
         PasswordValidationItem(
+            modifier = Modifier.bringIntoViewRequester(bringIntoViewRequester),
             text = stringResource(Strings.auth_register_confirm_password_error),
             textColor = state.confirmPasswordStatus.color,
             dotColor = state.confirmPasswordStatus.color
