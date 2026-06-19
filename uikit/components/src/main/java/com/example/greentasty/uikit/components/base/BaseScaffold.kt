@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
@@ -49,18 +51,14 @@ fun BaseScaffold(
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(contentPadding)
-                .applyIf(
-                    !rootScaffold
-                ){
+                .fillMaxSize()
+                .applyIf(!rootScaffold) {
                     padding(paddingValues)
                 }
-                .applyIf(
-                    scrollState!=null
-                ){
+                .applyIf(scrollState != null) {
                     verticalScroll(scrollState!!)
-                },
+                }
+                .padding(contentPadding),
             verticalArrangement = verticalArrangement
         ) {
             content()

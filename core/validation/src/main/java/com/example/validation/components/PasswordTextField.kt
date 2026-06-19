@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -34,10 +35,12 @@ fun PasswordTextField(
     passwordStrength: PasswordStrength? = null,
     showErrorBorder: Boolean = false,
     labelSuffix: (@Composable () -> Unit)? = null,
+    onFocused: (() -> Unit)? = null,
 ) {
 
 
     var isPasswordVisible by remember { mutableStateOf(value = false) }
+    var isFocused by remember { mutableStateOf(false) }
 
     BaseTextField(
         value = value,
@@ -67,7 +70,12 @@ fun PasswordTextField(
             }
 
         },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .onFocusChanged {
+                isFocused = it.isFocused
+                if (it.isFocused) onFocused?.invoke()
+            },
         placeholder = placeholder,
         labelSuffix = labelSuffix
     )
