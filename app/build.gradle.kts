@@ -7,6 +7,7 @@ plugins {
 }
 
 firebaseAppDistributionDefault {
+    appId = "1:907194046158:android:30a3202f83b691caf9a29f"
     val serviceAccountJson = System.getenv("FIREBASE_SERVICE_ACCOUNT")
 
     if (serviceAccountJson != null) {
@@ -15,7 +16,7 @@ firebaseAppDistributionDefault {
 
         serviceCredentialsFile = file.absolutePath
     }
-
+    artifactType = "APK"
     releaseNotes = "New release from CI/CD"
 }
 
