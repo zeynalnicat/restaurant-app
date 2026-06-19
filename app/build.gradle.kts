@@ -1,5 +1,3 @@
-import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
-
 plugins {
     alias(libs.plugins.greentasty.android.application.compose)
     alias(libs.plugins.kotlin.serialization)
@@ -8,7 +6,7 @@ plugins {
     id("com.google.firebase.appdistribution")
 }
 
-firebaseAppDistribution {
+firebaseAppDistributionDefault {
     val serviceAccountJson = System.getenv("FIREBASE_SERVICE_ACCOUNT")
 
     if (serviceAccountJson != null) {

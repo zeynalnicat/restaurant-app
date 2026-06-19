@@ -16,24 +16,23 @@ before_script:
 # -------------------------
 # BUILD QA APK
 # -------------------------
-build_qa:
+build_debug:
   stage: build
   image: ghcr.io/cirruslabs/android-sdk:34
   script:
     - chmod +x ./gradlew
-    - ./gradlew assembleQa
+    - ./gradlew assembleDebug
   artifacts:
     paths:
-      - app/build/outputs/apk/qa/
+      - app/build/outputs/apk/debug/
   only:
     - merge_requests
     - develop
     - feature/app-distribution
-
 # -------------------------
 # FIREBASE DISTRIBUTION
 # -------------------------
-firebase_qa:
+firebase_debug:
   stage: distribute
   script:
     # 🔐 decode keystore ONLY here
@@ -45,8 +44,8 @@ firebase_qa:
     # 🔐 set Firebase auth
     - export GOOGLE_APPLICATION_CREDENTIALS=$CI_PROJECT_DIR/firebase-key.json
 
-    # 🔐 run release + upload
-    - ./gradlew assembleQa appDistributionUploadQa
+    # 🔐 run debug build + upload
+    - ./gradlew assembleDebug appDistributionUploadDebug
 
   only:
     - develop
