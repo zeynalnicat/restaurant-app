@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.cart.presentation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -25,14 +26,13 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun CartContent(
     state: CartContract.State,
     postIntent: (CartContract.Intent) -> Unit,
-    navigateReservations: () -> Unit
 ) {
 
     val scrollState = rememberScrollState()
 
-
     LaunchedEffect(Unit) {
-        postIntent(CartContract.Intent.FetchOrders)
+        postIntent(CartContract.Intent.FetchNotSubmittedOrders)
+        postIntent(CartContract.Intent.FetchSubmittedOrders)
     }
 
     Column(
@@ -49,23 +49,23 @@ fun CartContent(
 
         Spacer(BaseTheme.dimens.dp24)
 
-        if (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty()) {
+        if (state.notSubmittedOrders.isEmpty() && state.submittedOrders.isEmpty()) {
             Box(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
                 NoContentContainer(
                     title = stringResource(Strings.cart_empty_title),
                     description = stringResource(Strings.cart_empty_description),
                     iconRes = Drawables.empty_cart,
-                    action = navigateReservations,
+                    action = {},
                     actionTitle = stringResource(Strings.cart_go_reservations)
 
                 )
             }
         }
 
-        state.cart.draftOrders.ifEmpty { null }?.let {
+        state.notSubmittedOrders.ifEmpty { null }?.let {
 
             NotSubmittedSection(
                 state = state,
@@ -75,7 +75,7 @@ fun CartContent(
             Spacer(BaseTheme.dimens.dp16)
         }
 
-        state.cart.submittedOrders.ifEmpty { null }?.let {
+        state.submittedOrders.ifEmpty { null }?.let {
             SubmittedSection(
                 state = state,
                 postIntent = postIntent
