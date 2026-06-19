@@ -25,9 +25,10 @@ build_debug:
     paths:
       - app/build/outputs/apk/debug/
     expire_in: 1 hour
-  only:
-    - merge_requests
-    - develop
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+    - if: '$CI_COMMIT_BRANCH =~ /^feature\/.*/'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
 # -------------------------
 # FIREBASE DISTRIBUTION
