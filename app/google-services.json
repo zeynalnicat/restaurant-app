@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "907194046158",
+    "project_id": "green-tasty",
+    "storage_bucket": "green-tasty.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:907194046158:android:30a3202f83b691caf9a29f",
+        "android_client_info": {
+          "package_name": "com.example.greentasty"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-p8E2rVzeD85woIQ3WyOIx85_Gub_yAY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:907194046158:android:30a3202f83b691caf9a29f",
+        "android_client_info": {
+          "package_name": "com.example.greentasty.qa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-p8E2rVzeD85woIQ3WyOIx85_Gub_yAY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
