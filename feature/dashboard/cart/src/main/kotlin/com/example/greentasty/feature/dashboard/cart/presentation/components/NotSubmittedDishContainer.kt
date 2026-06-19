@@ -1,10 +1,8 @@
 package com.example.greentasty.feature.dashboard.cart.presentation.components
 
-import android.widget.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -30,7 +28,7 @@ import util.toCleanString
 
 
 @Composable
-fun OrderDishContainer(
+fun NotSubmittedDishContainer(
     cartDishModel: CartDishModel,
     postIntent: (CartContract.Intent) -> Unit,
 ){
@@ -115,7 +113,7 @@ fun OrderDishContainer(
 @DefaultPreview
 @Composable
 private fun OrderDishContainerPreview(){
-    OrderDishContainer(
+    NotSubmittedDishContainer(
         cartDishModel = CartDishModel.mock,
         postIntent = {},)
 }

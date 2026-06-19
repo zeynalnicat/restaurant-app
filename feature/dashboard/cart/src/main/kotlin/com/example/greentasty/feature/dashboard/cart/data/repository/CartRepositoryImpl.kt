@@ -13,4 +13,11 @@ class CartRepositoryImpl: BaseRepository(), CartRepository {
 
         }
     }
+
+    override suspend fun fetchSubmittedOrders(): Result<List<CartModel>> {
+        return safeResult {
+            listOf( CartModel.mock,)
+
+        }
+    }
 }

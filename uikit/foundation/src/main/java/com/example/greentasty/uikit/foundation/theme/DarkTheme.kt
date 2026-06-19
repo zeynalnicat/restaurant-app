@@ -39,7 +39,8 @@ class DarkTheme : BaseTheme() {
                 ),
                 center = Offset.Unspecified,
                 radius = Float.POSITIVE_INFINITY
-            )
+            ),
+            label = Color(0x3C3C4399)
 
         )
 
