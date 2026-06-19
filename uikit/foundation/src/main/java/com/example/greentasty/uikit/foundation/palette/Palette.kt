@@ -31,5 +31,6 @@ data class Palette(
     val orange400: Color,
 
     val red100: Color,
-    val red400: Color
+    val red400: Color,
+    val label: Color
 )
