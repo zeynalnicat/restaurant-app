@@ -37,7 +37,7 @@ object StyleManager {
     val s12Regular: TextStyle
         @Composable get() = TextStyle(
             fontFamily = fontPopPin,
-            lineHeight = 24.sp,
+            lineHeight = 16.sp,
             fontSize = 12.sp,
             fontWeight = FontWeight.Companion.W400,
         )
