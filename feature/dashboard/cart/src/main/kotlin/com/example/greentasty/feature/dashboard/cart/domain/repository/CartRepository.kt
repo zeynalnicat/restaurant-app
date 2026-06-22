@@ -14,5 +14,7 @@ interface CartRepository {
 
     suspend fun submitOrder(reservationId: String): Result<OrderModel>
 
+    suspend fun cancelOrder(reservationId: String): Result<Unit>
+
 
 }

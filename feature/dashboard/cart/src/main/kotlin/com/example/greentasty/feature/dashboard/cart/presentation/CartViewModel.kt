@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.cart.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.feature.dashboard.cart.domain.usecase.CancelOrderUseCase
 import com.example.greentasty.feature.dashboard.cart.domain.usecase.ChangeItemQuantityUseCase
 import com.example.greentasty.feature.dashboard.cart.domain.usecase.DeleteDishUseCase
 import com.example.greentasty.feature.dashboard.cart.domain.usecase.GetOrdersUseCase
@@ -14,7 +15,8 @@ class CartViewModel(
     private val getOrdersUseCase: GetOrdersUseCase,
     private val changeItemQuantityUseCase: ChangeItemQuantityUseCase,
     private val deleteDishUseCase: DeleteDishUseCase,
-    private val submitOrderUseCase: SubmitOrderUseCase
+    private val submitOrderUseCase: SubmitOrderUseCase,
+    private val cancelOrderUseCase: CancelOrderUseCase,
 ) : BaseViewModel<CartContract.State, CartContract.Intent, CartContract.Effect>(
     CartContract.State()
 ) {
@@ -37,6 +39,10 @@ class CartViewModel(
 
             is CartContract.Intent.SubmitOrder -> {
                 submitOrder(intent.reservationId)
+            }
+
+            is CartContract.Intent.CancelOrder -> {
+                cancelOrder(intent.reservationId)
             }
         }
     }
@@ -181,6 +187,21 @@ class CartViewModel(
                     cart = currentState.cart.copy(
                         submittedOrders = currentState.cart.submittedOrders + it,
                         draftOrders = currentState.cart.draftOrders.filter { order -> order.reservationId != reservationId })
+                )
+            }
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
+    }
+
+    private suspend fun cancelOrder(reservationId: String) {
+        showLoading()
+        cancelOrderUseCase(CancelOrderUseCase.Params(reservationId)).onSuccess {
+            setState {
+                copy(
+                    cart = currentState.cart.copy(
+                        submittedOrders = currentState.cart.draftOrders.filter { order -> order.reservationId != reservationId })
                 )
             }
         }.onFailure {
