@@ -35,10 +35,11 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
             }
 
             is RegistrationContract.Event.EmailChanged -> {
+                val trimmed = intent.value.trim()
                 setState {
                     copy(
                         email = intent.value,
-                        emailError = FieldValidator.validateEmail(intent.value)?.let { UiText.StringResource(it) }
+                        emailError = FieldValidator.validateEmail(trimmed)?.let { UiText.StringResource(it) }
                     )
                 }
             }
@@ -84,9 +85,9 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
 
         val result = useCase(
             SignUpUseCase.Params(
-                firstName = currentState.firstName,
-                lastName = currentState.lastName,
-                email = currentState.email,
+                firstName = currentState.firstName.trim(),
+                lastName = currentState.lastName.trim(),
+                email = currentState.email.trim(),
                 password = currentState.password
             )
         )
