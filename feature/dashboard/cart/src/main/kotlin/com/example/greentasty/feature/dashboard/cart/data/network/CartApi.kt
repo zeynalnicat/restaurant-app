@@ -80,4 +80,23 @@ class CartApi(
         }
             .body()
     }
+
+    suspend fun cancelOrder(
+        idToken: String,
+        reservationId: String,
+    ): ApiResult<NetworkResponseModel<Unit>> {
+        val httpResponse = httpClient.delete(
+            ApiConstants.CANCEL_ORDER.replace(
+                "{reservationId}",
+                reservationId
+            )
+        ) {
+            bearerAuth(idToken)
+        }
+        return ApiResult(
+            body = httpResponse.body(),
+            statusCode = httpResponse.status.value,
+        )
+
+    }
 }

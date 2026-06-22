@@ -1,14 +1,28 @@
 package com.example.greentasty.feature.dashboard.cart.presentation.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.zIndex
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.cart.domain.model.OrderModel
 import com.example.greentasty.feature.dashboard.cart.presentation.CartContract
@@ -22,68 +36,115 @@ import util.toCleanString
 
 @Composable
 fun SubmittedDishContainer(
-    index:Int,
+    index: Int,
     cartModel: OrderModel,
     postIntent: (CartContract.Intent) -> Unit,
 ) {
+    var menuVisible by remember { mutableStateOf(false) }
 
-    CardContainer(
-        vertical = Arrangement.spacedBy(BaseTheme.dimens.dp8),
-        modifier = Modifier.fillMaxWidth()
+    var showCancelDialog by remember { mutableStateOf(false) }
+
+    AnimatedVisibility(
+        visible = showCancelDialog
     ) {
+        ConfirmationDialog(
+            orderIndex = index + 1,
+            onDismiss = { showCancelDialog = false },
+            onConfirm = {
+                postIntent(CartContract.Intent.CancelOrder(cartModel.reservationId))
+                showCancelDialog = false
+            }
+        )
+    }
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+
+    Box(modifier = Modifier.fillMaxWidth()) {
+
+        CardContainer(
+            vertical = Arrangement.spacedBy(BaseTheme.dimens.dp8),
             modifier = Modifier.fillMaxWidth()
         ) {
-            BaseText(
-                modifier = Modifier.weight(1f),
-                style = BaseTheme.style.s14Medium,
-                text = stringResource(
-                    Strings.cart_pre_order_details,
-                    (index+1).toString(),
-                    cartModel.locationName,
-                    cartModel.tableNumber,
-                    cartModel.date,
-                    cartModel.time,
-                ),
-            )
 
-            BaseIconButton(
-                iconRes = Drawables.icon_more,
-                onClick = {}
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                BaseText(
+                    modifier = Modifier.weight(1f),
+                    style = BaseTheme.style.s14Medium,
+                    text = stringResource(
+                        Strings.cart_pre_order_details,
+                        (index + 1).toString(),
+                        cartModel.locationName,
+                        cartModel.tableNumber,
+                        cartModel.date,
+                        cartModel.time,
+                    ),
+                )
+
+                BaseIconButton(
+                    iconRes = Drawables.icon_more,
+                    onClick = { menuVisible = !menuVisible },
+                    color = BaseTheme.palette.neutral400
+                )
+            }
+
+            cartModel.items.forEach {
+                OrderItemRow(
+                    name = it.name,
+                    quantity = it.quantity,
+                    price = "${it.price.toCleanString()}$"
+                )
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                BaseText(
+                    text = stringResource(Strings.cart_total_payment),
+                )
+
+                BaseText(
+                    text = "${cartModel.totalPrice.toCleanString()}$",
+                    style = BaseTheme.style.s14Medium
+                )
+            }
         }
 
-        cartModel.items.forEach {
-            OrderItemRow(
-                name = it.name,
-                quantity = it.quantity,
-                price = it.price.toString()
-            )
-        }
 
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
+        AnimatedVisibility(
+            visible = menuVisible,
+            enter = fadeIn(tween(150)) + scaleIn(
+                tween(150),
+                transformOrigin = TransformOrigin(1f, 0f)
+            ),
+            exit = fadeOut(tween(100)) + scaleOut(
+                tween(100),
+                transformOrigin = TransformOrigin(1f, 0f)
+            ),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = BaseTheme.dimens.dp56)
+                .zIndex(10f)
         ) {
-            BaseText(
-                text = stringResource(Strings.cart_total_payment),
-            )
+            SubmittedOrderActionMenu(
+                onEdit = {
+                    menuVisible = false
 
-            BaseText(
-                text = "${cartModel.totalPrice.toCleanString()}$",
-                style = BaseTheme.style.s14Medium
-            )
+                },
+                onCancel = {
+                    menuVisible = false
+                    showCancelDialog = true
 
+                }
+            )
         }
-
-
-
     }
 }
+
 
 @Composable
 private fun OrderItemRow(
@@ -92,11 +153,9 @@ private fun OrderItemRow(
     price: String
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-
         BaseText(
             text = "${quantity}x $name",
             modifier = Modifier.weight(1f),
