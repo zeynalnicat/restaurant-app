@@ -6,6 +6,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.FetchRestaurantLocationsUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.MakeReservationUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.SearchAvailableTablesUseCase
+import com.example.greentasty.core.common.util.TimeUtils
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
@@ -38,7 +39,7 @@ class BookTableViewModel(
             is BookTableContract.Intent.DateChanged -> {
                 val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
                 val formattedDate = formatter.format(Date(intent.date))
-                val slots = generateTimeSlots(formattedDate)
+                val slots = TimeUtils.generateTimeSlots(formattedDate)
 
                 setState {
                     // Check if the current time exists in the newly generated slots
@@ -168,49 +169,7 @@ class BookTableViewModel(
     }
 
     private fun updateAvailableTimeSlots() {
-        val slots = generateTimeSlots(currentState.selectedDate)
+        val slots = TimeUtils.generateTimeSlots(currentState.selectedDate)
         setState { copy(availableTimeSlots = slots) }
-    }
-
-    private fun generateTimeSlots(selectedDate: String): List<String> {
-        val times = mutableListOf<String>()
-        val formatter = SimpleDateFormat("h:mm a", Locale.US)
-        val todayStr = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
-        val isToday = selectedDate.isEmpty() || selectedDate == todayStr
-
-        val calendar = Calendar.getInstance().apply {
-            if (isToday) {
-                // Show times after current time with proper 30-minute intervals
-                val minutes = get(Calendar.MINUTE)
-                if (minutes < 30) {
-                    set(Calendar.MINUTE, 30)
-                } else {
-                    add(Calendar.HOUR_OF_DAY, 1)
-                    set(Calendar.MINUTE, 0)
-                }
-            } else {
-                // Show all timeslots while restaurant is open (Assuming 9:00 AM - 12:00 AM)
-                set(Calendar.HOUR_OF_DAY, 9)
-                set(Calendar.MINUTE, 0)
-            }
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-
-        // Restaurant closes at 12:00 AM, last reservation at 11:00 PM
-        val endCalendar = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 23)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-
-        if (calendar.after(endCalendar)) return emptyList()
-
-        while (calendar.before(endCalendar) || (calendar == endCalendar)) {
-            times.add(formatter.format(calendar.time))
-            calendar.add(Calendar.MINUTE, 30)
-        }
-        return times
     }
 }

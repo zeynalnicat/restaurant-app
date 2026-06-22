@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation.components
+package com.example.greentasty.uikit.components.base
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,7 +22,7 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
-fun ReservationFieldPlaceholder(
+fun BaseFieldPlaceholder(
     label: String,
     icon: ImageVector,
     onClick: () -> Unit,
@@ -65,8 +65,8 @@ fun ReservationFieldPlaceholder(
 
 @DefaultPreview
 @Composable
-fun ReservationFieldPlaceholderPreview() {
-    ReservationFieldPlaceholder(
+fun BaseFieldPlaceholderPreview() {
+    BaseFieldPlaceholder(
         label = "Date",
         icon = ImageVector.vectorResource(Drawables.icon_calendar),
         onClick = {}

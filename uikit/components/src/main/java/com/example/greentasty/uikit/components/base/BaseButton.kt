@@ -32,6 +32,10 @@ fun BaseButton(
     enabled: Boolean = true,
     isLoading: Boolean = false,
     height: Dp = BaseTheme.dimens.dp48,
+    contentPadding: PaddingValues = PaddingValues(
+        horizontal = BaseTheme.dimens.dp12,
+        vertical = BaseTheme.dimens.dp0
+    ),
     shape: Shape = RoundedCornerShape(BaseTheme.dimens.dp8)
 ) {
 
@@ -66,7 +70,7 @@ fun BaseButton(
             containerColor = containerColor,
             contentColor = contentColor
         ),
-        contentPadding = PaddingValues(horizontal = BaseTheme.dimens.dp12, vertical = BaseTheme.dimens.dp0),
+        contentPadding = contentPadding,
         border = BorderStroke(
             BaseTheme.dimens.dp1,
             borderColor
