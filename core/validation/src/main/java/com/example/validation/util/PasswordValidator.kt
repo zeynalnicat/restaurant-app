@@ -7,6 +7,8 @@ import com.example.validation.model.ValidationStatus
 
 object PasswordValidator {
 
+    const val SPECIAL_CHARS = "!@#$%^&*()-_=+[]{}|;:',.<>?/"
+
     val initialRules: List<PasswordValidationRule>
         get() = listOf(
             PasswordValidationRule(Strings.auth_validation_password_uppercase),
@@ -34,7 +36,7 @@ object PasswordValidator {
             ),
             PasswordValidationRule(
                 titleResId = Strings.auth_validation_password_special_char,
-                status = password.any { !it.isLetterOrDigit() }.toStatus()
+                status = password.any { it in SPECIAL_CHARS }.toStatus()
             ),
             PasswordValidationRule(
                 titleResId = Strings.auth_validation_password_length,
