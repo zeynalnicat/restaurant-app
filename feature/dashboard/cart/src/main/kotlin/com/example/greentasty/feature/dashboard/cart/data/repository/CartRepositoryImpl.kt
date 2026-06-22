@@ -89,5 +89,17 @@ class CartRepositoryImpl(
         }
     }
 
+    override suspend fun cancelOrder(reservationId: String): Result<Unit> {
+         return safeResult {
+             val idToken = tokenStorage.getIdToken() ?: ""
+             val response = cartApi.cancelOrder(idToken, reservationId)
+             if (response.statusCode != 200) {
+                 throw AppException.HttpException(
+                     code = response.statusCode
+                 )
+             }
+         }
+    }
+
 
 }
