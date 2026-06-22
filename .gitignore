@@ -58,3 +58,7 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+
+# Keystore
+keystore.properties
+my-release-key.jks
