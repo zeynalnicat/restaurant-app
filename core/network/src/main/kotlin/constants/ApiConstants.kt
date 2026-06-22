@@ -26,4 +26,10 @@ object ApiConstants {
 
     const val CURRENT_PROFILE = "$BASE_PATH/users/profile"
 
+    const val CART = "$BASE_PATH/pre-orders/cart"
+
+    const val CART_ITEM = "$BASE_PATH/pre-orders/cart/{reservationId}/items/{itemId}"
+
+    const val SUBMIT_ORDER = "$BASE_PATH/pre-orders/{reservationId}/submit"
+
 }

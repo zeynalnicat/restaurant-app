@@ -7,19 +7,26 @@ import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
 
 sealed interface CartContract {
 
-    sealed interface Intent: UiIntent{
-        data object FetchNotSubmittedOrders: Intent
+    sealed interface Intent : UiIntent {
+        data object FetchOrders : Intent
 
-        data object FetchSubmittedOrders:Intent
+        data class IncrementQuantity(val reservationId:String,val dishId:String) : Intent
+
+        data class DecrementQuantity(val reservationId:String,val dishId:String) : Intent
+
+        data class DeleteDish(val reservationId:String,val dishId:String) : Intent
+
+        data class SubmitOrder(val reservationId:String) : Intent
+
+
+
     }
 
 
-    sealed interface Effect: UiEffect
+    sealed interface Effect : UiEffect
     data class State(
-        val isLoading: Boolean = false,
-        val submittedOrders:List<CartModel> = emptyList(),
-        val notSubmittedOrders: List<CartModel> = emptyList(),
+        val cart: CartModel = CartModel.EMPTY,
 
-        ): UiState
+        ) : UiState
 
 }

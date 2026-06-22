@@ -33,15 +33,15 @@ fun SubmittedSection(
 
         Spacer(BaseTheme.dimens.dp12)
 
-        state.submittedOrders.forEach {
+        state.cart.submittedOrders.forEachIndexed { index, model ->
             SubmittedDishContainer(
-                cartModel = it,
+                index = index,
+                cartModel = model,
                 postIntent = postIntent
             )
             Spacer(BaseTheme.dimens.dp12)
 
         }
-
 
 
     }

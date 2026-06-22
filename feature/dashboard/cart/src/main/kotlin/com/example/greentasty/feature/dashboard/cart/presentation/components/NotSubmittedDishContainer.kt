@@ -30,6 +30,7 @@ import util.toCleanString
 @Composable
 fun NotSubmittedDishContainer(
     cartDishModel: CartDishModel,
+    reservationId:String,
     postIntent: (CartContract.Intent) -> Unit,
 ){
 
@@ -59,7 +60,7 @@ fun NotSubmittedDishContainer(
                 )
 
                 BaseText(
-                    text = stringResource(Strings.cart_expected_time, cartDishModel.readyTime),
+                    text = stringResource(Strings.cart_expected_time, cartDishModel.expectedReadyTime),
                     style = BaseTheme.style.s12Regular,
                 )
 
@@ -73,7 +74,9 @@ fun NotSubmittedDishContainer(
                         leadingIconRes = Drawables.icon_minus,
                         enabled = cartDishModel.quantity - 1 > 0,
                         style = ButtonStyle.Secondary,
-                        onClick = {}
+                        onClick = {
+                            postIntent(CartContract.Intent.DecrementQuantity(reservationId, cartDishModel.id))
+                        }
                     )
 
                     BaseText(
@@ -86,7 +89,9 @@ fun NotSubmittedDishContainer(
                         text = "",
                         leadingIconRes = Drawables.icon_plus,
                         style = ButtonStyle.Secondary,
-                        onClick = {}
+                        onClick = {
+                            postIntent(CartContract.Intent.IncrementQuantity(reservationId, cartDishModel.id))
+                        }
                     )
                 }
             }
@@ -99,7 +104,9 @@ fun NotSubmittedDishContainer(
                 BaseIconButton(
                     iconRes = Drawables.icon_delete,
                     color = BaseTheme.palette.neutral900,
-                    onClick = {}
+                    onClick = {
+                        postIntent(CartContract.Intent.DeleteDish(reservationId, cartDishModel.id))
+                    }
                 )
                 BaseText(
                     text = "${cartDishModel.price.toCleanString()} $",
@@ -115,6 +122,8 @@ fun NotSubmittedDishContainer(
 private fun OrderDishContainerPreview(){
     NotSubmittedDishContainer(
         cartDishModel = CartDishModel.mock,
-        postIntent = {},)
+        postIntent = {},
+        reservationId = ""
+        )
 }
 
