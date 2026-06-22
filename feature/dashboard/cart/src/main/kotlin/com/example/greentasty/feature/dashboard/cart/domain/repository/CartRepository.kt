@@ -1,10 +1,18 @@
 package com.example.greentasty.feature.dashboard.cart.domain.repository
 
+import com.example.greentasty.feature.dashboard.cart.domain.model.CartDishModel
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
+import com.example.greentasty.feature.dashboard.cart.domain.model.OrderModel
 
 interface CartRepository {
 
-    suspend fun fetchNotSubmittedOrders(): Result<List<CartModel>>
+    suspend fun fetchOrders(): Result<CartModel>
 
-    suspend fun fetchSubmittedOrders(): Result<List<CartModel>>
+    suspend fun modifyQuantity(reservationId: String, itemId: String, quantity: Int): Result<CartDishModel>
+
+    suspend fun deleteDish(reservationId: String, itemId: String): Result<Unit>
+
+    suspend fun submitOrder(reservationId: String): Result<OrderModel>
+
+
 }
