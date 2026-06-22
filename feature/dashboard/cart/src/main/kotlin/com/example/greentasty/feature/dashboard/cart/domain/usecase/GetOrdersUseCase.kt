@@ -5,12 +5,13 @@ import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
 import com.example.greentasty.feature.dashboard.cart.domain.repository.CartRepository
 import org.koin.core.annotation.Factory
 
+
 @Factory
-class GetNotSubmittedOrdersUseCase(
+class GetOrdersUseCase(
     private val cartRepository: CartRepository
-): BaseUseCase<Unit, Result<List<CartModel>>>() {
-    override suspend fun execute(params: Unit): Result<List<CartModel>> {
-        return cartRepository.fetchNotSubmittedOrders()
+) : BaseUseCase<Unit, Result<CartModel>>() {
+    override suspend fun execute(params: Unit): Result<CartModel> {
+        return cartRepository.fetchOrders()
     }
 
 

@@ -10,7 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
+import com.example.greentasty.feature.dashboard.cart.domain.model.OrderModel
 import com.example.greentasty.feature.dashboard.cart.presentation.CartContract
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.base.BaseIconButton
@@ -22,7 +22,8 @@ import util.toCleanString
 
 @Composable
 fun SubmittedDishContainer(
-    cartModel: CartModel,
+    index:Int,
+    cartModel: OrderModel,
     postIntent: (CartContract.Intent) -> Unit,
 ) {
 
@@ -41,12 +42,11 @@ fun SubmittedDishContainer(
                 style = BaseTheme.style.s14Medium,
                 text = stringResource(
                     Strings.cart_pre_order_details,
-                    cartModel.orderNumber,
-                    cartModel.locationAddress,
+                    (index+1).toString(),
+                    cartModel.locationName,
                     cartModel.tableNumber,
                     cartModel.date,
-                    cartModel.timeFrom,
-                    cartModel.timeTo
+                    cartModel.time,
                 ),
             )
 
@@ -56,7 +56,7 @@ fun SubmittedDishContainer(
             )
         }
 
-        cartModel.dishes.forEach {
+        cartModel.items.forEach {
             OrderItemRow(
                 name = it.name,
                 quantity = it.quantity,
@@ -74,7 +74,7 @@ fun SubmittedDishContainer(
             )
 
             BaseText(
-                text = "${cartModel.totalPayment.toCleanString()}$",
+                text = "${cartModel.totalPrice.toCleanString()}$",
                 style = BaseTheme.style.s14Medium
             )
 

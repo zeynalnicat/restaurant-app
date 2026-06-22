@@ -25,14 +25,14 @@ fun NotSubmittedOrderContainer(
     postIntent: (CartContract.Intent) -> Unit,
 ) {
 
-    state.notSubmittedOrders.forEach { cartModel ->
+    state.cart.draftOrders.forEachIndexed { index, cartModel ->
         Column(
             modifier = Modifier.fillMaxWidth()
         ) {
 
 
             BaseText(
-                text = stringResource(Strings.cart_not_submitted_order_no, cartModel.orderNumber),
+                text = stringResource(Strings.cart_not_submitted_order_no, (index + 1).toString()),
             )
 
             Spacer(BaseTheme.dimens.dp12)
@@ -41,19 +41,22 @@ fun NotSubmittedOrderContainer(
                 style = BaseTheme.style.s14Medium,
                 text = stringResource(
                     Strings.cart_pre_order_details,
-                    cartModel.orderNumber,
-                    cartModel.locationAddress,
+                    (index + 1).toString(),
+                    cartModel.locationName,
                     cartModel.tableNumber,
                     cartModel.date,
-                    cartModel.timeFrom,
-                    cartModel.timeTo
+                    cartModel.time,
                 ),
             )
 
             Spacer(BaseTheme.dimens.dp16)
 
-            cartModel.dishes.forEach {
-                NotSubmittedDishContainer(cartDishModel = it, postIntent = postIntent)
+            cartModel.items.forEach {
+                NotSubmittedDishContainer(
+                    cartDishModel = it,
+                    postIntent = postIntent,
+                    reservationId = cartModel.reservationId
+                )
                 Spacer(BaseTheme.dimens.dp8)
 
             }
@@ -83,7 +86,7 @@ fun NotSubmittedOrderContainer(
                 Spacer(BaseTheme.dimens.dp16)
 
                 BaseText(
-                    text = "${cartModel.totalPayment.toCleanString()} $",
+                    text = "${cartModel.totalPrice.toCleanString()} $",
                     style = BaseTheme.style.s20Medium,
                 )
             }
@@ -95,11 +98,12 @@ fun NotSubmittedOrderContainer(
                 style = ButtonStyle.Primary,
                 leadingIconRes = Drawables.icon_plus,
                 text = stringResource(Strings.cart_submit_pre_order),
-                onClick = {}
+                onClick = {
+                    postIntent(CartContract.Intent.SubmitOrder(cartModel.reservationId))
+                }
             )
 
         }
-
 
 
     }
