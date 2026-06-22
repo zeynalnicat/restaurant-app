@@ -1,36 +1,50 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.util.TimeUtils
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationsUseCase
 import org.koin.android.annotation.KoinViewModel
-
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @KoinViewModel
 class ReservationsViewModel(
     private val getReservationsUseCase: GetReservationsUseCase
-):
+) :
     BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
-    ReservationsContract.State()) {
+        ReservationsContract.State()
+    ) {
 
 
     override suspend fun handleIntent(intent: ReservationsContract.Intent) {
-        when(intent){
+        when (intent) {
             ReservationsContract.Intent.GetReservations -> getReservations()
+            is ReservationsContract.Intent.DateChanged -> {
+                val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                val formattedDate = formatter.format(Date(intent.date))
+
+                setState { copy(selectedDate = formattedDate) }
+            }
+
+            is ReservationsContract.Intent.TimeChanged -> {
+                setState { copy(selectedTime = intent.time) }
+            }
         }
     }
 
 
-    private suspend fun getReservations(){
-         showLoading()
-         getReservationsUseCase(Unit).onSuccess {
-             setState {
-                 copy(
-                      reservations = it
-                 )
-             }
-         }.onFailure {
-             it.printStackTrace()
-         }
+    private suspend fun getReservations() {
+        showLoading()
+        getReservationsUseCase(Unit).onSuccess {
+            setState {
+                copy(
+                    reservations = it
+                )
+            }
+        }.onFailure {
+            it.printStackTrace()
+        }
         hideLoading()
     }
 
