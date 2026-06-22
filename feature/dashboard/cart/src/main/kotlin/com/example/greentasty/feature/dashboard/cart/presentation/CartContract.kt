@@ -18,6 +18,8 @@ sealed interface CartContract {
 
         data class SubmitOrder(val reservationId:String) : Intent
 
+        data class CancelOrder(val reservationId: String): Intent
+
 
 
     }

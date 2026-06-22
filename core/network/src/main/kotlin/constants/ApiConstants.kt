@@ -32,4 +32,6 @@ object ApiConstants {
 
     const val SUBMIT_ORDER = "$BASE_PATH/pre-orders/{reservationId}/submit"
 
+    const val CANCEL_ORDER = "$BASE_PATH/pre-orders/{reservationId}"
+
 }
