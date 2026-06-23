@@ -1,9 +1,11 @@
 package com.example.greentasty.feature.dashboard.menu.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
-import com.example.greentasty.feature.dashboard.menu.domain.model.DishDetailsModel
+import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
+import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesForVisitorUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesUseCase
+import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -11,16 +13,18 @@ import org.koin.android.annotation.KoinViewModel
 class MenuViewModel(
     private val fetchMenuDishesUseCase: FetchMenuDishesUseCase,
     private val fetchDishDetailByIdUseCase: FetchDishDetailByIdUseCase,
+    private val fetchMenuDishesForVisitorUseCase: FetchMenuDishesForVisitorUseCase,
 ) : BaseViewModel<MenuContract.State, MenuContract.Intent, MenuContract.Effect>(
     MenuContract.State()
 ) {
+
     override suspend fun handleIntent(intent: MenuContract.Intent) {
         when (intent) {
             is MenuContract.Intent.FetchMenuDishes -> {
-                loadInitial()
+                loadInitial(intent.isVisitor)
             }
 
-            MenuContract.Intent.LoadNextPage -> {
+             MenuContract.Intent.LoadNextPage -> {
                 loadNextPage()
             }
 
@@ -36,7 +40,9 @@ class MenuViewModel(
                 setState {
                     copy(selectedDishId = intent.id)
                 }
+
                 fetchDishDetailById()
+
             }
 
             MenuContract.Intent.ClearDish -> {
@@ -44,10 +50,22 @@ class MenuViewModel(
                     copy(selectedDishId = "", selectedDish = DishDetailsModel.empty)
                 }
             }
+
+            MenuContract.Intent.FetchDishDetails -> {
+                fetchDishDetailById()
+            }
+
+            MenuContract.Intent.ResetMenu -> {
+                setState {
+                    copy(dishes = PagingState())
+                }
+                loadInitial(isVisitor = false)
+            }
         }
     }
 
-    private suspend fun loadInitial() {
+    private suspend fun loadInitial(isVisitor: Boolean) {
+        setState { copy(isVisitor = isVisitor) }
         if (currentState.dishes.items.isNotEmpty()) return
         loadNextPage()
     }
@@ -59,24 +77,54 @@ class MenuViewModel(
 
 
         showLoading()
-        fetchMenuDishesUseCase(FetchMenuDishesUseCase.Params(currentState.dishes.page)).onSuccess { page ->
-            setState {
 
-                copy(
-                    dishes = dishes.copy(
-                        items = dishes.items + page.items,
-                        page = page.page + 1,
-                        isLast = page.isLast,
-                        isLoading = false
-                    )
+        if (!currentState.isVisitor) {
+            fetchMenuDishesUseCase(
+                FetchMenuDishesUseCase.Params(
+                    dishType = currentState.filterType,
+                    sortType = currentState.sortType,
+                    currentState.dishes.page
                 )
+            ).onSuccess { page ->
+                setState {
 
+                    copy(
+                        dishes = dishes.copy(
+                            items = (dishes.items + page.items).distinctBy { it.id },
+                            page = page.page + 1,
+                            isLast = page.isLast,
+                            isLoading = false
+                        )
+                    )
+
+
+                }
+            }.onFailure {
+                setState { copy(dishes = dishes.copy(isLoading = false)) }
 
             }
-        }.onFailure {
-            setState { copy(dishes = dishes.copy(isLoading = false)) }
+        } else {
+            fetchMenuDishesForVisitorUseCase(FetchMenuDishesForVisitorUseCase.Params(currentState.dishes.page)).onSuccess { page ->
+                setState {
+
+                    copy(
+                        dishes = dishes.copy(
+                            items = (dishes.items + page.items).distinctBy { it.id },
+                            page = page.page + 1,
+                            isLast = page.isLast,
+                            isLoading = false
+                        )
+                    )
+
+
+                }
+            }.onFailure {
+                setState { copy(dishes = dishes.copy(isLoading = false)) }
+
+            }
 
         }
+
         hideLoading()
 
 

@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.home.presentation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,6 +13,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -20,6 +23,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.home.presentation.components.HomeHeader
+import com.example.greentasty.feature.dashboard.menu.presentation.MenuContract
+import com.example.greentasty.feature.dashboard.menu.presentation.components.DishDetailsSheet
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
 import com.example.greentasty.feature.dashboard.shared.components.LocationContainer
 import com.example.greentasty.uikit.components.base.BaseText
@@ -29,6 +34,7 @@ import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeContent(
     state: HomeContract.State,
@@ -39,6 +45,8 @@ fun HomeContent(
 
 
     val gridState = rememberLazyGridState()
+
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     rememberPaginationTrigger(
         gridState = gridState,
@@ -87,6 +95,9 @@ fun HomeContent(
             columns = 2
         ) { item, _ ->
             DishContainer(
+                onClick = {
+                    postIntent(HomeContract.Intent.SelectDish(it))
+                },
                 dish = item,
             )
 
@@ -167,6 +178,19 @@ fun HomeContent(
 
 
         }
+    }
+
+    AnimatedVisibility(
+        visible = state.selectedDishId.isNotEmpty(),
+
+        ) {
+        DishDetailsSheet(
+            dish = state.selectedDish,
+            sheetState = sheetState,
+            onDismiss = {
+                postIntent(HomeContract.Intent.ClearDish)
+            }
+        )
     }
 }
 

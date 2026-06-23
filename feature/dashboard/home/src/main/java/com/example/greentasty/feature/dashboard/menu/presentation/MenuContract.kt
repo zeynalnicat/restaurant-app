@@ -3,7 +3,7 @@ package com.example.greentasty.feature.dashboard.menu.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
-import com.example.greentasty.feature.dashboard.menu.domain.model.DishDetailsModel
+import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
 import com.example.greentasty.feature.dashboard.menu.domain.model.DishSortType
 import com.example.greentasty.feature.dashboard.menu.domain.model.DishType
 import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
@@ -21,7 +21,11 @@ sealed interface MenuContract {
 
         data object ClearDish: Intent
 
-        data object FetchMenuDishes: Intent
+        data object ResetMenu: Intent
+
+        data class FetchMenuDishes(val isVisitor: Boolean): Intent
+
+        data object FetchDishDetails: Intent
 
         data object LoadNextPage: Intent
     }
@@ -31,6 +35,7 @@ sealed interface MenuContract {
     data class State(
         val dishes: PagingState<MenuDishModel> = PagingState(),
         val filterType: DishType = DishType.APPETIZER,
+        val isVisitor: Boolean = false,
         val selectedDishId: String = "",
         val selectedDish: DishDetailsModel = DishDetailsModel.empty,
         val sortType: DishSortType = DishSortType.POPULARITY_DESCENDING,

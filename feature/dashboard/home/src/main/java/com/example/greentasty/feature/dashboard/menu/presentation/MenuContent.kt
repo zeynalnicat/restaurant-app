@@ -1,9 +1,12 @@
 package com.example.greentasty.feature.dashboard.menu.presentation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -50,7 +53,11 @@ fun MenuContent(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     LaunchedEffect(Unit) {
-        postIntent(MenuContract.Intent.FetchMenuDishes)
+        postIntent(MenuContract.Intent.FetchMenuDishes(isGuestMode))
+    }
+
+    LaunchedEffect(isGuestMode,state.filterType,state.sortType) {
+        postIntent(MenuContract.Intent.ResetMenu)
     }
 
     rememberPaginationTrigger(
@@ -63,6 +70,11 @@ fun MenuContent(
     )
 
     BaseScaffold(
+
+        applyImePadding = true,
+        modifier = Modifier
+            .navigationBarsPadding()
+            .padding(bottom = BaseTheme.dimens.dp60),
         topBar = {
             MenuAppBar {
                 navigateBack()
@@ -150,7 +162,11 @@ fun MenuContent(
 
         }
 
-        if (state.selectedDishId.isNotEmpty()) {
+
+        AnimatedVisibility(
+            visible = state.selectedDishId.isNotEmpty(),
+
+        ) {
             DishDetailsSheet(
                 dish = state.selectedDish,
                 sheetState = sheetState,

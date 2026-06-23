@@ -1,7 +1,7 @@
 package com.example.greentasty.feature.dashboard.menu.domain.usecase
 
 import com.example.greentasty.core.common.BaseUseCase
-import com.example.greentasty.feature.dashboard.menu.domain.model.DishDetailsModel
+import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
 import com.example.greentasty.feature.dashboard.menu.domain.repository.MenuRepository
 import org.koin.core.annotation.Factory
 
