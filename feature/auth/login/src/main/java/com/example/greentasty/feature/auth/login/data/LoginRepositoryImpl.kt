@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.toAuthenticationRole
 import com.example.greentasty.core.database.UserPreferencesDataSource
 import com.example.greentasty.feature.auth.login.data.network.LoginApi
 import com.example.greentasty.feature.auth.login.domain.LoginRepository
@@ -34,20 +35,18 @@ class LoginRepositoryImpl(
                 errorBody = networkResponse.message,
             )
 
-            val accessToken = loginData.accessToken ?: ""
             val refreshToken = loginData.refreshToken ?: ""
             val idToken = loginData.idToken ?: ""
 
-            if (accessToken.isBlank() || refreshToken.isBlank() || idToken.isBlank()) {
+            if (refreshToken.isBlank() || idToken.isBlank()) {
                 throw AppException.UnknownException(
                     Throwable(AppErrors.EMPTY_TOKEN)
                 )
             }
 
-            tokenStorage.saveAccessToken(accessToken)
             tokenStorage.saveRefreshToken(refreshToken)
             tokenStorage.saveIdToken(idToken)
-            userPreferencesDataSource.setRole(AuthenticationRole.AUTHENTICATED)
+            userPreferencesDataSource.setRole(loginData.role.toAuthenticationRole())
         }
 
     }

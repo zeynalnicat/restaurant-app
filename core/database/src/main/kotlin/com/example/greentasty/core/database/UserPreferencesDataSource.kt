@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.example.greentasty.core.common.AuthenticationRole
+import com.example.greentasty.core.common.toAuthenticationRole
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.koin.core.annotation.Single
@@ -20,7 +21,7 @@ class UserPreferencesDataSource(
     }
 
     val role: Flow<AuthenticationRole> = dataStore.data.map { prefs ->
-        prefs[ROLE_KEY]?.let { AuthenticationRole.valueOf(it) } ?: AuthenticationRole.GUEST
+        prefs[ROLE_KEY].toAuthenticationRole()
     }
 
     suspend fun setRole(role: AuthenticationRole) {
