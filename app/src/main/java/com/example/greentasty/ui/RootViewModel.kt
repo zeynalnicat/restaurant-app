@@ -1,14 +1,18 @@
 package com.example.greentasty.ui
 
 import androidx.lifecycle.viewModelScope
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.manager.ErrorManager
 import com.example.greentasty.core.common.manager.LoadingManager
 import com.example.greentasty.core.common.manager.SuccessManager
 import com.example.greentasty.core.database.SecureTokenStorage
+import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.core.database.UserPreferencesDataSource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import kotlin.time.Duration.Companion.milliseconds
@@ -16,8 +20,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @KoinViewModel
 class RootViewModel(
-    private val tokenStorage: SecureTokenStorage,
-    private val userPreferencesDataSource: UserPreferencesDataSource,
+    private val sessionManager: SessionManager
 ) : BaseViewModel<RootContract.State, RootContract.Intent, RootContract.Effect>(
     RootContract.State()
 ) {
@@ -26,9 +29,8 @@ class RootViewModel(
     private var successJob: Job? = null
 
     init {
-        observeAuthState()
+        observeSession()
         observeLoadingState()
-        observerRole()
         observeErrors()
         observeSuccess()
     }
@@ -45,25 +47,17 @@ class RootViewModel(
         }
     }
 
-
-    private fun observeAuthState() {
+    private fun observeSession() {
         viewModelScope.launch {
-            tokenStorage.refreshTokenFlow.collect { token ->
+            sessionManager.session.collect {
                 setState {
                     copy(
-                        token = token ?: "",
-                        isAuthorized = !token.isNullOrBlank(),
+                        token = it.token,
+                        role = it.role,
+                        isAuthorized = it.isAuthorized,
                         isChecking = false
                     )
                 }
-            }
-        }
-    }
-
-    private fun observerRole() {
-        viewModelScope.launch {
-            userPreferencesDataSource.role.collect { role ->
-                setState { copy(role = role) }
             }
         }
     }
