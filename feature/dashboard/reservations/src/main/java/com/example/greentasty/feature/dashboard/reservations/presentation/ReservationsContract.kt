@@ -20,6 +20,10 @@ sealed interface ReservationsContract {
         val reservations: List<ReservationsModel> = emptyList(),
         val selectedDate: String = "",
         val selectedTime: String = "",
-        val availableTimeSlots: List<String> = emptyList()
+        val availableTimeSlots: List<String> = emptyList(),
+
+        val showWaiterGreeting: Boolean = false,
+        val showFilters: Boolean = false,
+        val showManagementBar: Boolean = false,
     ): UiState
 }
