@@ -1,10 +1,13 @@
 import android.util.Log
-import com.example.greentasty.core.database.TokenStorage
+import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.BuildConfig
 import constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.DefaultRequest
 import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.auth.Auth
+import io.ktor.client.plugins.auth.providers.BearerTokens
+import io.ktor.client.plugins.auth.providers.bearer
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
@@ -24,7 +27,7 @@ import org.koin.core.annotation.Single
 class NetworkModule {
 
     @Single
-    fun provideHttpClient(): HttpClient {
+    fun provideHttpClient(tokenManager: SecureTokenStorage): HttpClient {
         return HttpClient {
             expectSuccess = true  //caughts 4xx,5xx
             install(ContentNegotiation) {
@@ -35,6 +38,33 @@ class NetworkModule {
                         ignoreUnknownKeys = true
                     }
                 )
+            }
+            install(Auth) {
+
+                bearer {
+                    loadTokens {
+                        val access = tokenManager.getIdToken()
+                        val refresh = tokenManager.getRefreshToken()
+                        Log.d("tokens",refresh.toString())
+                        if (access != null && refresh != null) {
+                            BearerTokens(access, refresh)
+                        } else null
+                    }
+
+//                    refreshTokens {
+//                        val refreshToken = tokenManager.getRefreshToken() ?: return@refreshTokens null
+//
+////                        val newTokens = authApi.refresh(refreshToken)  // refresh end point functionality
+//
+////                        tokenManager.saveRefreshToken(newTokens.refreshToken)
+////                          tokenManager.saveIdToken(newTokens.accessToken)
+//
+//                        BearerTokens(
+//                            accessToken = newTokens.accessToken,
+//                            refreshToken = newTokens.refreshToken
+//                        )
+//                    }
+                }
             }
 
             install(HttpTimeout) {
