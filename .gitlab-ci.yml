@@ -15,12 +15,11 @@ build_debug:
   before_script:
     - chmod +x ./gradlew
   script:
-    - ./gradlew assembleDebug
+    - ./gradlew assembleDebug -x test -x lint --no-daemon --max-workers=2
   cache:
     key: "$CI_COMMIT_REF_SLUG"
     paths:
       - .gradle/
-      - build/
   artifacts:
     paths:
       - app/build/outputs/apk/debug/
