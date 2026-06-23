@@ -1,7 +1,6 @@
 package com.example.greentasty.feature.dashboard.profile.data
 
 import com.example.greentasty.core.common.AppException
-import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.profile.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.profile.data.network.ProfileApi
@@ -12,14 +11,12 @@ import org.koin.core.annotation.Single
 @Single
 class ProfileRepositoryImpl(
     private val profileApi: ProfileApi,
-    private val secureTokenStorage: SecureTokenStorage
 ) : BaseRepository(), ProfileRepository {
 
 
     override suspend fun getProfile(): Result<ProfileModel> {
         return safeResult {
-            val idToken = secureTokenStorage.getIdToken() ?: ""
-            val response = profileApi.getProfile(idToken)
+            val response = profileApi.getProfile()
 
             val data =
                 response.data ?: throw AppException.HttpException(code = 500, response.message)

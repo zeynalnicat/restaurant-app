@@ -5,7 +5,6 @@ import com.example.greentasty.feature.dashboard.profile.data.model.ProfileRespon
 import constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import org.koin.core.annotation.Single
@@ -16,9 +15,8 @@ class ProfileApi(
     private val httpClient: HttpClient,
 ) {
 
-    suspend fun getProfile(idToken:String): NetworkResponseModel<ProfileResponseModel> {
+    suspend fun getProfile(): NetworkResponseModel<ProfileResponseModel> {
         return httpClient.get(ApiConstants.CURRENT_PROFILE){
-            bearerAuth(idToken)
         }.body()
 
     }
