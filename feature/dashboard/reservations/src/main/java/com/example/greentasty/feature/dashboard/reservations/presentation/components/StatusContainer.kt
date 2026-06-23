@@ -20,7 +20,7 @@ fun StatusContainer(
 ) {
     Surface(
         modifier = Modifier
-            .clip(RoundedCornerShape(BaseTheme.dimens.dp8)),
+            .clip(RoundedCornerShape(BaseTheme.dimens.dp16)),
         color = when (status) {
             ReservationStatus.RESERVED -> BaseTheme.palette.orange100
             ReservationStatus.CANCELLED -> BaseTheme.palette.red100
@@ -30,7 +30,7 @@ fun StatusContainer(
     ) {
         BaseText(
             modifier = Modifier.padding(
-                horizontal = BaseTheme.dimens.dp12
+                 horizontal = BaseTheme.dimens.dp16, vertical = BaseTheme.dimens.dp4
             ),
             text = status.title,
             style = BaseTheme.style.s12Regular,

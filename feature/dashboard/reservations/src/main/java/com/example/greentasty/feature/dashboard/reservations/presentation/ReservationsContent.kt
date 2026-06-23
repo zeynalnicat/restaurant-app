@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -26,8 +27,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -36,6 +35,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
 import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.components.base.BaseButton
@@ -87,177 +87,179 @@ fun ReservationsContent(
         )
     }
 
-    LazyColumn(
-        contentPadding = PaddingValues(top = BaseTheme.dimens.dp16),
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(BaseTheme.dimens.dp16)
-
+            .padding(horizontal = BaseTheme.dimens.dp16)
     ) {
-        //Header
-        item {
-            Spacer(Modifier.height(BaseTheme.dimens.dp8))
-            BaseText(
-                text = stringResource(Strings.reservations_title),
-                style = BaseTheme.style.s32Medium,
+        // Header
+        Spacer(Modifier.height(BaseTheme.dimens.dp24))
+
+        BaseText(
+            text = stringResource(Strings.reservations_title),
+            style = BaseTheme.style.s32Medium,
+        )
+
+        // Waiter Greeting!
+        Spacer(Modifier.height(BaseTheme.dimens.dp20))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    brush = BaseTheme.palette.reservationsGradient,
+                    shape = RoundedCornerShape(BaseTheme.dimens.dp12)
+                )
+                .padding(BaseTheme.dimens.dp12),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp2),
+                horizontalAlignment = Alignment.Start
+            ) {
+                Text(
+                    text = "Hello, Alex Caper", //mock
+                    style = BaseTheme.style.s16SemiBold,
+                    color = BaseTheme.palette.neutral0
+                )
+                Text(
+                    text = stringResource(Strings.reservation_waiter_role),
+                    style = BaseTheme.style.s12Regular,
+                    color = BaseTheme.palette.neutral100
+                )
+            }
+            Icon(
+                modifier = Modifier.size(BaseTheme.dimens.dp32),
+                imageVector = ImageVector.vectorResource(Drawables.logo),
+                tint = BaseTheme.palette.neutral200,
+                contentDescription = null
             )
         }
 
-        // Waiter Greeting!
-        item {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .background(
-                        brush = Brush.linearGradient(
-                            colors = listOf(
-                                Color(0xFF1F6425),
-                                Color(0xFF2D7B32),
-                                Color(0xFF338738)
-                            )
-                        ),
-                        shape = RoundedCornerShape(BaseTheme.dimens.dp12)
-                    )
-                    .padding(BaseTheme.dimens.dp12),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(
-                    Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp2),
-                    horizontalAlignment = Alignment.Start
-                ) {
-                    Text(
-                        text = "Hello, Alex Caper",
-                        style = BaseTheme.style.s16SemiBold,
-                        color = BaseTheme.palette.neutral0
-                    )
-                    Text(
-                        text = "Waiter",
-                        style = BaseTheme.style.s12Regular,
-                        color = BaseTheme.palette.neutral100
-                    )
-                }
-                Icon(
-                    modifier = Modifier.size(BaseTheme.dimens.dp32),
-                    imageVector = ImageVector.vectorResource(Drawables.logo),
-                    tint = BaseTheme.palette.neutral200,
-                    contentDescription = null
-                )
-            }
-        }
-
         // Filters
-        item {
-            Spacer(Modifier.height(BaseTheme.dimens.dp16))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .shadow(
-                        elevation = BaseTheme.dimens.dp12,
-                        shape = RoundedCornerShape(BaseTheme.dimens.dp16)
-                    )
-                    .background(
-                        color = BaseTheme.palette.neutral0,
-                        shape = RoundedCornerShape(BaseTheme.dimens.dp16)
-                    )
-                    .padding(BaseTheme.dimens.dp8)
-
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4)
-                ) {
-                    BaseFieldPlaceholder(
-                        label = state.selectedDate.ifEmpty { stringResource(Strings.reservation_select_date) },
-                        icon = ImageVector.vectorResource(Drawables.icon_calendar),
-                        onClick = { showDatePicker = true }
-                    )
-
-                    BaseFieldPlaceholder(
-                        label = state.selectedTime.ifEmpty { stringResource(Strings.reservation_select_time) },
-                        icon = ImageVector.vectorResource(Drawables.icon_clock),
-                        onClick = { showTimePicker = true }
-                    )
-
-                    BaseFieldPlaceholder(
-                        label = state.selectedTime.ifEmpty { "Select a table" },
-                        icon = ImageVector.vectorResource(Drawables.icon_table),
-                        onClick = { }
-                    )
-
-                    BaseButton(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = "Search",
-                        onClick = {},
-                    )
-                }
-            }
-        }
-
-        item {
-            Spacer(Modifier.height(BaseTheme.dimens.dp16))
-            val annotatedString = buildAnnotatedString {
-                withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                    append("6 reservations ")
-                }
-                append(" Oct 12, 2024, 10:30 a.m ")
-            }
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    modifier = Modifier.weight(1f),
-                    text = annotatedString,
-                    style = BaseTheme.style.s12Regular
+        Spacer(Modifier.height(BaseTheme.dimens.dp16))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = BaseTheme.dimens.dp12,
+                    shape = RoundedCornerShape(BaseTheme.dimens.dp16)
                 )
+                .background(
+                    color = BaseTheme.palette.neutral0,
+                    shape = RoundedCornerShape(BaseTheme.dimens.dp16)
+                )
+                .padding(BaseTheme.dimens.dp8)
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4)
+            ) {
+                BaseFieldPlaceholder(
+                    label = state.selectedDate.ifEmpty { stringResource(Strings.reservation_select_date) },
+                    icon = ImageVector.vectorResource(Drawables.icon_calendar),
+                    iconSize = BaseTheme.dimens.dp20,
+                    onClick = { showDatePicker = true }
+                )
+
+                BaseFieldPlaceholder(
+                    label = state.selectedTime.ifEmpty { stringResource(Strings.reservation_select_time) },
+                    icon = ImageVector.vectorResource(Drawables.icon_clock),
+                    iconSize = BaseTheme.dimens.dp20,
+                    onClick = { showTimePicker = true }
+                )
+
+                BaseFieldPlaceholder(
+                    label = stringResource(Strings.reservation_any_table),
+                    icon = ImageVector.vectorResource(Drawables.icon_table),
+                    iconSize = BaseTheme.dimens.dp20,
+                    onClick = { }
+                )
+
                 BaseButton(
-                    text = "+  New",
-                    height = BaseTheme.dimens.dp32,
-                    contentPadding = PaddingValues(horizontal = BaseTheme.dimens.dp16),
-                    shape = RoundedCornerShape(BaseTheme.dimens.dp24),
+                    modifier = Modifier.fillMaxWidth(),
+                    text = stringResource(Strings.common_search),
                     onClick = {},
                 )
             }
         }
 
-        if (
-            state.reservations.isEmpty()
+        // Summary Row
+        Spacer(Modifier.height(BaseTheme.dimens.dp16))
+        val reservationCount =
+            stringResource(Strings.reservation_count_label, state.reservations.size)
+        val annotatedString = buildAnnotatedString {
+            withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                append("$reservationCount ")
+            }
+            append(" Oct 12, 2024, 10:30 a.m ")  //mock
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            item {
-                Box(
-                    modifier = Modifier.fillParentMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    NoContentContainer(
-                        title = stringResource(Strings.reservation_no_content),
-                        description = stringResource(Strings.reservation_no_content_description),
-                        iconRes = Drawables.icon_no_reservation,
-                        action = navigateBookTable,
-                        actionTitle = stringResource(Strings.book_table_title)
-
+            Text(
+                modifier = Modifier.weight(1f),
+                text = annotatedString,
+                style = BaseTheme.style.s12Regular
+            )
+            BaseButton(
+                text = stringResource(Strings.reservation_new_button),
+                height = BaseTheme.dimens.dp32,
+                contentPadding = PaddingValues(horizontal = BaseTheme.dimens.dp16),
+                shape = RoundedCornerShape(BaseTheme.dimens.dp24),
+                onClick = {},
+            )
+        }
+        Spacer(Modifier.height(BaseTheme.dimens.dp4))
+        // Scrollable reservation cards
+        if (state.reservations.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                NoContentContainer(
+                    title = stringResource(Strings.reservation_no_content),
+                    description = stringResource(Strings.reservation_no_content_description),
+                    iconRes = Drawables.icon_no_reservation,
+                    action = navigateBookTable,
+                    actionTitle = stringResource(Strings.book_table_title)
+                )
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(vertical = BaseTheme.dimens.dp16),
+                verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp16)
+            ) {
+                items(
+                    items = state.reservations,
+                    key = { it.reservationId }
+                ) { reservation ->
+                    ReservationContainer(
+                        reservationsModel = reservation
                     )
                 }
-            }
-
-        } else {
-            items(
-                state.reservations.size,
-                key = { index -> state.reservations[index].reservationId }) { index ->
-                val reservation = state.reservations[index]
-
-                ReservationContainer(
-                    reservationsModel = reservation
-                )
-
-                Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-
-
             }
         }
     }
 }
 
-
 @DefaultPreview
 @Composable
 fun ReservationsContentPreview() {
+    ReservationsContent(
+        state = ReservationsContract.State(
+            reservations = List(3) { ReservationsModel.mock.copy(reservationId = it.toString()) }
+        ),
+        postIntent = {}
+    ) { }
+}
+
+@DefaultPreview
+@Composable
+fun ReservationsEmptyContentPreview() {
     ReservationsContent(
         state = ReservationsContract.State(),
         postIntent = {}

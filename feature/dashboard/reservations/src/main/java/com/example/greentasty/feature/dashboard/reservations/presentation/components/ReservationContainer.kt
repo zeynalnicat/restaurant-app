@@ -1,12 +1,12 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation.components
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,12 +23,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationActions
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.Spacer
@@ -48,8 +49,14 @@ fun ReservationContainer(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(BaseTheme.dimens.dp24))
-            .background(BaseTheme.palette.neutral0)
+            .shadow(
+                elevation = BaseTheme.dimens.dp8,
+                shape = RoundedCornerShape(BaseTheme.dimens.dp24)
+            )
+            .background(
+                color = BaseTheme.palette.neutral0,
+                shape = RoundedCornerShape(BaseTheme.dimens.dp24)
+            )
             .clickable { isExpanded = !isExpanded }
             .border(
                 width = BaseTheme.dimens.dp1,
@@ -62,7 +69,7 @@ fun ReservationContainer(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(BaseTheme.palette.green100)
+                    .background(BaseTheme.palette.green100.copy(alpha = 0.7f))
                     .padding(BaseTheme.dimens.dp16),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -75,7 +82,7 @@ fun ReservationContainer(
                         modifier = Modifier
                             .size(BaseTheme.dimens.dp32)
                             .clip(CircleShape)
-                            .background(Color(0xFF33691E)),
+                            .background(BaseTheme.palette.green500),
                         contentAlignment = Alignment.Center
                     ) {
                         BaseText(
@@ -88,7 +95,7 @@ fun ReservationContainer(
                     BaseText(
                         text = "Table " + reservationsModel.tableNumber,
                         style = BaseTheme.style.s16SemiBold,
-                        color = Color(0xFF33691E)
+                        color = BaseTheme.palette.green500
                     )
                 }
 
@@ -129,7 +136,7 @@ fun ReservationContainer(
                         Spacer(BaseTheme.dimens.dp8)
 
                         BaseText(
-                            text = "Reserved Table", // Generic title... still questions about user role and so
+                            text = "Akif Abbasguliyev", //mock // Generic title... still questions about user role and so
                             style = BaseTheme.style.s20Medium.copy(fontWeight = FontWeight.Bold),
                             color = BaseTheme.palette.neutral900
                         )
@@ -176,62 +183,59 @@ fun ReservationContainer(
                         }
                     }
 
-                    Column(horizontalAlignment = Alignment.End) {
-                        // Guest Badge
-                        Row(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
-                                .background(BaseTheme.palette.green100)
-                                .padding(
-                                    horizontal = BaseTheme.dimens.dp12,
-                                    vertical = BaseTheme.dimens.dp4
-                                ),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4)
-                        ) {
-                            Icon(
-                                painter = painterResource(Drawables.icon_people),
-                                contentDescription = null,
-                                tint = Color(0xFF33691E),
-                                modifier = Modifier.size(BaseTheme.dimens.dp16)
-                            )
-                            BaseText(
-                                text = reservationsModel.guests.toString(),
-                                style = BaseTheme.style.s14SemiBold,
-                                color = Color(0xFF33691E)
-                            )
-                        }
-
-                        Spacer(BaseTheme.dimens.dp8)
-
+                    // Guest Badge
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
+                            .background(BaseTheme.palette.green100)
+                            .padding(
+                                horizontal = BaseTheme.dimens.dp12,
+                                vertical = BaseTheme.dimens.dp4
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4)
+                    ) {
                         Icon(
-                            painter = painterResource(if (isExpanded) Drawables.icon_arrow_up else Drawables.icon_arrow_down),
+                            painter = painterResource(Drawables.icon_people),
                             contentDescription = null,
-                            tint = BaseTheme.palette.neutral200,
+                            tint = BaseTheme.palette.green500,
                             modifier = Modifier.size(BaseTheme.dimens.dp16)
+                        )
+                        BaseText(
+                            text = reservationsModel.guests.toString(),
+                            style = BaseTheme.style.s14SemiBold,
+                            color = BaseTheme.palette.green500
                         )
                     }
                 }
+            }
 
-                // Expanded Actions
-                AnimatedVisibility(visible = isExpanded) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = BaseTheme.dimens.dp16),
-                        verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
-                    ) {
-                        reservationsModel.availableActions.forEach { action ->
-                            BaseButton(
-                                style = if (action == ReservationActions.CANCEL) ButtonStyle.Primary else ButtonStyle.Secondary,
-                                modifier = Modifier.fillMaxWidth(),
-                                height = BaseTheme.dimens.dp16,
-                                text = action.title,
-                                onClick = {  }
-                            )
-                        }
-                    }
-                }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(BaseTheme.dimens.dp16),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                BaseButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(Strings.common_cancel),
+                    style = ButtonStyle.Tertiary,
+                    contentPadding = PaddingValues(horizontal = BaseTheme.dimens.dp16),
+                    height = BaseTheme.dimens.dp40,
+                    shape = RoundedCornerShape(BaseTheme.dimens.dp16),
+                    onClick = {}
+                )
+                Spacer(BaseTheme.dimens.dp16)
+                BaseButton(
+                    modifier = Modifier.weight(1f),
+                    text = "Edit",
+                    style = ButtonStyle.Secondary,
+                    height = BaseTheme.dimens.dp40,
+                    contentPadding = PaddingValues(horizontal = BaseTheme.dimens.dp16),
+                    shape = RoundedCornerShape(BaseTheme.dimens.dp16),
+                    onClick = {}
+                )
             }
         }
     }
