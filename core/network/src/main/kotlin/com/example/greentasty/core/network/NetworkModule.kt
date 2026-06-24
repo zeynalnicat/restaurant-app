@@ -47,6 +47,15 @@ class NetworkModule {
                 connectTimeoutMillis = 15000
             }
 
+            install(Logging) {
+                level = if (BuildConfig.DEBUG) LogLevel.ALL else LogLevel.INFO
+                logger = object : Logger {
+                    override fun log(message: String) {
+                        Log.d("Ktor", message)
+                    }
+                }
+            }
+
             install(DefaultRequest) {
                 contentType(ContentType.Application.Json)
                 url {
@@ -105,8 +114,13 @@ class NetworkModule {
                         try {
                             val response = tokenApi.refresh(oldRefreshToken)
 
-                            val newAccessToken =
+                            Log.d("new",response.toString())
+                            val data =
                                 response.data ?: return@refreshTokens null
+
+                            val newAccessToken = data.idToken ?: return@refreshTokens null
+
+
 
                             tokenManager.saveIdToken(newAccessToken)
 

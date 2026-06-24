@@ -14,7 +14,7 @@ class TokenApi(
     private val httpClient: HttpClient
 ) {
 
-    suspend fun refresh(refreshToken: String): NetworkResponseModel<String> {
+    suspend fun refresh(refreshToken: String): NetworkResponseModel<RefreshTokenResponseModel> {
         return httpClient.post(ApiConstants.REFRESH_TOKEN) {
             setBody(mapOf("refreshToken" to refreshToken))
         }.body()
