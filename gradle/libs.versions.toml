@@ -1,5 +1,7 @@
 [versions]
+activityComposeVersion = "1.13.0"
 agp = "9.0.0"
+coilComposeVersion = "2.7.0"
 datastorePreferences = "1.2.1"
 coilCompose = "3.4.0"
 firebaseBom = "34.15.0"
@@ -40,10 +42,12 @@ gmsGoogleServices = "4.5.0"
 firebaseAppDistribution = "5.3.0"
 
 [libraries]
+androidx-activity-compose-v1130 = { module = "androidx.activity:activity-compose", version.ref = "activityComposeVersion" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
 androidx-security-crypto = { module = "androidx.security:security-crypto", version.ref = "securityCrypto" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
+coil-kt-coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilComposeVersion" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }

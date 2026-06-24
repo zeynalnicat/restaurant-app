@@ -32,4 +32,8 @@ object ApiConstants {
 
     const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh"
 
+    const val PROFILE_UPDATE_DETAIL = "$BASE_PATH/users/profile"
+
+    const val PROFILE_UPDATE_PASSWORD = "$BASE_PATH/users/profile/password"
+
 }

@@ -1,18 +1,14 @@
 package com.example.greentasty.ui
 
 import androidx.lifecycle.viewModelScope
-import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.manager.ErrorManager
 import com.example.greentasty.core.common.manager.LoadingManager
 import com.example.greentasty.core.common.manager.SuccessManager
-import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.database.SessionManager
-import com.example.greentasty.core.database.UserPreferencesDataSource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import kotlin.time.Duration.Companion.milliseconds
@@ -98,7 +94,7 @@ class RootViewModel(
         }
     }
 
-    private fun onSuccess(message: String) {
+    private fun onSuccess(message: UiText) {
         setState { copy(success = message) }
         successJob?.cancel()
         successJob = viewModelScope.launch {

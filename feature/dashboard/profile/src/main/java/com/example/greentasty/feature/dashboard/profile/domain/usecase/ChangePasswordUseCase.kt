@@ -7,16 +7,22 @@ import org.koin.core.annotation.Factory
 
 @Factory
 class ChangePasswordUseCase(private val profileRepository: ProfileRepository) :
-    BaseUseCase<ChangePasswordUseCase.Params, Unit>() {
+    BaseUseCase<ChangePasswordUseCase.Params, Result<Unit>>() {
 
 
-    override suspend fun execute(params: Params) {
-        profileRepository.changePassword(params.password)
+    override suspend fun execute(params: Params): Result<Unit> {
+        return profileRepository.changePassword(
+            params.oldPassword,
+            params.newPassword,
+            params.confirmPassword
+        )
     }
 
 
     data class Params(
-        val password: String,
+        val oldPassword: String,
+        val newPassword: String,
+        val confirmPassword: String
     )
 
 

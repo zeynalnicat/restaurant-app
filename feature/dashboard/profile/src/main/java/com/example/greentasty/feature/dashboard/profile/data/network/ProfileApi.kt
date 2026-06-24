@@ -1,12 +1,16 @@
 package com.example.greentasty.feature.dashboard.profile.data.network
 
+import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.common.NetworkResponseModel
-import com.example.greentasty.feature.dashboard.profile.data.model.ProfileResponseModel
 import com.example.greentasty.core.network.constants.ApiConstants
+import com.example.greentasty.feature.dashboard.profile.data.model.ProfileResponseModel
+import com.example.greentasty.feature.dashboard.profile.data.model.UpdatePasswordRequestModel
+import com.example.greentasty.feature.dashboard.profile.data.model.UpdateProfileRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
-import io.ktor.client.request.post
+import io.ktor.client.request.put
+import io.ktor.client.request.setBody
 import org.koin.core.annotation.Single
 
 
@@ -16,17 +20,45 @@ class ProfileApi(
 ) {
 
     suspend fun getProfile(): NetworkResponseModel<ProfileResponseModel> {
-        return httpClient.get(ApiConstants.CURRENT_PROFILE){
+        return httpClient.get(ApiConstants.CURRENT_PROFILE) {
         }.body()
 
     }
 
-    suspend fun changePassword(password: String) {
-        httpClient.post("/change-password")
+    suspend fun changePassword(
+        oldPassword: String,
+        newPassword: String,
+        confirmPassword: String
+    ): ApiResult<NetworkResponseModel<Unit>> {
+        val response = httpClient.put(ApiConstants.PROFILE_UPDATE_PASSWORD) {
+            setBody(
+                UpdatePasswordRequestModel(
+                    oldPassword = oldPassword,
+                    newPassword = newPassword,
+                    confirmNewPassword = confirmPassword
+                )
+            )
+        }
+
+        return ApiResult(response.status.value, response.body())
     }
 
 
-    suspend fun saveAccountInfo(firstName: String, lastName: String, profileUri: String) {
-        httpClient.post("/save-account-info")
+    suspend fun saveAccountInfo(
+        firstName: String,
+        lastName: String,
+        profileBase64: String?
+    ): ApiResult<NetworkResponseModel<Unit>> {
+        val response = httpClient.put(ApiConstants.PROFILE_UPDATE_DETAIL) {
+            setBody(
+                UpdateProfileRequest(
+                    firstName = firstName,
+                    lastName = lastName,
+                    imageBase64 = profileBase64
+                )
+            )
+        }
+
+        return ApiResult(response.status.value, response.body())
     }
 }

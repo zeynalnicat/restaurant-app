@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.profile.data
 
 import com.example.greentasty.core.common.AppException
+import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.profile.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.profile.data.network.ProfileApi
@@ -11,6 +12,7 @@ import org.koin.core.annotation.Single
 @Single
 class ProfileRepositoryImpl(
     private val profileApi: ProfileApi,
+    private val secureTokenStorage: SecureTokenStorage,
 ) : BaseRepository(), ProfileRepository {
 
 
@@ -27,22 +29,33 @@ class ProfileRepositoryImpl(
     }
 
 
-    override suspend fun changePassword(password: String) {
-        safeResult {
-            profileApi.changePassword(password)
-
+    override suspend fun changePassword(
+        oldPassword: String, newPassword: String, confirmPassword: String
+    ): Result<Unit> {
+        return safeResult {
+            val response  = profileApi.changePassword(oldPassword, newPassword, confirmPassword)
+            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode)
         }
     }
 
     override suspend fun saveAccount(
         firstName: String,
         lastName: String,
-        profileUri: String
-    ) {
-        safeResult {
-            profileApi.saveAccountInfo(firstName, lastName, profileUri)
+        profileUri: String?
+    ): Result<Unit> {
+        return safeResult {
+            val response = profileApi.saveAccountInfo(firstName, lastName, profileUri)
 
+            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode)
         }
+
+
     }
 
+    override suspend fun signOut(): Result<Unit> {
+         return safeResult {
+              secureTokenStorage.clear()
+         }
+    }
 }
+

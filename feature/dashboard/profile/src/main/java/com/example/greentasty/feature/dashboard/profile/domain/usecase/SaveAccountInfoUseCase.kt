@@ -7,15 +7,15 @@ import org.koin.core.annotation.Factory
 
 @Factory
 class SaveAccountInfoUseCase(private val profileRepository: ProfileRepository) :
-    BaseUseCase<SaveAccountInfoUseCase.Params, Unit>() {
-    override suspend fun execute(params: Params) {
-        TODO("Not yet implemented")
+    BaseUseCase<SaveAccountInfoUseCase.Params, Result<Unit>>() {
+    override suspend fun execute(params: Params):Result<Unit> {
+        return profileRepository.saveAccount(params.firstName,params.lastName,params.profileUri)
     }
 
 
     data class Params(
         val firstName: String,
         val lastName: String,
-        val profileUri: String
+        val profileUri: String?
     )
 }
