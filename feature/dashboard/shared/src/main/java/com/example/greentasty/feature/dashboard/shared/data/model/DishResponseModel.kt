@@ -18,5 +18,10 @@ data class DishResponseModel(
     val imageUrl:String? = null,
 
     @SerialName("locationId")
-    val locationId:String?= null
+    val locationId:String?= null,
+    @SerialName("category")
+    val category:String? = null,
+    @SerialName("state")
+    val state:String? = null,
+
 )

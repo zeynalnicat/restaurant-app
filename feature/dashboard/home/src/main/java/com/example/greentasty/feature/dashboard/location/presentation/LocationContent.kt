@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.location.presentation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +14,9 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,9 +26,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.home.presentation.HomeContract
 import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
 import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
 import com.example.greentasty.feature.dashboard.location.presentation.components.ReviewContainer
+import com.example.greentasty.feature.dashboard.menu.presentation.components.DishDetailsSheet
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.FilterTag
@@ -44,6 +49,7 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LocationContent(
     state: LocationContract.State,
@@ -52,6 +58,8 @@ fun LocationContent(
 ) {
 
     val gridState = rememberLazyGridState()
+
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     rememberPaginationTrigger(
         gridState = gridState,
@@ -193,7 +201,13 @@ fun LocationContent(
                     columns = 2
 
                 ) { dish, _ ->
-                    DishContainer(dish)
+                    DishContainer(
+                        onClick = {
+                            postIntent(LocationContract.Intent.SelectDish(it))
+
+                        },
+                        dish = dish,
+                    )
                 }
 
                 item(span = { GridItemSpan(maxLineSpan) }) {
@@ -317,7 +331,7 @@ fun LocationContent(
                     columns = 1,
                     spans = 2
 
-                    ) { review, _ ->
+                ) { review, _ ->
                     ReviewContainer(review)
                 }
 
@@ -334,6 +348,19 @@ fun LocationContent(
             )
 
 
+        }
+
+        AnimatedVisibility(
+            visible = state.selectedDishId.isNotEmpty(),
+
+            ) {
+            DishDetailsSheet(
+                dish = state.selectedDish,
+                sheetState = sheetState,
+                onDismiss = {
+                    postIntent(LocationContract.Intent.ClearDish)
+                }
+            )
         }
 
 

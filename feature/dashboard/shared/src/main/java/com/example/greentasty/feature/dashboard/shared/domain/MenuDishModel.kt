@@ -7,6 +7,8 @@ data class MenuDishModel(
     val price: Double,
     val weight: Double,
     val locationId:String,
+    val category: String = "",
+    val state: DishState,
 ) {
 
     companion object {
@@ -16,7 +18,14 @@ data class MenuDishModel(
             imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaN3Vr4oso27fl0dvAjDwn3rTgv1QEOA0v3g&s",
             price = 12.0,
             weight = 200.0,
-            locationId = "123123"
+            locationId = "123123",
+            state = DishState.ACTIVE
         )
     }
+}
+
+
+enum class DishState(val title:String){
+    ON_STOP("On Stop"),
+    ACTIVE("Active")
 }

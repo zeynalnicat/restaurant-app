@@ -26,4 +26,8 @@ object ApiConstants {
 
     const val CURRENT_PROFILE = "$BASE_PATH/users/profile"
 
+    const val DISHES = "$BASE_PATH/dishes"
+    const val DISH_DETAIL = "$BASE_PATH/dishes/{dishId}/details"
+    const val DISH_VISITOR = "$BASE_PATH/dishes/visitor"
+
 }

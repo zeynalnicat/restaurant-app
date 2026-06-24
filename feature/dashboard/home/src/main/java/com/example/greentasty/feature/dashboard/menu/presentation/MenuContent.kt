@@ -1,21 +1,45 @@
 package com.example.greentasty.feature.dashboard.menu.presentation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.greentasty.core.common.AuthenticationRole
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.menu.domain.model.DishSortType
+import com.example.greentasty.feature.dashboard.menu.domain.model.DishType
+import com.example.greentasty.feature.dashboard.menu.presentation.components.DishDetailsSheet
 import com.example.greentasty.feature.dashboard.menu.presentation.components.MenuAppBar
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
+import com.example.greentasty.uikit.components.ButtonStyle
+import com.example.greentasty.uikit.components.FilterTag
+import com.example.greentasty.uikit.components.Spacer
+import com.example.greentasty.uikit.components.base.BaseDropdown
 import com.example.greentasty.uikit.components.base.BaseScaffold
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.pagination.paginatedItems
 import com.example.greentasty.uikit.components.pagination.rememberPaginationTrigger
+import com.example.greentasty.uikit.components.providers.LocalAccountInfo
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenuContent(
     state: MenuContract.State,
@@ -24,9 +48,16 @@ fun MenuContent(
 ) {
 
     val gridState = rememberLazyGridState()
+    val isGuestMode = LocalAccountInfo.current.role == AuthenticationRole.GUEST
+
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     LaunchedEffect(Unit) {
-        postIntent(MenuContract.Intent.FetchMenuDishes)
+        postIntent(MenuContract.Intent.FetchMenuDishes(isGuestMode))
+    }
+
+    LaunchedEffect(isGuestMode,state.filterType,state.sortType) {
+        postIntent(MenuContract.Intent.ResetMenu)
     }
 
     rememberPaginationTrigger(
@@ -39,6 +70,11 @@ fun MenuContent(
     )
 
     BaseScaffold(
+
+        applyImePadding = true,
+        modifier = Modifier
+            .navigationBarsPadding()
+            .padding(bottom = BaseTheme.dimens.dp60),
         topBar = {
             MenuAppBar {
                 navigateBack()
@@ -54,14 +90,88 @@ fun MenuContent(
             columns = GridCells.Fixed(2)
         ) {
 
+            if (!isGuestMode) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = BaseTheme.dimens.dp16),
+                    ) {
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
+                        ) {
+                            DishType.entries.forEach {
+                                FilterTag(
+                                    tag = it.title,
+                                    shape = RoundedCornerShape(BaseTheme.dimens.dp8),
+                                    unselectedStyle = ButtonStyle.Secondary,
+                                    isSelected = it == state.filterType,
+                                    onSelected = { postIntent(MenuContract.Intent.FilerByType(it)) }
+                                )
+                            }
+                        }
+
+                        Spacer(BaseTheme.dimens.dp16)
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp12)
+                        ) {
+                            BaseText(
+                                text = stringResource(Strings.location_sort_by),
+                                style = BaseTheme.style.s14Medium
+                            )
+
+                            BaseDropdown(
+                                borderColor = BaseTheme.palette.green200,
+                                itemColor = BaseTheme.palette.green200,
+                                items = DishSortType.entries,
+                                selectedItem = state.sortType,
+                                itemLabel = { it.title },
+
+                                onItemSelected = {
+                                    postIntent(MenuContract.Intent.SortBy(it))
+
+                                }
+                            )
+                        }
+
+                        Spacer(BaseTheme.dimens.dp16)
+                    }
+
+                }
+            }
+
+
+
             paginatedItems(
                 contentItems = state.dishes.items,
                 isLoadingMore = state.dishes.isLoading,
                 key = { it.id },
                 content = { dish, _ ->
                     DishContainer(
-                        dish = dish
+                        dish = dish,
+                        onClick = {
+                            postIntent(MenuContract.Intent.SelectDish(it))
+                        }
                     )
+                }
+            )
+
+        }
+
+
+        AnimatedVisibility(
+            visible = state.selectedDishId.isNotEmpty(),
+
+        ) {
+            DishDetailsSheet(
+                dish = state.selectedDish,
+                sheetState = sheetState,
+                onDismiss = {
+                    postIntent(MenuContract.Intent.ClearDish)
                 }
             )
         }
