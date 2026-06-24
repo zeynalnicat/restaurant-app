@@ -114,7 +114,6 @@ class NetworkModule {
                         try {
                             val response = tokenApi.refresh(oldRefreshToken)
 
-                            Log.d("new",response.toString())
                             val data =
                                 response.data ?: return@refreshTokens null
 
