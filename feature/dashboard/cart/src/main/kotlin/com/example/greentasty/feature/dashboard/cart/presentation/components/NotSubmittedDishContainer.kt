@@ -13,6 +13,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.util.toCleanString
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartDishModel
 import com.example.greentasty.feature.dashboard.cart.presentation.CartContract
 import com.example.greentasty.uikit.components.ButtonStyle
@@ -24,7 +25,6 @@ import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
-import util.toCleanString
 
 
 @Composable

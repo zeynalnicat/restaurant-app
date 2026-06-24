@@ -40,4 +40,6 @@ object ApiConstants {
 
     const val CANCEL_ORDER = "$BASE_PATH/pre-orders/{reservationId}"
 
+    const val MENU_PRE_ORDER_DISH = "$BASE_PATH/pre-orders/cart/{reservationId}/items"
+
 }

@@ -21,7 +21,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun ReservationList(
     modifier: Modifier = Modifier,
     reservations: List<ReservationsModel>,
-    onNoContentAction: () -> Unit
+    onNoContentAction: () -> Unit,
+    navigateMenu: (String, String)->Unit
 ) {
     if (reservations.isEmpty()) {
         Box(
@@ -47,7 +48,8 @@ fun ReservationList(
                 key = { it.reservationId }
             ) { reservation ->
                 ReservationContainer(
-                    reservationsModel = reservation
+                    reservationsModel = reservation,
+                    navigateMenu = navigateMenu
                 )
             }
         }
@@ -59,6 +61,7 @@ fun ReservationList(
 private fun ReservationListPreview() {
     ReservationList(
         reservations = List(3) { ReservationsModel.mock.copy(reservationId = it.toString()) },
-        onNoContentAction = {}
+        onNoContentAction = {},
+        navigateMenu = {_,_->}
     )
 }

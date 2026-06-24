@@ -3,7 +3,6 @@ package com.example.greentasty.feature.dashboard.menu.presentation
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -27,6 +26,7 @@ import com.example.greentasty.feature.dashboard.menu.domain.model.DishType
 import com.example.greentasty.feature.dashboard.menu.presentation.components.DishDetailsSheet
 import com.example.greentasty.feature.dashboard.menu.presentation.components.MenuAppBar
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
+import com.example.greentasty.feature.dashboard.shared.domain.DishState
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.FilterTag
 import com.example.greentasty.uikit.components.Spacer
@@ -44,6 +44,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun MenuContent(
     state: MenuContract.State,
     postIntent: (MenuContract.Intent) -> Unit,
+    locationId: String,
     navigateBack: () -> Unit,
 ) {
 
@@ -53,10 +54,10 @@ fun MenuContent(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     LaunchedEffect(Unit) {
-        postIntent(MenuContract.Intent.FetchMenuDishes(isGuestMode))
+        postIntent(MenuContract.Intent.FetchMenuDishes(isGuestMode, locationId))
     }
 
-    LaunchedEffect(isGuestMode,state.filterType,state.sortType) {
+    LaunchedEffect(isGuestMode, state.filterType, state.sortType) {
         postIntent(MenuContract.Intent.ResetMenu)
     }
 
@@ -73,8 +74,7 @@ fun MenuContent(
 
         applyImePadding = true,
         modifier = Modifier
-            .navigationBarsPadding()
-            .padding(bottom = BaseTheme.dimens.dp60),
+            .navigationBarsPadding(),
         topBar = {
             MenuAppBar {
                 navigateBack()
@@ -155,6 +155,13 @@ fun MenuContent(
                         dish = dish,
                         onClick = {
                             postIntent(MenuContract.Intent.SelectDish(it))
+                        },
+                        preOrder = if (locationId.isNotEmpty() && dish.state == DishState.ACTIVE) {
+                            {
+                                postIntent(MenuContract.Intent.PreOrder(dish.id))
+                            }
+                        } else {
+                            null
                         }
                     )
                 }
@@ -166,12 +173,19 @@ fun MenuContent(
         AnimatedVisibility(
             visible = state.selectedDishId.isNotEmpty(),
 
-        ) {
+            ) {
             DishDetailsSheet(
                 dish = state.selectedDish,
                 sheetState = sheetState,
                 onDismiss = {
                     postIntent(MenuContract.Intent.ClearDish)
+                },
+                preOrder = if (locationId.isNotEmpty() && state.selectedDish.state == DishState.ACTIVE.name) {
+                    {
+                        postIntent(MenuContract.Intent.PreOrder(state.selectedDish.id))
+                    }
+                } else {
+                    null
                 }
             )
         }

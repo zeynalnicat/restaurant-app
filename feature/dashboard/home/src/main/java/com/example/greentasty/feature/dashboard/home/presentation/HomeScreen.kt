@@ -1,12 +1,12 @@
 package com.example.greentasty.feature.dashboard.home.presentation
 
+import AppRoute
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import org.koin.androidx.compose.koinViewModel
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.greentasty.uikit.components.providers.LocalNavigation
+import org.koin.androidx.compose.koinViewModel
 
 
 @Composable
@@ -20,7 +20,7 @@ fun HomeScreen() {
     HomeContent(
         state = state,
         postIntent = viewModel::onIntent,
-        navigateMenu = { navigation.navigate(AppRoute.HomeGraph.Menu) },
+        navigateMenu = { navigation.navigate(AppRoute.HomeGraph.Menu()) },
         navigateDetail = { navigation.navigate(AppRoute.HomeGraph.Location(it)) }
     )
 

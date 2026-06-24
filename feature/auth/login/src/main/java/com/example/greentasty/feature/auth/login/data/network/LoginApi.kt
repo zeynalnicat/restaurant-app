@@ -13,7 +13,8 @@ import org.koin.core.annotation.Single
 
 
 @Single
-class LoginApi(
+class
+LoginApi(
     @Named("authClient") private val httpClient: HttpClient
 ) {
 
