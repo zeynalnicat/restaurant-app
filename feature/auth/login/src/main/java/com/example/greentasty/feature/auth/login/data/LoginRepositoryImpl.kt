@@ -46,7 +46,12 @@ class LoginRepositoryImpl(
 
             tokenStorage.saveRefreshToken(refreshToken)
             tokenStorage.saveIdToken(idToken)
-            userPreferencesDataSource.setRole(loginData.role.toAuthenticationRole())
+
+            val role = loginData.role.toAuthenticationRole()
+            userPreferencesDataSource.setRole(role)
+            if (role == AuthenticationRole.WAITER) {
+                userPreferencesDataSource.setWaiterUsername(loginData.username)
+            } else userPreferencesDataSource.setWaiterUsername(null) // clear in log-out
         }
 
     }

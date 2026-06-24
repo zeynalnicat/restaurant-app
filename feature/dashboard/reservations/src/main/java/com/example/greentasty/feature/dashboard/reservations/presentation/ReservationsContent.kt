@@ -82,7 +82,7 @@ fun ReservationsContent(
         if (state.showWaiterGreeting) {
             Spacer(Modifier.height(BaseTheme.dimens.dp20))
             WaiterGreetingBox(
-                name = "Hello, Alex Caper",
+                title = "Hello, ${state.waiterName}",
                 role = stringResource(Strings.reservation_waiter_role)
             )
         }

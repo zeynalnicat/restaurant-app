@@ -63,6 +63,7 @@ class ReservationsViewModel(
 
                 setState {
                     copy(
+                        waiterName = session.waiterUsername,
                         showWaiterGreeting = isStaff,
                         showFilters = isStaff,
                         showManagementBar = isStaff

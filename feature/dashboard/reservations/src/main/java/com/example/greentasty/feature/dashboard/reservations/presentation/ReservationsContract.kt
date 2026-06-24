@@ -21,7 +21,7 @@ sealed interface ReservationsContract {
         val selectedDate: String = "",
         val selectedTime: String = "",
         val availableTimeSlots: List<String> = emptyList(),
-
+        val waiterName: String = "",
         val showWaiterGreeting: Boolean = false,
         val showFilters: Boolean = false,
         val showManagementBar: Boolean = false,

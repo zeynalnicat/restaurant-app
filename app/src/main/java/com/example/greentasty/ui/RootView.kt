@@ -150,6 +150,7 @@ fun RootView() {
 
                 MainRoutes(
                     isChecking = state.isChecking,
+                    role = state.role,
                     navController = navController
                 )
 

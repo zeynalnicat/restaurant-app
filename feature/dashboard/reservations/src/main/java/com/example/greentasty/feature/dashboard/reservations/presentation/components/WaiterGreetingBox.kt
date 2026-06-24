@@ -22,7 +22,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun WaiterGreetingBox(
     modifier: Modifier = Modifier,
-    name: String,
+    title: String,
     role: String
 ) {
     Row(
@@ -41,7 +41,7 @@ fun WaiterGreetingBox(
             horizontalAlignment = Alignment.Start
         ) {
             Text(
-                text = name,
+                text = title,
                 style = BaseTheme.style.s16SemiBold,
                 color = BaseTheme.palette.neutral0
             )
@@ -64,7 +64,7 @@ fun WaiterGreetingBox(
 @Composable
 private fun WaiterGreetingBoxPreview() {
     WaiterGreetingBox(
-        name = "Sir Alex Ferguson",
+        title = "Sir Alex Ferguson",
         role = "Waiter"
     )
 }
