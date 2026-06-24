@@ -37,18 +37,19 @@ import com.example.greentasty.core.common.manager.LoadingManager
 import com.example.greentasty.feature.dashboard.book_table.domain.model.LocationModel
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
-import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableDatePicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableResults
-import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableTimePicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.GuestPicker
-import com.example.greentasty.feature.dashboard.book_table.presentation.components.ReservationFieldPlaceholder
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.ReservationModal
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseBottomSheet
 import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseDatePicker
 import com.example.greentasty.uikit.components.base.BaseDropdown
+import com.example.greentasty.uikit.components.base.BaseFieldPlaceholder
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.base.BaseText
+import com.example.greentasty.uikit.components.base.BaseTimePicker
+import com.example.greentasty.uikit.components.base.DatePickerDefaults
 import com.example.greentasty.uikit.components.providers.LocalAccountInfo
 import com.example.greentasty.uikit.components.providers.LocalNavigation
 import com.example.greentasty.uikit.components.rememberAuthGuard
@@ -78,8 +79,9 @@ fun BookTableContent(
     val accountInfo = LocalAccountInfo.current
 
     if (showDatePicker) {
-        BookTableDatePicker(
-            state = state,
+        BaseDatePicker(
+            selectedDate = state.selectedDate,
+            selectableDates = DatePickerDefaults.future30Days,
             onDateSelected = { millis ->
                 millis?.let {
                     postIntent(BookTableContract.Intent.DateChanged(it))
@@ -90,9 +92,11 @@ fun BookTableContent(
     }
 
     if (showTimePicker) {
-        BookTableTimePicker(
+        BaseTimePicker(
             selectedTime = state.selectedTime,
             times = state.availableTimeSlots,
+            title = stringResource(Strings.reservation_select_time_title),
+            subtitle = stringResource(Strings.reservation_time_interval_subtitle),
             onTimeSelected = { time ->
                 postIntent(BookTableContract.Intent.TimeChanged(time))
             },
@@ -174,14 +178,14 @@ fun BookTableContent(
                     .padding(horizontal = BaseTheme.dimens.dp16)
             )
 
-            ReservationFieldPlaceholder(
+            BaseFieldPlaceholder(
                 label = state.selectedDate.ifEmpty { stringResource(Strings.reservation_select_date) },
                 icon = ImageVector.vectorResource(Drawables.icon_calendar),
                 onClick = { showDatePicker = true },
                 modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)
             )
 
-            ReservationFieldPlaceholder(
+            BaseFieldPlaceholder(
                 label = state.selectedTime.ifEmpty { stringResource(Strings.reservation_select_time) },
                 icon = ImageVector.vectorResource(Drawables.icon_clock),
                 enabled = state.selectedDate.isNotEmpty(),

@@ -10,11 +10,20 @@ sealed interface ReservationsContract {
 
     sealed interface Intent: UiIntent {
         data object GetReservations: Intent
+        data class DateChanged(val date: Long) : Intent
+        data class TimeChanged(val time: String) : Intent
     }
 
     sealed interface Effect: UiEffect
 
     data class State(
-        val reservations: List<ReservationsModel> = emptyList()
+        val reservations: List<ReservationsModel> = emptyList(),
+        val selectedDate: String = "",
+        val selectedTime: String = "",
+        val availableTimeSlots: List<String> = emptyList(),
+        val waiterName: String = "",
+        val showWaiterGreeting: Boolean = false,
+        val showFilters: Boolean = false,
+        val showManagementBar: Boolean = false,
     ): UiState
 }

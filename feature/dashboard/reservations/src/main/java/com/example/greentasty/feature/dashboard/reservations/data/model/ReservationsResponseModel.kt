@@ -41,7 +41,8 @@ enum class AvailableActions{
     CANCEL,
     EDIT,
     LEAVE_FEEDBACK,
-    UPDATE_FEEDBACK
+    UPDATE_FEEDBACK,
+    PRE_ORDER
 }
 
 

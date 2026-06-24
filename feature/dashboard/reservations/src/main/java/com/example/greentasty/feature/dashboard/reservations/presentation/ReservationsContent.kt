@@ -1,24 +1,32 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
-import com.example.greentasty.uikit.components.NoContentContainer
+import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationList
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationManagementBar
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.WaiterGreetingBox
+import com.example.greentasty.uikit.components.base.BaseDatePicker
 import com.example.greentasty.uikit.components.base.BaseText
-import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.components.base.BaseTimePicker
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReservationsContent(
     state: ReservationsContract.State,
@@ -26,63 +34,109 @@ fun ReservationsContent(
     navigateBookTable: () -> Unit,
 ) {
 
+    var showDatePicker by remember { mutableStateOf(value = false) }
+    var showTimePicker by remember { mutableStateOf(value = false) }
+
     LaunchedEffect(Unit) {
         postIntent(ReservationsContract.Intent.GetReservations)
     }
 
+    if (showDatePicker) {
+        BaseDatePicker(
+            selectedDate = state.selectedDate,
+            onDateSelected = { millis ->
+                millis?.let {
+                    postIntent(ReservationsContract.Intent.DateChanged(it))
+                }
+            },
+            onDismiss = { showDatePicker = false },
+        )
+    }
 
-    LazyColumn(
-        contentPadding = PaddingValues(top = BaseTheme.dimens.dp16),
+    if (showTimePicker) {
+        BaseTimePicker(
+            selectedTime = state.selectedTime,
+            times = state.availableTimeSlots,
+            title = stringResource(Strings.reservation_select_time_title),
+            subtitle = stringResource(Strings.reservation_time_interval_subtitle),
+            onTimeSelected = { time ->
+                postIntent(ReservationsContract.Intent.TimeChanged(time))
+            },
+            onDismiss = { showTimePicker = false },
+        )
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(BaseTheme.dimens.dp16)
-
+            .padding(horizontal = BaseTheme.dimens.dp16)
     ) {
-        item {
-            BaseText(
-                text = stringResource(Strings.reservations_title),
-                style = BaseTheme.style.s32Medium
+        // Header
+        Spacer(Modifier.height(BaseTheme.dimens.dp24))
+        BaseText(
+            text = stringResource(Strings.reservations_title),
+            style = BaseTheme.style.s32Medium,
+        )
+
+        // Waiter Greeting!
+        if (state.showWaiterGreeting) {
+            Spacer(Modifier.height(BaseTheme.dimens.dp20))
+            WaiterGreetingBox(
+                title = "Hello, ${state.waiterName}",
+                role = stringResource(Strings.reservation_waiter_role)
             )
-
-
         }
 
-        if (
-            state.reservations.isEmpty()
-        ) {
-            item {
-                Box(
-                    modifier = Modifier.fillParentMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    NoContentContainer(
-                        title = stringResource(Strings.reservation_no_content),
-                        description = stringResource(Strings.reservation_no_content_description),
-                        iconRes = Drawables.icon_no_reservation,
-                        action = navigateBookTable,
-                        actionTitle = stringResource(Strings.book_table_title)
-
-                    )
-                }
-            }
-
-        } else {
-            items(
-                state.reservations.size,
-                key = { index -> state.reservations[index].reservationId }) { index ->
-                val reservation = state.reservations[index]
-
-                ReservationContainer(
-                    reservationsModel = reservation
-                )
-
-                Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-
-
+        // Filters
+        if (state.showFilters) {
+            Spacer(Modifier.height(BaseTheme.dimens.dp16))
+            ReservationFilters(
+                selectedDate = state.selectedDate,
+                selectedTime = state.selectedTime,
+                onDateClick = { showDatePicker = true },
+                onTimeClick = { showTimePicker = true },
+                onTableClick = { }
+            ) {
+                // search click here
             }
         }
 
+        // Summary Row
+        if (state.showManagementBar) {
+            Spacer(Modifier.height(BaseTheme.dimens.dp16))
+            ReservationManagementBar(
+                reservationCount = state.reservations.size,
+                onNewReservationClick = { }
+            )
+        }
 
+        // Reservation content
+        Spacer(Modifier.height(BaseTheme.dimens.dp4))
+        ReservationList(
+            modifier = Modifier.weight(1f),
+            reservations = state.reservations,
+            onNoContentAction = navigateBookTable
+        )
     }
 }
 
+@DefaultPreview
+@Composable
+fun ReservationsContentPreview() {
+    ReservationsContent(
+        state = ReservationsContract.State(
+            reservations = List(3) { ReservationsModel.mock.copy(reservationId = it.toString()) }
+        ),
+        postIntent = {}
+    ) { }
+}
+
+// empty state
+@DefaultPreview
+@Composable
+fun ReservationsEmptyContentPreview() {
+    ReservationsContent(
+        state = ReservationsContract.State(),
+        postIntent = {}
+    ) { }
+}

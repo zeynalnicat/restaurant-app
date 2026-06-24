@@ -57,7 +57,7 @@ fun BaseScaffold(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .applyIf(!rootScaffold) { padding(paddingValues) }
+                .padding(paddingValues)
                 .applyIf(applyImePadding) { imePadding() }
                 .applyIf(scrollState != null) { verticalScroll(scrollState!!) }
                 .padding(contentPadding),

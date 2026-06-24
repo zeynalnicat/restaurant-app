@@ -20,6 +20,9 @@ data class Palette(
     val green200: Color,
     val green300: Color,
     val green400: Color,
+    val green500: Color,
+
+    val reservationsGradient: Brush,
 
     val blue100: Color,
     val blue400: Color,
