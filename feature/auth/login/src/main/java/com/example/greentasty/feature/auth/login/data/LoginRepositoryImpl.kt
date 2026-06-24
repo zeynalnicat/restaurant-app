@@ -34,17 +34,15 @@ class LoginRepositoryImpl(
                 errorBody = networkResponse.message,
             )
 
-            val accessToken = loginData.accessToken ?: ""
             val refreshToken = loginData.refreshToken ?: ""
             val idToken = loginData.idToken ?: ""
 
-            if (accessToken.isBlank() || refreshToken.isBlank() || idToken.isBlank()) {
+            if (refreshToken.isBlank() || idToken.isBlank()) {
                 throw AppException.UnknownException(
                     Throwable(AppErrors.EMPTY_TOKEN)
                 )
             }
 
-            tokenStorage.saveAccessToken(accessToken)
             tokenStorage.saveRefreshToken(refreshToken)
             tokenStorage.saveIdToken(idToken)
             userPreferencesDataSource.setRole(AuthenticationRole.AUTHENTICATED)

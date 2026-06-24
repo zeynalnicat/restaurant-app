@@ -6,7 +6,7 @@ import com.example.greentasty.feature.dashboard.book_table.data.remote.model.Loc
 import com.example.greentasty.feature.dashboard.book_table.data.remote.model.MakeReservationRequest
 import com.example.greentasty.feature.dashboard.book_table.data.remote.model.ReservationResponseDto
 import com.example.greentasty.feature.dashboard.book_table.data.remote.model.TableDto
-import constants.ApiConstants
+import com.example.greentasty.core.network.constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get

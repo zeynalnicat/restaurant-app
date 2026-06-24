@@ -1,6 +1,6 @@
 package com.example.greentasty
 
-import NetworkModule
+import com.example.greentasty.core.network.NetworkModule
 import android.app.Application
 import com.example.greentasty.core.database.injection.DatabaseModule
 import com.example.greentasty.di.RootModule
