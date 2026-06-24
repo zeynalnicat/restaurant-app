@@ -110,6 +110,7 @@
     <string name="menu_vitamins">Vitamins and minerals:</string>
     <string name="menu_gram_value"> %1$s g </string>
     <string name="menu_calories_value">%1$s kcal</string>
+    <string name="menu_preorder_success">Your dish has been added to the cart successfully.</string>
 
     <!-- Book Table -->
     <string name="book_table_title">Book a Table</string>

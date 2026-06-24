@@ -46,4 +46,6 @@ object ApiConstants {
 
     const val SIGN_OUT = "$BASE_PATH/auth/logout"
 
+    const val MENU_PRE_ORDER_DISH = "$BASE_PATH/pre-orders/cart/{reservationId}/items"
+
 }

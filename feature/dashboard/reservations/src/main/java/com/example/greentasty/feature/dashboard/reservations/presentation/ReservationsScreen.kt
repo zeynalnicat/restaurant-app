@@ -19,9 +19,12 @@ fun ReservationsScreen() {
         state = state,
         postIntent = viewModel::onIntent,
         navigateBookTable = {
-            navHostController.navigate(AppRoute.BookTable){
+            navHostController.navigate(AppRoute.BookTable) {
                 popUpTo(navHostController.graph.id)
             }
+        },
+        navigateMenu = { locationId, reservationId ->
+            navHostController.navigate(AppRoute.HomeGraph.Menu(locationId, reservationId))
         }
     )
 }

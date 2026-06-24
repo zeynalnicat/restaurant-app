@@ -32,6 +32,7 @@ fun ReservationsContent(
     state: ReservationsContract.State,
     postIntent: (ReservationsContract.Intent) -> Unit,
     navigateBookTable: () -> Unit,
+    navigateMenu: (String,String) -> Unit,
 ) {
 
     var showDatePicker by remember { mutableStateOf(value = false) }
@@ -115,7 +116,8 @@ fun ReservationsContent(
         ReservationList(
             modifier = Modifier.weight(1f),
             reservations = state.reservations,
-            onNoContentAction = navigateBookTable
+            onNoContentAction = navigateBookTable,
+            navigateMenu = navigateMenu
         )
     }
 }
@@ -127,8 +129,10 @@ fun ReservationsContentPreview() {
         state = ReservationsContract.State(
             reservations = List(3) { ReservationsModel.mock.copy(reservationId = it.toString()) }
         ),
-        postIntent = {}
-    ) { }
+        postIntent = {},
+        navigateMenu = {_,_->},
+        navigateBookTable = {}
+    )
 }
 
 // empty state
@@ -137,6 +141,8 @@ fun ReservationsContentPreview() {
 fun ReservationsEmptyContentPreview() {
     ReservationsContent(
         state = ReservationsContract.State(),
-        postIntent = {}
-    ) { }
+        postIntent = {},
+        navigateMenu = {_,_->},
+        navigateBookTable = {}
+    )
 }

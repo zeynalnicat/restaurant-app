@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.zIndex
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.util.toCleanString
 import com.example.greentasty.feature.dashboard.cart.domain.model.OrderModel
 import com.example.greentasty.feature.dashboard.cart.presentation.CartContract
 import com.example.greentasty.uikit.components.CardContainer
@@ -31,8 +32,6 @@ import com.example.greentasty.uikit.components.base.BaseIconButton
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
-import util.toCleanString
-
 
 @Composable
 fun SubmittedDishContainer(

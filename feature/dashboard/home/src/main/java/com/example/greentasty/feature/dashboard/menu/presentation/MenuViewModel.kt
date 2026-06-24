@@ -1,10 +1,14 @@
 package com.example.greentasty.feature.dashboard.menu.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesForVisitorUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesUseCase
+import com.example.greentasty.feature.dashboard.menu.domain.usecase.PreOrderDishUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
 import org.koin.android.annotation.KoinViewModel
 
@@ -14,6 +18,7 @@ class MenuViewModel(
     private val fetchMenuDishesUseCase: FetchMenuDishesUseCase,
     private val fetchDishDetailByIdUseCase: FetchDishDetailByIdUseCase,
     private val fetchMenuDishesForVisitorUseCase: FetchMenuDishesForVisitorUseCase,
+    private val preOrderDishUseCase: PreOrderDishUseCase,
 ) : BaseViewModel<MenuContract.State, MenuContract.Intent, MenuContract.Effect>(
     MenuContract.State()
 ) {
@@ -21,10 +26,10 @@ class MenuViewModel(
     override suspend fun handleIntent(intent: MenuContract.Intent) {
         when (intent) {
             is MenuContract.Intent.FetchMenuDishes -> {
-                loadInitial(intent.isVisitor)
+                loadInitial(intent.isVisitor, intent.locationId)
             }
 
-             MenuContract.Intent.LoadNextPage -> {
+            MenuContract.Intent.LoadNextPage -> {
                 loadNextPage()
             }
 
@@ -59,13 +64,22 @@ class MenuViewModel(
                 setState {
                     copy(dishes = PagingState())
                 }
-                loadInitial(isVisitor = false)
+                loadInitial(isVisitor = false, currentState.locationId)
+            }
+
+            is MenuContract.Intent.PreOrder -> {
+                preOrderDish(intent.dishId)
+            }
+
+            is MenuContract.Intent.SetReservationId -> {
+                setState { copy(reservationId = intent.reservationId) }
             }
         }
     }
 
-    private suspend fun loadInitial(isVisitor: Boolean) {
-        setState { copy(isVisitor = isVisitor) }
+    private suspend fun loadInitial(isVisitor: Boolean, locationId: String) {
+        setState { copy(isVisitor = isVisitor, locationId = locationId) }
+
         if (currentState.dishes.items.isNotEmpty()) return
         loadNextPage()
     }
@@ -83,7 +97,8 @@ class MenuViewModel(
                 FetchMenuDishesUseCase.Params(
                     dishType = currentState.filterType,
                     sortType = currentState.sortType,
-                    currentState.dishes.page
+                    locationId = currentState.locationId,
+                    page = currentState.dishes.page,
                 )
             ).onSuccess { page ->
                 setState {
@@ -145,6 +160,28 @@ class MenuViewModel(
         hideLoading()
 
 
+    }
+
+    private suspend fun preOrderDish(dishId:String) {
+        showLoading()
+        preOrderDishUseCase(
+            PreOrderDishUseCase.Params(
+                currentState.reservationId,
+                dishId,
+                1
+            )
+        ).onSuccess {
+            showSuccess(UiText.StringResource(Strings.menu_preorder_success))
+            setState {
+                copy(
+                    selectedDish = DishDetailsModel.empty,
+                    selectedDishId = ""
+                )
+            }
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
     }
 
 
