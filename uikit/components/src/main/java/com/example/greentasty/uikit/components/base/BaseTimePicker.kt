@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation.components
+package com.example.greentasty.uikit.components.base
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -26,11 +26,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
@@ -39,11 +37,13 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BookTableTimePicker(
+fun BaseTimePicker(
     selectedTime: String,
     times: List<String>,
     onTimeSelected: (String) -> Unit,
     onDismiss: () -> Unit,
+    title: String,
+    subtitle: String,
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberModalBottomSheetState(),
 ) {
@@ -87,12 +87,12 @@ fun BookTableTimePicker(
                 Spacer(BaseTheme.dimens.dp12)
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(Strings.reservation_select_time_title),
+                        text = title,
                         style = BaseTheme.style.s16SemiBold,
                         color = BaseTheme.palette.neutral900
                     )
                     Text(
-                        text = stringResource(Strings.reservation_time_interval_subtitle),
+                        text = subtitle,
                         style = BaseTheme.style.s12Regular,
                         color = BaseTheme.palette.neutral400
                     )
@@ -172,11 +172,13 @@ private fun TimeSlotItem(
 @OptIn(ExperimentalMaterial3Api::class)
 @DefaultPreview
 @Composable
-private fun BookTableTimePickerPreview() {
-    BookTableTimePicker(
+private fun BaseTimePickerPreview() {
+    BaseTimePicker(
         selectedTime = "5:00 PM",
         times = listOf("5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM"),
         onTimeSelected = {},
-        onDismiss = {}
+        onDismiss = {},
+        title = "Select Time",
+        subtitle = "Choose your preferred time slot"
     )
 }

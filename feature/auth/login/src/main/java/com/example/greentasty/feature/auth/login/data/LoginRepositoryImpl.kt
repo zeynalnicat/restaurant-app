@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.toAuthenticationRole
 import com.example.greentasty.core.database.UserPreferencesDataSource
 import com.example.greentasty.feature.auth.login.data.network.LoginApi
 import com.example.greentasty.feature.auth.login.domain.LoginRepository
@@ -45,7 +46,12 @@ class LoginRepositoryImpl(
 
             tokenStorage.saveRefreshToken(refreshToken)
             tokenStorage.saveIdToken(idToken)
-            userPreferencesDataSource.setRole(AuthenticationRole.AUTHENTICATED)
+
+            val role = loginData.role.toAuthenticationRole()
+            userPreferencesDataSource.setRole(role)
+            if (role == AuthenticationRole.WAITER) {
+                userPreferencesDataSource.setWaiterUsername(loginData.username)
+            } else userPreferencesDataSource.setWaiterUsername(null) // clear in log-out
         }
 
     }

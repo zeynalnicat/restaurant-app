@@ -19,6 +19,7 @@ class DarkTheme : BaseTheme() {
             green200 = Color(0xFF00AD0C),
             green300 = Color(0xFF008209),
             green400 = Color(0xFF006907),
+            green500 = Color(0xFF33691E),
             blue100 = Color(0xFFDEE9FF),
             blue400 = Color(0xFF0E53E9),
             orange100 = Color(0xFFFFF2D4),
@@ -39,6 +40,13 @@ class DarkTheme : BaseTheme() {
                 ),
                 center = Offset.Unspecified,
                 radius = Float.POSITIVE_INFINITY
+            ),
+            reservationsGradient = Brush.linearGradient(
+                colors = listOf(
+                    Color(0xFF1F6425),
+                    Color(0xFF2D7B32),
+                    Color(0xFF338738)
+                )
             )
 
         )

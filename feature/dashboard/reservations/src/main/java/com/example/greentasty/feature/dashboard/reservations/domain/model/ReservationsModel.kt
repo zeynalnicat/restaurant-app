@@ -33,7 +33,8 @@ enum class ReservationActions(val title: String) {
     CANCEL("Cancel"),
     EDIT("Edit"),
     LEAVE_FEEDBACK("Leave feedback"),
-    UPDATE_FEEDBACK("Update feedback")
+    UPDATE_FEEDBACK("Update feedback"),
+    PRE_ORDER("Pre-order")
 }
 
 enum class ReservationStatus(val title: String) {

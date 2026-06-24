@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.feature.dashboard.book_table.presentation.book_table.BookTableScreen
 import com.example.greentasty.feature.dashboard.home.presentation.HomeScreen
@@ -27,14 +28,8 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainRoutes(isChecking: Boolean, navController: NavHostController) {
-
-
-    val accountInfo = LocalAccountInfo.current
-
-
-
-
+fun MainRoutes(isChecking: Boolean, role: AuthenticationRole, navController: NavHostController) {
+    
     NavHost(
         navController = navController,
         startDestination = AppRoute.Splash,
@@ -44,7 +39,7 @@ fun MainRoutes(isChecking: Boolean, navController: NavHostController) {
     ) {
         composable<AppRoute.Splash> {
 
-            LaunchedEffect(isChecking, accountInfo.role) {
+            LaunchedEffect(isChecking, role) {
                 delay(2000L.milliseconds)
                 if (!isChecking) {
                     navController.navigate(AppRoute.HomeGraph.Home) {

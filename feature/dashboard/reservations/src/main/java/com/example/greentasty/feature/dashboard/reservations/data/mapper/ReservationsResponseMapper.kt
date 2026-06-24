@@ -39,6 +39,7 @@ fun AvailableActions.toDomain(): ReservationActions {
         AvailableActions.EDIT -> ReservationActions.EDIT
         AvailableActions.LEAVE_FEEDBACK -> ReservationActions.LEAVE_FEEDBACK
         AvailableActions.UPDATE_FEEDBACK -> ReservationActions.UPDATE_FEEDBACK
+        AvailableActions.PRE_ORDER -> ReservationActions.PRE_ORDER
     }
 
 }

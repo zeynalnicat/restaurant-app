@@ -24,6 +24,7 @@ import com.example.greentasty.feature.dashboard.book_table.domain.model.TableMod
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseDropdown
+import com.example.greentasty.uikit.components.base.BaseFieldPlaceholder
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -128,7 +129,7 @@ fun MakeReservationContent(
             color = BaseTheme.palette.neutral900
         )
         Spacer(modifier = Modifier.height(BaseTheme.dimens.dp8))
-        ReservationFieldPlaceholder(
+        BaseFieldPlaceholder(
             label = endTime,
             icon = ImageVector.vectorResource(Drawables.icon_clock),
             enabled = false,
