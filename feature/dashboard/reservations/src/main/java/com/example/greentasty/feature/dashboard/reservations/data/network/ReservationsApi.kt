@@ -4,7 +4,6 @@ import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.ReservationsResponseModel
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
 import org.koin.core.annotation.Single
 
@@ -15,11 +14,9 @@ class ReservationsApi(
 ) {
 
     suspend fun fetchReservations(
-        idToken: String
     ): NetworkResponseModel<List<ReservationsResponseModel>> {
 
         return httpClient.get("https://14hmujl0v1.execute-api.eu-west-1.amazonaws.com/api/bookings/my-reservations") {
-            bearerAuth(idToken)
         }.body()
     }
 }
