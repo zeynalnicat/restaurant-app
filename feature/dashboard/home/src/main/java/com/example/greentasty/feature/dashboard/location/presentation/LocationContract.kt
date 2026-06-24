@@ -6,6 +6,7 @@ import com.example.greentasty.core.common.UiState
 import com.example.greentasty.feature.dashboard.location.domain.model.LocationDetailModel
 import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
 import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
+import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
 import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
 import com.example.greentasty.feature.dashboard.shared.domain.ReviewModel
 import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
@@ -23,6 +24,10 @@ sealed interface LocationContract {
 
         data class SortReviews(val type: SortUiType) : Intent
 
+        data class SelectDish(val id: String) : Intent
+
+        data object ClearDish : Intent
+
         data object LoadNextPageReviews : Intent
 
         data object LoadNextPage : Intent
@@ -34,6 +39,8 @@ sealed interface LocationContract {
         val location: LocationDetailModel = LocationDetailModel.empty,
         val dishes: PagingState<MenuDishModel> = PagingState(),
         val reviews: PagingState<ReviewModel> = PagingState(),
+        val selectedDishId: String = "",
+        val selectedDish: DishDetailsModel = DishDetailsModel.empty,
         val sortType: SortUiType = SortUiType.NEWEST_FIRST,
         val reviewType: ReviewUiType = ReviewUiType.SERVICE_QUALITY,
         val isLoading: Boolean = false,

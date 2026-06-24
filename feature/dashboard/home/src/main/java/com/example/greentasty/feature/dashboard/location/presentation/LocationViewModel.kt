@@ -6,6 +6,9 @@ import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiTy
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetLocationDetailUseCase
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetReviewsUseCase
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetSpecialtyDishesUseCase
+import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
+import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesUseCase
+import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
 import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
 import org.koin.android.annotation.KoinViewModel
 
@@ -15,6 +18,7 @@ class LocationViewModel(
     private val getLocationDetailUseCase: GetLocationDetailUseCase,
     private val getSpecialtyDishesUseCase: GetSpecialtyDishesUseCase,
     private val getReviewsUseCase: GetReviewsUseCase,
+    private val fetchDishDetailByIdUseCase: FetchDishDetailByIdUseCase
 ) :
     BaseViewModel<LocationContract.State, LocationContract.Intent, LocationContract.Effect>(
         LocationContract.State()
@@ -36,20 +40,35 @@ class LocationViewModel(
             is LocationContract.Intent.GetReviews -> {
                 loadInitialReviews(intent.locationId)
             }
+
             LocationContract.Intent.LoadNextPageReviews -> {
                 loadNextReviews(currentState.location.id)
             }
 
             is LocationContract.Intent.FilterReviews -> {
-                if(intent.type == currentState.reviewType) return
+                if (intent.type == currentState.reviewType) return
                 setState { copy(reviewType = intent.type, reviews = PagingState()) }
                 loadInitialReviews(currentState.location.id)
             }
 
             is LocationContract.Intent.SortReviews -> {
-                if(intent.type == currentState.sortType) return
+                if (intent.type == currentState.sortType) return
                 setState { copy(sortType = intent.type, reviews = PagingState()) }
                 loadInitialReviews(currentState.location.id)
+            }
+
+            LocationContract.Intent.ClearDish -> {
+                setState {
+                    copy(selectedDishId = "", selectedDish = DishDetailsModel.empty)
+                }
+
+            }
+
+            is LocationContract.Intent.SelectDish -> {
+                setState {
+                    copy(selectedDishId = intent.id)
+                }
+                fetchDishDetailById()
             }
         }
     }
@@ -112,7 +131,14 @@ class LocationViewModel(
 
         }
 
-        getReviewsUseCase(GetReviewsUseCase.Params(locationId, currentState.reviewType, currentState.reviews.page, currentState.sortType)).onSuccess { page->
+        getReviewsUseCase(
+            GetReviewsUseCase.Params(
+                locationId,
+                currentState.reviewType,
+                currentState.reviews.page,
+                currentState.sortType
+            )
+        ).onSuccess { page ->
             setState {
                 copy(
                     reviews = reviews.copy(
@@ -130,6 +156,23 @@ class LocationViewModel(
         }
 
         hideLoading()
+    }
+
+    private suspend fun fetchDishDetailById() {
+        showLoading()
+
+        fetchDishDetailByIdUseCase(FetchDishDetailByIdUseCase.Params(currentState.selectedDishId)).onSuccess {
+            setState {
+                copy(
+                    selectedDish = it
+                )
+            }
+
+        }
+
+        hideLoading()
+
+
     }
 
 

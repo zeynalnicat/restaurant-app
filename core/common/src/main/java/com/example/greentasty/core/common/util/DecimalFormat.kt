@@ -1,4 +1,4 @@
-package util
+package com.example.greentasty.core.common.util
 
 
 fun Double.toCleanString(): String {

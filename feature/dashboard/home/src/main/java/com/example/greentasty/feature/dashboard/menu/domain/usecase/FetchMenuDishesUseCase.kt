@@ -2,6 +2,8 @@ package com.example.greentasty.feature.dashboard.menu.domain.usecase
 
 import com.example.greentasty.core.common.BaseUseCase
 import com.example.greentasty.core.common.pagination.Page
+import com.example.greentasty.feature.dashboard.menu.domain.model.DishSortType
+import com.example.greentasty.feature.dashboard.menu.domain.model.DishType
 import com.example.greentasty.feature.dashboard.menu.domain.repository.MenuRepository
 import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
 import org.koin.core.annotation.Factory
@@ -15,12 +17,18 @@ class FetchMenuDishesUseCase(
 
 
     override suspend fun execute(params: Params): Result<Page<MenuDishModel>> {
-        return menuRepository.fetchMenuDishes(params.page, params.size)
+        return menuRepository.fetchMenuDishes(
+            params.dishType,
+            params.sortType, params.page,
+            params.size
+        )
     }
 
 
     data class Params(
+        val dishType: DishType,
+        val sortType: DishSortType,
         val page: Int,
-        val size: Int = 10
+        val size: Int = 10,
     )
 }

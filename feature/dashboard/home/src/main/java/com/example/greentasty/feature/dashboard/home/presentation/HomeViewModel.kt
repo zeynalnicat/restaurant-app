@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.feature.dashboard.home.domain.usecase.FetchLocationsUseCase
 import com.example.greentasty.feature.dashboard.home.domain.usecase.FetchPopularDishUseCase
+import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
@@ -13,6 +14,7 @@ import org.koin.android.annotation.KoinViewModel
 class HomeViewModel(
     private val fetchPopularDishUseCase: FetchPopularDishUseCase,
     private val fetchLocationsUseCase: FetchLocationsUseCase,
+    private val fetchDishDetailByIdUseCase: FetchDishDetailByIdUseCase,
 ) : BaseViewModel<HomeContract.State, HomeContract.Intent, HomeContract.Effect>(
     HomeContract.State()
 ) {
@@ -30,6 +32,20 @@ class HomeViewModel(
 
             HomeContract.Intent.FetchLocations -> {
                 fetchLocations()
+            }
+
+            is HomeContract.Intent.SelectDish -> {
+                setState {
+                    copy(selectedDishId = intent.id)
+
+                }
+                fetchDishDetailById()
+            }
+
+            HomeContract.Intent.ClearDish -> {
+                setState {
+                    copy(selectedDishId = "")
+                }
             }
         }
     }
@@ -80,6 +96,23 @@ class HomeViewModel(
 
         }
         hideLoading()
+
+    }
+
+    private suspend fun fetchDishDetailById() {
+        showLoading()
+
+        fetchDishDetailByIdUseCase(FetchDishDetailByIdUseCase.Params(currentState.selectedDishId)).onSuccess {
+            setState {
+                copy(
+                    selectedDish = it
+                )
+            }
+
+        }
+
+        hideLoading()
+
 
     }
 
