@@ -55,7 +55,7 @@ BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialState: S) :
         ErrorManager.emitError(message)
     }
 
-    protected suspend fun showSuccess(message: String) {
+    protected suspend fun showSuccess(message: UiText) {
         SuccessManager.emitSuccess(message)
     }
 

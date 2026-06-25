@@ -1,11 +1,15 @@
 package com.example.greentasty.feature.dashboard.profile.presentation
 
-import com.example.greentasty.core.common.BaseViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetProfileUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveAccountInfoUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.SignOutUseCase
+import com.example.validation.util.PasswordValidator
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
@@ -14,25 +18,40 @@ import org.koin.android.annotation.KoinViewModel
 class ProfileViewModel(
     private val getProfileUseCase: GetProfileUseCase,
     private val changePasswordUseCase: ChangePasswordUseCase,
-    private val saveAccountInfoUseCase: SaveAccountInfoUseCase
+    private val saveAccountInfoUseCase: SaveAccountInfoUseCase,
+    private val signOutUseCase: SignOutUseCase
 ) :
     BaseViewModel<ProfileContract.State, ProfileContract.Intent, ProfileContract.Effect>(
         ProfileContract.State()
     ) {
 
+
     override suspend fun handleIntent(intent: ProfileContract.Intent) {
         when (intent) {
             is ProfileContract.Intent.ConfirmPasswordChanged -> setState {
+                val updatedConfirm = intent.password
+
                 copy(
-                    confirmPassword = intent.password,
-                    errorMessage = ""
+                    confirmPassword = updatedConfirm,
+                    errorMessage = "",
+                    confirmPasswordStatus = PasswordValidator.validateConfirmPassword(
+                        password = newPassword,
+                        confirmPassword = updatedConfirm
+                    )
                 )
             }
 
             is ProfileContract.Intent.NewPasswordChanged -> setState {
+                val updatedPassword = intent.password
+
                 copy(
-                    newPassword = intent.password,
-                    errorMessage = ""
+                    newPassword = updatedPassword,
+                    errorMessage = "",
+                    passwordRules = PasswordValidator.validate(updatedPassword),
+                    confirmPasswordStatus = PasswordValidator.validateConfirmPassword(
+                        password = updatedPassword,
+                        confirmPassword = confirmPassword
+                    )
                 )
             }
 
@@ -49,16 +68,30 @@ class ProfileViewModel(
                 setState { copy(newLastName = intent.lastName) }
             }
 
-            ProfileContract.Intent.SaveProfile -> {}
-            ProfileContract.Intent.SignOut -> {}
+            ProfileContract.Intent.SaveProfile -> {
+                saveAccountDetail()
+            }
+
+            ProfileContract.Intent.SignOut -> {
+                  signOut()
+            }
+
             ProfileContract.Intent.GetProfile -> {
                 getProfile()
+            }
+
+            is ProfileContract.Intent.ChangeProfileImg -> {
+                setState { copy(newProfileUri = intent.profileUri) }
+            }
+
+            is ProfileContract.Intent.OldPasswordChanged -> {
+                setState { copy(oldPassword = intent.password) }
             }
         }
     }
 
 
-    private suspend fun getProfile(){
+    private suspend fun getProfile() {
         showLoading()
         getProfileUseCase(Unit).onSuccess {
             setState { copy(profile = it, isLoading = false) }
@@ -69,13 +102,68 @@ class ProfileViewModel(
     }
 
     private fun savePassword() {
-
+        showLoading()
         if (currentState.newPassword != currentState.confirmPassword) {
             setState { copy(errorMessage = AppErrors.passwordNotMatch) }
         } else {
             viewModelScope.launch {
-                changePasswordUseCase(ChangePasswordUseCase.Params(currentState.newPassword))
+                changePasswordUseCase(
+                    ChangePasswordUseCase.Params(
+                        currentState.oldPassword,
+                        currentState.newPassword,
+                        currentState.confirmPassword
+                    )
+                ).onSuccess {
+                    showSuccess(UiText.StringResource(Strings.profile_update_success))
+                    setState { copy(oldPassword = "", newPassword = "", confirmPassword = "") }
+                }.onFailure {
+                    showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+                }
+
             }
         }
+
+        hideLoading()
+    }
+
+    private suspend fun saveAccountDetail() {
+        showLoading()
+        saveAccountInfoUseCase(
+            SaveAccountInfoUseCase.Params(
+                currentState.newFirstName.ifEmpty { currentState.profile.firstName },
+                currentState.newLastName.ifEmpty { currentState.profile.lastName },
+                currentState.newProfileUri
+            )
+        ).onSuccess {
+            showSuccess(UiText.StringResource(Strings.profile_update_success))
+            setState {
+                copy(
+                    profile = profile.copy(
+
+                        firstName = currentState.newFirstName.ifEmpty { profile.firstName },
+                        lastName = currentState.newLastName.ifEmpty { profile.lastName },
+                        profileUri = currentState.newProfileUri ?: profile.profileUri
+                    )
+                )
+            }
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+
+        hideLoading()
+
+
+    }
+
+    private fun signOut(){
+        showLoading()
+        viewModelScope.launch {
+            signOutUseCase(Unit).onSuccess {
+                sendEffect(ProfileContract.Effect.NavigateToLogin)
+            }.onFailure {
+                showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            }
+        }
+        hideLoading()
     }
 }
