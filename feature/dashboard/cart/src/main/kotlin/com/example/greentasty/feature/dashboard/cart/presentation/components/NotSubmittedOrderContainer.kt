@@ -103,6 +103,8 @@ fun NotSubmittedOrderContainer(
                 }
             )
 
+            Spacer(BaseTheme.dimens.dp16)
+
         }
 
 
