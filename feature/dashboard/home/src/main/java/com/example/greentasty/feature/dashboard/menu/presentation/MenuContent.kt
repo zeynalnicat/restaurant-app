@@ -3,7 +3,6 @@ package com.example.greentasty.feature.dashboard.menu.presentation
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -70,11 +69,8 @@ fun MenuContent(
     )
 
     BaseScaffold(
-
-        applyImePadding = true,
         modifier = Modifier
-            .navigationBarsPadding()
-            .padding(bottom = BaseTheme.dimens.dp60),
+            .navigationBarsPadding(),
         topBar = {
             MenuAppBar {
                 navigateBack()

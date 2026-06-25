@@ -58,7 +58,6 @@ fun RootView() {
 
     BaseScaffold(
         containerColor = BaseTheme.palette.neutral100,
-        rootScaffold = true,
         bottomBar = {
             if (currentRoute !in hiddenRoutes) {
 
@@ -184,7 +183,7 @@ fun RootView() {
                             .width(BaseTheme.dimens.message_container_width)
                             .align(Alignment.TopCenter)
                             .offset(y = BaseTheme.dimens.dp28),
-                        message = state.success!!,
+                        message = state.success!!.asString(),
                         onDismiss = { viewModel.onIntent(RootContract.Intent.ClearSuccess) }
                     )
                 }

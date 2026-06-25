@@ -3,22 +3,18 @@ package com.example.greentasty.feature.auth.login.data.network
 import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.feature.auth.login.data.model.LoginResponseModel
-import constants.ApiConstants
+import com.example.greentasty.core.network.constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
-import io.ktor.util.reflect.typeInfo
-import kotlinx.serialization.builtins.serializer
+import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
 
 @Single
 class LoginApi(
-    private val httpClient: HttpClient
+    @Named("authClient") private val httpClient: HttpClient
 ) {
 
     suspend fun login(email: String, password: String): ApiResult<NetworkResponseModel<LoginResponseModel>> {

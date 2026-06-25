@@ -72,6 +72,10 @@
     <string name="profile_save_changes">Save Changes</string>
     <string name="profile_title">Profile</string>
     <string name="profile_sign_out">Sign Out</string>
+    <string name="profile_update_success">Your Account has been updated successfully.</string>
+    <string name="profile_enter_old_password">Please enter your old password.</string>
+    <string name="profile_enter_new_password">Please enter your new password.</string>
+    <string name="profile_enter_confirm_password">Please confirm your new password.</string>
 
     <!-- Home -->
     <string name="home_title">Home</string>

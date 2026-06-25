@@ -1,4 +1,4 @@
-package constants
+package com.example.greentasty.core.network.constants
 
 
 object ApiConstants {
@@ -34,5 +34,13 @@ object ApiConstants {
     const val RESERVATION_TIMESLOTS = "$BASE_PATH/timeslots/select-options"
     const val LOCATION_TABLES = "$BASE_PATH/locations/{locationId}/tables"
     const val WAITER_RESERVATIONS = "$BASE_PATH/bookings/waiter/reservations"
+
+    const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh"
+
+    const val PROFILE_UPDATE_DETAIL = "$BASE_PATH/users/profile"
+
+    const val PROFILE_UPDATE_PASSWORD = "$BASE_PATH/users/profile/password"
+
+    const val SIGN_OUT = "$BASE_PATH/auth/logout"
 
 }

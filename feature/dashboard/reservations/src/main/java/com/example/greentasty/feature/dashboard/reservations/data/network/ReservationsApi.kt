@@ -1,10 +1,10 @@
 package com.example.greentasty.feature.dashboard.reservations.data.network
 
 import com.example.greentasty.core.common.NetworkResponseModel
+import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.feature.dashboard.reservations.data.model.TableDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.TimeSlotDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.UserReservationsResponseModel
-import constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth

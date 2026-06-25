@@ -1,18 +1,28 @@
 package com.example.greentasty.feature.dashboard.profile.presentation.components
 
+import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDecoration
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
+import com.example.greentasty.core.common.rememberImagePicker
+import com.example.greentasty.core.common.util.base64ToUri
+import com.example.greentasty.core.common.util.uriToBase64
 import com.example.greentasty.feature.dashboard.profile.presentation.ProfileContract
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.ProfileAvatar
@@ -21,6 +31,7 @@ import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -29,17 +40,50 @@ fun AccountInfoSection(
     postIntent: (ProfileContract.Intent) -> Unit
 ) {
 
+
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+
+    var base64Result by remember { mutableStateOf<String?>(null) }
+
+    val pickImage = rememberImagePicker { uri ->
+        if (uri != null) {
+            coroutineScope.launch {
+                val encodedString = uriToBase64(context, uri)
+                base64Result = encodedString
+                postIntent(ProfileContract.Intent.ChangeProfileImg(encodedString ?: ""))
+
+            }
+        }
+    }
+
+    val profileUri by remember(state.newProfileUri) {
+        mutableStateOf<Uri?>(null)
+    }.also { uriState ->
+        LaunchedEffect(state.newProfileUri) {
+            uriState.value = state.newProfileUri?.let {
+                base64ToUri(context, it)
+            }
+        }
+    }
+
+
     CardContainer(
         modifier = Modifier.fillMaxWidth(),
         horizontal = Alignment.CenterHorizontally
     ) {
 
         Column(
+            modifier = Modifier.clickable(
+                onClick = {
+                    pickImage()
+                }
+            ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp20)
         ) {
             ProfileAvatar(
-                uri = null,
+                uri = profileUri?.path ?: state.profile.profileUri,
                 size = BaseTheme.dimens.dp96
             )
 
@@ -117,7 +161,9 @@ fun AccountInfoSection(
 
         BaseButton(
             text = stringResource(Strings.profile_save_changes),
-            onClick = { },
+            onClick = {
+                postIntent(ProfileContract.Intent.SaveProfile)
+            },
             modifier = Modifier.fillMaxWidth()
         )
 

@@ -28,6 +28,7 @@ class SecureTokenStorage(
             if (encrypted == null) null else cryptoManager.decrypt(encrypted)
         }
 
+
     val idTokenFlow: Flow<String?> = context.dataStore.data
         .map { prefs ->
             val encrypted = prefs[ID_TOKEN]
@@ -48,6 +49,7 @@ class SecureTokenStorage(
 
         return cryptoManager.decrypt(encrypted)
     }
+
 
     override suspend fun saveIdToken(token: String) {
         val encrypted = cryptoManager.encrypt(token)
