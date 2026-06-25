@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.feature.dashboard.cart.data.model.CartResponseModel
 import com.example.greentasty.feature.dashboard.cart.data.model.OrderDishResponseModel
+import com.example.greentasty.feature.dashboard.cart.data.model.OrderRequestDto
 import com.example.greentasty.feature.dashboard.cart.data.model.OrdersResponseModel
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -80,6 +81,27 @@ class CartApi(
                 reservationId
             )
         )
+        return ApiResult(
+            body = httpResponse.body(),
+            statusCode = httpResponse.status.value,
+        )
+
+    }
+
+    suspend fun modifySubmittedOrder(
+        reservationId: String,
+        orderRequestDto: OrderRequestDto,
+    ): ApiResult<NetworkResponseModel<OrdersResponseModel>> {
+        val httpResponse = httpClient.put(
+            ApiConstants.CART_EDIT_SUBMITTED_ORDER.replace(
+                "{reservationId}",
+                reservationId
+            )
+        ) {
+            setBody(
+                orderRequestDto
+            )
+        }
         return ApiResult(
             body = httpResponse.body(),
             statusCode = httpResponse.status.value,

@@ -171,6 +171,7 @@
     <string name="cart_empty_title">Your cart is empty</string>
     <string name="cart_empty_description">Looks like you haven’t added any dishes to your cart yet.</string>
     <string name="cart_go_reservations">Go to Reservations</string>
+    <string name="cart_submit_success">Pre-order Submitted!</string>
 
 </resources>
 

@@ -34,6 +34,7 @@ fun NotSubmittedDishContainer(
     cartDishModel: CartDishModel,
     reservationId:String,
     postIntent: (CartContract.Intent) -> Unit,
+    isDraftOrder: Boolean = true,
 ){
 
     CardContainer(
@@ -89,7 +90,11 @@ fun NotSubmittedDishContainer(
                         enabled = cartDishModel.quantity - 1 > 0,
                         style = ButtonStyle.Secondary,
                         onClick = {
-                            postIntent(CartContract.Intent.DecrementQuantity(reservationId, cartDishModel.id))
+                            if(!isDraftOrder){
+                                postIntent(CartContract.Intent.ModifyQuantity(reservationId, cartDishModel.dishId,-1))
+                            }else{
+                                postIntent(CartContract.Intent.DecrementQuantity(reservationId, cartDishModel.id))
+                            }
                         }
                     )
 
@@ -104,7 +109,12 @@ fun NotSubmittedDishContainer(
                         leadingIconRes = Drawables.icon_plus,
                         style = ButtonStyle.Secondary,
                         onClick = {
-                            postIntent(CartContract.Intent.IncrementQuantity(reservationId, cartDishModel.id))
+                            if(!isDraftOrder){
+                                postIntent(CartContract.Intent.ModifyQuantity(reservationId, cartDishModel.dishId,1))
+                            }else{
+                                postIntent(CartContract.Intent.IncrementQuantity(reservationId, cartDishModel.id))
+                            }
+
                         }
                     )
                 }
@@ -115,13 +125,17 @@ fun NotSubmittedDishContainer(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                BaseIconButton(
-                    iconRes = Drawables.icon_delete,
-                    color = BaseTheme.palette.neutral900,
-                    onClick = {
-                        postIntent(CartContract.Intent.DeleteDish(reservationId, cartDishModel.id))
-                    }
-                )
+
+                if(isDraftOrder){
+                    BaseIconButton(
+                        iconRes = Drawables.icon_delete,
+                        color = BaseTheme.palette.neutral900,
+                        onClick = {
+                            postIntent(CartContract.Intent.DeleteDish(reservationId, cartDishModel.id))
+                        }
+                    )
+                }
+
                 BaseText(
                     text = "${cartDishModel.price.toCleanString()} $",
                     style = BaseTheme.style.s14Medium,
