@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.cart.presentation.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.example.greentasty.core.common.constants.Strings
@@ -40,12 +42,24 @@ fun NotSubmittedDishContainer(
         Row(
             modifier = Modifier.fillMaxWidth()
         ) {
-            AsyncImage(
-                model = cartDishModel.imageUrl,
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier.size(BaseTheme.dimens.dp56)
-            )
+
+            if(cartDishModel.imageUrl.isEmpty()){
+                Image(
+                    painter = painterResource(Drawables.no_image),
+                    contentDescription = cartDishModel.name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(BaseTheme.dimens.dp56)
+
+                )
+            }else{
+                AsyncImage(
+                    model = cartDishModel.imageUrl,
+                    contentDescription = null,
+                    contentScale = ContentScale.FillBounds,
+                    modifier = Modifier.size(BaseTheme.dimens.dp56)
+                )
+            }
+
 
             Spacer(BaseTheme.dimens.dp8)
 

@@ -52,30 +52,32 @@ class CartViewModel(
         deleteDishUseCase(DeleteDishUseCase.Params(reservationId, dishId)).onSuccess {
 
             val order = currentState.cart.draftOrders
-                .find { it.reservationId == reservationId }
+                .find { it.reservationId == reservationId } ?: return@onSuccess
 
-            val dishToRemove = order?.items
-                ?.find { it.id == dishId }
+            val dishToRemove = order.items
+                .find { it.id == dishId } ?: return@onSuccess
 
-            if (order != null && dishToRemove != null) {
+            val newItems = order.items.filter { it.id != dishId }
 
-                val newItems = order.items.filter { it.id != dishId }
+            if (newItems.isEmpty()) {
+                cancelOrder(reservationId, isDraftOrder = true)
+                return@onSuccess
+            }
 
-                val newTotalPrice = order.totalPrice -
-                        (dishToRemove.price * dishToRemove.quantity)
+            val deducted = dishToRemove.price * dishToRemove.quantity
+            val newTotalPrice = (order.totalPrice - deducted).coerceAtLeast(0.0)
 
-                val newOrder = order.copy(
-                    items = newItems,
-                    totalPrice = newTotalPrice
-                )
+            val newOrder = order.copy(
+                items = newItems,
+                totalPrice = newTotalPrice
+            )
 
-                val newOrders = currentState.cart.draftOrders.map {
-                    if (it.reservationId == reservationId) newOrder else it
-                }
+            val newOrders = currentState.cart.draftOrders.map {
+                if (it.reservationId == reservationId) newOrder else it
+            }
 
-                setState {
-                    copy(cart = currentState.cart.copy(draftOrders = newOrders))
-                }
+            setState {
+                copy(cart = cart.copy(draftOrders = newOrders))
             }
 
         }.onFailure {
@@ -120,7 +122,7 @@ class CartViewModel(
             }
 
             setState {
-                copy(cart = currentState.cart.copy(draftOrders = newOrders))
+                copy(cart = cart.copy(draftOrders = newOrders))
             }
 
         }.onFailure {
@@ -159,7 +161,7 @@ class CartViewModel(
             }
 
             setState {
-                copy(cart = currentState.cart.copy(draftOrders = newOrders))
+                copy(cart = cart.copy(draftOrders = newOrders))
             }
 
         }.onFailure {
@@ -184,9 +186,9 @@ class CartViewModel(
         submitOrderUseCase(SubmitOrderUseCase.Params(reservationId)).onSuccess {
             setState {
                 copy(
-                    cart = currentState.cart.copy(
-                        submittedOrders = currentState.cart.submittedOrders + it,
-                        draftOrders = currentState.cart.draftOrders.filter { order -> order.reservationId != reservationId })
+                    cart = cart.copy(
+                        submittedOrders = cart.submittedOrders + it,
+                        draftOrders = cart.draftOrders.filter { order -> order.reservationId != reservationId })
                 )
             }
         }.onFailure {
@@ -195,15 +197,29 @@ class CartViewModel(
         hideLoading()
     }
 
-    private suspend fun cancelOrder(reservationId: String) {
+    private suspend fun cancelOrder(reservationId: String, isDraftOrder: Boolean = false) {
         showLoading()
         cancelOrderUseCase(CancelOrderUseCase.Params(reservationId)).onSuccess {
-            setState {
-                copy(
-                    cart = currentState.cart.copy(
-                        submittedOrders = currentState.cart.draftOrders.filter { order -> order.reservationId != reservationId })
-                )
+
+            if (isDraftOrder) {
+                setState {
+                    copy(
+                        cart = cart.copy(
+                            draftOrders = cart.draftOrders.filter { order -> order.reservationId != reservationId }
+                        )
+                    )
+                }
+
+            } else {
+                setState {
+                    copy(
+                        cart = cart.copy(
+                            submittedOrders = cart.submittedOrders.filter { order -> order.reservationId != reservationId }
+                        )
+                    )
+                }
             }
+
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }

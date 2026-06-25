@@ -1,8 +1,8 @@
 package com.example.greentasty.feature.dashboard.menu.presentation.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -74,14 +75,25 @@ fun DishDetailsSheet(
                 }
             }
 
+            if(dish.imageUrl.isEmpty()){
+                Image(
+                    painter = painterResource(Drawables.no_image),
+                    contentDescription = "",
+                    modifier = Modifier
+                        .size(BaseTheme.dimens.dish_detail_img_size)
+                        .align(Alignment.CenterHorizontally)
+                )
+            }else{
+                AsyncImage(
+                    model = dish.imageUrl,
+                    contentDescription = "",
+                    modifier = Modifier
+                        .size(BaseTheme.dimens.dish_detail_img_size)
+                        .align(Alignment.CenterHorizontally)
+                )
+            }
 
-            AsyncImage(
-                model = dish.imageUrl,
-                contentDescription = "",
-                modifier = Modifier
-                    .size(BaseTheme.dimens.dish_detail_img_size)
-                    .align(Alignment.CenterHorizontally)
-            )
+
 
             BaseText(
                 text = dish.name,
