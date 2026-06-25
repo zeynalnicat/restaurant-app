@@ -33,7 +33,7 @@ class ProfileRepositoryImpl(
         oldPassword: String, newPassword: String, confirmPassword: String
     ): Result<Unit> {
         return safeResult {
-            val response  = profileApi.changePassword(oldPassword, newPassword, confirmPassword)
+            val response = profileApi.changePassword(oldPassword, newPassword, confirmPassword)
             if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode)
         }
     }
@@ -53,9 +53,13 @@ class ProfileRepositoryImpl(
     }
 
     override suspend fun signOut(): Result<Unit> {
-         return safeResult {
-              secureTokenStorage.clear()
-         }
+        return safeResult {
+            val response = profileApi.signOut()
+
+            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode)
+
+            secureTokenStorage.clear()
+        }
     }
 }
 

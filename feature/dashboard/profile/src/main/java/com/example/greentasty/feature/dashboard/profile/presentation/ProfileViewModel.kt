@@ -156,6 +156,7 @@ class ProfileViewModel(
     }
 
     private fun signOut(){
+        showLoading()
         viewModelScope.launch {
             signOutUseCase(Unit).onSuccess {
                 sendEffect(ProfileContract.Effect.NavigateToLogin)
@@ -163,5 +164,6 @@ class ProfileViewModel(
                 showError(it.message ?: AppErrors.UNKNOWN_ERROR)
             }
         }
+        hideLoading()
     }
 }

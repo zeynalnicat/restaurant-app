@@ -2,13 +2,16 @@ package com.example.greentasty.feature.dashboard.profile.data.network
 
 import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.common.NetworkResponseModel
+import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.feature.dashboard.profile.data.model.ProfileResponseModel
+import com.example.greentasty.feature.dashboard.profile.data.model.SignOutRequestModel
 import com.example.greentasty.feature.dashboard.profile.data.model.UpdatePasswordRequestModel
 import com.example.greentasty.feature.dashboard.profile.data.model.UpdateProfileRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
+import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import org.koin.core.annotation.Single
@@ -17,6 +20,7 @@ import org.koin.core.annotation.Single
 @Single
 class ProfileApi(
     private val httpClient: HttpClient,
+    private val secureTokenStorage: SecureTokenStorage,
 ) {
 
     suspend fun getProfile(): NetworkResponseModel<ProfileResponseModel> {
@@ -57,6 +61,15 @@ class ProfileApi(
                     imageBase64 = profileBase64
                 )
             )
+        }
+
+        return ApiResult(response.status.value, response.body())
+    }
+
+    suspend fun signOut(): ApiResult<NetworkResponseModel<Unit>> {
+        val refreshToken = secureTokenStorage.getRefreshToken() ?: ""
+        val response = httpClient.post(ApiConstants.SIGN_OUT) {
+            setBody(SignOutRequestModel(refreshToken))
         }
 
         return ApiResult(response.status.value, response.body())

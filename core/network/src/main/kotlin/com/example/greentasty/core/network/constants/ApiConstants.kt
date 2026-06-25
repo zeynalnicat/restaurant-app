@@ -36,4 +36,6 @@ object ApiConstants {
 
     const val PROFILE_UPDATE_PASSWORD = "$BASE_PATH/users/profile/password"
 
+    const val SIGN_OUT = "$BASE_PATH/auth/logout"
+
 }
