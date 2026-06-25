@@ -1,15 +1,15 @@
 package com.example.greentasty.feature.dashboard.reservations.data.mapper
 
 import com.example.greentasty.feature.dashboard.reservations.data.model.AvailableActions
-import com.example.greentasty.feature.dashboard.reservations.data.model.ReservationsResponseModel
+import com.example.greentasty.feature.dashboard.reservations.data.model.UserReservationsResponseModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.Status
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationActions
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
 
 
-fun ReservationsResponseModel.toModel(): ReservationsModel {
-    return ReservationsModel(
+fun UserReservationsResponseModel.toModel(): UserReservationsModel {
+    return UserReservationsModel(
         reservationId = this.reservationId.orEmpty(),
         locationName = this.locationName.orEmpty(),
         date = this.date.orEmpty(),

@@ -15,7 +15,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationList
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationManagementBar
@@ -56,7 +57,7 @@ fun ReservationsContent(
     if (showTimePicker) {
         BaseTimePicker(
             selectedTime = state.selectedTime,
-            times = state.availableTimeSlots,
+            times = state.availableTimesDisplay,
             title = stringResource(Strings.reservation_select_time_title),
             subtitle = stringResource(Strings.reservation_time_interval_subtitle),
             onTimeSelected = { time ->
@@ -125,7 +126,8 @@ fun ReservationsContent(
 fun ReservationsContentPreview() {
     ReservationsContent(
         state = ReservationsContract.State(
-            reservations = List(3) { ReservationsModel.mock.copy(reservationId = it.toString()) }
+            reservations = List(3) { UserReservationsModel.mock.copy(reservationId = it.toString()) },
+            availableTimeSlots = List(5) { TimeSlotModel(it.toString(), "${9+it}:00 AM", "${10+it}:00 AM") }
         ),
         postIntent = {}
     ) { }

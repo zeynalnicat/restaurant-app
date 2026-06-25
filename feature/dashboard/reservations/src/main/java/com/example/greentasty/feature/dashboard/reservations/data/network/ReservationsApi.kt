@@ -1,7 +1,9 @@
 package com.example.greentasty.feature.dashboard.reservations.data.network
 
 import com.example.greentasty.core.common.NetworkResponseModel
-import com.example.greentasty.feature.dashboard.reservations.data.model.ReservationsResponseModel
+import com.example.greentasty.feature.dashboard.reservations.data.model.TimeSlotDto
+import com.example.greentasty.feature.dashboard.reservations.data.model.UserReservationsResponseModel
+import constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth
@@ -14,11 +16,18 @@ class ReservationsApi(
     private val httpClient: HttpClient
 ) {
 
-    suspend fun fetchReservations(
+    suspend fun fetchUserReservations(
         idToken: String
-    ): NetworkResponseModel<List<ReservationsResponseModel>> {
+    ): NetworkResponseModel<List<UserReservationsResponseModel>> {
+        return httpClient.get(ApiConstants.USER_RESERVATIONS) {
+            bearerAuth(idToken)
+        }.body()
+    }
 
-        return httpClient.get("https://14hmujl0v1.execute-api.eu-west-1.amazonaws.com/api/bookings/my-reservations") {
+    suspend fun getAvailableTimes(
+        idToken: String
+    ): NetworkResponseModel<List<TimeSlotDto>> {
+        return httpClient.get(ApiConstants.RESERVATION_TIMESLOTS) {
             bearerAuth(idToken)
         }.body()
     }

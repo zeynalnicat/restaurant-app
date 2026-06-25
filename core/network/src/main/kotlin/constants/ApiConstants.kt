@@ -30,4 +30,7 @@ object ApiConstants {
     const val DISH_DETAIL = "$BASE_PATH/dishes/{dishId}/details"
     const val DISH_VISITOR = "$BASE_PATH/dishes/visitor"
 
+    const val USER_RESERVATIONS = "$BASE_PATH/bookings/my-reservations"
+    const val RESERVATION_TIMESLOTS = "$BASE_PATH/timeslots/select-options"
+
 }

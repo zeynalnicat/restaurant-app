@@ -30,7 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
@@ -42,7 +42,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun ReservationContainer(
-    reservationsModel: ReservationsModel
+    userReservationsModel: UserReservationsModel
 ) {
     var isExpanded by remember { mutableStateOf(false) }
 
@@ -86,20 +86,20 @@ fun ReservationContainer(
                         contentAlignment = Alignment.Center
                     ) {
                         BaseText(
-                            text = "T" + reservationsModel.tableNumber,
+                            text = "T" + userReservationsModel.tableNumber,
                             color = BaseTheme.palette.neutral0,
                             style = BaseTheme.style.s12Regular.copy(fontWeight = FontWeight.Bold)
                         )
                     }
 
                     BaseText(
-                        text = "Table " + reservationsModel.tableNumber,
+                        text = "Table " + userReservationsModel.tableNumber,
                         style = BaseTheme.style.s16SemiBold,
                         color = BaseTheme.palette.green500
                     )
                 }
 
-                StatusContainer(reservationsModel.status)
+                StatusContainer(userReservationsModel.status)
             }
 
             HorizontalDivider(color = BaseTheme.palette.neutral100)
@@ -127,7 +127,7 @@ fun ReservationContainer(
                                 modifier = Modifier.size(BaseTheme.dimens.dp16)
                             )
                             BaseText(
-                                text = reservationsModel.locationName,
+                                text = userReservationsModel.locationName,
                                 style = BaseTheme.style.s14Regular,
                                 color = BaseTheme.palette.neutral600
                             )
@@ -158,7 +158,7 @@ fun ReservationContainer(
                                     modifier = Modifier.size(BaseTheme.dimens.dp16)
                                 )
                                 BaseText(
-                                    text = reservationsModel.date,
+                                    text = userReservationsModel.date,
                                     style = BaseTheme.style.s12Regular,
                                     color = BaseTheme.palette.neutral400
                                 )
@@ -175,7 +175,7 @@ fun ReservationContainer(
                                     modifier = Modifier.size(BaseTheme.dimens.dp16)
                                 )
                                 BaseText(
-                                    text = reservationsModel.timeFrom + " - " + reservationsModel.timeTo,
+                                    text = userReservationsModel.timeFrom + " - " + userReservationsModel.timeTo,
                                     style = BaseTheme.style.s12Regular,
                                     color = BaseTheme.palette.neutral400
                                 )
@@ -202,7 +202,7 @@ fun ReservationContainer(
                             modifier = Modifier.size(BaseTheme.dimens.dp16)
                         )
                         BaseText(
-                            text = reservationsModel.guests.toString(),
+                            text = userReservationsModel.guests.toString(),
                             style = BaseTheme.style.s14SemiBold,
                             color = BaseTheme.palette.green500
                         )
@@ -246,6 +246,6 @@ fun ReservationContainer(
 @Composable
 private fun ReservationContainerPreview() {
     ReservationContainer(
-        reservationsModel = ReservationsModel.mock
+        userReservationsModel = UserReservationsModel.mock
     )
 }

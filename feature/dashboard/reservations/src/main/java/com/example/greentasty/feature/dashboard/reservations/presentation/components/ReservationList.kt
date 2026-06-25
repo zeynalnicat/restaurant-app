@@ -11,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
 import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
@@ -20,7 +20,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun ReservationList(
     modifier: Modifier = Modifier,
-    reservations: List<ReservationsModel>,
+    reservations: List<UserReservationsModel>,
     onNoContentAction: () -> Unit
 ) {
     if (reservations.isEmpty()) {
@@ -47,7 +47,7 @@ fun ReservationList(
                 key = { it.reservationId }
             ) { reservation ->
                 ReservationContainer(
-                    reservationsModel = reservation
+                    userReservationsModel = reservation
                 )
             }
         }
@@ -58,7 +58,7 @@ fun ReservationList(
 @Composable
 private fun ReservationListPreview() {
     ReservationList(
-        reservations = List(3) { ReservationsModel.mock.copy(reservationId = it.toString()) },
+        reservations = List(3) { UserReservationsModel.mock.copy(reservationId = it.toString()) },
         onNoContentAction = {}
     )
 }

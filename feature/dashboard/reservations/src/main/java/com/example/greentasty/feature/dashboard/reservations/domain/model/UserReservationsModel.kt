@@ -1,6 +1,6 @@
 package com.example.greentasty.feature.dashboard.reservations.domain.model
 
-data class ReservationsModel(
+data class UserReservationsModel(
     val reservationId: String,
     val locationName: String,
     val date: String,
@@ -13,7 +13,7 @@ data class ReservationsModel(
 ) {
 
     companion object {
-        val mock = ReservationsModel(
+        val mock = UserReservationsModel(
             reservationId = "1",
             locationName = "Khatai strict, 52",
             date = "Mar 14, 2028",

@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ReservationsResponseModel(
+data class UserReservationsResponseModel(
 
     @SerialName("reservationId")
     val reservationId: String?=null,

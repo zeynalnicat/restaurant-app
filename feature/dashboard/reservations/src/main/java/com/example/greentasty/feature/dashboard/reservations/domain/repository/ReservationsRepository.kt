@@ -1,8 +1,11 @@
 package com.example.greentasty.feature.dashboard.reservations.domain.repository
 
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
 
 interface ReservationsRepository {
 
-    suspend fun getReservations():Result<List<ReservationsModel>>
+    suspend fun getReservations(): Result<List<UserReservationsModel>>
+
+    suspend fun getAvailableTimes(): Result<List<TimeSlotModel>>
 }
