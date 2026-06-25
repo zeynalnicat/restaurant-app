@@ -131,6 +131,7 @@ fun SubmittedDishContainer(
         ) {
             SubmittedOrderActionMenu(
                 onEdit = {
+                    postIntent(CartContract.Intent.EditPreOrder(cartModel.reservationId))
                     menuVisible = false
 
                 },

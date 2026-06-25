@@ -38,6 +38,7 @@ fun BaseBottomSheet(
         dragHandle = dragHandle,
         modifier = modifier,
         content = content
+
     )
 }
 

@@ -3,10 +3,12 @@ package com.example.greentasty.feature.dashboard.cart.data.repository
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.network.BaseRepository
+import com.example.greentasty.feature.dashboard.cart.data.mapper.toDto
 import com.example.greentasty.feature.dashboard.cart.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.cart.data.network.CartApi
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartDishModel
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
+import com.example.greentasty.feature.dashboard.cart.domain.model.Order
 import com.example.greentasty.feature.dashboard.cart.domain.model.OrderModel
 import com.example.greentasty.feature.dashboard.cart.domain.repository.CartRepository
 import org.koin.core.annotation.Single
@@ -86,6 +88,23 @@ class CartRepositoryImpl(
                     code = response.statusCode
                 )
             }
+        }
+    }
+
+    override suspend fun editSubmittedOrder(
+        reservationId: String,
+        orderRequestModel: Order
+    ): Result<OrderModel> {
+        return safeResult {
+            val response = cartApi.modifySubmittedOrder(reservationId, orderRequestModel.toDto())
+
+
+            val data = response.body.data ?: throw AppException.HttpException(
+                code = response.statusCode
+            )
+
+            data.toModel()
+
         }
     }
 

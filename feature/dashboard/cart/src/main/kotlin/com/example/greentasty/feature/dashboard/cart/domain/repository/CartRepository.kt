@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.cart.domain.repository
 
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartDishModel
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
+import com.example.greentasty.feature.dashboard.cart.domain.model.Order
 import com.example.greentasty.feature.dashboard.cart.domain.model.OrderModel
 
 interface CartRepository {
@@ -16,5 +17,6 @@ interface CartRepository {
 
     suspend fun cancelOrder(reservationId: String): Result<Unit>
 
-
+    suspend fun editSubmittedOrder(reservationId: String, orderRequestModel: Order): Result<OrderModel>
 }
+
