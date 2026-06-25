@@ -37,13 +37,15 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BaseTimePicker(
-    selectedTime: String,
-    times: List<String>,
-    onTimeSelected: (String) -> Unit,
-    onDismiss: () -> Unit,
+fun <T> BaseOptionPicker(
     title: String,
     subtitle: String,
+    icon: ImageVector,
+    items: List<T>,
+    selectedItem: T?,
+    onItemSelect: (T) -> Unit,
+    itemLabel: @Composable (T) -> String,
+    onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberModalBottomSheetState(),
 ) {
@@ -79,7 +81,7 @@ fun BaseTimePicker(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = ImageVector.vectorResource(Drawables.icon_clock),
+                    imageVector = icon,
                     contentDescription = null,
                     tint = BaseTheme.palette.neutral900,
                     modifier = Modifier.size(BaseTheme.dimens.dp24)
@@ -120,12 +122,12 @@ fun BaseTimePicker(
                     .padding(bottom = BaseTheme.dimens.dp32)
                     .clip(RoundedCornerShape(BaseTheme.dimens.dp12))
             ) {
-                items(times) { time ->
-                    TimeSlotItem(
-                        time = time,
-                        isSelected = time == selectedTime,
+                items(items) { item ->
+                    OptionItem(
+                        label = itemLabel(item),
+                        isSelected = item == selectedItem,
                     ) {
-                        onTimeSelected(time)
+                        onItemSelect(item)
                         scope.launch {
                             sheetState.hide()
                             onDismiss()
@@ -139,8 +141,8 @@ fun BaseTimePicker(
 }
 
 @Composable
-private fun TimeSlotItem(
-    time: String,
+private fun OptionItem(
+    label: String,
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
@@ -162,7 +164,7 @@ private fun TimeSlotItem(
         )
         Spacer(BaseTheme.dimens.dp8)
         Text(
-            text = time,
+            text = label,
             style = BaseTheme.style.s14Medium,
             color = if (isSelected) BaseTheme.palette.green200 else BaseTheme.palette.neutral900
         )
@@ -172,13 +174,15 @@ private fun TimeSlotItem(
 @OptIn(ExperimentalMaterial3Api::class)
 @DefaultPreview
 @Composable
-private fun BaseTimePickerPreview() {
-    BaseTimePicker(
-        selectedTime = "5:00 PM",
-        times = listOf("5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM"),
-        onTimeSelected = {},
-        onDismiss = {},
-        title = "Select Time",
-        subtitle = "Choose your preferred time slot"
+private fun BaseOptionPickerPreview() {
+    BaseOptionPicker(
+        title = "Select Option",
+        subtitle = "Choose one of the available options",
+        icon = ImageVector.vectorResource(Drawables.icon_clock),
+        items = listOf("Option 1", "Option 2", "Option 3"),
+        selectedItem = "Option 2",
+        itemLabel = { it },
+        onItemSelect = {},
+        onDismiss = {}
     )
 }

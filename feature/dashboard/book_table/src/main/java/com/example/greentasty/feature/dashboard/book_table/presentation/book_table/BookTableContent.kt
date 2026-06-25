@@ -46,9 +46,9 @@ import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseDatePicker
 import com.example.greentasty.uikit.components.base.BaseDropdown
 import com.example.greentasty.uikit.components.base.BaseFieldPlaceholder
+import com.example.greentasty.uikit.components.base.BaseOptionPicker
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.base.BaseText
-import com.example.greentasty.uikit.components.base.BaseTimePicker
 import com.example.greentasty.uikit.components.base.DatePickerDefaults
 import com.example.greentasty.uikit.components.providers.LocalAccountInfo
 import com.example.greentasty.uikit.components.providers.LocalNavigation
@@ -92,12 +92,14 @@ fun BookTableContent(
     }
 
     if (showTimePicker) {
-        BaseTimePicker(
-            selectedTime = state.selectedTime,
-            times = state.availableTimeSlots,
+        BaseOptionPicker(
             title = stringResource(Strings.reservation_select_time_title),
             subtitle = stringResource(Strings.reservation_time_interval_subtitle),
-            onTimeSelected = { time ->
+            icon = ImageVector.vectorResource(Drawables.icon_clock),
+            selectedItem = state.selectedTime,
+            items = state.availableTimeSlots,
+            itemLabel = { it },
+            onItemSelect = { time ->
                 postIntent(BookTableContract.Intent.TimeChanged(time))
             },
             onDismiss = { showTimePicker = false }

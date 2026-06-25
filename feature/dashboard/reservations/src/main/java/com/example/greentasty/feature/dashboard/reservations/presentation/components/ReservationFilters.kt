@@ -25,6 +25,7 @@ fun ReservationFilters(
     modifier: Modifier = Modifier,
     selectedDate: String,
     selectedTime: String,
+    selectedTable: String,
     onDateClick: () -> Unit,
     onTimeClick: () -> Unit,
     onTableClick: () -> Unit,
@@ -61,7 +62,7 @@ fun ReservationFilters(
             )
 
             BaseFieldPlaceholder(
-                label = stringResource(Strings.reservation_any_table),
+                label = selectedTable,
                 icon = ImageVector.vectorResource(Drawables.icon_table),
                 iconSize = BaseTheme.dimens.dp20,
                 onClick = onTableClick
@@ -82,6 +83,7 @@ private fun ReservationFiltersPreview() {
     ReservationFilters(
         selectedDate = "Oct 12, 2024",
         selectedTime = "10:30 AM",
+        selectedTable = "Table 3",
         onDateClick = {},
         onTimeClick = {},
         onTableClick = {},
