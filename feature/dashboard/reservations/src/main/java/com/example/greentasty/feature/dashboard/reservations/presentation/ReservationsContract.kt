@@ -3,6 +3,7 @@ package com.example.greentasty.feature.dashboard.reservations.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
 
@@ -10,9 +11,9 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.UserRe
 sealed interface ReservationsContract {
 
     sealed interface Intent : UiIntent {
-        data object GetReservations : Intent
         data class DateChanged(val date: Long) : Intent
-        data class TimeChanged(val time: String) : Intent
+        data class TimeChanged(val slot: TimeSlotModel?) : Intent
+        data class TableChanged(val table: TableModel?) : Intent
     }
 
     sealed interface Effect : UiEffect
@@ -20,12 +21,12 @@ sealed interface ReservationsContract {
     data class State(
         val reservations: List<UserReservationsModel> = emptyList(),
         val selectedDate: String = "",
-        val selectedTime: String = "",
         val availableTimeSlots: List<TimeSlotModel> = emptyList(),
-        val availableTimesDisplay: List<String> = emptyList(), // to show in UI
+        val selectedTimeSlot: TimeSlotModel? = null,
+        val availableTables: List<TableModel> = emptyList(),
+        val selectedTable: TableModel? = null,
         val waiterName: String = "",
-        val showWaiterGreeting: Boolean = false,
-        val showFilters: Boolean = false,
-        val showManagementBar: Boolean = false,
+        val showWaiterVariant: Boolean = false,
+        val hasLoadedReservations: Boolean = false,
     ) : UiState
 }

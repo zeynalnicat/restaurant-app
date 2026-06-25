@@ -5,6 +5,7 @@ import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.reservations.data.network.ReservationsApi
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
@@ -37,6 +38,17 @@ class ReservationsRepositoryImpl(
             val timeSlots = response.data ?: throw AppException.HttpException(code = 500, response.message)
 
             timeSlots.map { it.toModel() }
+        }
+    }
+
+    override suspend fun getTables(locationId: String): Result<List<TableModel>> {
+        return safeResult {
+            val idToken = secureTokenStorage.getIdToken()
+            val response = reservationsApi.fetchTables(locationId, idToken ?: "")
+
+            val tables = response.data ?: throw AppException.HttpException(code = 500, response.message)
+
+            tables.map { it.toModel() }
         }
     }
 

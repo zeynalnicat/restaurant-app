@@ -3,6 +3,7 @@ package com.example.greentasty.feature.dashboard.reservations.presentation.compo
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,24 +21,34 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun ReservationList(
     modifier: Modifier = Modifier,
+    hasLoaded: Boolean,
     reservations: List<UserReservationsModel>,
-    onNoContentAction: () -> Unit
+    onNoContentAction: () -> Unit,
+    isWaiter: Boolean = false
 ) {
-    if (reservations.isEmpty()) {
-        Box(
-            modifier = modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            NoContentContainer(
-                title = stringResource(Strings.reservation_no_content),
-                description = stringResource(Strings.reservation_no_content_description),
-                iconRes = Drawables.icon_no_reservation,
-                action = onNoContentAction,
-                actionTitle = stringResource(Strings.book_table_title)
-            )
+    when {
+        !hasLoaded -> {
+            Box(modifier = Modifier.fillMaxSize())
+        }  // To show empty space when loading
+
+        reservations.isEmpty() -> {
+            val description =
+                stringResource(if (isWaiter) Strings.reservation_waiter_no_content_description else Strings.reservation_no_content_description)
+            Box(
+                modifier = modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                NoContentContainer(
+                    title = stringResource(Strings.reservation_no_content),
+                    description = description,
+                    iconRes = Drawables.icon_no_reservation,
+                    action = onNoContentAction,
+                    actionTitle = if (isWaiter) null else stringResource(Strings.book_table_title)
+                )
+            }
         }
-    } else {
-        LazyColumn(
+
+        else -> LazyColumn(
             modifier = modifier,
             contentPadding = PaddingValues(vertical = BaseTheme.dimens.dp16),
             verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp16)
@@ -59,6 +70,7 @@ fun ReservationList(
 private fun ReservationListPreview() {
     ReservationList(
         reservations = List(3) { UserReservationsModel.mock.copy(reservationId = it.toString()) },
-        onNoContentAction = {}
+        onNoContentAction = {},
+        hasLoaded = true
     )
 }

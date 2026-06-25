@@ -49,9 +49,14 @@ class LoginRepositoryImpl(
 
             val role = loginData.role.toAuthenticationRole()
             userPreferencesDataSource.setRole(role)
+
             if (role == AuthenticationRole.WAITER) {
                 userPreferencesDataSource.setWaiterUsername(loginData.username)
-            } else userPreferencesDataSource.setWaiterUsername(null) // clear in log-out
+                userPreferencesDataSource.setWaiterLocationId(loginData.locationId)
+            } else{
+                userPreferencesDataSource.setWaiterUsername(null)
+                userPreferencesDataSource.setWaiterLocationId(null)
+            } // clear in log-out
         }
 
     }

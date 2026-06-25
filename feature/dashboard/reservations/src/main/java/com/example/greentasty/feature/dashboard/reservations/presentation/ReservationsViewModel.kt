@@ -1,12 +1,14 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
-import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationsUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetTablesUseCase
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
@@ -17,23 +19,24 @@ import java.util.Locale
 class ReservationsViewModel(
     private val getReservationsUseCase: GetReservationsUseCase,
     private val getAvailableTimesUseCase: GetAvailableTimesUseCase,
+    private val getTablesUseCase: GetTablesUseCase,
     private val sessionManager: SessionManager
 ) :
     BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
         ReservationsContract.State(
             selectedDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()),
-            selectedTime = SimpleDateFormat("h:mm a", Locale.US).format(Date())
         )
     ) {
 
     init {
         observeRole()
+        viewModelScope.launch { getReservations() }
         getAvailableTimes()
+        getTables()
     }
 
     override suspend fun handleIntent(intent: ReservationsContract.Intent) {
         when (intent) {
-            ReservationsContract.Intent.GetReservations -> getReservations()
             is ReservationsContract.Intent.DateChanged -> {
                 val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
                 val formattedDate = formatter.format(Date(intent.date))
@@ -42,7 +45,17 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.TimeChanged -> {
-                setState { copy(selectedTime = intent.time) }
+                setState {
+                    copy(
+                        selectedTimeSlot = if (selectedTimeSlot?.id == intent.slot?.id) null else intent.slot
+                    )
+                }
+            }
+
+            is ReservationsContract.Intent.TableChanged -> {
+                setState {
+                    copy(selectedTable = if (selectedTable?.id == intent.table?.id) null else intent.table)
+                }
             }
         }
     }
@@ -53,10 +66,12 @@ class ReservationsViewModel(
         getReservationsUseCase(Unit).onSuccess {
             setState {
                 copy(
-                    reservations = it
+                    reservations = it,
+                    hasLoadedReservations = true
                 )
             }
         }.onFailure {
+            setState { copy(hasLoadedReservations = true) } // at least tried)
             it.printStackTrace()
         }
         hideLoading()
@@ -66,10 +81,7 @@ class ReservationsViewModel(
         viewModelScope.launch {
             getAvailableTimesUseCase(Unit).onSuccess { times ->
                 setState {
-                    copy(
-                        availableTimeSlots = times,
-                        availableTimesDisplay = times.map { it.from }
-                    )
+                    copy(availableTimeSlots = times)
                 }
             }.onFailure {
                 it.printStackTrace()
@@ -77,6 +89,19 @@ class ReservationsViewModel(
         }
     }
 
+    private fun getTables() {
+        viewModelScope.launch {
+            val locationId = sessionManager.session
+                .map { it.waiterLocationId }
+                .first { it.isNotBlank() }   // wait until we have a real location
+
+            getTablesUseCase(locationId)
+                .onSuccess { tables -> setState { copy(availableTables = tables) } }
+                .onFailure { it.printStackTrace() }
+        }
+    }
+
+    // TODO: BETTER TO KEEP LOCATION ID IN STATE?
     private fun observeRole() {
         viewModelScope.launch {
             sessionManager.session.collect { session ->
@@ -85,9 +110,7 @@ class ReservationsViewModel(
                 setState {
                     copy(
                         waiterName = session.waiterUsername,
-                        showWaiterGreeting = isStaff,
-                        showFilters = isStaff,
-                        showManagementBar = isStaff
+                        showWaiterVariant = isStaff
                     )
                 }
             }
