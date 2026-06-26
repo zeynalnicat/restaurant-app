@@ -187,19 +187,22 @@ class CartViewModel(
         val newOrder = preOrder.copy(
             items = preOrder.items.map {
                 if (it.dishId == dishId) it.copy(quantity = newQuantity) else it
-            }
+            },
+
         )
+
+        val updatedOrder = newOrder.copy(totalPrice = newOrder.items.sumOf { it.price * it.quantity })
 
         editSubmittedOrderUseCase(
             EditSubmittedOrderUseCase.Params(
                 reservationId,
-                Order(newOrder.items.map { OrderItem(it.dishId, it.quantity) })
+                Order(updatedOrder.items.map { OrderItem(it.dishId, it.quantity) })
             )
         ).onSuccess {
             setState {
                 copy(
-                    selectedPreOrder = newOrder,
-                    cart = cart.copy(submittedOrders = cart.submittedOrders.map { order -> if (order.reservationId == reservationId) newOrder else order })
+                    selectedPreOrder = updatedOrder,
+                    cart = cart.copy(submittedOrders = cart.submittedOrders.map { order -> if (order.reservationId == reservationId) updatedOrder else order })
                 )
             }
 
