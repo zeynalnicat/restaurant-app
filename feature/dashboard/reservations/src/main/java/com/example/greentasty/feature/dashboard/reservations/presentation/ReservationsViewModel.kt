@@ -3,7 +3,6 @@ package com.example.greentasty.feature.dashboard.reservations.presentation
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
-import com.example.greentasty.core.common.util.TimeUtils
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationsUseCase
 import kotlinx.coroutines.launch
@@ -37,6 +36,22 @@ class ReservationsViewModel(
 
             is ReservationsContract.Intent.TimeChanged -> {
                 setState { copy(selectedTime = intent.time) }
+            }
+
+            is ReservationsContract.Intent.FeedbackTypeChanged -> {
+                setState { copy(selectedFeedbackTab = intent.type) }
+            }
+
+            is ReservationsContract.Intent.FeedbackCommentChanged -> {
+                setState { copy(comment = intent.comment) }
+            }
+
+            is ReservationsContract.Intent.ReservationSelected -> {
+                setState { copy(selectedReservationId = intent.reservationId) }
+            }
+
+            is ReservationsContract.Intent.ClearSelectedReservation -> {
+                setState { copy(selectedReservationId = "") }
             }
         }
     }

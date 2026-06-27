@@ -74,7 +74,7 @@ fun BaseTextField(
             value = value,
             onValueChange = onValueChange,
             textStyle = textStyle,
-            placeholder = { Text(text = placeholder) },
+            placeholder = { BaseText(text = placeholder) },
             leadingIcon = leadingIcon,
             maxLines = 1,
             visualTransformation = visualTransformation,

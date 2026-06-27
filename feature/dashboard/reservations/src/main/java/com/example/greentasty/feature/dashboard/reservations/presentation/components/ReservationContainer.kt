@@ -30,6 +30,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationActions
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
@@ -42,6 +43,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun ReservationContainer(
     reservationsModel: ReservationsModel,
+    postIntent: (ReservationsContract.Intent) -> Unit,
     navigateMenu: (String,String) -> Unit,
 ) {
     var isExpanded by remember { mutableStateOf(false) }
@@ -239,7 +241,9 @@ fun ReservationContainer(
                         }
 
                         ReservationActions.LEAVE_FEEDBACK -> {
-                            { }
+                            {
+                                postIntent(ReservationsContract.Intent.ReservationSelected(reservationsModel.reservationId))
+                            }
                         }
 
                         ReservationActions.UPDATE_FEEDBACK -> {
@@ -290,6 +294,7 @@ fun ReservationContainer(
 private fun ReservationContainerPreview() {
     ReservationContainer(
         reservationsModel = ReservationsModel.mock,
-        navigateMenu = { _, _ -> }
+        navigateMenu = { _, _ -> },
+        postIntent = {}
     )
 }

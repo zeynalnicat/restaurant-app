@@ -11,6 +11,7 @@
     <string name="common_edit">Edit</string>
     <string name="common_no">No</string>
     <string name="common_yes_cancel">Yes,Cancel</string>
+    <string name="common_add_comments">Add your comments</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -144,6 +145,8 @@
     <string name="reservation_tables_available">%1$d tables available</string>
     <string name="reservation_table_capacity">Table seating capacity: %1$d people</string>
     <string name="reservation_slots_available">%1$d slots available for %2$s:</string>
+    <string name="reservations_feedback_title">Give Feedback</string>
+    <string name="reservations_feedback_subtitle">Please rate your experience below</string>
 
     <!-- Reservations -->
     <string name="reservations_title">Reservations</string>
@@ -153,7 +156,9 @@
     <string name="reservation_any_table">Any table</string>
     <string name="reservation_count_label">%1$d reservations</string>
     <string name="reservation_new_button">+  New</string>
+    <string name="reservation_rating">%1$d/5 stars</string>
     <string name="common_search">Search</string>
+    <string name="reservation_submit_feedback">Submit Feedback</string>
 
 
     <!-- Cart-->
