@@ -8,6 +8,8 @@ data class ReservationsResponseModel(
 
     @SerialName("reservationId")
     val reservationId: String?=null,
+    @SerialName("locationId")
+    val locationId: String?=null,
     @SerialName("locationName")
     val locationName: String?=null,
     @SerialName("date")
@@ -23,7 +25,12 @@ data class ReservationsResponseModel(
     @SerialName("status")
     val status: Status?=null,
     @SerialName("availableActions")
-    val availableActions: List<AvailableActions>?=null
+    val availableActions: List<AvailableActions>?=null,
+    @SerialName("canPreOrder")
+    val canPreOrder: Boolean?=null,
+    @SerialName("hasPreOrder")
+    val hasPreOrder: Boolean?=null,
+
 
 )
 
@@ -42,7 +49,10 @@ enum class AvailableActions{
     EDIT,
     LEAVE_FEEDBACK,
     UPDATE_FEEDBACK,
-    PRE_ORDER
+    PRE_ORDER,
+    EDIT_PRE_ORDER,
+    EDIT_ORDER,
+    CREATE_ORDER
 }
 
 

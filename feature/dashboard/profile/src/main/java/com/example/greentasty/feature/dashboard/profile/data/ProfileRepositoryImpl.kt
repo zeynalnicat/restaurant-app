@@ -54,11 +54,11 @@ class ProfileRepositoryImpl(
 
     override suspend fun signOut(): Result<Unit> {
         return safeResult {
-            val response = profileApi.signOut()
-
-            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode)
-
-            secureTokenStorage.clear()
+            try {
+                profileApi.signOut()
+            } finally {
+                secureTokenStorage.clear()
+            }
         }
     }
 }

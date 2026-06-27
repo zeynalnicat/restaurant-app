@@ -4,12 +4,15 @@ data class ReservationsModel(
     val reservationId: String,
     val locationName: String,
     val date: String,
+    val locationId: String,
     val timeFrom: String,
     val timeTo: String,
     val guests: Int,
     val tableNumber: Int,
     val status: ReservationStatus,
-    val availableActions: List<ReservationActions>
+    val availableActions: List<ReservationActions>,
+    val canPreOrder: Boolean,
+    val hasPreOrder: Boolean,
 ) {
 
     companion object {
@@ -22,7 +25,10 @@ data class ReservationsModel(
             guests = 4,
             tableNumber = 1,
             status = ReservationStatus.RESERVED,
-            availableActions = listOf(ReservationActions.CANCEL, ReservationActions.EDIT)
+            availableActions = listOf(ReservationActions.CANCEL, ReservationActions.EDIT),
+            canPreOrder = true,
+            hasPreOrder = false,
+            locationId = "1"
 
         )
     }
@@ -34,7 +40,12 @@ enum class ReservationActions(val title: String) {
     EDIT("Edit"),
     LEAVE_FEEDBACK("Leave feedback"),
     UPDATE_FEEDBACK("Update feedback"),
-    PRE_ORDER("Pre-order")
+    PRE_ORDER("Pre-order"),
+    EDIT_PRE_ORDER("Edit pre-order"),
+    EDIT_ORDER("Edit order"),
+    CREATE_ORDER("Create order")
+
+
 }
 
 enum class ReservationStatus(val title: String) {

@@ -32,10 +32,22 @@ object ApiConstants {
 
     const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh"
 
+    const val CART = "$BASE_PATH/pre-orders/cart"
+
+    const val CART_ITEM = "$BASE_PATH/pre-orders/cart/{reservationId}/items/{itemId}"
+
+    const val SUBMIT_ORDER = "$BASE_PATH/pre-orders/{reservationId}/submit"
+
+    const val CANCEL_ORDER = "$BASE_PATH/pre-orders/{reservationId}"
+
     const val PROFILE_UPDATE_DETAIL = "$BASE_PATH/users/profile"
 
     const val PROFILE_UPDATE_PASSWORD = "$BASE_PATH/users/profile/password"
 
     const val SIGN_OUT = "$BASE_PATH/auth/logout"
+
+    const val MENU_PRE_ORDER_DISH = "$BASE_PATH/pre-orders/cart/{reservationId}/items"
+
+    const val CART_EDIT_SUBMITTED_ORDER = "$BASE_PATH/pre-orders/{reservationId}"
 
 }

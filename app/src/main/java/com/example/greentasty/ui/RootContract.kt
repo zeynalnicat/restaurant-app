@@ -3,8 +3,8 @@ package com.example.greentasty.ui
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
-import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.AuthenticationRole
 
 sealed interface RootContract {
 

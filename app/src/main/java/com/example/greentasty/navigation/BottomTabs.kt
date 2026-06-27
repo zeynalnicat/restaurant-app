@@ -22,6 +22,8 @@ enum class BottomTabs(
         )
     ),
     BookTable(AppRoute.BookTable, Strings.book_table_title, Drawables.icon_book_table),
+    Cart(AppRoute.Cart, Strings.cart_title, Drawables.icon_cart),
     Reservations(AppRoute.Reservations, Strings.reservations_title, Drawables.icon_reservation),
     Profile(AppRoute.Profile, Strings.profile_title, Drawables.icon_profile)
+
 }

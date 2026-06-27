@@ -18,7 +18,10 @@ fun ReservationsResponseModel.toModel(): ReservationsModel {
         guests = this.guests ?: 0,
         tableNumber = this.tableNumber ?: 0,
         status = this.status?.toDomain() ?: ReservationStatus.RESERVED,
-        availableActions = this.availableActions?.map { it.toDomain() } ?: emptyList()
+        availableActions = this.availableActions?.map { it.toDomain() } ?: emptyList(),
+        canPreOrder = this.canPreOrder ?: false,
+        hasPreOrder = this.hasPreOrder ?: false,
+        locationId = this.locationId.orEmpty()
 
     )
 
@@ -40,6 +43,10 @@ fun AvailableActions.toDomain(): ReservationActions {
         AvailableActions.LEAVE_FEEDBACK -> ReservationActions.LEAVE_FEEDBACK
         AvailableActions.UPDATE_FEEDBACK -> ReservationActions.UPDATE_FEEDBACK
         AvailableActions.PRE_ORDER -> ReservationActions.PRE_ORDER
+        AvailableActions.EDIT_PRE_ORDER -> ReservationActions.EDIT_PRE_ORDER
+        AvailableActions.EDIT_ORDER -> ReservationActions.EDIT_ORDER
+        AvailableActions.CREATE_ORDER -> ReservationActions.CREATE_ORDER
+
     }
 
 }

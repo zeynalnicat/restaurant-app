@@ -35,6 +35,7 @@
             <option value="$PROJECT_DIR$/feature/auth/register" />
             <option value="$PROJECT_DIR$/feature/dashboard" />
             <option value="$PROJECT_DIR$/feature/dashboard/book_table" />
+            <option value="$PROJECT_DIR$/feature/dashboard/cart" />
             <option value="$PROJECT_DIR$/feature/dashboard/home" />
             <option value="$PROJECT_DIR$/feature/dashboard/profile" />
             <option value="$PROJECT_DIR$/feature/dashboard/reservations" />

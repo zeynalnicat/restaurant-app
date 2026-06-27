@@ -8,6 +8,9 @@
     <string name="common_error">Error</string>
     <string name="common_price">%1$s $ </string>
     <string name="common_pre_order">Pre-order</string>
+    <string name="common_edit">Edit</string>
+    <string name="common_no">No</string>
+    <string name="common_yes_cancel">Yes,Cancel</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -88,7 +91,7 @@
     <string name="home_average_occupancy">Average Occupancy: </string>"
     <string name="home_locations">Locations</string>
     <string name="home_location_specialty_dishes">Specialty Dishes</string>
-    
+
     <string name="location_customer_reviews">Customer Reviews</string>
     <string name="location_no_reviews">No Reviews</string>
     <string name="location_no_reviews_description">Looks like no one has yet to leave a review for this restaurant.</string>
@@ -99,7 +102,7 @@
     <string name="location_popularity_ascending">Popularity Ascending</string>
     <string name="location_oldest">Oldest</string>
     <string name="location_newest">Newest</string>
-    
+
     <string name="menu_calories">Calories:</string>
     <string name="menu_protein">Protein:</string>
     <string name="menu_fat">Fats:</string>
@@ -107,6 +110,7 @@
     <string name="menu_vitamins">Vitamins and minerals:</string>
     <string name="menu_gram_value"> %1$s g </string>
     <string name="menu_calories_value">%1$s kcal</string>
+    <string name="menu_preorder_success">Your dish has been added to the cart successfully.</string>
 
     <!-- Book Table -->
     <string name="book_table_title">Book a Table</string>
@@ -150,5 +154,24 @@
     <string name="reservation_count_label">%1$d reservations</string>
     <string name="reservation_new_button">+  New</string>
     <string name="common_search">Search</string>
+
+
+    <!-- Cart-->
+    <string name="cart_title">Cart</string>
+    <string name="cart_not_submitted_orders">Not submitted pre-orders</string>
+    <string name="cart_submitted_orders">Submitted pre-orders</string>
+    <string name="cart_submitted_orders_description">You can modify or cancel your pre-orders up to 30 minutes before your reserved table time.</string>
+    <string name="cart_not_submitted_order_no">You have not submitted your pre-order %1$s.</string>
+    <string name="cart_pre_order_details">Pre-order #%1$s (%2$s, Table %3$d, %4$s , %5$s)  </string>
+    <string name="cart_expected_time">Expected ready time - %1$s</string>
+    <string name="cart_add_dishes">Add Dishes</string>
+    <string name="cart_total_payment">Total Payment</string>
+    <string name="cart_submit_pre_order">Submit Pre-Order</string>
+    <string name="cart_cancel_order_message">Are you sure you want to cancel the pre-order %1$s?</string>
+    <string name="cart_empty_title">Your cart is empty</string>
+    <string name="cart_empty_description">Looks like you haven’t added any dishes to your cart yet.</string>
+    <string name="cart_go_reservations">Go to Reservations</string>
+    <string name="cart_submit_success">Pre-order Submitted!</string>
+
 </resources>
 

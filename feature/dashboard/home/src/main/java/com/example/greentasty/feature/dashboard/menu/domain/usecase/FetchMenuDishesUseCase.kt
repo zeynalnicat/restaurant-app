@@ -19,7 +19,9 @@ class FetchMenuDishesUseCase(
     override suspend fun execute(params: Params): Result<Page<MenuDishModel>> {
         return menuRepository.fetchMenuDishes(
             params.dishType,
-            params.sortType, params.page,
+            params.sortType,
+            params.locationId,
+            params.page,
             params.size
         )
     }
@@ -28,6 +30,7 @@ class FetchMenuDishesUseCase(
     data class Params(
         val dishType: DishType,
         val sortType: DishSortType,
+        val locationId: String,
         val page: Int,
         val size: Int = 10,
     )
