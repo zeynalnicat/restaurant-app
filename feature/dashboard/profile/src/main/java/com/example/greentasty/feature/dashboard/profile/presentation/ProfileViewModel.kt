@@ -95,8 +95,6 @@ class ProfileViewModel(
         showLoading()
         getProfileUseCase(Unit).onSuccess {
             setState { copy(profile = it, isLoading = false) }
-        }.onFailure {
-            setState { copy(isLoading = false) }
         }
         hideLoading()
     }

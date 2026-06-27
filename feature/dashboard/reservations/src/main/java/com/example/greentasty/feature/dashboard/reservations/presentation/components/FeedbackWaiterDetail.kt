@@ -24,7 +24,6 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun FeedbackWaiterDetail(
     waiterDetails: WaiterDetailsModel,
-    rating: Double,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -51,7 +50,7 @@ fun FeedbackWaiterDetail(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 BaseText(
-                    text = rating.toCleanString()
+                    text = waiterDetails.rating.toCleanString()
                 )
                 Spacer(BaseTheme.dimens.dp4)
 

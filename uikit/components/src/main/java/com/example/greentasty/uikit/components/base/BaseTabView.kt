@@ -8,6 +8,7 @@ import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -25,7 +26,7 @@ fun BaseTabView(
             modifier = Modifier.background(
                 color = BaseTheme.palette.neutral0
             ),
-            containerColor = BaseTheme.palette.neutral100,
+            containerColor = Color.Transparent,
             contentColor = BaseTheme.palette.green200,
             indicator = {
                 HorizontalDivider(
@@ -43,6 +44,9 @@ fun BaseTabView(
             tabs.forEachIndexed { index, title ->
                 val isSelected = index == selectedIndex
                 Tab(
+                    modifier = Modifier.background(
+                        color = Color.Transparent
+                    ),
                     selected = isSelected,
                     onClick = { onTabSelected(index) },
                     text = {

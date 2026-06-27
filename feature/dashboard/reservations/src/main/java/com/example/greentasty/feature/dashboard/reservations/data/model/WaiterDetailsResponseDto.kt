@@ -7,11 +7,14 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class WaiterDetailsResponseDto(
     @SerialName("waiterId")
-    val waiterId: String,
+    val waiterId: String?=null,
     @SerialName("firstName")
-    val firstName: String,
+    val firstName: String?=null,
     @SerialName("lastName")
-    val lastName: String,
+    val lastName: String?=null,
     @SerialName("imageUrl")
-    val imageUrl: String,
+    val imageUrl: String?=null,
+    @SerialName("rating")
+    val rating: Double?=null,
+
 )

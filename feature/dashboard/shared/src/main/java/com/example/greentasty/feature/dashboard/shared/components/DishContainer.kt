@@ -28,12 +28,14 @@ import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.modifier.applyIf
+import com.example.greentasty.uikit.foundation.modifier.shimmer
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
 @Composable
 fun DishContainer(
     dish: MenuDishModel,
+    isLoading: Boolean = false,
     onClick: (String) -> Unit = {},
     preOrder: (() -> Unit)? = null
 ) {
@@ -45,17 +47,25 @@ fun DishContainer(
     ) {
         CardContainer(
             modifier = Modifier
+                .shimmer(isLoading)
                 .applyIf(
-                    dish.state == DishState.ON_STOP,
+                    dish.state == DishState.ON_STOP && !isLoading,
                 ) {
                     alpha(0.5f)
                 }
                 .clickable(
+                    enabled = !isLoading,
                     onClick = {
                         onClick(dish.id)
                     }
                 )
         ) {
+
+            if (isLoading) {
+                Spacer(BaseTheme.dimens.dish_image_height + BaseTheme.dimens.dp60)
+                return@CardContainer
+            }
+
             if(dish.imageUrl.isEmpty()){
                 Image(
                     painter = painterResource(Drawables.no_image),

@@ -26,6 +26,7 @@ fun StatusContainer(
             ReservationStatus.CANCELLED -> BaseTheme.palette.red100
             ReservationStatus.COMPLETED -> BaseTheme.palette.green100
             ReservationStatus.IN_PROGRESS -> BaseTheme.palette.blue100
+            ReservationStatus.FINISHED -> BaseTheme.palette.green100
         }
     ) {
         BaseText(

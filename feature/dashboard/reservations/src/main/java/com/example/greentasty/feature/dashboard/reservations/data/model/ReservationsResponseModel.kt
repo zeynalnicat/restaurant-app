@@ -39,7 +39,8 @@ enum class Status{
     RESERVED,
     CANCELLED,
     COMPLETED,
-    IN_PROGRESS
+    IN_PROGRESS,
+    FINISHED,
 }
 
 @Serializable

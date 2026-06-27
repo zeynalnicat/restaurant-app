@@ -81,8 +81,7 @@ fun GiveFeedbackBottomSheet(
             if (state.selectedFeedbackTab == FeedbackType.SERVICE_QUALITY) {
                 Spacer(BaseTheme.dimens.dp16)
                 FeedbackWaiterDetail(
-                    waiterDetails = state.reservationFeedbackDetail.waiterDetails,
-                    rating = state.reservationFeedbackDetail.rating
+                    waiterDetails = state.reservationWaiterDetail,
                 )
             }
 
@@ -92,7 +91,10 @@ fun GiveFeedbackBottomSheet(
                 tabs = FeedbackType.entries.map { it.title },
                 selectedIndex = state.selectedFeedbackTab.ordinal,
                 onTabSelected = {
-                    postIntent(ReservationsContract.Intent.FeedbackTypeChanged(FeedbackType.entries[it]))
+                    if(!state.updateFeedback){
+                        postIntent(ReservationsContract.Intent.FeedbackTypeChanged(FeedbackType.entries[it]))
+                    }
+
                 },
                 modifier = Modifier.fillMaxWidth()
             )
@@ -140,8 +142,14 @@ fun GiveFeedbackBottomSheet(
             Spacer(BaseTheme.dimens.dp12)
 
             BaseButton(
-                text = stringResource(Strings.reservation_submit_feedback),
-                onClick = { },
+                text = stringResource(if(!state.updateFeedback) Strings.reservation_submit_feedback else Strings.reservation_update_feedback),
+                onClick = {
+                    if(!state.updateFeedback){
+                        postIntent(ReservationsContract.Intent.SubmitFeedback(ratingScore.toDouble()))
+                    }else{
+                        postIntent(ReservationsContract.Intent.UpdateFeedback(ratingScore.toDouble()))
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             )
         }

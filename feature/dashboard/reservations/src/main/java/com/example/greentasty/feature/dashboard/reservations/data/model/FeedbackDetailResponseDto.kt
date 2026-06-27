@@ -3,9 +3,8 @@ package com.example.greentasty.feature.dashboard.reservations.data.model
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-
 @Serializable
-data class FeedbackResponseDto(
+data class FeedbackDetailResponseDto(
 
     @SerialName("feedbackId")
     val feedbackId: String,
@@ -18,19 +17,8 @@ data class FeedbackResponseDto(
     @SerialName("createdAt")
     val createdAt: String,
     @SerialName("waiterDetails")
-    val waiterDetails: WaiterDetailsResponseDto,
+    val waiterDetails: WaiterDetailsResponseDto
 
 
-    )
+)
 
-
-
-
-@Serializable
-enum class FeedbackTypeDto {
-    @SerialName("SERVICE_QUALITY")
-    SERVICE_QUALITY,
-    @SerialName("CUISINE_EXPERIENCE")
-    CUISINE_EXPERIENCE,
-
-}

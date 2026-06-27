@@ -159,6 +159,10 @@
     <string name="reservation_rating">%1$d/5 stars</string>
     <string name="common_search">Search</string>
     <string name="reservation_submit_feedback">Submit Feedback</string>
+    <string name="reservation_submit_feedback_success">Your feedback has been submitted successfully!</string>
+    <string name="reservation_update_feedback">Update Feedback</string>
+    <string name="reservation_update_feedback_success">Your feedback has been updated successfully!</string>
+
 
 
     <!-- Cart-->

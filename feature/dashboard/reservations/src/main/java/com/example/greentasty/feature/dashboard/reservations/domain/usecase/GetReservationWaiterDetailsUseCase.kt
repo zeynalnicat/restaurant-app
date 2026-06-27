@@ -1,16 +1,16 @@
 package com.example.greentasty.feature.dashboard.reservations.domain.usecase
 
 import com.example.greentasty.core.common.BaseUseCase
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
 import org.koin.core.annotation.Factory
 
 @Factory
-class GetFeedbackDetailsUseCase(
+class GetReservationWaiterDetailsUseCase(
     private val repository: ReservationsRepository
 ) :
-    BaseUseCase<GetFeedbackDetailsUseCase.Params, Result<FeedbackModel>>() {
-    override suspend fun execute(params: Params): Result<FeedbackModel> {
+    BaseUseCase<GetReservationWaiterDetailsUseCase.Params, Result<WaiterDetailsModel>>() {
+    override suspend fun execute(params: Params): Result<WaiterDetailsModel> {
         return repository.getFeedbackDetails(params.reservationId)
     }
 

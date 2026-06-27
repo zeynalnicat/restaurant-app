@@ -25,9 +25,11 @@ fun ProfileAvatar(
 
     Box(
         modifier = Modifier
-            .background(color = BaseTheme.palette.neutral400, CircleShape)
+            .size(size)
+            .background(BaseTheme.palette.neutral400, CircleShape)
             .clip(CircleShape),
     ) {
+
 
         if (
             uri.isNullOrEmpty()

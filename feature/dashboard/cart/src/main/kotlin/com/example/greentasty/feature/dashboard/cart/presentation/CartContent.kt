@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.util.toCleanString
+import com.example.greentasty.feature.dashboard.cart.domain.model.CartDishModel
 import com.example.greentasty.feature.dashboard.cart.presentation.components.NotSubmittedDishContainer
 import com.example.greentasty.feature.dashboard.cart.presentation.components.NotSubmittedSection
 import com.example.greentasty.feature.dashboard.cart.presentation.components.SubmittedSection
@@ -61,7 +62,7 @@ fun CartContent(
 
         Spacer(BaseTheme.dimens.dp24)
 
-        if (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty()) {
+        if (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty() && !state.isLoading) {
             Box(
                 modifier = Modifier.weight(1f),
                 contentAlignment = Alignment.Center
@@ -74,6 +75,21 @@ fun CartContent(
                     actionTitle = stringResource(Strings.cart_go_reservations)
 
                 )
+            }
+        }
+
+        if (
+            state.isLoading && (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty())
+        ) {
+            repeat(6) {
+                NotSubmittedDishContainer(
+                    cartDishModel = CartDishModel.mock,
+                    postIntent = postIntent,
+                    reservationId = "",
+                    isLoading = true
+                )
+
+                Spacer(BaseTheme.dimens.dp16)
             }
         }
 
@@ -105,9 +121,11 @@ fun CartContent(
                 ) {
 
                     Column(
-                        modifier = Modifier.fillMaxWidth().padding(
-                            BaseTheme.dimens.dp16
-                        )
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                BaseTheme.dimens.dp16
+                            )
                     ) {
 
                         selected.items.forEach {

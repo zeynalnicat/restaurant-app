@@ -50,6 +50,8 @@ object ApiConstants {
 
     const val CART_EDIT_SUBMITTED_ORDER = "$BASE_PATH/pre-orders/{reservationId}"
 
-    const val RESERVATIONS_FEEDBACK_DETAIL = "$BASE_PATH/bookings/reservations/{id}/feedback"
+    const val RESERVATIONS_WAITER_DETAIL = "$BASE_PATH/bookings/reservations/{id}/waiter"
+
+    const val RESERVATION_FEEDBACK = "$BASE_PATH/bookings/reservations/{id}/feedback"
 
 }

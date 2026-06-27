@@ -247,7 +247,9 @@ fun ReservationContainer(
                         }
 
                         ReservationActions.UPDATE_FEEDBACK -> {
-                            { }
+                            {
+                                postIntent(ReservationsContract.Intent.GetReservationFeedback(reservationsModel.reservationId))
+                            }
                         }
 
                         ReservationActions.PRE_ORDER -> {
