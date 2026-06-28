@@ -1,7 +1,7 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
@@ -27,6 +27,7 @@ fun StatusContainer(
             ReservationStatus.COMPLETED -> BaseTheme.palette.green100
             ReservationStatus.IN_PROGRESS -> BaseTheme.palette.blue100
             ReservationStatus.FINISHED -> BaseTheme.palette.green100
+            ReservationStatus.UNKNOWN -> BaseTheme.palette.neutral400
         }
     ) {
         BaseText(
@@ -44,12 +45,14 @@ fun StatusContainer(
 @DefaultPreview
 @Composable
 private fun StatusContainerPreview() {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
     ) {
         StatusContainer(status = ReservationStatus.RESERVED)
         StatusContainer(status = ReservationStatus.CANCELLED)
         StatusContainer(status = ReservationStatus.COMPLETED)
         StatusContainer(status = ReservationStatus.IN_PROGRESS)
+        StatusContainer(status = ReservationStatus.FINISHED)
+        StatusContainer(status = ReservationStatus.UNKNOWN)
     }
 }

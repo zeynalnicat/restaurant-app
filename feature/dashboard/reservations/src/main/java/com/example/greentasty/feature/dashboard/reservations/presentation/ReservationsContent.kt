@@ -9,24 +9,28 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.GiveFeedbackBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationList
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationManagementBar
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.WaiterGreetingBox
 import com.example.greentasty.uikit.components.base.BaseDatePicker
+import com.example.greentasty.uikit.components.base.BaseOptionPicker
 import com.example.greentasty.uikit.components.base.BaseText
-import com.example.greentasty.uikit.components.base.BaseTimePicker
+import com.example.greentasty.uikit.components.base.DatePickerDefaults
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,11 +44,9 @@ fun ReservationsContent(
 
     var showDatePicker by remember { mutableStateOf(value = false) }
     var showTimePicker by remember { mutableStateOf(value = false) }
+    var showTablePicker by remember { mutableStateOf(value = false) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    LaunchedEffect(Unit) {
-        postIntent(ReservationsContract.Intent.GetReservations)
-    }
 
     if (showDatePicker) {
         BaseDatePicker(
@@ -55,19 +57,38 @@ fun ReservationsContent(
                 }
             },
             onDismiss = { showDatePicker = false },
+            selectableDates = DatePickerDefaults.future30Days
         )
     }
 
     if (showTimePicker) {
-        BaseTimePicker(
-            selectedTime = state.selectedTime,
-            times = state.availableTimeSlots,
+        BaseOptionPicker(
             title = stringResource(Strings.reservation_select_time_title),
-            subtitle = stringResource(Strings.reservation_time_interval_subtitle),
-            onTimeSelected = { time ->
-                postIntent(ReservationsContract.Intent.TimeChanged(time))
+            subtitle = stringResource(Strings.reservation_select_time_subtitle),
+            icon = ImageVector.vectorResource(Drawables.icon_clock),
+            items = state.availableTimeSlots,
+            selectedItem = state.selectedTimeSlot,
+            itemLabel = { it.from },
+            onItemSelect = { slot ->
+                postIntent(ReservationsContract.Intent.TimeChanged(slot))
             },
-            onDismiss = { showTimePicker = false },
+            onDismiss = { showTimePicker = false }
+        )
+    }
+
+    if (showTablePicker) {
+
+        BaseOptionPicker(
+            title = stringResource(Strings.reservation_select_table_title),
+            subtitle = stringResource(Strings.reservation_select_table_subtitle),
+            icon = ImageVector.vectorResource(Drawables.icon_table),
+            items = state.availableTables,
+            selectedItem = state.selectedTable,
+            itemLabel = { stringResource(Strings.reservation_table_filter_label, it.tableNumber) },
+            onItemSelect = { table ->
+                postIntent(ReservationsContract.Intent.TableChanged(table))
+            },
+            onDismiss = { showTablePicker = false }
         )
     }
 
@@ -95,7 +116,7 @@ fun ReservationsContent(
         )
 
         // Waiter Greeting!
-        if (state.showWaiterGreeting) {
+        if (state.showWaiterVariant) {
             Spacer(Modifier.height(BaseTheme.dimens.dp20))
             WaiterGreetingBox(
                 title = "Hello, ${state.waiterName}",
@@ -103,27 +124,40 @@ fun ReservationsContent(
             )
         }
 
-        // Filters
-        if (state.showFilters) {
+        // Filters box
+        if (state.showWaiterVariant) {
             Spacer(Modifier.height(BaseTheme.dimens.dp16))
             ReservationFilters(
-                selectedDate = state.selectedDate,
-                selectedTime = state.selectedTime,
+                selectedDate = state.activeDisplayDate,
+                selectedTime = state.selectedTimeSlot?.from
+                    ?: stringResource(Strings.reservation_any_time),
+                selectedTable = state.selectedTable?.let {
+                    stringResource(Strings.reservation_table_filter_label, it.tableNumber)
+                } ?: stringResource(Strings.reservation_any_table),
                 onDateClick = { showDatePicker = true },
                 onTimeClick = { showTimePicker = true },
-                onTableClick = { }
+                onTableClick = { showTablePicker = true }
             ) {
-                // search click here
+                postIntent(ReservationsContract.Intent.SearchReservations)
             }
         }
 
         // Summary Row
-        if (state.showManagementBar) {
+        if (state.showWaiterVariant) {
             Spacer(Modifier.height(BaseTheme.dimens.dp16))
             ReservationManagementBar(
+                showText = state.showReservationSummary,
                 reservationCount = state.reservations.size,
-                onNewReservationClick = { }
-            )
+                reservationTime = if (state.lastSearchedTimeSlotId == null) {
+                    stringResource(Strings.reservation_any_time)
+                } else {
+                    state.reservations.firstOrNull()?.timeFrom ?: stringResource(Strings.reservation_any_time)
+                },
+                reservationDate = state.reservations.firstOrNull()?.displayDate ?: state.selectedDisplayDate
+            ) {
+
+
+            }
         }
 
         // Reservation content
@@ -132,6 +166,8 @@ fun ReservationsContent(
             modifier = Modifier.weight(1f),
             reservations = state.reservations,
             onNoContentAction = navigateBookTable,
+            hasLoaded = state.hasLoadedReservations,
+            isWaiter = state.showWaiterVariant,
             navigateMenu = navigateMenu,
             postIntent = postIntent,
         )
@@ -141,9 +177,21 @@ fun ReservationsContent(
 @DefaultPreview
 @Composable
 fun ReservationsContentPreview() {
+    val mockReservations = listOf(
+        ReservationsContract.ReservationListItem.User(UserReservationModel.mock)
+    )
     ReservationsContent(
         state = ReservationsContract.State(
-            reservations = List(3) { ReservationsModel.mock.copy(reservationId = it.toString()) }
+            reservations = mockReservations,
+            availableTimeSlots = List(5) {
+                TimeSlotModel(
+                    it.toString(),
+                    "${9 + it}:00 AM",
+                    "${10 + it}:00 AM"
+                )
+            },
+            showWaiterVariant = true,
+            hasLoadedReservations = true
         ),
         postIntent = {},
         navigateMenu = { _, _ -> },

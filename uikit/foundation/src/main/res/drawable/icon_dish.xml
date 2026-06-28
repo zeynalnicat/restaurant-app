@@ -1,0 +1,56 @@
+<!--
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+  <path
+      android:pathData="M4.667,14H11.334"
+      android:strokeLineJoin="round"
+      android:strokeWidth="1.16667"
+      android:fillColor="#00000000"
+      android:strokeColor="#00AD0C"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M8,14C9.591,14 11.117,13.368 12.243,12.243C13.368,11.117 14,9.591 14,8H2C2,9.591 2.632,11.117 3.757,12.243C4.883,13.368 6.409,14 8,14Z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="1.16667"
+      android:fillColor="#00000000"
+      android:strokeColor="#00AD0C"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M7.587,8C7.183,8.004 6.793,7.855 6.494,7.583C6.196,7.311 6.011,6.936 5.977,6.534C5.944,6.131 6.063,5.731 6.312,5.413C6.561,5.095 6.921,4.883 7.32,4.82C7.256,4.537 7.27,4.243 7.361,3.968C7.451,3.693 7.614,3.447 7.833,3.257C8.052,3.068 8.319,2.941 8.604,2.891C8.889,2.841 9.183,2.87 9.453,2.973C9.572,2.787 9.727,2.627 9.911,2.504C10.094,2.38 10.301,2.296 10.518,2.257C10.735,2.217 10.958,2.223 11.173,2.274C11.388,2.325 11.59,2.42 11.767,2.553C12.074,2.311 12.46,2.191 12.851,2.214C13.241,2.237 13.61,2.403 13.887,2.68C14.163,2.957 14.329,3.325 14.352,3.716C14.376,4.107 14.255,4.492 14.013,4.8C14.164,5 14.265,5.232 14.31,5.479C14.354,5.725 14.34,5.978 14.269,6.218C14.197,6.458 14.071,6.678 13.899,6.86C13.727,7.042 13.515,7.181 13.28,7.267C13.341,7.507 13.348,7.757 13.3,8"
+      android:strokeLineJoin="round"
+      android:strokeWidth="1.16667"
+      android:fillColor="#00000000"
+      android:strokeColor="#00AD0C"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M8.667,8L11.334,5.333"
+      android:strokeLineJoin="round"
+      android:strokeWidth="1.16667"
+      android:fillColor="#00000000"
+      android:strokeColor="#00AD0C"
+      android:strokeLineCap="round"/>
+  <path
+      android:pathData="M7.267,4.833C6.901,4.443 6.427,4.173 5.905,4.057C5.383,3.941 4.839,3.984 4.342,4.182C3.846,4.38 3.42,4.723 3.121,5.166C2.823,5.609 2.664,6.132 2.667,6.667C2.667,7.153 2.8,7.607 3.027,8"
+      android:strokeLineJoin="round"
+      android:strokeWidth="1.16667"
+      android:fillColor="#00000000"
+      android:strokeColor="#00AD0C"
+      android:strokeLineCap="round"/>
+</vector>

@@ -152,8 +152,10 @@
     <string name="reservations_title">Reservations</string>
     <string name="reservation_no_content">No Reservations </string>
     <string name="reservation_no_content_description">Looks like you haven’t made any reservations yet.</string>
+    <string name="reservation_waiter_no_content_description">Looks like you don\'t have any reservations yet.</string>
     <string name="reservation_waiter_role">Waiter</string>
     <string name="reservation_any_table">Any table</string>
+    <string name="reservation_any_time">Any time</string>
     <string name="reservation_count_label">%1$d reservations</string>
     <string name="reservation_new_button">+  New</string>
     <string name="reservation_rating">%1$d/5 stars</string>
@@ -182,5 +184,9 @@
     <string name="cart_go_reservations">Go to Reservations</string>
     <string name="cart_submit_success">Pre-order Submitted!</string>
 
+    <string name="reservation_select_table_title">Select Table</string>
+    <string name="reservation_select_table_subtitle">Choose a specific table or any</string>
+    <string name="reservation_select_time_subtitle">Select a time slot or leave as Any</string>
+    <string name="reservation_table_filter_label">Table %1$d</string>
 </resources>
 

@@ -1,15 +1,18 @@
 package com.example.greentasty.feature.dashboard.reservations.data.mapper
 
 import com.example.greentasty.feature.dashboard.reservations.data.model.AvailableActions
-import com.example.greentasty.feature.dashboard.reservations.data.model.ReservationsResponseModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.Status
+import com.example.greentasty.feature.dashboard.reservations.data.model.UserReservationsResponseModel
+import com.example.greentasty.feature.dashboard.reservations.data.model.WaiterReservationDto
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationActions
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
 
 
-fun ReservationsResponseModel.toModel(): ReservationsModel {
-    return ReservationsModel(
+fun UserReservationsResponseModel.toModel(): UserReservationModel {
+    return UserReservationModel(
         reservationId = this.reservationId.orEmpty(),
         locationName = this.locationName.orEmpty(),
         date = this.date.orEmpty(),
@@ -22,10 +25,51 @@ fun ReservationsResponseModel.toModel(): ReservationsModel {
         canPreOrder = this.canPreOrder ?: false,
         hasPreOrder = this.hasPreOrder ?: false,
         locationId = this.locationId.orEmpty()
-
     )
-
 }
+
+fun WaiterReservationDto.toModel(): WaiterReservationModel {
+    return WaiterReservationModel(
+        reservationId = this.reservationId.orEmpty(),
+        locationAddress = this.locationAddress.orEmpty(),
+        date = this.date.orEmpty(),
+        timeSlot = this.timeSlot?.toModel() ?: TimeSlotModel("", "", ""),
+        preOrdersCount = this.preOrdersCount ?: 0,
+        hasPreOrders = this.hasPreOrders ?: false,
+        clientId = this.clientId,
+        clientName = this.clientName,
+        clientSurname = this.clientSurname,
+        clientRole = this.clientRole,
+        guestType = this.guestType,
+        visitorNumber = this.visitorNumber,
+        guestsCount = this.guestsCount ?: 0,
+        tableNumber = this.tableNumber ?: 0,
+        status = this.status?.toStatusDomain() ?: ReservationStatus.UNKNOWN,
+        availableActions = this.availableActions?.map { it.toActionsDomain() } ?: emptyList())
+}
+
+
+fun String.toStatusDomain(): ReservationStatus {
+    return try {
+        ReservationStatus.valueOf(this.uppercase())
+    } catch (e: Exception) {
+        ReservationStatus.UNKNOWN
+    }
+}
+
+fun String.toActionsDomain(): ReservationActions {
+    return when (this.uppercase()) {
+        "CANCEL" -> ReservationActions.CANCEL
+        "EDIT" -> ReservationActions.EDIT
+        "LEAVE_FEEDBACK" -> ReservationActions.LEAVE_FEEDBACK
+        "UPDATE_FEEDBACK" -> ReservationActions.UPDATE_FEEDBACK
+        "PRE_ORDER" -> ReservationActions.PRE_ORDER
+        "CREATE_ORDER" -> ReservationActions.CREATE_ORDER
+        "EDIT_ORDER" -> ReservationActions.EDIT_ORDER
+        else -> ReservationActions.EDIT
+    }
+}
+
 
 fun Status.toDomain(): ReservationStatus {
     return when (this) {

@@ -27,10 +27,11 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationActions
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
@@ -42,7 +43,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun ReservationContainer(
-    reservationsModel: ReservationsModel,
+    model: ReservationCardUiModel,
     postIntent: (ReservationsContract.Intent) -> Unit,
     navigateMenu: (String,String) -> Unit,
 ) {
@@ -88,20 +89,20 @@ fun ReservationContainer(
                         contentAlignment = Alignment.Center
                     ) {
                         BaseText(
-                            text = "T" + reservationsModel.tableNumber,
+                            text = "T" + model.tableNumber,
                             color = BaseTheme.palette.neutral0,
                             style = BaseTheme.style.s12Regular.copy(fontWeight = FontWeight.Bold)
                         )
                     }
 
                     BaseText(
-                        text = "Table " + reservationsModel.tableNumber,
+                        text = "Table " + model.tableNumber,
                         style = BaseTheme.style.s16SemiBold,
                         color = BaseTheme.palette.green500
                     )
                 }
 
-                StatusContainer(reservationsModel.status)
+                StatusContainer(model.status)
             }
 
             HorizontalDivider(color = BaseTheme.palette.neutral100)
@@ -129,7 +130,7 @@ fun ReservationContainer(
                                 modifier = Modifier.size(BaseTheme.dimens.dp16)
                             )
                             BaseText(
-                                text = reservationsModel.locationName,
+                                text = model.locationName,
                                 style = BaseTheme.style.s14Regular,
                                 color = BaseTheme.palette.neutral600
                             )
@@ -137,11 +138,42 @@ fun ReservationContainer(
 
                         Spacer(BaseTheme.dimens.dp8)
 
-                        BaseText(
-                            text = "Akif Abbasguliyev", //mock // Generic title... still questions about user role and so
-                            style = BaseTheme.style.s20Medium.copy(fontWeight = FontWeight.Bold),
-                            color = BaseTheme.palette.neutral900
-                        )
+                        if (model.guestTypeLabel != null) {
+                            BaseText(
+                                text = model.guestTypeLabel,
+                                style = BaseTheme.style.s12Regular.copy(
+                                    fontStyle = FontStyle.Italic
+                                ),
+                                color = BaseTheme.palette.neutral600
+                            )
+                        }
+
+                        if (model.displayName != null) {
+                            BaseText(
+                                text = model.displayName,
+                                style = BaseTheme.style.s20Medium.copy(fontWeight = FontWeight.Bold),
+                                color = BaseTheme.palette.neutral900
+                            )
+                        }
+
+                        if (model.hasPreOrders) {
+                            Spacer(BaseTheme.dimens.dp4)
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4)
+                            ) {
+                                Icon(
+                                    painter = painterResource(Drawables.icon_dish),
+                                    contentDescription = null,
+                                    tint = BaseTheme.palette.green500
+                                )
+                                BaseText(
+                                    text = "Pre-order: ${model.preOrdersCount} dishes",
+                                    style = BaseTheme.style.s14Regular,
+                                    color = BaseTheme.palette.green500
+                                )
+                            }
+                        }
 
                         Spacer(BaseTheme.dimens.dp8)
 
@@ -160,7 +192,7 @@ fun ReservationContainer(
                                     modifier = Modifier.size(BaseTheme.dimens.dp16)
                                 )
                                 BaseText(
-                                    text = reservationsModel.date,
+                                    text = model.displayDate,
                                     style = BaseTheme.style.s12Regular,
                                     color = BaseTheme.palette.neutral400
                                 )
@@ -177,7 +209,7 @@ fun ReservationContainer(
                                     modifier = Modifier.size(BaseTheme.dimens.dp16)
                                 )
                                 BaseText(
-                                    text = reservationsModel.timeFrom + " - " + reservationsModel.timeTo,
+                                    text = model.timeFrom + " - " + model.timeTo,
                                     style = BaseTheme.style.s12Regular,
                                     color = BaseTheme.palette.neutral400
                                 )
@@ -204,7 +236,7 @@ fun ReservationContainer(
                             modifier = Modifier.size(BaseTheme.dimens.dp16)
                         )
                         BaseText(
-                            text = reservationsModel.guests.toString(),
+                            text = model.guests.toString(),
                             style = BaseTheme.style.s14SemiBold,
                             color = BaseTheme.palette.green500
                         )
@@ -220,14 +252,12 @@ fun ReservationContainer(
                 verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8),
                 maxItemsInEachRow = 2
             ) {
-                reservationsModel.availableActions.forEach { action ->
-
+                model.availableActions.forEach { action ->
                     val style = when (action) {
                         ReservationActions.CANCEL -> ButtonStyle.Tertiary
                         ReservationActions.EDIT,
                         ReservationActions.LEAVE_FEEDBACK,
                         ReservationActions.UPDATE_FEEDBACK -> ButtonStyle.Secondary
-
                         else -> ButtonStyle.Primary
                     }
 
@@ -242,21 +272,22 @@ fun ReservationContainer(
 
                         ReservationActions.LEAVE_FEEDBACK -> {
                             {
-                                postIntent(ReservationsContract.Intent.ReservationSelected(reservationsModel.reservationId))
+                                postIntent(ReservationsContract.Intent.ReservationSelected(model.reservationId))
                             }
                         }
 
                         ReservationActions.UPDATE_FEEDBACK -> {
                             {
-                                postIntent(ReservationsContract.Intent.GetReservationFeedback(reservationsModel.reservationId))
+                                postIntent(ReservationsContract.Intent.GetReservationFeedback(model.reservationId))
                             }
                         }
 
+                        //TODO: where is this location id coming from
                         ReservationActions.PRE_ORDER -> {
                             {
                                 navigateMenu(
-                                    reservationsModel.locationId,
-                                    reservationsModel.reservationId
+                                    model.locationId?:"",
+                                    model.reservationId
                                 )
                             }
                         }
@@ -295,7 +326,7 @@ fun ReservationContainer(
 @Composable
 private fun ReservationContainerPreview() {
     ReservationContainer(
-        reservationsModel = ReservationsModel.mock,
+        model = ReservationCardUiModel.mock,
         navigateMenu = { _, _ -> },
         postIntent = {}
     )
