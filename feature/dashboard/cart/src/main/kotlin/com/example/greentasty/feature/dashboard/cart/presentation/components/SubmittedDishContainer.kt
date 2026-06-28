@@ -31,6 +31,7 @@ import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.base.BaseIconButton
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.modifier.shimmer
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
@@ -38,6 +39,7 @@ fun SubmittedDishContainer(
     index: Int,
     cartModel: OrderModel,
     postIntent: (CartContract.Intent) -> Unit,
+    isLoading: Boolean = false
 ) {
     var menuVisible by remember { mutableStateOf(false) }
 
@@ -62,6 +64,7 @@ fun SubmittedDishContainer(
         CardContainer(
             vertical = Arrangement.spacedBy(BaseTheme.dimens.dp8),
             modifier = Modifier.fillMaxWidth()
+                .shimmer(isLoading)
         ) {
 
             Row(

@@ -24,6 +24,19 @@ data class CartDishModel(
             price = 100.0,
             status = null
         )
+
+        val empty = CartDishModel(
+            id = "",
+            dishId = "",
+            name = "",
+            imageUrl = "",
+            weight = 0.0,
+            expectedReadyTime = "",
+            quantity = 0,
+            price = 0.0,
+            status = null
+        )
+
     }
 
 }

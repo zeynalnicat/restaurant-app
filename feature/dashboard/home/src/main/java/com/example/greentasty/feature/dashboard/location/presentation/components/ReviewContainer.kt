@@ -13,20 +13,29 @@ import androidx.compose.ui.res.painterResource
 import com.example.greentasty.feature.dashboard.shared.domain.ReviewModel
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.ProfileAvatar
+import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.modifier.shimmer
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
 @Composable
-fun ReviewContainer(review: ReviewModel) {
+fun ReviewContainer(review: ReviewModel,isLoading: Boolean = false) {
 
     CardContainer(
         vertical = Arrangement.spacedBy(BaseTheme.dimens.dp16),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().shimmer(
+            isLoading
+        ),
         contentPadding = PaddingValues(BaseTheme.dimens.dp16)
     ) {
+
+        if(isLoading) {
+            Spacer(BaseTheme.dimens.dp60)
+            return@CardContainer
+        }
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,

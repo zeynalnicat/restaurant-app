@@ -213,13 +213,15 @@ class CartViewModel(
 
     private suspend fun fetchOrders() {
         showLoading()
+        setState { copy(isLoading = true) }
 
         getOrdersUseCase(Unit).onSuccess {
             setState { copy(cart = it) }
+
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
-
+        setState { copy(isLoading = false) }
         hideLoading()
     }
 

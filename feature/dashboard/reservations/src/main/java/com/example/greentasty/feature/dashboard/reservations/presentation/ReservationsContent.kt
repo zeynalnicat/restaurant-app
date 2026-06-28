@@ -1,11 +1,13 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.GiveFeedbackBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationList
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationManagementBar
@@ -32,11 +35,12 @@ fun ReservationsContent(
     state: ReservationsContract.State,
     postIntent: (ReservationsContract.Intent) -> Unit,
     navigateBookTable: () -> Unit,
-    navigateMenu: (String,String) -> Unit,
+    navigateMenu: (String, String) -> Unit,
 ) {
 
     var showDatePicker by remember { mutableStateOf(value = false) }
     var showTimePicker by remember { mutableStateOf(value = false) }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     LaunchedEffect(Unit) {
         postIntent(ReservationsContract.Intent.GetReservations)
@@ -64,6 +68,17 @@ fun ReservationsContent(
                 postIntent(ReservationsContract.Intent.TimeChanged(time))
             },
             onDismiss = { showTimePicker = false },
+        )
+    }
+
+    AnimatedVisibility(
+       visible = state.selectedReservationId.isNotEmpty(),
+    ) {
+        GiveFeedbackBottomSheet(
+            sheetState = sheetState,
+            postIntent = postIntent,
+            state = state,
+
         )
     }
 
@@ -117,7 +132,8 @@ fun ReservationsContent(
             modifier = Modifier.weight(1f),
             reservations = state.reservations,
             onNoContentAction = navigateBookTable,
-            navigateMenu = navigateMenu
+            navigateMenu = navigateMenu,
+            postIntent = postIntent,
         )
     }
 }
@@ -130,7 +146,7 @@ fun ReservationsContentPreview() {
             reservations = List(3) { ReservationsModel.mock.copy(reservationId = it.toString()) }
         ),
         postIntent = {},
-        navigateMenu = {_,_->},
+        navigateMenu = { _, _ -> },
         navigateBookTable = {}
     )
 }
@@ -142,7 +158,7 @@ fun ReservationsEmptyContentPreview() {
     ReservationsContent(
         state = ReservationsContract.State(),
         postIntent = {},
-        navigateMenu = {_,_->},
+        navigateMenu = { _, _ -> },
         navigateBookTable = {}
     )
 }

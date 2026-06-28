@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.menu.presentation
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.constants.Strings
@@ -27,6 +29,7 @@ import com.example.greentasty.feature.dashboard.menu.presentation.components.Dis
 import com.example.greentasty.feature.dashboard.menu.presentation.components.MenuAppBar
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
 import com.example.greentasty.feature.dashboard.shared.domain.DishState
+import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.FilterTag
 import com.example.greentasty.uikit.components.Spacer
@@ -141,6 +144,34 @@ fun MenuContent(
 
                 }
             }
+
+            if (
+                state.dishes.items.isEmpty() &&
+                state.dishes.isLoading
+            ) {
+                items(count = 6) { index->
+
+                    val isLeft = index % 2 == 0
+                    val isRight = !isLeft
+                    Box(
+                        modifier = Modifier
+                            .padding(
+                                start = if (isLeft) BaseTheme.dimens.dp16 else BaseTheme.dimens.dp12 / 2,
+                                end = if (isRight) BaseTheme.dimens.dp16 else BaseTheme.dimens.dp12 / 2,
+                                top = if (index < 2) BaseTheme.dimens.dp0 else BaseTheme.dimens.dp12,
+                            )
+                            .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
+                    ) {
+                        DishContainer(
+                            dish = MenuDishModel.mock,
+                            isLoading = true
+                        )
+                    }
+
+
+                }
+            }
+
 
 
 

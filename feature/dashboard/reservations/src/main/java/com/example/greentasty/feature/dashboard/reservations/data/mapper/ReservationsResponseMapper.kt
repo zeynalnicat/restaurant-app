@@ -33,6 +33,7 @@ fun Status.toDomain(): ReservationStatus {
         Status.CANCELLED -> ReservationStatus.CANCELLED
         Status.COMPLETED -> ReservationStatus.COMPLETED
         Status.IN_PROGRESS -> ReservationStatus.IN_PROGRESS
+        Status.FINISHED -> ReservationStatus.FINISHED
     }
 }
 

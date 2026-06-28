@@ -27,7 +27,8 @@ fun NotSubmittedOrderContainer(
 
     state.cart.draftOrders.forEachIndexed { index, cartModel ->
         Column(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
         ) {
 
 

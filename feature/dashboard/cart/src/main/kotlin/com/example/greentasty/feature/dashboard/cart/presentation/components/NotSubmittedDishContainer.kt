@@ -26,25 +26,37 @@ import com.example.greentasty.uikit.components.base.BaseIconButton
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.modifier.shimmer
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
 @Composable
 fun NotSubmittedDishContainer(
     cartDishModel: CartDishModel,
-    reservationId:String,
+    reservationId: String,
     postIntent: (CartContract.Intent) -> Unit,
     isDraftOrder: Boolean = true,
-){
+    isLoading: Boolean = false,
+) {
 
     CardContainer(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .shimmer(isLoading)
+
     ) {
+
+        if (isLoading){
+            Spacer(BaseTheme.dimens.dp60)
+            return@CardContainer
+        }
+
         Row(
             modifier = Modifier.fillMaxWidth()
+
         ) {
 
-            if(cartDishModel.imageUrl.isEmpty()){
+            if (cartDishModel.imageUrl.isEmpty()) {
                 Image(
                     painter = painterResource(Drawables.no_image),
                     contentDescription = cartDishModel.name,
@@ -52,7 +64,7 @@ fun NotSubmittedDishContainer(
                     modifier = Modifier.size(BaseTheme.dimens.dp56)
 
                 )
-            }else{
+            } else {
                 AsyncImage(
                     model = cartDishModel.imageUrl,
                     contentDescription = null,
@@ -75,7 +87,10 @@ fun NotSubmittedDishContainer(
                 )
 
                 BaseText(
-                    text = stringResource(Strings.cart_expected_time, cartDishModel.expectedReadyTime),
+                    text = stringResource(
+                        Strings.cart_expected_time,
+                        cartDishModel.expectedReadyTime
+                    ),
                     style = BaseTheme.style.s12Regular,
                 )
 
@@ -90,10 +105,21 @@ fun NotSubmittedDishContainer(
                         enabled = cartDishModel.quantity - 1 > 0,
                         style = ButtonStyle.Secondary,
                         onClick = {
-                            if(!isDraftOrder){
-                                postIntent(CartContract.Intent.ModifyQuantity(reservationId, cartDishModel.dishId,-1))
-                            }else{
-                                postIntent(CartContract.Intent.DecrementQuantity(reservationId, cartDishModel.id))
+                            if (!isDraftOrder) {
+                                postIntent(
+                                    CartContract.Intent.ModifyQuantity(
+                                        reservationId,
+                                        cartDishModel.dishId,
+                                        -1
+                                    )
+                                )
+                            } else {
+                                postIntent(
+                                    CartContract.Intent.DecrementQuantity(
+                                        reservationId,
+                                        cartDishModel.id
+                                    )
+                                )
                             }
                         }
                     )
@@ -109,10 +135,21 @@ fun NotSubmittedDishContainer(
                         leadingIconRes = Drawables.icon_plus,
                         style = ButtonStyle.Secondary,
                         onClick = {
-                            if(!isDraftOrder){
-                                postIntent(CartContract.Intent.ModifyQuantity(reservationId, cartDishModel.dishId,1))
-                            }else{
-                                postIntent(CartContract.Intent.IncrementQuantity(reservationId, cartDishModel.id))
+                            if (!isDraftOrder) {
+                                postIntent(
+                                    CartContract.Intent.ModifyQuantity(
+                                        reservationId,
+                                        cartDishModel.dishId,
+                                        1
+                                    )
+                                )
+                            } else {
+                                postIntent(
+                                    CartContract.Intent.IncrementQuantity(
+                                        reservationId,
+                                        cartDishModel.id
+                                    )
+                                )
                             }
 
                         }
@@ -126,12 +163,17 @@ fun NotSubmittedDishContainer(
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
 
-                if(isDraftOrder){
+                if (isDraftOrder) {
                     BaseIconButton(
                         iconRes = Drawables.icon_delete,
                         color = BaseTheme.palette.neutral900,
                         onClick = {
-                            postIntent(CartContract.Intent.DeleteDish(reservationId, cartDishModel.id))
+                            postIntent(
+                                CartContract.Intent.DeleteDish(
+                                    reservationId,
+                                    cartDishModel.id
+                                )
+                            )
                         }
                     )
                 }
@@ -147,11 +189,11 @@ fun NotSubmittedDishContainer(
 
 @DefaultPreview
 @Composable
-private fun OrderDishContainerPreview(){
+private fun OrderDishContainerPreview() {
     NotSubmittedDishContainer(
         cartDishModel = CartDishModel.mock,
         postIntent = {},
         reservationId = ""
-        )
+    )
 }
 

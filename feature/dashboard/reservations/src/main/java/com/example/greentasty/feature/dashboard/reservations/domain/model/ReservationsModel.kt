@@ -52,5 +52,6 @@ enum class ReservationStatus(val title: String) {
     RESERVED("Reserved"),
     CANCELLED("Cancelled"),
     COMPLETED("Completed"),
-    IN_PROGRESS("In Progress")
+    IN_PROGRESS("In Progress"),
+    FINISHED("Finished")
 }

@@ -11,4 +11,20 @@ data class OrderModel(
     val status: OrderStatus,
     val items: List<CartDishModel>,
     val totalPrice: Double
-)
+) {
+    companion object {
+        val empty = OrderModel(
+            id = "",
+            reservationId = "",
+            locationName = "",
+            address = "",
+            date = "",
+            time = "",
+            tableNumber = 0,
+            status = OrderStatus.UNKNOWN,
+            items = emptyList(),
+            totalPrice = 0.0
+
+        )
+    }
+}

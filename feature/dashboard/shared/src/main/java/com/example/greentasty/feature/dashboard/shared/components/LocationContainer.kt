@@ -1,31 +1,22 @@
 package com.example.greentasty.feature.dashboard.shared.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
-import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.shared.domain.LocationModel
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.Spacer
-import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
-import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.modifier.applyIf
+import com.example.greentasty.uikit.foundation.modifier.shimmer
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
@@ -33,6 +24,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun LocationContainer(
     location: LocationModel,
     modifier: Modifier = Modifier,
+    isLoading: Boolean = false,
     navigateDetail: ((String) -> Unit)? = null,
     content: (@Composable () -> Unit) = {}
 ) {
@@ -42,8 +34,9 @@ fun LocationContainer(
         vertical = Arrangement.spacedBy(BaseTheme.dimens.dp8),
         modifier = modifier
             .fillMaxWidth()
+            .shimmer(isLoading)
             .applyIf(
-                navigateDetail != null
+                navigateDetail != null && !isLoading
             ) {
                 clickable {
                     navigateDetail?.invoke(location.id)
@@ -53,6 +46,11 @@ fun LocationContainer(
             bottom = BaseTheme.dimens.dp16,
         )
     ) {
+
+        if (isLoading) {
+            Spacer(BaseTheme.dimens.dish_image_height + BaseTheme.dimens.dp100)
+            return@CardContainer
+        }
 
         AsyncImage(
             model = location.imageUrl,

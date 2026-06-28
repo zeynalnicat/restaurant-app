@@ -36,6 +36,7 @@ sealed interface CartContract {
     sealed interface Effect : UiEffect
     data class State(
         val cart: CartModel = CartModel.EMPTY,
+        val isLoading: Boolean = false,
         val selectedPreOrder: OrderModel? = null,
 
         ) : UiState
