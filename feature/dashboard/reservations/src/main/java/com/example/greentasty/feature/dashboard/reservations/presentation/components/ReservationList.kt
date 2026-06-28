@@ -12,7 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.mapper.toCardUiModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
 import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
@@ -22,7 +23,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun ReservationList(
     modifier: Modifier = Modifier,
     hasLoaded: Boolean,
-    reservations: List<UserReservationsModel>,
+    reservations: List<ReservationsContract.ReservationListItem>,
     onNoContentAction: () -> Unit,
     isWaiter: Boolean = false
 ) {
@@ -55,11 +56,18 @@ fun ReservationList(
         ) {
             items(
                 items = reservations,
-                key = { it.reservationId }
-            ) { reservation ->
-                ReservationContainer(
-                    userReservationsModel = reservation
-                )
+                key = { item ->
+                    when (item) {
+                        is ReservationsContract.ReservationListItem.User -> item.data.reservationId
+                        is ReservationsContract.ReservationListItem.Waiter -> item.data.reservationId
+                    }
+                }
+            ) { item ->
+                val cardModel = when (item) {
+                    is ReservationsContract.ReservationListItem.User -> item.data.toCardUiModel()
+                    is ReservationsContract.ReservationListItem.Waiter -> item.data.toCardUiModel()
+                }
+                ReservationContainer(cardModel)
             }
         }
     }
@@ -69,7 +77,7 @@ fun ReservationList(
 @Composable
 private fun ReservationListPreview() {
     ReservationList(
-        reservations = List(3) { UserReservationsModel.mock.copy(reservationId = it.toString()) },
+        reservations = emptyList(),
         onNoContentAction = {},
         hasLoaded = true
     )

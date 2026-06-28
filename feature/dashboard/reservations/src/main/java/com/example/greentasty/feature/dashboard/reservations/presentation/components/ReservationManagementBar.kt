@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.reservations.presentation.compo
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -21,7 +22,10 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun ReservationManagementBar(
     modifier: Modifier = Modifier,
+    showText: Boolean = true,
     reservationCount: Int,
+    reservationDate: String,
+    reservationTime: String,
     onNewReservationClick: () -> Unit
 ) {
     val reservationCountLabel = stringResource(Strings.reservation_count_label, reservationCount)
@@ -29,17 +33,21 @@ fun ReservationManagementBar(
         withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)) {
             append("$reservationCountLabel ")
         }
-        append(" Oct 12, 2024, 10:30 a.m ")  //mock
+        append(" for $reservationDate, $reservationTime ")
     }
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            modifier = Modifier.weight(1f),
-            text = annotatedString,
-            style = BaseTheme.style.s12Regular
-        )
+        if (showText) {
+            Text(
+                modifier = Modifier.weight(1f),
+                text = annotatedString,
+                style = BaseTheme.style.s12Regular
+            )
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
         BaseButton(
             text = stringResource(Strings.reservation_new_button),
             height = BaseTheme.dimens.dp32,
@@ -54,7 +62,10 @@ fun ReservationManagementBar(
 @Composable
 private fun ReservationManagementBarPreview() {
     ReservationManagementBar(
+        showText = true,
         reservationCount = 5,
-        onNewReservationClick = {}
+        onNewReservationClick = {},
+        reservationDate = "Dec 17, 2026",
+        reservationTime = "12:00 p.m"
     )
 }

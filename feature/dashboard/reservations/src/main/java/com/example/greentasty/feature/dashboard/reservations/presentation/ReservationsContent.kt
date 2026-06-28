@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
-import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationsModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationList
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationManagementBar
@@ -111,7 +111,7 @@ fun ReservationsContent(
         if (state.showWaiterVariant) {
             Spacer(Modifier.height(BaseTheme.dimens.dp16))
             ReservationFilters(
-                selectedDate = state.selectedDate,
+                selectedDate = state.activeDisplayDate,
                 selectedTime = state.selectedTimeSlot?.from
                     ?: stringResource(Strings.reservation_any_time),
                 selectedTable = state.selectedTable?.let {
@@ -121,7 +121,7 @@ fun ReservationsContent(
                 onTimeClick = { showTimePicker = true },
                 onTableClick = { showTablePicker = true }
             ) {
-                // search click here
+                postIntent(ReservationsContract.Intent.SearchReservations)
             }
         }
 
@@ -129,8 +129,18 @@ fun ReservationsContent(
         if (state.showWaiterVariant) {
             Spacer(Modifier.height(BaseTheme.dimens.dp16))
             ReservationManagementBar(
+                showText = state.showReservationSummary,
                 reservationCount = state.reservations.size,
-            ) { }
+                reservationTime = if (state.lastSearchedTimeSlotId == null) {
+                    stringResource(Strings.reservation_any_time)
+                } else {
+                    state.reservations.firstOrNull()?.timeFrom ?: stringResource(Strings.reservation_any_time)
+                },
+                reservationDate = state.reservations.firstOrNull()?.displayDate ?: state.selectedDisplayDate
+            ) {
+
+
+            }
         }
 
         // Reservation content
@@ -148,9 +158,12 @@ fun ReservationsContent(
 @DefaultPreview
 @Composable
 fun ReservationsContentPreview() {
+    val mockReservations = listOf(
+        ReservationsContract.ReservationListItem.User(UserReservationModel.mock)
+    )
     ReservationsContent(
         state = ReservationsContract.State(
-            reservations = List(3) { UserReservationsModel.mock.copy(reservationId = it.toString()) },
+            reservations = mockReservations,
             availableTimeSlots = List(5) {
                 TimeSlotModel(
                     it.toString(),
@@ -158,6 +171,8 @@ fun ReservationsContentPreview() {
                     "${10 + it}:00 AM"
                 )
             },
+            showWaiterVariant = true,
+            hasLoadedReservations = true
         ),
         postIntent = {}
     ) { }

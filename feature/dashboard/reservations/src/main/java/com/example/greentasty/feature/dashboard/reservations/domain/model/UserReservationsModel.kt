@@ -1,6 +1,8 @@
 package com.example.greentasty.feature.dashboard.reservations.domain.model
 
-data class UserReservationsModel(
+import com.example.greentasty.core.common.util.DateTimeUtils
+
+data class UserReservationModel(
     val reservationId: String,
     val locationName: String,
     val date: String,
@@ -9,11 +11,13 @@ data class UserReservationsModel(
     val guests: Int,
     val tableNumber: Int,
     val status: ReservationStatus,
-    val availableActions: List<ReservationActions>
+    val availableActions: List<ReservationActions>,
 ) {
+    val displayDate: String
+        get() = DateTimeUtils.formatToDisplayDate(date)
 
     companion object {
-        val mock = UserReservationsModel(
+        val mock = UserReservationModel(
             reservationId = "1",
             locationName = "Khatai strict, 52",
             date = "Mar 14, 2028",
@@ -23,10 +27,8 @@ data class UserReservationsModel(
             tableNumber = 1,
             status = ReservationStatus.RESERVED,
             availableActions = listOf(ReservationActions.CANCEL, ReservationActions.EDIT)
-
         )
     }
-
 }
 
 enum class ReservationActions(val title: String) {
@@ -34,12 +36,16 @@ enum class ReservationActions(val title: String) {
     EDIT("Edit"),
     LEAVE_FEEDBACK("Leave feedback"),
     UPDATE_FEEDBACK("Update feedback"),
-    PRE_ORDER("Pre-order")
+    PRE_ORDER("Pre-order"),
+    CREATE_ORDER("Create order"),
+    EDIT_ORDER("Edit order")
 }
 
 enum class ReservationStatus(val title: String) {
     RESERVED("Reserved"),
     CANCELLED("Cancelled"),
     COMPLETED("Completed"),
-    IN_PROGRESS("In Progress")
+    IN_PROGRESS("In Progress"),
+    FINISHED("Finished"),
+    UNKNOWN("Unknown")
 }
