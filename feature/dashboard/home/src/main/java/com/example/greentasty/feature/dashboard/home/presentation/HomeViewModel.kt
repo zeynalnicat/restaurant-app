@@ -1,12 +1,10 @@
 package com.example.greentasty.feature.dashboard.home.presentation
 
 import android.util.Log
-import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.feature.dashboard.home.domain.usecase.FetchLocationsUseCase
 import com.example.greentasty.feature.dashboard.home.domain.usecase.FetchPopularDishUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
-import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -52,11 +50,13 @@ class HomeViewModel(
 
     private suspend fun fetchLocations() {
         showLoading()
+        setState { copy(isLocationLoading = true) }
         fetchLocationsUseCase(Unit).onSuccess {
             Log.i("locations", it.toString())
-            setState { copy(locations = it) }
+            setState { copy(locations = it, isLocationLoading = false) }
         }.onFailure {
             Log.i("locations", it.toString())
+            setState { copy(isLocationLoading = false) }
         }
 
         hideLoading()

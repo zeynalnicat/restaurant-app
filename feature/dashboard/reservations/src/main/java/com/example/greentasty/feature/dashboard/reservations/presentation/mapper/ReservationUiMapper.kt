@@ -13,7 +13,8 @@ fun UserReservationModel.toCardUiModel() = ReservationCardUiModel(
     timeFrom = timeFrom,
     timeTo = timeTo,
     guests = guests,
-    availableActions = availableActions
+    availableActions = availableActions,
+    locationId = locationId
 )
 
 fun WaiterReservationModel.toCardUiModel() = ReservationCardUiModel(

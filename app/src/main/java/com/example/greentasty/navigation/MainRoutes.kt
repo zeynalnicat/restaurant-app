@@ -13,13 +13,13 @@ import androidx.navigation.compose.composable
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.feature.dashboard.book_table.presentation.book_table.BookTableScreen
+import com.example.greentasty.feature.dashboard.cart.presentation.CartScreen
 import com.example.greentasty.feature.dashboard.home.presentation.HomeScreen
 import com.example.greentasty.feature.dashboard.location.presentation.LocationScreen
 import com.example.greentasty.feature.dashboard.menu.presentation.MenuScreen
 import com.example.greentasty.feature.dashboard.profile.presentation.ProfileScreen
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsScreen
 import com.example.greentasty.ui.SplashScreen
-import com.example.greentasty.uikit.components.providers.LocalAccountInfo
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import com.example.register.ui.RegistrationScreen
 import kotlinx.coroutines.delay
@@ -77,7 +77,10 @@ fun MainRoutes(isChecking: Boolean, role: AuthenticationRole, navController: Nav
         }
 
         composable<AppRoute.HomeGraph.Menu> {
-            MenuScreen()
+            MenuScreen(
+                locationId = it.arguments?.getString("locationId") ?: "",
+                reservationId = it.arguments?.getString("reservationId") ?: ""
+            )
         }
 
         composable<AppRoute.HomeGraph.Location> {
@@ -85,5 +88,11 @@ fun MainRoutes(isChecking: Boolean, role: AuthenticationRole, navController: Nav
                 locationId = it.arguments?.getString("locationId") ?: ""
             )
         }
+
+        composable<AppRoute.Cart> {
+            CartScreen()
+        }
+
+
     }
 }

@@ -25,7 +25,9 @@ fun ReservationList(
     hasLoaded: Boolean,
     reservations: List<ReservationsContract.ReservationListItem>,
     onNoContentAction: () -> Unit,
-    isWaiter: Boolean = false
+    isWaiter: Boolean = false,
+    navigateMenu: (String, String)->Unit,
+    postIntent: (ReservationsContract.Intent) -> Unit,
 ) {
     when {
         !hasLoaded -> {
@@ -67,7 +69,11 @@ fun ReservationList(
                     is ReservationsContract.ReservationListItem.User -> item.data.toCardUiModel()
                     is ReservationsContract.ReservationListItem.Waiter -> item.data.toCardUiModel()
                 }
-                ReservationContainer(cardModel)
+                ReservationContainer(
+                    model = cardModel,
+                    navigateMenu = navigateMenu,
+                    postIntent = postIntent,
+                )
             }
         }
     }
@@ -79,6 +85,8 @@ private fun ReservationListPreview() {
     ReservationList(
         reservations = emptyList(),
         onNoContentAction = {},
-        hasLoaded = true
+        hasLoaded = true,
+        navigateMenu = {_,_->},
+        postIntent = {},
     )
 }

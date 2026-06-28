@@ -30,6 +30,7 @@ sealed interface HomeContract {
     data class State(
         val popularDishes: PagingState<MenuDishModel> = PagingState(),
         val locations: List<LocationModel> = emptyList(),
+        val isLocationLoading: Boolean = false,
         val selectedDishId:String = "",
         val selectedDish: DishDetailsModel = DishDetailsModel.empty,
         val error: String? = null

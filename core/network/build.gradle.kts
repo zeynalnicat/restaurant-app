@@ -29,7 +29,6 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.annotations)
     implementation(libs.androidx.navigation.runtime.ktx)
-    implementation(libs.play.services.auth)
     ksp(libs.koin.ksp.compiler)
 
 }

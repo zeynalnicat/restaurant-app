@@ -9,6 +9,8 @@ data object Dimens {
 
     val bottom_nav_height = 70.dp
 
+    val dialog_width = 150.dp
+
     val menu_header_image = 150.dp
 
     val message_container_width = 288.dp
@@ -46,10 +48,17 @@ data object Dimens {
     val dp40 = 40.dp
     val dp48 = 48.dp
 
+    val dp56 = 56.dp
+
     val dp60 = 60.dp
+
+    val dp88 = 88.dp
 
     val dp96 = 96.dp
 
+    val dp100 = 100.dp
+
+    val dp200 = 200.dp
     val splash_logo = 240.dp
 
 }

@@ -13,20 +13,22 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.home.presentation.components.HomeHeader
-import com.example.greentasty.feature.dashboard.menu.presentation.MenuContract
 import com.example.greentasty.feature.dashboard.menu.presentation.components.DishDetailsSheet
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
 import com.example.greentasty.feature.dashboard.shared.components.LocationContainer
+import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.pagination.paginatedItems
 import com.example.greentasty.uikit.components.pagination.rememberPaginationTrigger
@@ -75,7 +77,7 @@ fun HomeContent(
 
         item(span = { GridItemSpan(maxLineSpan) }) {
 
-            state.popularDishes.items.ifEmpty { null }?.let {
+            if (state.popularDishes.items.isNotEmpty() || state.popularDishes.isLoading) {
                 BaseText(
                     text = stringResource(Strings.home_popular_dishes),
                     style = BaseTheme.style.s20Medium,
@@ -88,11 +90,32 @@ fun HomeContent(
 
         }
 
+        if (state.popularDishes.items.isEmpty() && state.popularDishes.isLoading) {
+            items(4) { index ->
+                val isLeft = index % 2 == 0
+                val isRight = !isLeft
+                Box(
+                    modifier = Modifier
+                        .padding(
+                            start = if (isLeft) BaseTheme.dimens.dp16 else BaseTheme.dimens.dp12 / 2,
+                            end = if (isRight) BaseTheme.dimens.dp16 else BaseTheme.dimens.dp12 / 2,
+                            top = if (index < 2) BaseTheme.dimens.dp0 else BaseTheme.dimens.dp12,
+                        )
+                        .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
+                ) {
+                    DishContainer(
+                        dish = MenuDishModel.mock,
+                        isLoading = true
+                    )
+                }
+            }
+        }
+
         paginatedItems(
             contentItems = state.popularDishes.items,
             isLoadingMore = state.popularDishes.isLoading,
             key = { it.id },
-            columns = 2
+            columns = 2,
         ) { item, _ ->
             DishContainer(
                 onClick = {
@@ -109,7 +132,7 @@ fun HomeContent(
 
         item(span = { GridItemSpan(maxLineSpan) }) {
 
-            if (state.locations.isNotEmpty()) {
+            if (state.locations.isNotEmpty() || state.isLocationLoading) {
                 BaseText(
                     text = stringResource(Strings.home_locations),
                     style = BaseTheme.style.s20Medium,
@@ -120,6 +143,23 @@ fun HomeContent(
             }
 
         }
+
+//        if (state.locations.isEmpty() && state.isLocationLoading) {
+//            items(2, span = { GridItemSpan(maxLineSpan) }) { index ->
+//                Box(
+//                    modifier = Modifier
+//                        .padding(
+//                            top = BaseTheme.dimens.dp12,
+//                        )
+//                        .padding(horizontal = BaseTheme.dimens.dp16)
+//                ) {
+//                    LocationContainer(
+//                        location = LocationModel.mock,
+//                        isLoading = true
+//                    )
+//                }
+//            }
+//        }
 
         items(
             span = { GridItemSpan(maxLineSpan) },
@@ -203,4 +243,3 @@ fun HomeContentPreview() {
         navigateMenu = {}
     ) { }
 }
-

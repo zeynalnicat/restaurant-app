@@ -1,14 +1,21 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
-import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.database.SessionManager
+import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
+import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationFeedbackUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationWaiterDetailsUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationsUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetTablesUseCase
-import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SubmitFeedbackUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.UpdateReservationFeedbackUseCase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -23,7 +30,11 @@ class ReservationsViewModel(
     private val getAvailableTimesUseCase: GetAvailableTimesUseCase,
     private val getTablesUseCase: GetTablesUseCase,
     private val reservationsRepository: ReservationsRepository,
-    private val sessionManager: SessionManager
+    private val getFeedbackDetailsUseCase: GetReservationWaiterDetailsUseCase,
+    private val submitFeedbackUseCase: SubmitFeedbackUseCase,
+    private val getReservationFeedbackUseCase: GetReservationFeedbackUseCase,
+    private val updateReservationFeedbackUseCase: UpdateReservationFeedbackUseCase,
+    private val sessionManager: SessionManager,
 ) :
     BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
         ReservationsContract.State(
@@ -61,11 +72,54 @@ class ReservationsViewModel(
                 }
             }
 
-            is ReservationsContract.Intent.SearchReservations -> {
+            is ReservationsContract.Intent.FeedbackTypeChanged -> {
+                setState { copy(selectedFeedbackTab = intent.type) }
+            }
+
+            is ReservationsContract.Intent.FeedbackCommentChanged -> {
+                setState { copy(comment = intent.comment) }
+            }
+
+            is ReservationsContract.Intent.ReservationSelected -> {
+                setState { copy(selectedReservationId = intent.reservationId) }
+                getFeedbackWaiterDetails()
+            }
+
+            is ReservationsContract.Intent.ClearSelectedReservation -> {
+                setState {
+                    copy(
+                        selectedReservationId = "",
+                        comment = "",
+                        selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
+                        updateFeedback = false,
+                    )
+                }
+            }
+
+            is ReservationsContract.Intent.SubmitFeedback -> {
+                submitFeedback(intent.rating)
+            }
+
+            is ReservationsContract.Intent.GetReservationFeedback -> {
+                setState {
+                    copy(
+                        selectedReservationId = intent.reservationId,
+                        updateFeedback = true
+                    )
+                }
+                getReservationFeedback()
+            }
+
+            is ReservationsContract.Intent.UpdateFeedback -> {
+                updateFeedback(intent.rating)
+            }
+
+            ReservationsContract.Intent.SearchReservations -> {
                 viewModelScope.launch { getReservations() }
             }
         }
     }
+
 
     private suspend fun getReservations() {
         showLoading()
@@ -87,7 +141,11 @@ class ReservationsViewModel(
                 copy(
                     lastSearchedDate = selectedDate,
                     lastSearchedTimeSlotId = selectedTimeSlot?.id,
-                    reservations = waiterList.map { ReservationsContract.ReservationListItem.Waiter(it) },
+                    reservations = waiterList.map {
+                        ReservationsContract.ReservationListItem.Waiter(
+                            it
+                        )
+                    },
                     hasLoadedReservations = true
                 )
             }
@@ -149,4 +207,88 @@ class ReservationsViewModel(
             }
         }
     }
+
+    private suspend fun getFeedbackWaiterDetails() {
+        showLoading()
+        getFeedbackDetailsUseCase(params = GetReservationWaiterDetailsUseCase.Params(currentState.selectedReservationId)).onSuccess {
+            setState {
+                copy(
+                    reservationWaiterDetail = it
+                )
+            }
+        }
+        hideLoading()
+    }
+
+    private suspend fun submitFeedback(rating: Double) {
+        showLoading()
+        submitFeedbackUseCase(
+            params = SubmitFeedbackUseCase.Params(
+                currentState.selectedReservationId,
+                currentState.selectedFeedbackTab,
+                currentState.comment,
+                rating
+            )
+        ).onSuccess {
+            setState {
+                copy(
+                    selectedReservationId = "",
+                    comment = "",
+                    selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
+                    updateFeedback = false
+                )
+
+
+            }
+            showSuccess(UiText.StringResource(Strings.reservation_submit_feedback_success))
+        }
+            .onFailure {
+                showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            }
+
+        hideLoading()
+    }
+
+    private suspend fun getReservationFeedback() {
+        showLoading()
+        getReservationFeedbackUseCase(params = GetReservationFeedbackUseCase.Params(currentState.selectedReservationId)).onSuccess {
+            setState {
+                copy(
+                    reservationWaiterDetail = it.waiterDetails,
+                    comment = it.comment,
+                    selectedFeedbackTab = it.type
+                )
+            }
+        }
+        hideLoading()
+    }
+
+    private suspend fun updateFeedback(rating: Double) {
+        showLoading()
+        updateReservationFeedbackUseCase(
+            params = UpdateReservationFeedbackUseCase.Params(
+                currentState.selectedReservationId,
+                currentState.selectedFeedbackTab,
+                currentState.comment,
+                rating
+            )
+
+        ).onSuccess {
+            showSuccess(UiText.StringResource(Strings.reservation_update_feedback_success))
+            setState {
+                copy(
+                    selectedReservationId = "",
+                    comment = "",
+                    selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
+                    updateFeedback = false
+                )
+            }
+
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
+
+    }
 }
+

@@ -21,6 +21,7 @@ fun BaseText(
     textDecoration: TextDecoration? = null,
     textAlign: TextAlign  = TextAlign.Start,
     minLines: Int = 1,
+    maxLines: Int = Int.MAX_VALUE,
     color: Color = BaseTheme.palette.neutral900
 
 ) {
@@ -30,6 +31,7 @@ fun BaseText(
         overflow = overflow,
         textDecoration = textDecoration,
         text = text,
+        maxLines = maxLines,
         textAlign = textAlign,
         minLines = minLines,
         style = style,
@@ -47,6 +49,7 @@ fun BaseText(
     overflow: TextOverflow = TextOverflow.Ellipsis,
     style: TextStyle = BaseTheme.style.s14Regular,
     textDecoration: TextDecoration? = null,
+    maxLines: Int = Int.MAX_VALUE,
     minLines: Int = 1,
     color: Color = BaseTheme.palette.neutral900
 
@@ -57,6 +60,7 @@ fun BaseText(
         overflow = overflow,
         textDecoration = textDecoration,
         text = text,
+        maxLines = maxLines,
         minLines = minLines,
         style = style,
         color = color,

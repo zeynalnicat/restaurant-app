@@ -26,12 +26,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.home.presentation.HomeContract
 import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
 import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
 import com.example.greentasty.feature.dashboard.location.presentation.components.ReviewContainer
 import com.example.greentasty.feature.dashboard.menu.presentation.components.DishDetailsSheet
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
+import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
+import com.example.greentasty.feature.dashboard.shared.domain.ReviewModel
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.FilterTag
 import com.example.greentasty.uikit.components.NoContentContainer
@@ -194,6 +195,16 @@ fun LocationContent(
 
                 }
 
+                if (state.isLoading && state.dishes.items.isEmpty()) {
+                    items(6) {
+                        DishContainer(
+                            onClick = {},
+                            dish = MenuDishModel.mock,
+                            isLoading = true
+                        )
+                    }
+                }
+
                 paginatedItems(
                     contentItems = state.dishes.items,
                     isLoadingMore = state.dishes.isLoading,
@@ -322,6 +333,30 @@ fun LocationContent(
 
                     }
 
+                }
+
+                if (
+                    state.reviews.items.isEmpty() && !state.reviews.hasLoaded &&
+                    state.reviews.isLoading
+
+                ) {
+                    items(6, span = { GridItemSpan(maxLineSpan) }) {
+                        Box(
+                            modifier = Modifier
+                                .padding(
+                                    top = BaseTheme.dimens.dp12,
+                                )
+                                .padding(horizontal = BaseTheme.dimens.dp16)
+
+                        ) {
+                            ReviewContainer(
+                                review = ReviewModel.mock,
+                                isLoading = true
+                            )
+                        }
+
+
+                    }
                 }
 
                 paginatedItems(

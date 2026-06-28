@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.shared.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
@@ -24,13 +26,16 @@ import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.modifier.applyIf
+import com.example.greentasty.uikit.foundation.modifier.shimmer
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
 @Composable
 fun DishContainer(
     dish: MenuDishModel,
+    isLoading: Boolean = false,
     onClick: (String) -> Unit = {},
     preOrder: (() -> Unit)? = null
 ) {
@@ -42,26 +47,47 @@ fun DishContainer(
     ) {
         CardContainer(
             modifier = Modifier
+                .shimmer(isLoading)
                 .applyIf(
-                    dish.state == DishState.ON_STOP,
+                    dish.state == DishState.ON_STOP && !isLoading,
                 ) {
                     alpha(0.5f)
                 }
                 .clickable(
+                    enabled = !isLoading,
                     onClick = {
                         onClick(dish.id)
                     }
                 )
         ) {
-            AsyncImage(
-                model = dish.imageUrl,
-                contentDescription = dish.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(BaseTheme.dimens.dish_image_height)
 
-            )
+            if (isLoading) {
+                Spacer(BaseTheme.dimens.dish_image_height + BaseTheme.dimens.dp60)
+                return@CardContainer
+            }
+
+            if(dish.imageUrl.isEmpty()){
+                Image(
+                    painter = painterResource(Drawables.no_image),
+                    contentDescription = dish.name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(BaseTheme.dimens.dish_image_height)
+
+                )
+            }else{
+                AsyncImage(
+                    model = dish.imageUrl,
+                    contentDescription = dish.name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(BaseTheme.dimens.dish_image_height)
+
+                )
+            }
+
 
             Spacer(BaseTheme.dimens.dp16)
 

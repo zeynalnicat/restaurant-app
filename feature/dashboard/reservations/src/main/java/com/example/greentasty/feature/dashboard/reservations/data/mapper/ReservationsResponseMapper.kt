@@ -21,7 +21,10 @@ fun UserReservationsResponseModel.toModel(): UserReservationModel {
         guests = this.guests ?: 0,
         tableNumber = this.tableNumber ?: 0,
         status = this.status?.toDomain() ?: ReservationStatus.RESERVED,
-        availableActions = this.availableActions?.map { it.toDomain() } ?: emptyList()
+        availableActions = this.availableActions?.map { it.toDomain() } ?: emptyList(),
+        canPreOrder = this.canPreOrder ?: false,
+        hasPreOrder = this.hasPreOrder ?: false,
+        locationId = this.locationId.orEmpty()
     )
 }
 
@@ -42,9 +45,9 @@ fun WaiterReservationDto.toModel(): WaiterReservationModel {
         guestsCount = this.guestsCount ?: 0,
         tableNumber = this.tableNumber ?: 0,
         status = this.status?.toStatusDomain() ?: ReservationStatus.UNKNOWN,
-        availableActions = this.availableActions?.map { it.toActionsDomain() } ?: emptyList()
-    )
+        availableActions = this.availableActions?.map { it.toActionsDomain() } ?: emptyList())
 }
+
 
 fun String.toStatusDomain(): ReservationStatus {
     return try {
@@ -67,12 +70,14 @@ fun String.toActionsDomain(): ReservationActions {
     }
 }
 
+
 fun Status.toDomain(): ReservationStatus {
     return when (this) {
         Status.RESERVED -> ReservationStatus.RESERVED
         Status.CANCELLED -> ReservationStatus.CANCELLED
         Status.COMPLETED -> ReservationStatus.COMPLETED
         Status.IN_PROGRESS -> ReservationStatus.IN_PROGRESS
+        Status.FINISHED -> ReservationStatus.FINISHED
     }
 }
 
@@ -83,6 +88,10 @@ fun AvailableActions.toDomain(): ReservationActions {
         AvailableActions.LEAVE_FEEDBACK -> ReservationActions.LEAVE_FEEDBACK
         AvailableActions.UPDATE_FEEDBACK -> ReservationActions.UPDATE_FEEDBACK
         AvailableActions.PRE_ORDER -> ReservationActions.PRE_ORDER
+        AvailableActions.EDIT_PRE_ORDER -> ReservationActions.EDIT_PRE_ORDER
+        AvailableActions.EDIT_ORDER -> ReservationActions.EDIT_ORDER
+        AvailableActions.CREATE_ORDER -> ReservationActions.CREATE_ORDER
+
     }
 
 }

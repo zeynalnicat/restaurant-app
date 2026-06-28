@@ -18,6 +18,7 @@ data class ReservationCardUiModel(
     val displayName: String? = null,
     val hasPreOrders: Boolean = false,
     val preOrdersCount: Int = 0,
+    val locationId: String? = null
 ) {
     companion object {
         val mock = ReservationCardUiModel(
@@ -31,7 +32,8 @@ data class ReservationCardUiModel(
             guests = 4,
             availableActions = listOf(ReservationActions.CANCEL, ReservationActions.EDIT),
             guestTypeLabel = "Customer",
-            displayName = "Zlatan Ibra"
+            displayName = "Zlatan Ibra",
+            locationId = "a23"
         )
     }
 }

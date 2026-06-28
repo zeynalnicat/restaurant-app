@@ -1,0 +1,275 @@
+package com.example.greentasty.feature.dashboard.cart.presentation
+
+import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.cart.domain.model.Order
+import com.example.greentasty.feature.dashboard.cart.domain.model.OrderItem
+import com.example.greentasty.feature.dashboard.cart.domain.usecase.CancelOrderUseCase
+import com.example.greentasty.feature.dashboard.cart.domain.usecase.ChangeItemQuantityUseCase
+import com.example.greentasty.feature.dashboard.cart.domain.usecase.DeleteDishUseCase
+import com.example.greentasty.feature.dashboard.cart.domain.usecase.EditSubmittedOrderUseCase
+import com.example.greentasty.feature.dashboard.cart.domain.usecase.GetOrdersUseCase
+import com.example.greentasty.feature.dashboard.cart.domain.usecase.SubmitOrderUseCase
+import org.koin.android.annotation.KoinViewModel
+
+
+@KoinViewModel
+class CartViewModel(
+    private val getOrdersUseCase: GetOrdersUseCase,
+    private val changeItemQuantityUseCase: ChangeItemQuantityUseCase,
+    private val deleteDishUseCase: DeleteDishUseCase,
+    private val submitOrderUseCase: SubmitOrderUseCase,
+    private val cancelOrderUseCase: CancelOrderUseCase,
+    private val editSubmittedOrderUseCase: EditSubmittedOrderUseCase,
+) : BaseViewModel<CartContract.State, CartContract.Intent, CartContract.Effect>(
+    CartContract.State()
+) {
+
+
+    override suspend fun handleIntent(intent: CartContract.Intent) {
+        when (intent) {
+            is CartContract.Intent.FetchOrders -> fetchOrders()
+            is CartContract.Intent.IncrementQuantity -> {
+                incrementQuantity(intent.reservationId, intent.dishId)
+            }
+
+            is CartContract.Intent.DecrementQuantity -> {
+                decrementQuantity(intent.reservationId, intent.dishId)
+            }
+
+            is CartContract.Intent.DeleteDish -> {
+                deleteDish(intent.reservationId, intent.dishId)
+            }
+
+            is CartContract.Intent.SubmitOrder -> {
+                submitOrder(intent.reservationId)
+            }
+
+            is CartContract.Intent.CancelOrder -> {
+                cancelOrder(intent.reservationId)
+            }
+
+            is CartContract.Intent.EditPreOrder -> {
+                val order = currentState.cart.submittedOrders
+                    .find { it.reservationId == intent.reservationId } ?: return
+
+                setState {
+                    copy(selectedPreOrder = order)
+                }
+
+            }
+
+            CartContract.Intent.ClearEditPreOrder -> {
+                setState {
+                    copy(selectedPreOrder = null)
+                }
+            }
+
+            is CartContract.Intent.ModifyQuantity -> {
+                modifyPreOrder(intent.reservationId, intent.dishId, intent.delta)
+            }
+        }
+    }
+
+    private suspend fun deleteDish(
+        reservationId: String,
+        dishId: String,
+    ) {
+
+        deleteDishUseCase(DeleteDishUseCase.Params(reservationId, dishId)).onSuccess {
+            val orders =
+                currentState.cart.draftOrders
+            val order = orders
+                .find { it.reservationId == reservationId } ?: return@onSuccess
+
+            val dishToRemove = order.items
+                .find { it.id == dishId } ?: return@onSuccess
+
+            val newItems = order.items.filter { it.id != dishId }
+
+            if (newItems.isEmpty()) {
+                cancelOrder(reservationId, isDraftOrder = true)
+                return@onSuccess
+            }
+
+            val deducted = dishToRemove.price * dishToRemove.quantity
+            val newTotalPrice = (order.totalPrice - deducted).coerceAtLeast(0.0)
+
+            val newOrder = order.copy(
+                items = newItems,
+                totalPrice = newTotalPrice
+            )
+
+
+            val newOrders = orders.map {
+                if (it.reservationId == reservationId) newOrder else it
+            }
+
+
+            setState {
+                copy(cart = cart.copy(draftOrders = newOrders))
+            }
+
+
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+    }
+
+    private suspend fun decrementQuantity(
+        reservationId: String,
+        dishId: String,
+    ) {
+        val orders = currentState.cart.draftOrders
+        val order = orders.find { it.reservationId == reservationId } ?: return
+        val dish = order.items.find { it.id == dishId } ?: return
+
+        if (dish.quantity - 1 <= 0) {
+            deleteDish(reservationId, dishId)
+            return
+        }
+
+        changeItemQuantity(reservationId, dishId, dish.quantity - 1)
+    }
+
+
+    private suspend fun incrementQuantity(
+        reservationId: String,
+        dishId: String,
+    ) {
+        val orders = currentState.cart.draftOrders
+        val order = orders.find { it.reservationId == reservationId } ?: return
+        val dish = order.items.find { it.id == dishId } ?: return
+
+        changeItemQuantity(reservationId, dishId, dish.quantity + 1)
+
+    }
+
+
+    private suspend fun changeItemQuantity(
+        reservationId: String,
+        dishId: String,
+        newQuantity: Int
+    ) {
+        val orders = currentState.cart.draftOrders
+        val order = orders.find { it.reservationId == reservationId } ?: return
+
+        changeItemQuantityUseCase(
+            ChangeItemQuantityUseCase.Params(reservationId, dishId, newQuantity)
+        ).onSuccess { newDish ->
+            val newItems = order.items.map { if (it.id == dishId) newDish else it }
+            val newOrder = order.copy(
+                items = newItems,
+                totalPrice = newItems.sumOf { it.price * it.quantity }
+            )
+            val newOrders = orders.map { if (it.reservationId == reservationId) newOrder else it }
+            setState { copy(cart = cart.copy(draftOrders = newOrders)) }
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+    }
+
+
+    private suspend fun modifyPreOrder(
+        reservationId: String,
+        dishId: String,
+        delta: Int
+    ) {
+        val preOrder = currentState.selectedPreOrder ?: return
+        val dish = preOrder.items.find { it.dishId == dishId } ?: return
+        val newQuantity = dish.quantity + delta
+
+
+        if (newQuantity <= 0) return
+
+        val newOrder = preOrder.copy(
+            items = preOrder.items.map {
+                if (it.dishId == dishId) it.copy(quantity = newQuantity) else it
+            },
+
+        )
+
+        val updatedOrder = newOrder.copy(totalPrice = newOrder.items.sumOf { it.price * it.quantity })
+
+        editSubmittedOrderUseCase(
+            EditSubmittedOrderUseCase.Params(
+                reservationId,
+                Order(updatedOrder.items.map { OrderItem(it.dishId, it.quantity) })
+            )
+        ).onSuccess {
+            setState {
+                copy(
+                    selectedPreOrder = updatedOrder,
+                    cart = cart.copy(submittedOrders = cart.submittedOrders.map { order -> if (order.reservationId == reservationId) updatedOrder else order })
+                )
+            }
+
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+    }
+
+    private suspend fun fetchOrders() {
+        showLoading()
+        setState { copy(isLoading = true) }
+
+        getOrdersUseCase(Unit).onSuccess {
+            setState { copy(cart = it) }
+
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        setState { copy(isLoading = false) }
+        hideLoading()
+    }
+
+    private suspend fun submitOrder(reservationId: String) {
+        showLoading()
+        submitOrderUseCase(SubmitOrderUseCase.Params(reservationId)).onSuccess {
+            setState {
+                copy(
+                    cart = cart.copy(
+                        submittedOrders = cart.submittedOrders + it,
+                        draftOrders = cart.draftOrders.filter { order -> order.reservationId != reservationId })
+                )
+            }
+            showSuccess(UiText.StringResource(Strings.cart_submit_success))
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
+    }
+
+    private suspend fun cancelOrder(reservationId: String, isDraftOrder: Boolean = false) {
+        showLoading()
+        cancelOrderUseCase(CancelOrderUseCase.Params(reservationId)).onSuccess {
+
+            if (isDraftOrder) {
+                setState {
+                    copy(
+                        cart = cart.copy(
+                            draftOrders = cart.draftOrders.filter { order -> order.reservationId != reservationId }
+                        )
+                    )
+                }
+
+            } else {
+                setState {
+                    copy(
+                        cart = cart.copy(
+                            submittedOrders = cart.submittedOrders.filter { order -> order.reservationId != reservationId }
+                        )
+                    )
+                }
+            }
+
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
+    }
+
+
+}

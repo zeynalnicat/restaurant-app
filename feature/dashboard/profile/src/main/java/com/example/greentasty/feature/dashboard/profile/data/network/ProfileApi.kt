@@ -10,6 +10,7 @@ import com.example.greentasty.feature.dashboard.profile.data.model.UpdatePasswor
 import com.example.greentasty.feature.dashboard.profile.data.model.UpdateProfileRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.plugins.auth.clearAuthTokens
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.put
@@ -72,6 +73,9 @@ class ProfileApi(
             setBody(SignOutRequestModel(refreshToken))
         }
 
+        httpClient.clearAuthTokens()
+
         return ApiResult(response.status.value, response.body())
     }
+
 }

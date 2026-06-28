@@ -6,7 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,6 +30,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationActions
+import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.Spacer
@@ -42,7 +43,9 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun ReservationContainer(
-    model: ReservationCardUiModel
+    model: ReservationCardUiModel,
+    postIntent: (ReservationsContract.Intent) -> Unit,
+    navigateMenu: (String,String) -> Unit,
 ) {
     var isExpanded by remember { mutableStateOf(false) }
 
@@ -241,32 +244,79 @@ fun ReservationContainer(
                 }
             }
 
-            if (model.availableActions.isNotEmpty()) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(BaseTheme.dimens.dp16),
-                    horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp16),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    model.availableActions.forEach { action ->
-                        BaseButton(
-                            modifier = Modifier.weight(1f),
-                            text = action.title,
-                            style = when (action) {
-                                ReservationActions.CANCEL -> ButtonStyle.Tertiary
-                                else -> ButtonStyle.Secondary
-                            },
-                            contentPadding = PaddingValues(horizontal = BaseTheme.dimens.dp16),
-                            height = BaseTheme.dimens.dp40,
-                            shape = RoundedCornerShape(BaseTheme.dimens.dp16),
-                            onClick = {
-
-                            }
-                        )
+            FlowRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(BaseTheme.dimens.dp16),
+                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8),
+                verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8),
+                maxItemsInEachRow = 2
+            ) {
+                model.availableActions.forEach { action ->
+                    val style = when (action) {
+                        ReservationActions.CANCEL -> ButtonStyle.Tertiary
+                        ReservationActions.EDIT,
+                        ReservationActions.LEAVE_FEEDBACK,
+                        ReservationActions.UPDATE_FEEDBACK -> ButtonStyle.Secondary
+                        else -> ButtonStyle.Primary
                     }
+
+                    val onClick: () -> Unit = when (action) {
+                        ReservationActions.CANCEL -> {
+                            { }
+                        }
+
+                        ReservationActions.EDIT -> {
+                            { }
+                        }
+
+                        ReservationActions.LEAVE_FEEDBACK -> {
+                            {
+                                postIntent(ReservationsContract.Intent.ReservationSelected(model.reservationId))
+                            }
+                        }
+
+                        ReservationActions.UPDATE_FEEDBACK -> {
+                            {
+                                postIntent(ReservationsContract.Intent.GetReservationFeedback(model.reservationId))
+                            }
+                        }
+
+                        //TODO: where is this location id coming from
+                        ReservationActions.PRE_ORDER -> {
+                            {
+                                navigateMenu(
+                                    model.locationId?:"",
+                                    model.reservationId
+                                )
+                            }
+                        }
+
+                        ReservationActions.EDIT_PRE_ORDER -> {
+                            {  }
+                        }
+
+                        ReservationActions.EDIT_ORDER -> {
+                            { }
+                        }
+
+                        ReservationActions.CREATE_ORDER -> {
+                            { }
+                        }
+                    }
+
+                    BaseButton(
+                        modifier = Modifier.weight(1f),
+                        text = action.title,
+                        style = style,
+                        height = BaseTheme.dimens.dp40,
+                        shape = RoundedCornerShape(BaseTheme.dimens.dp16),
+                        onClick = onClick
+                    )
+
                 }
             }
+
         }
     }
 }
@@ -276,6 +326,8 @@ fun ReservationContainer(
 @Composable
 private fun ReservationContainerPreview() {
     ReservationContainer(
-        model = ReservationCardUiModel.mock
+        model = ReservationCardUiModel.mock,
+        navigateMenu = { _, _ -> },
+        postIntent = {}
     )
 }
