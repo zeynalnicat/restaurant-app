@@ -65,7 +65,6 @@ fun HomeContent(
 
 
     LazyVerticalGrid(
-        modifier = Modifier.padding(bottom = BaseTheme.dimens.dp16),
         state = gridState,
         columns = GridCells.Fixed(2),
     ) {
