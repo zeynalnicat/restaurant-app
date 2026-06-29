@@ -115,12 +115,6 @@ class ReservationsViewModel(
             }
 
             ReservationsContract.Intent.SearchReservations -> {
-                setState {
-                    copy(
-                        hasLoadedReservations = false,
-                        reservations = emptyList()
-                    )
-                }
                 viewModelScope.launch { getReservations() }
             }
         }
