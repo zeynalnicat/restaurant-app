@@ -56,6 +56,7 @@ fun LocationContent(
     state: LocationContract.State,
     postIntent: (LocationContract.Intent) -> Unit,
     navigateBack: () -> Unit,
+    navigateBookTable: ()->Unit,
 ) {
 
     val gridState = rememberLazyGridState()
@@ -379,7 +380,9 @@ fun LocationContent(
                     .padding(horizontal = BaseTheme.dimens.dp16)
                     .align(Alignment.BottomStart),
                 text = stringResource(Strings.book_table_title),
-                onClick = {}
+                onClick = {
+                    navigateBookTable()
+                }
             )
 
 
