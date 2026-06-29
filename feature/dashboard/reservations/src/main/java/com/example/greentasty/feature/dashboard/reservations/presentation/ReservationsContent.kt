@@ -18,14 +18,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.GiveFeedbackBottomSheet
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.NewReservationBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationList
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationManagementBar
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.WaiterGreetingBox
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
 import com.example.greentasty.uikit.components.base.BaseDatePicker
 import com.example.greentasty.uikit.components.base.BaseOptionPicker
@@ -95,15 +98,27 @@ fun ReservationsContent(
         )
     }
 
+    if (state.showNewReservationSheet) {
+        NewReservationBottomSheet(
+            locationName = "48 Rustaveli Avenue",
+            form = state.newReservationForm,
+            onIntent = postIntent,
+            customerSuggestions = emptyList(),
+            fromTimeSlots = state.availableTimeSlots,
+            tables = state.availableTables,
+            isCreateButtonEnabled = state.isCreateReservationAvailable
+        )
+    }
+
     AnimatedVisibility(
-       visible = state.selectedReservationId.isNotEmpty(),
+        visible = state.selectedReservationId.isNotEmpty(),
     ) {
         GiveFeedbackBottomSheet(
             sheetState = sheetState,
             postIntent = postIntent,
             state = state,
 
-        )
+            )
     }
 
     BasePullToRefresh(
@@ -176,11 +191,9 @@ fun ReservationsContent(
                             ?: stringResource(Strings.reservation_any_time)
                     },
                     reservationDate = state.reservations.firstOrNull()?.displayDate
-                        ?: state.selectedDisplayDate
-                ) {
-
-
-                }
+                        ?: state.selectedDisplayDate,
+                    onNewReservationClick = { postIntent(ReservationsContract.Intent.OpenNewReservationSheet) }
+                )
             }
 
             // Reservation content
@@ -200,9 +213,38 @@ fun ReservationsContent(
 
 @DefaultPreview
 @Composable
+fun NewReservationFormRefactoredPreview() {
+    ReservationsContent(
+        state = ReservationsContract.State(
+            showNewReservationSheet = true,
+            newReservationForm = ReservationsContract.NewReservationForm(
+                customerType = CustomerType.EXISTING_CUSTOMER,
+                customerName = "Jane Doe",
+                guestCount = 2,
+                selectedSlot = TimeSlotModel("ts1", "6:00 PM", "8:00 PM"),
+                selectedTable = TableModel("t1", 12, 4)
+            ),
+            availableTimeSlots = listOf(
+                TimeSlotModel("ts1", "6:00 PM", "8:00 PM"),
+                TimeSlotModel("ts2", "8:00 PM", "10:00 PM")
+            ),
+            availableTables = listOf(
+                TableModel("t1", 12, 4),
+                TableModel("t2", 14, 2)
+            ),
+            showWaiterVariant = true
+        ),
+        postIntent = {},
+        navigateMenu = { _, _ -> },
+        navigateBookTable = {}
+    )
+}
+
+@DefaultPreview
+@Composable
 fun ReservationsContentPreview() {
     val mockReservations = listOf(
-        ReservationsContract.ReservationListItem.User(UserReservationModel.mock)
+        ReservationsContract.ReservationListItem.User(UserReservationModel.mock),
     )
     ReservationsContent(
         state = ReservationsContract.State(

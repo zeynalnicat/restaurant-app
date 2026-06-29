@@ -22,6 +22,7 @@ import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
+import com.example.greentasty.feature.dashboard.shared.components.GuestPicker
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseDropdown
 import com.example.greentasty.uikit.components.base.BaseFieldPlaceholder

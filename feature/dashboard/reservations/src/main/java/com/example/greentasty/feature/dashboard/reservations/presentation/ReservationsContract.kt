@@ -10,6 +10,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.TableM
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 
 
 sealed interface ReservationsContract {
@@ -19,6 +20,23 @@ sealed interface ReservationsContract {
         data class TimeChanged(val slot: TimeSlotModel?) : Intent
         data class TableChanged(val table: TableModel?) : Intent
         data object SearchReservations : Intent
+
+        // new reservation form
+        data class CustomerTypeChanged(val type: CustomerType) : Intent
+
+        data class CustomerNameChanged(val name: String) : Intent
+
+        data class GuestCountChanged(val count: Int) : Intent
+
+        data class FromTimeSelected(val slot: TimeSlotModel) : Intent
+
+        data class TableSelectedForNew(val table: TableModel) : Intent
+
+        data object SubmitNewReservation : Intent
+
+        data object OpenNewReservationSheet : Intent
+
+        data object CloseNewReservationSheet : Intent
 
         data class FeedbackTypeChanged(val type: FeedbackType) : Intent
 
@@ -31,7 +49,6 @@ sealed interface ReservationsContract {
         data class GetReservationFeedback(val reservationId: String) : Intent
 
         data class UpdateFeedback(val rating: Double) : Intent
-
 
         data class SubmitFeedback(val rating: Double) : Intent
 
@@ -56,6 +73,14 @@ sealed interface ReservationsContract {
         }
     }
 
+    data class NewReservationForm(
+        val customerType: CustomerType = CustomerType.VISITOR,
+        val customerName: String = "",
+        val guestCount: Int = 1,
+        val selectedSlot: TimeSlotModel? = null,
+        val selectedTable: TableModel? = null,
+    )
+
     data class State(
         val reservations: List<ReservationListItem> = emptyList(),
         val isLoading: Boolean = false,
@@ -77,10 +102,16 @@ sealed interface ReservationsContract {
         val selectedReservationId: String = "",
         val updateFeedback: Boolean = false,
         val selectedFeedbackTab: FeedbackType = FeedbackType.SERVICE_QUALITY,
+        // new reservation
+        val newReservationForm: NewReservationForm = NewReservationForm(),
+        val showNewReservationSheet: Boolean = false,
     ) : UiState {
 
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)
         val selectedDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(lastSearchedDate.ifEmpty { selectedDate })
         val showReservationSummary: Boolean get() = reservations.isNotEmpty()
+
+        val isCreateReservationAvailable: Boolean
+            get() = newReservationForm.selectedSlot != null && newReservationForm.selectedTable != null
     }
 }

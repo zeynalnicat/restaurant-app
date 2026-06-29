@@ -188,5 +188,14 @@
     <string name="reservation_select_table_subtitle">Choose a specific table or any</string>
     <string name="reservation_select_time_subtitle">Select a time slot or leave as Any</string>
     <string name="reservation_table_filter_label">Table %1$d</string>
+
+    <!-- New Reservation Bottom Sheet -->
+    <string name="new_reservation_title">New Reservation</string>
+    <string name="new_reservation_visitor">Visitor</string>
+    <string name="new_reservation_existing_customer">Existing Customer</string>
+    <string name="new_reservation_customer_name_label">Customer\'s Name</string>
+    <string name="new_reservation_customer_name_placeholder">Enter Customer\'s Name</string>
+    <string name="new_reservation_customer_name_hint">e.g. Jonson Doe</string>
+    <string name="new_reservation_select_table">Select a table</string>
 </resources>
 
