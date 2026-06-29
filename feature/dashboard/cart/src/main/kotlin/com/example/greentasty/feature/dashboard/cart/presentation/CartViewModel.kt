@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
 import com.example.greentasty.feature.dashboard.cart.domain.model.Order
 import com.example.greentasty.feature.dashboard.cart.domain.model.OrderItem
 import com.example.greentasty.feature.dashboard.cart.domain.usecase.CancelOrderUseCase
@@ -69,6 +70,15 @@ class CartViewModel(
 
             is CartContract.Intent.ModifyQuantity -> {
                 modifyPreOrder(intent.reservationId, intent.dishId, intent.delta)
+            }
+
+            CartContract.Intent.Refresh -> {
+                setState {
+                    copy(
+                        cart = CartModel.EMPTY
+                    )
+                }
+                fetchOrders()
             }
         }
     }
@@ -218,14 +228,20 @@ class CartViewModel(
     }
 
     private suspend fun fetchOrders() {
+        if (currentState.cart != CartModel.EMPTY && !currentState.isLoading) return
         showLoading()
         setState { copy(isLoading = true) }
 
         getOrdersUseCase(Unit).onSuccess {
-            setState { copy(cart = it) }
-
+            setState { 
+                copy(
+                    cart = it,
+                    isLoading = false
+                ) 
+            }
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+
         }
         setState { copy(isLoading = false) }
         hideLoading()

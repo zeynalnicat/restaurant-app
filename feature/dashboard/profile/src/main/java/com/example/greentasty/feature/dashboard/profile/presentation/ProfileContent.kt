@@ -3,7 +3,6 @@ package com.example.greentasty.feature.dashboard.profile.presentation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -39,7 +38,6 @@ fun ProfileContent(
         modifier = Modifier
             .statusBarsPadding()
             .fillMaxWidth()
-            .navigationBarsPadding()
             .verticalScroll(scrollState)
     ) {
         Column(

@@ -108,7 +108,7 @@ fun ReservationsContent(
 
     BasePullToRefresh(
         isRefreshing = state.isLoading && state.reservations.isNotEmpty(),
-        onRefresh = { postIntent(ReservationsContract.Intent.SearchReservations) }
+        onRefresh = { postIntent(ReservationsContract.Intent.Refresh) }
     ) {
         Column(
             modifier = Modifier

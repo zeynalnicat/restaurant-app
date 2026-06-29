@@ -117,21 +117,28 @@ class ReservationsViewModel(
             ReservationsContract.Intent.SearchReservations -> {
                 viewModelScope.launch { getReservations() }
             }
+
+            ReservationsContract.Intent.Refresh -> {
+                setState {
+                    copy(
+                        reservations = emptyList(),
+                        hasLoadedReservations = false,
+                        isLoading = false
+                    )
+                }
+                getReservations()
+            }
         }
     }
 
 
     private suspend fun getReservations() {
-        showLoading()
         setState { copy(isLoading = true) }
 
         val role = sessionManager.session.first().role
 
         if (role == AuthenticationRole.WAITER) fetchWaiterReservations()
         else fetchUserReservations()
-
-        setState { copy(isLoading = false) }
-        hideLoading()
     }
 
     private suspend fun fetchWaiterReservations() {
@@ -149,11 +156,17 @@ class ReservationsViewModel(
                             it
                         )
                     },
-                    hasLoadedReservations = true
+                    hasLoadedReservations = true,
+                    isLoading = false
                 )
             }
         }.onFailure {
-            setState { copy(hasLoadedReservations = true) }
+            setState { 
+                copy(
+                    hasLoadedReservations = true,
+                    isLoading = false
+                )
+            }
             it.printStackTrace()
         }
     }
@@ -163,11 +176,17 @@ class ReservationsViewModel(
             setState {
                 copy(
                     reservations = userList.map { ReservationsContract.ReservationListItem.User(it) },
-                    hasLoadedReservations = true
+                    hasLoadedReservations = true,
+                    isLoading = false
                 )
             }
         }.onFailure {
-            setState { copy(hasLoadedReservations = true) }
+            setState { 
+                copy(
+                    hasLoadedReservations = true,
+                    isLoading = false
+                )
+            }
             it.printStackTrace()
         }
     }

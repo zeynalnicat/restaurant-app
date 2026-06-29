@@ -65,7 +65,6 @@ fun HomeContent(
 
 
     LazyVerticalGrid(
-        modifier = Modifier.padding(bottom = BaseTheme.dimens.dp16),
         state = gridState,
         columns = GridCells.Fixed(2),
     ) {
@@ -144,22 +143,7 @@ fun HomeContent(
 
         }
 
-//        if (state.locations.isEmpty() && state.isLocationLoading) {
-//            items(2, span = { GridItemSpan(maxLineSpan) }) { index ->
-//                Box(
-//                    modifier = Modifier
-//                        .padding(
-//                            top = BaseTheme.dimens.dp12,
-//                        )
-//                        .padding(horizontal = BaseTheme.dimens.dp16)
-//                ) {
-//                    LocationContainer(
-//                        location = LocationModel.mock,
-//                        isLoading = true
-//                    )
-//                }
-//            }
-//        }
+
 
         items(
             span = { GridItemSpan(maxLineSpan) },
