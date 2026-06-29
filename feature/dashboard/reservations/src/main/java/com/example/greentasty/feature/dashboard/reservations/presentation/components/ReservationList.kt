@@ -3,7 +3,6 @@ package com.example.greentasty.feature.dashboard.reservations.presentation.compo
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -12,8 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.reservations.presentation.mapper.toCardUiModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
+import com.example.greentasty.feature.dashboard.reservations.presentation.mapper.toCardUiModel
 import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
@@ -31,7 +30,7 @@ fun ReservationList(
 ) {
     when {
         !hasLoaded -> {
-            Box(modifier = Modifier.fillMaxSize())
+            Box(modifier = modifier)
         }  // To show empty space when loading
 
         reservations.isEmpty() -> {

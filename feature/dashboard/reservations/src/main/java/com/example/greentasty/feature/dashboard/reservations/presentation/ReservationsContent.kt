@@ -137,19 +137,7 @@ fun ReservationsContent(
                 style = BaseTheme.style.s32Medium,
             )
 
-            if (state.reservations.isEmpty() && state.isLoading) {
-                repeat(6) {
-                    ReservationContainer(
-                        model = ReservationCardUiModel.mock,
-                        postIntent = postIntent,
-                        navigateMenu = navigateMenu,
-                        isLoading = true
-                    )
 
-                    Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-                }
-
-            }
 
             // Waiter Greeting!
             if (state.showWaiterVariant) {
@@ -176,6 +164,22 @@ fun ReservationsContent(
                 ) {
                     postIntent(ReservationsContract.Intent.SearchReservations)
                 }
+            }
+
+            if (state.reservations.isEmpty() && state.isLoading && !state.hasLoadedReservations) {
+
+                Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
+                repeat(6) {
+                    ReservationContainer(
+                        model = ReservationCardUiModel.mock,
+                        postIntent = postIntent,
+                        navigateMenu = navigateMenu,
+                        isLoading = true
+                    )
+
+                    Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
+                }
+
             }
 
             // Summary Row

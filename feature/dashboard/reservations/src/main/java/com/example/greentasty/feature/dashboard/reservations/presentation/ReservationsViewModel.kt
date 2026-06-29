@@ -267,6 +267,17 @@ class ReservationsViewModel(
                         showWaiterVariant = isStaff
                     )
                 }
+
+                if (session.isAuthorized) {
+                    getReservations()
+                } else {
+                    setState {
+                        copy(
+                            reservations = emptyList(),
+                            hasLoadedReservations = false
+                        )
+                    }
+                }
             }
         }
     }

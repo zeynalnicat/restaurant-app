@@ -24,10 +24,9 @@ class CartRepositoryImpl(
             val response = cartApi.fetchCart()
 
             val data = response.data ?: throw AppException.HttpException(
-                code = 500, errorBody =
-                    response.message ?: AppErrors.UNKNOWN_ERROR
+                code = 500,
+                errorBody = response.message ?: AppErrors.UNKNOWN_ERROR
             )
-
             data.toModel()
         }
     }

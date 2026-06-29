@@ -7,8 +7,10 @@ import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.toAuthenticationRole
 import com.example.greentasty.core.database.UserPreferencesDataSource
+import com.example.greentasty.core.network.clearTokens
 import com.example.greentasty.feature.auth.login.data.network.LoginApi
 import com.example.greentasty.feature.auth.login.domain.LoginRepository
+import io.ktor.client.HttpClient
 import org.koin.core.annotation.Single
 
 @Single
@@ -16,6 +18,7 @@ class LoginRepositoryImpl(
     private val loginApi: LoginApi,
     private val tokenStorage: TokenStorage,
     private val userPreferencesDataSource: UserPreferencesDataSource,
+    private val httpClient: HttpClient,
 ) : BaseRepository(), LoginRepository {
 
     override suspend fun login(email: String, password: String): Result<Unit> {
@@ -46,6 +49,8 @@ class LoginRepositoryImpl(
 
             tokenStorage.saveRefreshToken(refreshToken)
             tokenStorage.saveIdToken(idToken)
+
+            httpClient.clearTokens()
 
             val role = loginData.role.toAuthenticationRole()
             userPreferencesDataSource.setRole(role)
