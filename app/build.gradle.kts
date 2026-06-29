@@ -18,7 +18,7 @@ firebaseAppDistributionDefault {
     }
     artifactType = "APK"
     releaseNotes = "New release from CI/CD"
-    testers = "nicatt.zeynalli@gmail.com, akuabass11@gmail.com, aytan.mirzayeva.qa@gmail.com"
+    testers = "nicatt.zeynalli@gmail.com, akuabass11@gmail.com, aytan.mirzayeva.qa@gmail.com, tofig_aghazada@epam.com, turabeybaliyevv@gmail.com"
 }
 
 

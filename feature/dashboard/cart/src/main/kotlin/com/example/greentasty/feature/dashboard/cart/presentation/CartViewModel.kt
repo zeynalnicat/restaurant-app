@@ -233,14 +233,18 @@ class CartViewModel(
         setState { copy(isLoading = true) }
 
         getOrdersUseCase(Unit).onSuccess {
-            setState { 
+            setState {
                 copy(
                     cart = it,
                     isLoading = false
-                ) 
+                )
             }
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            setState {
+                copy(
+                    cart = CartModel.EMPTY,
+                )
+            }
 
         }
         setState { copy(isLoading = false) }
