@@ -2,8 +2,11 @@ package com.example.greentasty.feature.dashboard.cart.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
 import com.example.greentasty.feature.dashboard.cart.domain.model.Order
 import com.example.greentasty.feature.dashboard.cart.domain.model.OrderItem
@@ -24,9 +27,14 @@ class CartViewModel(
     private val submitOrderUseCase: SubmitOrderUseCase,
     private val cancelOrderUseCase: CancelOrderUseCase,
     private val editSubmittedOrderUseCase: EditSubmittedOrderUseCase,
+    private val sessionManager: SessionManager,
 ) : BaseViewModel<CartContract.State, CartContract.Intent, CartContract.Effect>(
     CartContract.State()
 ) {
+
+    init {
+        observeSession()
+    }
 
 
     override suspend fun handleIntent(intent: CartContract.Intent) {
@@ -79,6 +87,18 @@ class CartViewModel(
                     )
                 }
                 fetchOrders()
+            }
+        }
+    }
+
+    private fun observeSession() {
+        viewModelScope.launch {
+            sessionManager.session.collect { session ->
+                if (session.isAuthorized) {
+                    fetchOrders()
+                } else {
+                    setState { copy(cart = CartModel.EMPTY) }
+                }
             }
         }
     }
