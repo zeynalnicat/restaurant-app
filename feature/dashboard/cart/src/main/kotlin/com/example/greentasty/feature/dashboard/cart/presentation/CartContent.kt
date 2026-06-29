@@ -27,6 +27,7 @@ import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseBottomSheet
 import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BasePullToRefresh
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -48,131 +49,137 @@ fun CartContent(
         postIntent(CartContract.Intent.FetchOrders)
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(BaseTheme.dimens.dp16)
-            .verticalScroll(scrollState)
+    BasePullToRefresh(
+        isRefreshing = state.isLoading && (state.cart.draftOrders.isNotEmpty() || state.cart.submittedOrders.isNotEmpty()),
+        onRefresh = { postIntent(CartContract.Intent.FetchOrders) }
     ) {
-
-        BaseText(
-            text = stringResource(Strings.cart_title),
-            style = BaseTheme.style.s32Medium,
-        )
-
-        Spacer(BaseTheme.dimens.dp24)
-
-        if (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty() && !state.isLoading) {
-            Box(
-                modifier = Modifier.weight(1f),
-                contentAlignment = Alignment.Center
-            ) {
-                NoContentContainer(
-                    title = stringResource(Strings.cart_empty_title),
-                    description = stringResource(Strings.cart_empty_description),
-                    iconRes = Drawables.empty_cart,
-                    action = navigateReservations,
-                    actionTitle = stringResource(Strings.cart_go_reservations)
-
-                )
-            }
-        }
-
-        if (
-            state.isLoading && (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty())
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(BaseTheme.dimens.dp16)
+                .verticalScroll(scrollState)
         ) {
-            repeat(6) {
-                NotSubmittedDishContainer(
-                    cartDishModel = CartDishModel.mock,
-                    postIntent = postIntent,
-                    reservationId = "",
-                    isLoading = true
+
+            BaseText(
+                text = stringResource(Strings.cart_title),
+                style = BaseTheme.style.s32Medium,
+            )
+
+            Spacer(BaseTheme.dimens.dp24)
+
+            if (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty() && !state.isLoading) {
+                Box(
+                    modifier = Modifier.weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    NoContentContainer(
+                        title = stringResource(Strings.cart_empty_title),
+                        description = stringResource(Strings.cart_empty_description),
+                        iconRes = Drawables.empty_cart,
+                        action = navigateReservations,
+                        actionTitle = stringResource(Strings.cart_go_reservations)
+
+                    )
+                }
+            }
+
+            if (
+                state.isLoading && (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty())
+            ) {
+                repeat(6) {
+                    NotSubmittedDishContainer(
+                        cartDishModel = CartDishModel.mock,
+                        postIntent = postIntent,
+                        reservationId = "",
+                        isLoading = true
+                    )
+
+                    Spacer(BaseTheme.dimens.dp16)
+                }
+            }
+
+            state.cart.draftOrders.ifEmpty { null }?.let {
+
+                NotSubmittedSection(
+                    state = state,
+                    postIntent = postIntent
                 )
 
                 Spacer(BaseTheme.dimens.dp16)
             }
-        }
 
-        state.cart.draftOrders.ifEmpty { null }?.let {
+            state.cart.submittedOrders.ifEmpty { null }?.let {
+                SubmittedSection(
+                    state = state,
+                    postIntent = postIntent
+                )
+            }
 
-            NotSubmittedSection(
-                state = state,
-                postIntent = postIntent
-            )
+            AnimatedVisibility(
+                visible = state.selectedPreOrder != null
+            ) {
+                state.selectedPreOrder?.let { selected ->
+                    BaseBottomSheet(
+                        onDismissRequest = { postIntent(CartContract.Intent.ClearEditPreOrder) },
+                        sheetState = sheetState
 
-            Spacer(BaseTheme.dimens.dp16)
-        }
-
-        state.cart.submittedOrders.ifEmpty { null }?.let {
-            SubmittedSection(
-                state = state,
-                postIntent = postIntent
-            )
-        }
-
-        AnimatedVisibility(
-            visible = state.selectedPreOrder != null
-        ) {
-            state.selectedPreOrder?.let { selected ->
-                BaseBottomSheet(
-                    onDismissRequest = { postIntent(CartContract.Intent.ClearEditPreOrder) },
-                    sheetState = sheetState
-
-                ) {
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                BaseTheme.dimens.dp16
-                            )
                     ) {
 
-                        selected.items.forEach {
-                            NotSubmittedDishContainer(
-                                cartDishModel = it,
-                                postIntent = postIntent,
-                                reservationId = selected.reservationId,
-                                isDraftOrder = false
-                            )
-                            Spacer(BaseTheme.dimens.dp8)
-
-                        }
-
-
-                        Spacer(BaseTheme.dimens.dp8)
-                        BaseButton(
-                            modifier = Modifier.fillMaxWidth(),
-                            style = ButtonStyle.Secondary,
-                            leadingIconRes = Drawables.icon_plus,
-                            text = stringResource(Strings.cart_add_dishes),
-                            onClick = {}
-                        )
-
-                        Spacer(BaseTheme.dimens.dp10)
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    BaseTheme.dimens.dp16
+                                )
                         ) {
-                            BaseText(
-                                text = stringResource(Strings.cart_total_payment),
-                                style = BaseTheme.style.s14Medium,
+
+                            selected.items.forEach {
+                                NotSubmittedDishContainer(
+                                    cartDishModel = it,
+                                    postIntent = postIntent,
+                                    reservationId = selected.reservationId,
+                                    isDraftOrder = false
+                                )
+                                Spacer(BaseTheme.dimens.dp8)
+
+                            }
+
+
+                            Spacer(BaseTheme.dimens.dp8)
+                            BaseButton(
+                                modifier = Modifier.fillMaxWidth(),
+                                style = ButtonStyle.Secondary,
+                                leadingIconRes = Drawables.icon_plus,
+                                text = stringResource(Strings.cart_add_dishes),
+                                onClick = {}
                             )
 
-                            Spacer(BaseTheme.dimens.dp16)
+                            Spacer(BaseTheme.dimens.dp10)
 
-                            BaseText(
-                                text = "${selected.totalPrice.toCleanString()} $",
-                                style = BaseTheme.style.s20Medium,
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.End,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                BaseText(
+                                    text = stringResource(Strings.cart_total_payment),
+                                    style = BaseTheme.style.s14Medium,
+                                )
+
+                                Spacer(BaseTheme.dimens.dp16)
+
+                                BaseText(
+                                    text = "${selected.totalPrice.toCleanString()} $",
+                                    style = BaseTheme.style.s20Medium,
+                                )
+                            }
                         }
                     }
                 }
             }
+
+
         }
-
-
     }
+
 }
