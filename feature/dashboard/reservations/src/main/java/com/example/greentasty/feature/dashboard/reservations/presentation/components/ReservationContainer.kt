@@ -74,7 +74,7 @@ fun ReservationContainer(
     ) {
 
         if (isLoading) {
-            androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(BaseTheme.dimens.dp100))
+            androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(BaseTheme.dimens.dp130))
             return@Box
         }
         Column {

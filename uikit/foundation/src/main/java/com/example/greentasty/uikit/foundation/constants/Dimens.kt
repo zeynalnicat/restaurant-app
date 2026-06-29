@@ -58,6 +58,8 @@ data object Dimens {
 
     val dp100 = 100.dp
 
+    val dp130 = 130.dp
+
     val dp200 = 200.dp
     val splash_logo = 240.dp
 
