@@ -27,7 +27,7 @@ class LocationRepositoryImpl(
             val data = response.data ?: throw AppException.HttpException(code = 500)
 
             data.toModel().copy(
-                imageUrl = "https://res.cloudinary.com/tourhq/image/upload/c_fill,f_auto,fl_progressive,g_auto,h_900,q_auto:best,w_1800/n9qxgfuhgvi2ty1tieca"
+                imageUrl = if (data.imageUrl.isNullOrEmpty()) "https://res.cloudinary.com/tourhq/image/upload/c_fill,f_auto,fl_progressive,g_auto,h_900,q_auto:best,w_1800/n9qxgfuhgvi2ty1tieca" else data.imageUrl
             )
         }
     }
