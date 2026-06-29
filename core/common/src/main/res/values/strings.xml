@@ -197,5 +197,6 @@
     <string name="new_reservation_customer_name_placeholder">Enter Customer\'s Name</string>
     <string name="new_reservation_customer_name_hint">e.g. Jonson Doe</string>
     <string name="new_reservation_select_table">Select a table</string>
+    <string name="new_reservation_create_success">Reservation has been created successfully!</string>
 </resources>
 

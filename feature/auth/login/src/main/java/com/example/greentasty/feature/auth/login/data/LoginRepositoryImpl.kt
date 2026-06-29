@@ -58,9 +58,11 @@ class LoginRepositoryImpl(
             if (role == AuthenticationRole.WAITER) {
                 userPreferencesDataSource.setWaiterUsername(loginData.username)
                 userPreferencesDataSource.setWaiterLocationId(loginData.locationId)
+                userPreferencesDataSource.setLocationAddress(loginData.locationAddress)
             } else{
                 userPreferencesDataSource.setWaiterUsername(null)
                 userPreferencesDataSource.setWaiterLocationId(null)
+                userPreferencesDataSource.setLocationAddress(null)
             } // clear in log-out
         }
 

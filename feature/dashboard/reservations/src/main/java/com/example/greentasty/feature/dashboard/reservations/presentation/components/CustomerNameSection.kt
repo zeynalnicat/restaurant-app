@@ -17,11 +17,19 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.PopupProperties
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
@@ -62,9 +70,17 @@ fun CustomerNameSection(
         DropdownMenu(
             expanded = showSuggestions,
             onDismissRequest = {},
+            properties = PopupProperties(focusable = false),
             modifier = Modifier
-                .width(with(LocalDensity.current) { containerWidth.toDp() })
-                .background(BaseTheme.palette.neutral0),
+                .width(with(LocalDensity.current) { containerWidth.toDp() - BaseTheme.dimens.dp24 })
+                .heightIn(max = BaseTheme.dimens.dp48 * 3)
+                .background(BaseTheme.palette.neutral0)
+                .border(
+                    BaseTheme.dimens.dp1,
+                    BaseTheme.palette.neutral200,
+                    RoundedCornerShape(BaseTheme.dimens.dp8),
+                ),
+            offset = DpOffset(x = BaseTheme.dimens.dp12, y = (-32).dp),
         ) {
             suggestions.forEachIndexed { index, suggestion ->
                 DropdownMenuItem(
@@ -102,7 +118,13 @@ private fun CustomerNameSectionWithValuePreview() {
     CustomerNameSection(
         value = "Jonson",
         onValueChange = {},
-        suggestions = listOf("Jonson Doe", "Jonson Morar", "Jonson Douglas"),
+        suggestions = listOf(
+            "Jonson Doe",
+            "Jonson Morar",
+            "Jonson Douglas",
+            "Jonson Smith",
+            "Jonson Brown",
+        ),
         onSuggestionSelected = {},
     )
 }

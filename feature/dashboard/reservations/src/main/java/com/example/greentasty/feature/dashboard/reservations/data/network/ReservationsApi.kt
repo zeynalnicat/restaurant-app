@@ -3,6 +3,8 @@ package com.example.greentasty.feature.dashboard.reservations.data.network
 import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.network.constants.ApiConstants
+import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
+import com.example.greentasty.feature.dashboard.reservations.data.model.CustomerDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.FeedbackDetailResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.SubmitFeedbackRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.TableDto
@@ -121,6 +123,21 @@ class ReservationsApi(
                 reservationId
             )
         ).body()
+    }
 
+    suspend fun searchCustomers(
+        query: String,
+    ): NetworkResponseModel<List<CustomerDto>> {
+        return httpClient.get(ApiConstants.CUSTOMER_SEARCH) {
+            parameter("search", query)
+        }.body()
+    }
+
+    suspend fun createReservation(
+        request: CreateReservationRequestDto,
+    ): NetworkResponseModel<WaiterReservationDto> {
+        return httpClient.post(ApiConstants.WAITER_RESERVATIONS) {
+            setBody(request)
+        }.body()
     }
 }

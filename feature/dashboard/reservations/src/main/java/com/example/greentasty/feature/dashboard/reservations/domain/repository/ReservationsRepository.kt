@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.reservations.domain.repository
 
+import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackDetailModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
@@ -7,6 +8,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.TableM
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 
 interface ReservationsRepository {
 
@@ -41,4 +43,14 @@ interface ReservationsRepository {
         description: String,
         rating: Double
     ): Result<Unit>
+
+    suspend fun searchCustomers(query: String): Result<List<CustomerModel>>
+
+    suspend fun createReservation(
+        guestType: CustomerType,
+        tableId: String,
+        timeSlotId: String,
+        date: String,
+        guests: Int,
+    ): Result<WaiterReservationModel>
 }

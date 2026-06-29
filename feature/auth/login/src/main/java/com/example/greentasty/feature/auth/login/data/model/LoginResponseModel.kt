@@ -17,5 +17,7 @@ data class LoginResponseModel(
     @SerialName("role")
     val role: String? = null,
     @SerialName("locationId")
-    val locationId: String? = null
+    val locationId: String? = null,
+    @SerialName("locationAddress")
+    val locationAddress: String? = null
 )

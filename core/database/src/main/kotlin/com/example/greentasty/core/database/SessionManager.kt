@@ -15,14 +15,16 @@ class SessionManager(
         tokenStorage.refreshTokenFlow,
         userPreferencesDataSource.role,
         userPreferencesDataSource.waiterUsername,
-        userPreferencesDataSource.waiterLocationId
-    ) { token, role, username, locationId ->
+        userPreferencesDataSource.waiterLocationId,
+        userPreferencesDataSource.locationAddress
+    ) { token, role, username, locationId, locationAddress ->
         val authorized = !token.isNullOrBlank()
         Session(
             token = token ?: "",
             role = if (authorized) role else AuthenticationRole.GUEST,
             waiterUsername = username,
             waiterLocationId = locationId,
+            locationAddress = locationAddress,
             isAuthorized = authorized
         )
     }

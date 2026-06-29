@@ -23,7 +23,7 @@ data class WaiterReservationModel(
     val guestTypeLabel: String?
         get() = when (guestType?.uppercase()) {
             "VISITOR" -> "Visitor ${visitorNumber ?: ""}".trim()
-            "EXISTING_CUSTOMER" -> "Customer"
+            "EXISTING CUSTOMER" -> "Customer"
             else -> null
         }
 

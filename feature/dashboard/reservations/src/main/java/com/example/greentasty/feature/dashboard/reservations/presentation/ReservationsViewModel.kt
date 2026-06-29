@@ -9,13 +9,18 @@ import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CreateReservationUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationFeedbackUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationWaiterDetailsUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationsUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetTablesUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SearchCustomersUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SubmitFeedbackUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.UpdateReservationFeedbackUseCase
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -34,6 +39,8 @@ class ReservationsViewModel(
     private val submitFeedbackUseCase: SubmitFeedbackUseCase,
     private val getReservationFeedbackUseCase: GetReservationFeedbackUseCase,
     private val updateReservationFeedbackUseCase: UpdateReservationFeedbackUseCase,
+    private val searchCustomersUseCase: SearchCustomersUseCase,
+    private val createReservationUseCase: CreateReservationUseCase,
     private val sessionManager: SessionManager,
 ) :
     BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
@@ -41,6 +48,8 @@ class ReservationsViewModel(
             selectedDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()),
         )
     ) {
+
+    private var customerSearchJob: Job? = null
 
     init {
         observeRole()
@@ -119,11 +128,46 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.CustomerTypeChanged -> {
-                setState { copy(newReservationForm = newReservationForm.copy(customerType = intent.type)) }
+                customerSearchJob?.cancel()
+                setState {
+                    copy(
+                        newReservationForm = newReservationForm.copy(
+                            customerType = intent.type,
+                            customerSearchResults = emptyList(),
+                        )
+                    )
+                }
             }
 
             is ReservationsContract.Intent.CustomerNameChanged -> {
                 setState { copy(newReservationForm = newReservationForm.copy(customerName = intent.name)) }
+                customerSearchJob?.cancel()
+                if (intent.name.isBlank() || currentState.newReservationForm.customerType != CustomerType.EXISTING_CUSTOMER) {
+                    setState {
+                        copy(
+                            newReservationForm = newReservationForm.copy(
+                                customerSearchResults = emptyList()
+                            )
+                        )
+                    }
+                    return
+                }
+                customerSearchJob = viewModelScope.launch {
+                    delay(200)
+                    searchCustomers(intent.name)
+                }
+            }
+
+            is ReservationsContract.Intent.CustomerSuggestionSelected -> {
+                customerSearchJob?.cancel()
+                setState {
+                    copy(
+                        newReservationForm = newReservationForm.copy(
+                            customerName = intent.name,
+                            customerSearchResults = emptyList(),
+                        )
+                    )
+                }
             }
 
             is ReservationsContract.Intent.GuestCountChanged -> {
@@ -155,8 +199,7 @@ class ReservationsViewModel(
             }
 
             ReservationsContract.Intent.SubmitNewReservation -> {
-                // TODO: Implement actual submission logic
-                setState { copy(showNewReservationSheet = false) }
+                submitNewReservation()
             }
 
             ReservationsContract.Intent.Refresh -> {
@@ -264,7 +307,8 @@ class ReservationsViewModel(
                 setState {
                     copy(
                         waiterName = session.waiterUsername,
-                        showWaiterVariant = isStaff
+                        showWaiterVariant = isStaff,
+                        locationAddress = session.locationAddress
                     )
                 }
 
@@ -333,6 +377,43 @@ class ReservationsViewModel(
                     selectedFeedbackTab = it.type
                 )
             }
+        }
+        hideLoading()
+    }
+
+    private suspend fun searchCustomers(query: String) {
+        searchCustomersUseCase(query)
+            .onSuccess { customers ->
+                setState { copy(newReservationForm = newReservationForm.copy(customerSearchResults = customers)) }
+            }
+            .onFailure { it.printStackTrace() }
+    }
+
+    private suspend fun submitNewReservation() {
+        val form = currentState.newReservationForm
+        val slot = form.selectedSlot ?: return
+        val table = form.selectedTable ?: return
+
+        showLoading()
+        createReservationUseCase(
+            CreateReservationUseCase.Params(
+                guestType = form.customerType,
+                tableId = table.id,
+                timeSlotId = slot.id,
+                date = currentState.selectedDate,
+                guests = form.guestCount,
+            )
+        ).onSuccess {
+            setState {
+                copy(
+                    showNewReservationSheet = false,
+                    newReservationForm = ReservationsContract.NewReservationForm(), // clean form
+                )
+            }
+            showSuccess(UiText.StringResource(Strings.new_reservation_create_success))
+            getReservations()
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }

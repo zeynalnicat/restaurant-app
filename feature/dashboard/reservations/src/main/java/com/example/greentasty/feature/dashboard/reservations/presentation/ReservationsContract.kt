@@ -3,12 +3,13 @@ package com.example.greentasty.feature.dashboard.reservations.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
-import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
 import com.example.greentasty.core.common.util.DateTimeUtils
+import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 
@@ -31,6 +32,8 @@ sealed interface ReservationsContract {
         data class FromTimeSelected(val slot: TimeSlotModel) : Intent
 
         data class TableSelectedForNew(val table: TableModel) : Intent
+
+        data class CustomerSuggestionSelected(val name: String) : Intent
 
         data object SubmitNewReservation : Intent
 
@@ -79,7 +82,11 @@ sealed interface ReservationsContract {
         val guestCount: Int = 1,
         val selectedSlot: TimeSlotModel? = null,
         val selectedTable: TableModel? = null,
-    )
+        val customerSearchResults: List<CustomerModel> = emptyList(),
+    ) {
+        val customerSuggestions: List<String>
+            get() = customerSearchResults.map { it.fullName }
+    }
 
     data class State(
         val reservations: List<ReservationListItem> = emptyList(),
@@ -105,6 +112,7 @@ sealed interface ReservationsContract {
         // new reservation
         val newReservationForm: NewReservationForm = NewReservationForm(),
         val showNewReservationSheet: Boolean = false,
+        val locationAddress: String? = null
     ) : UiState {
 
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)
@@ -112,6 +120,14 @@ sealed interface ReservationsContract {
         val showReservationSummary: Boolean get() = reservations.isNotEmpty()
 
         val isCreateReservationAvailable: Boolean
-            get() = newReservationForm.selectedSlot != null && newReservationForm.selectedTable != null
+            get() {
+                val isBasicDetailsValid = newReservationForm.selectedSlot != null && newReservationForm.selectedTable != null
+                val isCustomerValid = if (newReservationForm.customerType == CustomerType.EXISTING_CUSTOMER) {
+                    newReservationForm.customerName.isNotEmpty()
+                } else {
+                    true
+                }
+                return isBasicDetailsValid && isCustomerValid
+            }
     }
 }

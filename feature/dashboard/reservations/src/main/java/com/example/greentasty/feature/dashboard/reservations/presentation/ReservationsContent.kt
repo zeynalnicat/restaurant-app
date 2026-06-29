@@ -100,10 +100,10 @@ fun ReservationsContent(
 
     if (state.showNewReservationSheet) {
         NewReservationBottomSheet(
-            locationName = "48 Rustaveli Avenue",
+            locationName = state.locationAddress ?: "",
             form = state.newReservationForm,
             onIntent = postIntent,
-            customerSuggestions = emptyList(),
+            customerSuggestions = state.newReservationForm.customerSuggestions,
             fromTimeSlots = state.availableTimeSlots,
             tables = state.availableTables,
             isCreateButtonEnabled = state.isCreateReservationAvailable
@@ -136,7 +136,6 @@ fun ReservationsContent(
                 text = stringResource(Strings.reservations_title),
                 style = BaseTheme.style.s32Medium,
             )
-
 
 
             // Waiter Greeting!
