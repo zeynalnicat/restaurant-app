@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -19,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.util.toCleanString
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartDishModel
+import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
 import com.example.greentasty.feature.dashboard.cart.presentation.components.NotSubmittedDishContainer
 import com.example.greentasty.feature.dashboard.cart.presentation.components.NotSubmittedSection
 import com.example.greentasty.feature.dashboard.cart.presentation.components.SubmittedSection
@@ -55,7 +57,7 @@ fun CartContent(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .padding(BaseTheme.dimens.dp16)
                 .verticalScroll(scrollState)
         ) {
@@ -67,7 +69,7 @@ fun CartContent(
 
             Spacer(BaseTheme.dimens.dp24)
 
-            if (state.cart.draftOrders.isEmpty() && state.cart.submittedOrders.isEmpty() && !state.isLoading) {
+            if (state.cart == CartModel.EMPTY && !state.isLoading ) {
                 Box(
                     modifier = Modifier.weight(1f),
                     contentAlignment = Alignment.Center
