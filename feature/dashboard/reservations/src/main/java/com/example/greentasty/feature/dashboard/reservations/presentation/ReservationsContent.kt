@@ -21,10 +21,12 @@ import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.GiveFeedbackBottomSheet
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationList
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationManagementBar
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.WaiterGreetingBox
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
 import com.example.greentasty.uikit.components.base.BaseDatePicker
 import com.example.greentasty.uikit.components.base.BaseOptionPicker
 import com.example.greentasty.uikit.components.base.BaseText
@@ -114,6 +116,20 @@ fun ReservationsContent(
             text = stringResource(Strings.reservations_title),
             style = BaseTheme.style.s32Medium,
         )
+
+        if(state.reservations.isEmpty() && state.isLoading){
+            repeat(6){
+                ReservationContainer(
+                    model = ReservationCardUiModel.mock,
+                    postIntent = postIntent,
+                    navigateMenu = navigateMenu,
+                    isLoading = true
+                )
+
+                Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
+            }
+
+        }
 
         // Waiter Greeting!
         if (state.showWaiterVariant) {

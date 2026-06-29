@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -38,6 +39,7 @@ import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.modifier.shimmer
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
@@ -45,13 +47,15 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun ReservationContainer(
     model: ReservationCardUiModel,
     postIntent: (ReservationsContract.Intent) -> Unit,
-    navigateMenu: (String,String) -> Unit,
+    navigateMenu: (String, String) -> Unit,
+    isLoading: Boolean = false,
 ) {
     var isExpanded by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
+
             .shadow(
                 elevation = BaseTheme.dimens.dp8,
                 shape = RoundedCornerShape(BaseTheme.dimens.dp24)
@@ -66,7 +70,13 @@ fun ReservationContainer(
                 color = BaseTheme.palette.neutral100,
                 shape = RoundedCornerShape(BaseTheme.dimens.dp24)
             )
+            .shimmer(isLoading)
     ) {
+
+        if (isLoading) {
+            androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(BaseTheme.dimens.dp100))
+            return@Box
+        }
         Column {
             // Header
             Row(
@@ -258,6 +268,7 @@ fun ReservationContainer(
                         ReservationActions.EDIT,
                         ReservationActions.LEAVE_FEEDBACK,
                         ReservationActions.UPDATE_FEEDBACK -> ButtonStyle.Secondary
+
                         else -> ButtonStyle.Primary
                     }
 
@@ -286,14 +297,14 @@ fun ReservationContainer(
                         ReservationActions.PRE_ORDER -> {
                             {
                                 navigateMenu(
-                                    model.locationId?:"",
+                                    model.locationId ?: "",
                                     model.reservationId
                                 )
                             }
                         }
 
                         ReservationActions.EDIT_PRE_ORDER -> {
-                            {  }
+                            { }
                         }
 
                         ReservationActions.EDIT_ORDER -> {
