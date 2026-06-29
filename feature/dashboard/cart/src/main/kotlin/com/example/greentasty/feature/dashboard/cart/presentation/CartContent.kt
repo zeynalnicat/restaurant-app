@@ -51,7 +51,7 @@ fun CartContent(
 
     BasePullToRefresh(
         isRefreshing = state.isLoading && (state.cart.draftOrders.isNotEmpty() || state.cart.submittedOrders.isNotEmpty()),
-        onRefresh = { postIntent(CartContract.Intent.FetchOrders) }
+        onRefresh = { postIntent(CartContract.Intent.Refresh) }
     ) {
         Column(
             modifier = Modifier

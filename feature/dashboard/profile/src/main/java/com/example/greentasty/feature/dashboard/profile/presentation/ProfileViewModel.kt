@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetProfileUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveAccountInfoUseCase
@@ -92,6 +93,7 @@ class ProfileViewModel(
 
 
     private suspend fun getProfile() {
+        if(currentState.profile != ProfileModel.EMPTY) return
         showLoading()
         getProfileUseCase(Unit).onSuccess {
             setState { copy(profile = it, isLoading = false) }

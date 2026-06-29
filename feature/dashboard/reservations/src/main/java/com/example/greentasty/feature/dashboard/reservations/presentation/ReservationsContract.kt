@@ -35,6 +35,8 @@ sealed interface ReservationsContract {
 
         data class SubmitFeedback(val rating: Double) : Intent
 
+        data object Refresh: Intent
+
     }
 
     sealed interface Effect : UiEffect

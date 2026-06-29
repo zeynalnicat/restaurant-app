@@ -143,22 +143,7 @@ fun HomeContent(
 
         }
 
-//        if (state.locations.isEmpty() && state.isLocationLoading) {
-//            items(2, span = { GridItemSpan(maxLineSpan) }) { index ->
-//                Box(
-//                    modifier = Modifier
-//                        .padding(
-//                            top = BaseTheme.dimens.dp12,
-//                        )
-//                        .padding(horizontal = BaseTheme.dimens.dp16)
-//                ) {
-//                    LocationContainer(
-//                        location = LocationModel.mock,
-//                        isLoading = true
-//                    )
-//                }
-//            }
-//        }
+
 
         items(
             span = { GridItemSpan(maxLineSpan) },

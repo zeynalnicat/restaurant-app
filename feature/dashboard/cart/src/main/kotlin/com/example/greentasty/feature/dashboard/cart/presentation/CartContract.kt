@@ -28,6 +28,8 @@ sealed interface CartContract {
 
         data class CancelOrder(val reservationId: String): Intent
 
+        data object Refresh: Intent
+
 
 
     }
