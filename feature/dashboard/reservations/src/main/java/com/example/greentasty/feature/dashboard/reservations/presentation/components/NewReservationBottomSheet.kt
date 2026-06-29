@@ -1,6 +1,5 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation.components
 
-import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,15 +16,9 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
@@ -45,14 +38,14 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NewReservationBottomSheet(
-    modifier: Modifier = Modifier,
     locationName: String,
     form: ReservationsContract.NewReservationForm,
     onIntent: (ReservationsContract.Intent) -> Unit,
     customerSuggestions: List<String>,
     fromTimeSlots: List<TimeSlotModel>,
     tables: List<TableModel>,
-    isCreateButtonEnabled: Boolean = false,
+    isCreateButtonEnabled: Boolean,
+    modifier: Modifier = Modifier,
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
 ) {
     BaseBottomSheet(
@@ -68,12 +61,11 @@ fun NewReservationBottomSheet(
             customerSuggestions = customerSuggestions,
             fromTimeSlots = fromTimeSlots,
             tables = tables,
-            isCreateButtonEnabled = isCreateButtonEnabled
+            isCreateButtonEnabled = isCreateButtonEnabled,
         )
     }
 }
 
-@SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 private fun NewReservationSheetContent(
     locationName: String,
@@ -128,7 +120,7 @@ private fun NewReservationSheetContent(
             )
         }
 
-        // Customer type selection
+        // Customer type options
         CustomerTypeOption(
             label = stringResource(Strings.new_reservation_visitor),
             selected = form.customerType == CustomerType.VISITOR,
@@ -146,7 +138,7 @@ private fun NewReservationSheetContent(
                 value = form.customerName,
                 onValueChange = { onIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
                 suggestions = customerSuggestions,
-                onSuggestionSelected = { onIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
+                onSuggestionSelected = { onIntent(ReservationsContract.Intent.CustomerSuggestionSelected(it)) },
             )
         }
 
@@ -156,7 +148,7 @@ private fun NewReservationSheetContent(
             onCountChanged = { onIntent(ReservationsContract.Intent.GuestCountChanged(it)) },
         )
 
-        // Time section
+        // Time section header
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4),
@@ -182,74 +174,78 @@ private fun NewReservationSheetContent(
                 items = fromTimeSlots,
                 selectedItem = form.selectedSlot,
                 onItemSelected = { onIntent(ReservationsContract.Intent.FromTimeSelected(it)) },
-                itemLabel = { it.from },
                 label = stringResource(Strings.reservation_modal_from_label),
+                itemLabel = { it.from },
                 placeholder = "--:--",
                 leadingIcon = ImageVector.vectorResource(Drawables.icon_clock),
                 modifier = Modifier.weight(1f),
             )
-            BaseDropdown<TimeSlotModel>(
-                items = emptyList(), // disabled field
+            // "To" shows the end time of the selected slot (read-only)
+            BaseDropdown(
+                items = fromTimeSlots,
                 selectedItem = form.selectedSlot,
-                onItemSelected = { },
-                itemLabel = { it.to },
+                onItemSelected = {},
                 label = stringResource(Strings.reservation_modal_to_label),
+                itemLabel = { it.to },
                 placeholder = "--:--",
                 leadingIcon = ImageVector.vectorResource(Drawables.icon_clock),
-                modifier = Modifier.weight(1f),
                 enabled = false,
+                modifier = Modifier.weight(1f),
             )
         }
 
         // Table dropdown
-        val context = LocalContext.current
         BaseDropdown(
             items = tables,
             selectedItem = form.selectedTable,
             onItemSelected = { onIntent(ReservationsContract.Intent.TableSelectedForNew(it)) },
-            itemLabel = {
-                context.getString(
-                    Strings.reservation_table_filter_label,
-                    it.tableNumber
-                )
-            },
+            itemLabel = { "Table ${it.tableNumber}" },
             placeholder = stringResource(Strings.new_reservation_select_table),
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Make reservation button
+        // Submit button
         BaseButton(
             text = stringResource(Strings.reservation_modal_title),
             onClick = { onIntent(ReservationsContract.Intent.SubmitNewReservation) },
+            enabled = isCreateButtonEnabled,
             modifier = Modifier.fillMaxWidth(),
-            enabled = isCreateButtonEnabled
         )
     }
 }
 
 @DefaultPreview
 @Composable
-private fun NewReservationSheetContentVisitorPreview() {
+private fun NewReservationSheetVisitorPreview() {
     Column(modifier = Modifier.background(BaseTheme.palette.neutral100)) {
         NewReservationSheetContent(
             locationName = "48 Rustaveli Avenue",
             form = ReservationsContract.NewReservationForm(
                 customerType = CustomerType.VISITOR,
                 guestCount = 10,
-                selectedSlot = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")
+                selectedSlot = TimeSlotModel("ts1", "12:15 p.m.", "1:45 p.m."),
+                selectedTable = TableModel("t1", 1, 4),
             ),
             onIntent = {},
             customerSuggestions = emptyList(),
-            fromTimeSlots = listOf(TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")),
-            tables = emptyList(),
-            isCreateButtonEnabled = false
+            fromTimeSlots = listOf(
+                TimeSlotModel("ts1", "12:00 p.m.", "1:30 p.m."),
+                TimeSlotModel("ts2", "12:15 p.m.", "1:45 p.m."),
+                TimeSlotModel("ts3", "12:30 p.m.", "2:00 p.m."),
+            ),
+            tables = listOf(
+                TableModel("t1", 1, 4),
+                TableModel("t2", 2, 2),
+                TableModel("t3", 3, 6),
+            ),
+            isCreateButtonEnabled = true,
         )
     }
 }
 
 @DefaultPreview
 @Composable
-private fun NewReservationSheetContentExistingCustomerPreview() {
+private fun NewReservationSheetExistingCustomerPreview() {
     Column(modifier = Modifier.background(BaseTheme.palette.neutral100)) {
         NewReservationSheetContent(
             locationName = "48 Rustaveli Avenue",
@@ -257,13 +253,22 @@ private fun NewReservationSheetContentExistingCustomerPreview() {
                 customerType = CustomerType.EXISTING_CUSTOMER,
                 customerName = "Jonson",
                 guestCount = 10,
-                selectedSlot = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")
+                selectedSlot = TimeSlotModel("ts2", "12:15 p.m.", "1:45 p.m."),
+                selectedTable = TableModel("t1", 1, 4),
+                customerSearchResults = emptyList(),
             ),
             onIntent = {},
             customerSuggestions = listOf("Jonson Doe", "Jonson Morar", "Jonson Douglas"),
-            fromTimeSlots = listOf(TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")),
-            tables = emptyList(),
-            isCreateButtonEnabled = true
+            fromTimeSlots = listOf(
+                TimeSlotModel("ts1", "12:00 p.m.", "1:30 p.m."),
+                TimeSlotModel("ts2", "12:15 p.m.", "1:45 p.m."),
+                TimeSlotModel("ts3", "12:30 p.m.", "2:00 p.m."),
+            ),
+            tables = listOf(
+                TableModel("t1", 1, 4),
+                TableModel("t2", 2, 2),
+            ),
+            isCreateButtonEnabled = true,
         )
     }
 }

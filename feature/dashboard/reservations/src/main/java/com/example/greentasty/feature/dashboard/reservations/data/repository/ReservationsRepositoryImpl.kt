@@ -4,7 +4,9 @@ import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toDto
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toModel
+import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.SubmitFeedbackRequestDto
+import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.data.network.ReservationsApi
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackDetailModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
@@ -14,6 +16,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.UserRe
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import org.koin.core.annotation.Single
 
 
@@ -130,5 +133,32 @@ class ReservationsRepositoryImpl(
         }
     }
 
+    override suspend fun searchCustomers(query: String): Result<List<CustomerModel>> {
+        return safeResult {
+            val response = reservationsApi.searchCustomers(query)
+            response.data?.map { it.toModel() } ?: emptyList()
+        }
+    }
 
+    override suspend fun createReservation(
+        guestType: CustomerType,
+        tableId: String,
+        timeSlotId: String,
+        date: String,
+        guests: Int,
+    ): Result<WaiterReservationModel> {
+        return safeResult {
+            val response = reservationsApi.createReservation(
+                CreateReservationRequestDto(
+                    guestType = guestType.title,
+                    tableId = tableId,
+                    timeSlotId = timeSlotId,
+                    date = date,
+                    guests = guests,
+                )
+            )
+            response.data?.toModel()
+                ?: throw AppException.HttpException(code = 500, response.message)
+        }
+    }
 }

@@ -7,5 +7,6 @@ data class Session(
     val role: AuthenticationRole,
     val waiterUsername: String,
     val waiterLocationId: String,
+    val locationAddress: String,
     val isAuthorized: Boolean
 )

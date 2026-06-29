@@ -21,6 +21,7 @@ class UserPreferencesDataSource(
         val ROLE_KEY = stringPreferencesKey("user_role")
         val WAITER_USERNAME_KEY = stringPreferencesKey("waiter_username")
         val WAITER_LOCATION_ID_KEY = stringPreferencesKey("waiter_location_id")
+        val LOCATION_ADDRESS_KEY = stringPreferencesKey("location_address")
     }
 
     val role: Flow<AuthenticationRole> = dataStore.data.map { prefs ->
@@ -33,6 +34,10 @@ class UserPreferencesDataSource(
 
     val waiterLocationId: Flow<String> = dataStore.data.map { prefs ->
         prefs[WAITER_LOCATION_ID_KEY] ?: ""
+    }
+
+    val locationAddress: Flow<String> = dataStore.data.map { prefs ->
+        prefs[LOCATION_ADDRESS_KEY] ?: ""
     }
 
     suspend fun setRole(role: AuthenticationRole) {
@@ -50,6 +55,12 @@ class UserPreferencesDataSource(
     suspend fun setWaiterLocationId(locationId: String?) {
         dataStore.edit { prefs ->
             prefs[WAITER_LOCATION_ID_KEY] = locationId ?: ""
+        }
+    }
+
+    suspend fun setLocationAddress(address: String?) {
+        dataStore.edit { prefs ->
+            prefs[LOCATION_ADDRESS_KEY] = address ?: ""
         }
     }
 
