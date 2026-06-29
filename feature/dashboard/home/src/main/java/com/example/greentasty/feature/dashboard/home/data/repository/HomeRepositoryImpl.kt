@@ -33,7 +33,7 @@ class HomeRepositoryImpl(
 
             data.toPageModel {
                 it.toModel()
-                    .copy(imageUrl = "https://media.istockphoto.com/id/501266025/photo/seekh-kabab-5.jpg?s=612x612&w=0&k=20&c=D6JXEtB4OLF9A91nAfDYLlh507LlbmP_M9PZBoJqD9Q=")
+
             }
         }
 
@@ -50,7 +50,8 @@ class HomeRepositoryImpl(
 
             data.map {
                 it.toModel().copy(
-                    imageUrl = "https://res.cloudinary.com/tourhq/image/upload/c_fill,f_auto,fl_progressive,g_auto,h_900,q_auto:best,w_1800/n9qxgfuhgvi2ty1tieca"
+                    imageUrl = if (it.imageUrl.isNullOrEmpty()) "https://res.cloudinary.com/tourhq/image/upload/c_fill,f_auto,fl_progressive,g_auto,h_900,q_auto:best,w_1800/n9qxgfuhgvi2ty1tieca" else it.imageUrl
+                        ?: ""
                 )
             }
         }

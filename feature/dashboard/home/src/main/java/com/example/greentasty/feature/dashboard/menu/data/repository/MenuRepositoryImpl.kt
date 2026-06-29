@@ -42,7 +42,6 @@ class MenuRepositoryImpl(
 
             data.toPageModel {
                 it.toModel()
-                    .copy(imageUrl = "https://media.istockphoto.com/id/501266025/photo/seekh-kabab-5.jpg?s=612x612&w=0&k=20&c=D6JXEtB4OLF9A91nAfDYLlh507LlbmP_M9PZBoJqD9Q=")
             }
 
         }

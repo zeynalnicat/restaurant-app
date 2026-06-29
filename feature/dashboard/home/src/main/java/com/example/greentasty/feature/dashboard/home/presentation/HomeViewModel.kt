@@ -49,6 +49,7 @@ class HomeViewModel(
     }
 
     private suspend fun fetchLocations() {
+        if (currentState.locations.isNotEmpty()) return
         showLoading()
         setState { copy(isLocationLoading = true) }
         fetchLocationsUseCase(Unit).onSuccess {
@@ -58,9 +59,7 @@ class HomeViewModel(
             Log.i("locations", it.toString())
             setState { copy(isLocationLoading = false) }
         }
-
         hideLoading()
-
     }
 
     private suspend fun loadInitial() {

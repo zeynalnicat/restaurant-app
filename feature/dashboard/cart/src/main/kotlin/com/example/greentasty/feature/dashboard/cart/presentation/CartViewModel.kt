@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
 import com.example.greentasty.feature.dashboard.cart.domain.model.Order
 import com.example.greentasty.feature.dashboard.cart.domain.model.OrderItem
 import com.example.greentasty.feature.dashboard.cart.domain.usecase.CancelOrderUseCase
@@ -69,6 +70,15 @@ class CartViewModel(
 
             is CartContract.Intent.ModifyQuantity -> {
                 modifyPreOrder(intent.reservationId, intent.dishId, intent.delta)
+            }
+
+            CartContract.Intent.Refresh -> {
+                setState {
+                    copy(
+                        cart = CartModel.EMPTY
+                    )
+                }
+                fetchOrders()
             }
         }
     }
@@ -159,13 +169,18 @@ class CartViewModel(
         changeItemQuantityUseCase(
             ChangeItemQuantityUseCase.Params(reservationId, dishId, newQuantity)
         ).onSuccess { newDish ->
-            val newItems = order.items.map { if (it.id == dishId) newDish else it }
+            val newItems = order.items.map {
+                if (it.id == dishId) {
+                    it.copy(
+                        quantity = newDish.quantity
+                    )
+                } else it
+            }
             val newOrder = order.copy(
                 items = newItems,
                 totalPrice = newItems.sumOf { it.price * it.quantity }
             )
-            val newOrders = orders.map { if (it.reservationId == reservationId) newOrder else it }
-            setState { copy(cart = cart.copy(draftOrders = newOrders)) }
+            setState { copy(cart = cart.copy(draftOrders = cart.draftOrders.map { order -> if (order.reservationId == reservationId) newOrder else order })) }
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
@@ -189,9 +204,10 @@ class CartViewModel(
                 if (it.dishId == dishId) it.copy(quantity = newQuantity) else it
             },
 
-        )
+            )
 
-        val updatedOrder = newOrder.copy(totalPrice = newOrder.items.sumOf { it.price * it.quantity })
+        val updatedOrder =
+            newOrder.copy(totalPrice = newOrder.items.sumOf { it.price * it.quantity })
 
         editSubmittedOrderUseCase(
             EditSubmittedOrderUseCase.Params(
@@ -212,14 +228,20 @@ class CartViewModel(
     }
 
     private suspend fun fetchOrders() {
+        if (currentState.cart != CartModel.EMPTY && !currentState.isLoading) return
         showLoading()
         setState { copy(isLoading = true) }
 
         getOrdersUseCase(Unit).onSuccess {
-            setState { copy(cart = it) }
-
+            setState { 
+                copy(
+                    cart = it,
+                    isLoading = false
+                ) 
+            }
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+
         }
         setState { copy(isLoading = false) }
         hideLoading()
