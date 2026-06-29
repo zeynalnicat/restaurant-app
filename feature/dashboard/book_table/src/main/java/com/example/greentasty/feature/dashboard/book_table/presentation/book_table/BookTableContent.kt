@@ -38,7 +38,7 @@ import com.example.greentasty.feature.dashboard.book_table.domain.model.Location
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableResults
-import com.example.greentasty.feature.dashboard.book_table.presentation.components.GuestPicker
+import com.example.greentasty.feature.dashboard.shared.components.GuestPicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.ReservationModal
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseBottomSheet

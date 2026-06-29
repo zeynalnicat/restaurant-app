@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.book_table.presentation.components
+package com.example.greentasty.feature.dashboard.shared.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,7 +34,7 @@ fun GuestPicker(
     borderColor: Color = BaseTheme.palette.neutral400,
     iconColor: Color = BaseTheme.palette.neutral900,
     minCount: Int = 1,
-    maxCount: Int = 10,
+    maxCount: Int = 10
 ) {
     Row(
         modifier = modifier

@@ -81,6 +81,18 @@ fun <T> BaseDropdown(
         }
 
         Box {
+            val contentColor = if (enabled) {
+                if (selectedItem != null) itemColor else disabledTextColor
+            } else {
+                disabledTextColor
+            }
+
+            val iconColor = if (enabled) {
+                BaseTheme.palette.neutral900
+            } else {
+                disabledTextColor
+            }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -91,10 +103,10 @@ fun <T> BaseDropdown(
                     .clip(fieldShape)
                     .border(
                         width = BaseTheme.dimens.dp1,
-                        color = borderColor,
+                        color = if (enabled) borderColor else BaseTheme.palette.neutral200,
                         shape = fieldShape
                     )
-                    .background(BaseTheme.palette.neutral0)
+                    .background(if (enabled) BaseTheme.palette.neutral0 else BaseTheme.palette.neutral100)
                     .clickable(enabled = enabled) { expanded = !expanded }
                     .padding(horizontal = BaseTheme.dimens.dp12),
                 verticalAlignment = Alignment.CenterVertically,
@@ -105,21 +117,21 @@ fun <T> BaseDropdown(
                         modifier = Modifier.size(BaseTheme.dimens.dp24),
                         imageVector = it,
                         contentDescription = null,
-                        tint = BaseTheme.palette.neutral900,
+                        tint = iconColor,
                     )
                 }
 
                 Text(
                     text = selectedItem?.let { itemLabel(it) } ?: placeholder,
                     style = BaseTheme.style.s14Regular,
-                    color = if (selectedItem != null) itemColor else disabledTextColor,
+                    color = contentColor,
                     modifier = Modifier.weight(1f)
                 )
 
                 Icon(
                     imageVector = ImageVector.vectorResource(id = Drawables.icon_arrow_down),
                     contentDescription = null,
-                    tint = itemColor,
+                    tint = iconColor,
                     modifier = Modifier
                         .rotate(rotation)
                 )
