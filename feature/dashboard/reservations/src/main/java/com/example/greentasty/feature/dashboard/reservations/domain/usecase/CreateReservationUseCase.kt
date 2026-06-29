@@ -14,6 +14,7 @@ class CreateReservationUseCase(
     override suspend fun execute(params: Params): Result<WaiterReservationModel> {
         return repository.createReservation(
             guestType = params.guestType,
+            customerId = params.customerId,
             tableId = params.tableId,
             timeSlotId = params.timeSlotId,
             date = params.date,
@@ -23,6 +24,7 @@ class CreateReservationUseCase(
 
     data class Params(
         val guestType: CustomerType,
+        val customerId: String? = null,
         val tableId: String,
         val timeSlotId: String,
         val date: String,

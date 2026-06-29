@@ -33,7 +33,7 @@ sealed interface ReservationsContract {
 
         data class TableSelectedForNew(val table: TableModel) : Intent
 
-        data class CustomerSuggestionSelected(val name: String) : Intent
+        data class CustomerSuggestionSelected(val name: String,val id: String) : Intent
 
         data object SubmitNewReservation : Intent
 
@@ -79,6 +79,7 @@ sealed interface ReservationsContract {
     data class NewReservationForm(
         val customerType: CustomerType = CustomerType.VISITOR,
         val customerName: String = "",
+        val customerId: String? =null,
         val guestCount: Int = 1,
         val selectedSlot: TimeSlotModel? = null,
         val selectedTable: TableModel? = null,

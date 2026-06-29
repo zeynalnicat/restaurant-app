@@ -164,6 +164,7 @@ class ReservationsViewModel(
                     copy(
                         newReservationForm = newReservationForm.copy(
                             customerName = intent.name,
+                            customerId = intent.id,
                             customerSearchResults = emptyList(),
                         )
                     )
@@ -398,6 +399,7 @@ class ReservationsViewModel(
         createReservationUseCase(
             CreateReservationUseCase.Params(
                 guestType = form.customerType,
+                customerId = if (form.customerType == CustomerType.EXISTING_CUSTOMER) form.customerId else null,
                 tableId = table.id,
                 timeSlotId = slot.id,
                 date = currentState.selectedDate,

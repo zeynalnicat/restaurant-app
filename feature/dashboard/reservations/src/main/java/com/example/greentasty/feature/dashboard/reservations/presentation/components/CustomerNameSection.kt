@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -39,13 +40,14 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun CustomerNameSection(
     value: String,
     onValueChange: (String) -> Unit,
-    suggestions: List<String> = emptyList(),
-    onSuggestionSelected: (String) -> Unit = {},
+    suggestions: List<CustomerModel> = emptyList(),
+    onSuggestionSelected: (CustomerModel) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(BaseTheme.dimens.dp8)
     var containerWidth by remember { mutableIntStateOf(0) }
     val showSuggestions = suggestions.isNotEmpty() && value.isNotEmpty()
+    val focusManager = LocalFocusManager.current
 
     Box(modifier = modifier.fillMaxWidth()) {
         Column(
@@ -86,12 +88,15 @@ fun CustomerNameSection(
                 DropdownMenuItem(
                     text = {
                         Text(
-                            text = suggestion,
+                            text = suggestion.fullName,
                             style = BaseTheme.style.s14Regular,
                             color = BaseTheme.palette.neutral900,
                         )
                     },
-                    onClick = { onSuggestionSelected(suggestion) },
+                    onClick = {
+                        onSuggestionSelected(suggestion)
+                        focusManager.clearFocus()
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
@@ -119,11 +124,11 @@ private fun CustomerNameSectionWithValuePreview() {
         value = "Jonson",
         onValueChange = {},
         suggestions = listOf(
-            "Jonson Doe",
-            "Jonson Morar",
-            "Jonson Douglas",
-            "Jonson Smith",
-            "Jonson Brown",
+            CustomerModel("1", "Jonson", "Doe", ""),
+            CustomerModel("2", "Jonson", "Morar", ""),
+            CustomerModel("3", "Jonson", "Douglas", ""),
+            CustomerModel("4", "Jonson", "Smith", ""),
+            CustomerModel("5", "Jonson", "Brown", ""),
         ),
         onSuggestionSelected = {},
     )

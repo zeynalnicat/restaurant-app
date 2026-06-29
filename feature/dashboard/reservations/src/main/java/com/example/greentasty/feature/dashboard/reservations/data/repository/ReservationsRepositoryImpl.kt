@@ -142,6 +142,7 @@ class ReservationsRepositoryImpl(
 
     override suspend fun createReservation(
         guestType: CustomerType,
+        customerId: String?,
         tableId: String,
         timeSlotId: String,
         date: String,
@@ -151,6 +152,7 @@ class ReservationsRepositoryImpl(
             val response = reservationsApi.createReservation(
                 CreateReservationRequestDto(
                     guestType = guestType.title,
+                    customerId = customerId,
                     tableId = tableId,
                     timeSlotId = timeSlotId,
                     date = date,

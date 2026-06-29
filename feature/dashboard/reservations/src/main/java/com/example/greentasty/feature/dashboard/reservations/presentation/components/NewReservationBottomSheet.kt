@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
@@ -41,7 +42,7 @@ fun NewReservationBottomSheet(
     locationName: String,
     form: ReservationsContract.NewReservationForm,
     onIntent: (ReservationsContract.Intent) -> Unit,
-    customerSuggestions: List<String>,
+    customerSuggestions: List<CustomerModel>,
     fromTimeSlots: List<TimeSlotModel>,
     tables: List<TableModel>,
     isCreateButtonEnabled: Boolean,
@@ -71,7 +72,7 @@ private fun NewReservationSheetContent(
     locationName: String,
     form: ReservationsContract.NewReservationForm,
     onIntent: (ReservationsContract.Intent) -> Unit,
-    customerSuggestions: List<String>,
+    customerSuggestions: List<CustomerModel>,
     fromTimeSlots: List<TimeSlotModel>,
     tables: List<TableModel>,
     isCreateButtonEnabled: Boolean,
@@ -138,7 +139,7 @@ private fun NewReservationSheetContent(
                 value = form.customerName,
                 onValueChange = { onIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
                 suggestions = customerSuggestions,
-                onSuggestionSelected = { onIntent(ReservationsContract.Intent.CustomerSuggestionSelected(it)) },
+                onSuggestionSelected = { onIntent(ReservationsContract.Intent.CustomerSuggestionSelected(it.fullName,it.id)) },
             )
         }
 
@@ -258,7 +259,11 @@ private fun NewReservationSheetExistingCustomerPreview() {
                 customerSearchResults = emptyList(),
             ),
             onIntent = {},
-            customerSuggestions = listOf("Jonson Doe", "Jonson Morar", "Jonson Douglas"),
+            customerSuggestions = listOf(
+                CustomerModel("1", "Jonson", "Doe", ""),
+                CustomerModel("2", "Jonson", "Morar", ""),
+                CustomerModel("3", "Jonson", "Douglas", ""),
+            ),
             fromTimeSlots = listOf(
                 TimeSlotModel("ts1", "12:00 p.m.", "1:30 p.m."),
                 TimeSlotModel("ts2", "12:15 p.m.", "1:45 p.m."),
