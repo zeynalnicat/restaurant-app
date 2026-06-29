@@ -123,11 +123,14 @@ class ReservationsViewModel(
 
     private suspend fun getReservations() {
         showLoading()
+        setState { copy(isLoading = true) }
+
         val role = sessionManager.session.first().role
 
         if (role == AuthenticationRole.WAITER) fetchWaiterReservations()
         else fetchUserReservations()
 
+        setState { copy(isLoading = false) }
         hideLoading()
     }
 

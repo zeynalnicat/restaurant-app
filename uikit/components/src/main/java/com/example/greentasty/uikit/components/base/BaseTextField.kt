@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -66,7 +65,7 @@ fun BaseTextField(
     ) {
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(text = label, modifier = Modifier.weight(1f), style = BaseTheme.style.s14Medium)
+            BaseText(text = label, modifier = Modifier.weight(1f), style = BaseTheme.style.s14Medium)
             labelSuffix?.invoke()
         }
 
@@ -102,7 +101,7 @@ fun BaseTextField(
 
         subLabel?.let {
             if(error==null){
-                Text(
+                BaseText(
                     text = it,
                     style = BaseTheme.style.s12Regular,
                     color = BaseTheme.palette.neutral400
@@ -112,7 +111,7 @@ fun BaseTextField(
         }
 
         error?.let {
-            Text(
+            BaseText(
                 text = it,
                 style = BaseTheme.style.s12Regular,
                 color = BaseTheme.palette.red400

@@ -24,7 +24,8 @@ fun LocationScreen(locationId: String) {
     LocationContent(
         state = state,
         postIntent = viewModel::onIntent,
-        navigateBack = { navHost.popBackStack() }
+        navigateBack = { navHost.popBackStack() },
+        navigateBookTable = { navHost.navigate(AppRoute.BookTable) }
     )
 
 }

@@ -159,13 +159,18 @@ class CartViewModel(
         changeItemQuantityUseCase(
             ChangeItemQuantityUseCase.Params(reservationId, dishId, newQuantity)
         ).onSuccess { newDish ->
-            val newItems = order.items.map { if (it.id == dishId) newDish else it }
+            val newItems = order.items.map {
+                if (it.id == dishId) {
+                    it.copy(
+                        quantity = newDish.quantity
+                    )
+                } else it
+            }
             val newOrder = order.copy(
                 items = newItems,
                 totalPrice = newItems.sumOf { it.price * it.quantity }
             )
-            val newOrders = orders.map { if (it.reservationId == reservationId) newOrder else it }
-            setState { copy(cart = cart.copy(draftOrders = newOrders)) }
+            setState { copy(cart = cart.copy(draftOrders = cart.draftOrders.map { order -> if (order.reservationId == reservationId) newOrder else order })) }
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
@@ -189,9 +194,10 @@ class CartViewModel(
                 if (it.dishId == dishId) it.copy(quantity = newQuantity) else it
             },
 
-        )
+            )
 
-        val updatedOrder = newOrder.copy(totalPrice = newOrder.items.sumOf { it.price * it.quantity })
+        val updatedOrder =
+            newOrder.copy(totalPrice = newOrder.items.sumOf { it.price * it.quantity })
 
         editSubmittedOrderUseCase(
             EditSubmittedOrderUseCase.Params(
