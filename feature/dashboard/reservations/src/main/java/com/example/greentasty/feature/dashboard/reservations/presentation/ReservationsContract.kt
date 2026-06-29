@@ -108,5 +108,8 @@ sealed interface ReservationsContract {
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)
         val selectedDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(lastSearchedDate.ifEmpty { selectedDate })
         val showReservationSummary: Boolean get() = reservations.isNotEmpty()
+
+        val isCreateReservationAvailable: Boolean
+            get() = newReservationForm.selectedSlot != null && newReservationForm.selectedTable != null
     }
 }

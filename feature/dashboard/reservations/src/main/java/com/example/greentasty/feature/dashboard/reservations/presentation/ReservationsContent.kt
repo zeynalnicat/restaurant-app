@@ -15,7 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
@@ -99,23 +98,12 @@ fun ReservationsContent(
     if (state.showNewReservationSheet) {
         NewReservationBottomSheet(
             locationName = "48 Rustaveli Avenue",
-            customerType = state.newReservationForm.customerType,
-            onCustomerTypeChanged = { postIntent(ReservationsContract.Intent.CustomerTypeChanged(it)) },
-            customerName = state.newReservationForm.customerName,
-            onCustomerNameChanged = { postIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
+            form = state.newReservationForm,
+            onIntent = postIntent,
             customerSuggestions = emptyList(),
-            onSuggestionSelected = { postIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
-            guestCount = state.newReservationForm.guestCount,
-            onGuestCountChanged = { postIntent(ReservationsContract.Intent.GuestCountChanged(it)) },
             fromTimeSlots = state.availableTimeSlots,
-            selectedFromTime = state.newReservationForm.selectedSlot,
-            onFromTimeSelected = { postIntent(ReservationsContract.Intent.FromTimeSelected(it)) },
-            selectedToTime = state.newReservationForm.selectedSlot,
             tables = state.availableTables,
-            selectedTable = state.newReservationForm.selectedTable,
-            onTableSelected = { postIntent(ReservationsContract.Intent.TableSelectedForNew(it)) },
-            onMakeReservation = { postIntent(ReservationsContract.Intent.SubmitNewReservation) },
-            onDismissRequest = { postIntent(ReservationsContract.Intent.CloseNewReservationSheet) }
+            isCreateButtonEnabled = state.isCreateReservationAvailable
         )
     }
 

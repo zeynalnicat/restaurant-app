@@ -31,6 +31,7 @@ import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import com.example.greentasty.feature.dashboard.shared.components.GuestPicker
 import com.example.greentasty.uikit.components.base.BaseBottomSheet
@@ -46,50 +47,28 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun NewReservationBottomSheet(
     modifier: Modifier = Modifier,
     locationName: String,
-    customerType: CustomerType,
-    onCustomerTypeChanged: (CustomerType) -> Unit,
-    customerName: String,
-    onCustomerNameChanged: (String) -> Unit,
+    form: ReservationsContract.NewReservationForm,
+    onIntent: (ReservationsContract.Intent) -> Unit,
     customerSuggestions: List<String>,
-    onSuggestionSelected: (String) -> Unit,
-    guestCount: Int,
-    onGuestCountChanged: (Int) -> Unit,
     fromTimeSlots: List<TimeSlotModel>,
-    selectedFromTime: TimeSlotModel?,
-    onFromTimeSelected: (TimeSlotModel) -> Unit,
-    selectedToTime: TimeSlotModel?,
     tables: List<TableModel>,
-    selectedTable: TableModel?,
-    onTableSelected: (TableModel) -> Unit,
-    onMakeReservation: () -> Unit,
-    onDismissRequest: () -> Unit,
+    isCreateButtonEnabled: Boolean = false,
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
 ) {
     BaseBottomSheet(
-        onDismissRequest = onDismissRequest,
+        onDismissRequest = { onIntent(ReservationsContract.Intent.CloseNewReservationSheet) },
         sheetState = sheetState,
         containerColor = BaseTheme.palette.neutral100,
         modifier = modifier,
     ) {
         NewReservationSheetContent(
             locationName = locationName,
-            customerType = customerType,
-            onCustomerTypeChanged = onCustomerTypeChanged,
-            customerName = customerName,
-            onCustomerNameChanged = onCustomerNameChanged,
+            form = form,
+            onIntent = onIntent,
             customerSuggestions = customerSuggestions,
-            onSuggestionSelected = onSuggestionSelected,
-            guestCount = guestCount,
-            onGuestCountChanged = onGuestCountChanged,
             fromTimeSlots = fromTimeSlots,
-            selectedFromTime = selectedFromTime,
-            onFromTimeSelected = onFromTimeSelected,
-            selectedToTime = selectedToTime,
             tables = tables,
-            selectedTable = selectedTable,
-            onTableSelected = onTableSelected,
-            onMakeReservation = onMakeReservation,
-            onDismissRequest = onDismissRequest,
+            isCreateButtonEnabled = isCreateButtonEnabled
         )
     }
 }
@@ -98,23 +77,12 @@ fun NewReservationBottomSheet(
 @Composable
 private fun NewReservationSheetContent(
     locationName: String,
-    customerType: CustomerType,
-    onCustomerTypeChanged: (CustomerType) -> Unit,
-    customerName: String,
-    onCustomerNameChanged: (String) -> Unit,
+    form: ReservationsContract.NewReservationForm,
+    onIntent: (ReservationsContract.Intent) -> Unit,
     customerSuggestions: List<String>,
-    onSuggestionSelected: (String) -> Unit,
-    guestCount: Int,
-    onGuestCountChanged: (Int) -> Unit,
     fromTimeSlots: List<TimeSlotModel>,
-    selectedFromTime: TimeSlotModel?,
-    onFromTimeSelected: (TimeSlotModel) -> Unit,
-    selectedToTime: TimeSlotModel?,
     tables: List<TableModel>,
-    selectedTable: TableModel?,
-    onTableSelected: (TableModel) -> Unit,
-    onMakeReservation: () -> Unit,
-    onDismissRequest: () -> Unit,
+    isCreateButtonEnabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -138,7 +106,7 @@ private fun NewReservationSheetContent(
             BaseIconButton(
                 iconRes = Drawables.icon_cancel,
                 color = BaseTheme.palette.neutral900,
-                onClick = onDismissRequest,
+                onClick = { onIntent(ReservationsContract.Intent.CloseNewReservationSheet) },
             )
         }
 
@@ -163,29 +131,29 @@ private fun NewReservationSheetContent(
         // Customer type selection
         CustomerTypeOption(
             label = stringResource(Strings.new_reservation_visitor),
-            selected = customerType == CustomerType.VISITOR,
-            onClick = { onCustomerTypeChanged(CustomerType.VISITOR) },
+            selected = form.customerType == CustomerType.VISITOR,
+            onClick = { onIntent(ReservationsContract.Intent.CustomerTypeChanged(CustomerType.VISITOR)) },
         )
 
         CustomerTypeOption(
             label = stringResource(Strings.new_reservation_existing_customer),
-            selected = customerType == CustomerType.EXISTING_CUSTOMER,
-            onClick = { onCustomerTypeChanged(CustomerType.EXISTING_CUSTOMER) },
+            selected = form.customerType == CustomerType.EXISTING_CUSTOMER,
+            onClick = { onIntent(ReservationsContract.Intent.CustomerTypeChanged(CustomerType.EXISTING_CUSTOMER)) },
         )
 
-        AnimatedVisibility(visible = customerType == CustomerType.EXISTING_CUSTOMER) {
+        AnimatedVisibility(visible = form.customerType == CustomerType.EXISTING_CUSTOMER) {
             CustomerNameSection(
-                value = customerName,
-                onValueChange = onCustomerNameChanged,
+                value = form.customerName,
+                onValueChange = { onIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
                 suggestions = customerSuggestions,
-                onSuggestionSelected = onSuggestionSelected,
+                onSuggestionSelected = { onIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
             )
         }
 
         // Guest picker
         GuestPicker(
-            count = guestCount,
-            onCountChanged = onGuestCountChanged,
+            count = form.guestCount,
+            onCountChanged = { onIntent(ReservationsContract.Intent.GuestCountChanged(it)) },
         )
 
         // Time section
@@ -212,18 +180,18 @@ private fun NewReservationSheetContent(
         ) {
             BaseDropdown(
                 items = fromTimeSlots,
-                selectedItem = selectedFromTime,
-                onItemSelected = onFromTimeSelected,
+                selectedItem = form.selectedSlot,
+                onItemSelected = { onIntent(ReservationsContract.Intent.FromTimeSelected(it)) },
                 itemLabel = { it.from },
                 label = stringResource(Strings.reservation_modal_from_label),
                 placeholder = "--:--",
                 leadingIcon = ImageVector.vectorResource(Drawables.icon_clock),
                 modifier = Modifier.weight(1f),
             )
-            BaseDropdown(
+            BaseDropdown<TimeSlotModel>(
                 items = emptyList(), // disabled field
-                selectedItem = selectedToTime,
-                onItemSelected = {  },
+                selectedItem = form.selectedSlot,
+                onItemSelected = { },
                 itemLabel = { it.to },
                 label = stringResource(Strings.reservation_modal_to_label),
                 placeholder = "--:--",
@@ -237,9 +205,14 @@ private fun NewReservationSheetContent(
         val context = LocalContext.current
         BaseDropdown(
             items = tables,
-            selectedItem = selectedTable,
-            onItemSelected = onTableSelected,
-            itemLabel = { context.getString(Strings.reservation_table_filter_label, it.tableNumber) },
+            selectedItem = form.selectedTable,
+            onItemSelected = { onIntent(ReservationsContract.Intent.TableSelectedForNew(it)) },
+            itemLabel = {
+                context.getString(
+                    Strings.reservation_table_filter_label,
+                    it.tableNumber
+                )
+            },
             placeholder = stringResource(Strings.new_reservation_select_table),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -247,8 +220,9 @@ private fun NewReservationSheetContent(
         // Make reservation button
         BaseButton(
             text = stringResource(Strings.reservation_modal_title),
-            onClick = onMakeReservation,
+            onClick = { onIntent(ReservationsContract.Intent.SubmitNewReservation) },
             modifier = Modifier.fillMaxWidth(),
+            enabled = isCreateButtonEnabled
         )
     }
 }
@@ -259,23 +233,16 @@ private fun NewReservationSheetContentVisitorPreview() {
     Column(modifier = Modifier.background(BaseTheme.palette.neutral100)) {
         NewReservationSheetContent(
             locationName = "48 Rustaveli Avenue",
-            customerType = CustomerType.VISITOR,
-            onCustomerTypeChanged = {},
-            customerName = "",
-            onCustomerNameChanged = {},
+            form = ReservationsContract.NewReservationForm(
+                customerType = CustomerType.VISITOR,
+                guestCount = 10,
+                selectedSlot = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")
+            ),
+            onIntent = {},
             customerSuggestions = emptyList(),
-            onSuggestionSelected = {},
-            guestCount = 10,
-            onGuestCountChanged = {},
             fromTimeSlots = listOf(TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")),
-            selectedFromTime = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m."),
-            onFromTimeSelected = {},
-            selectedToTime = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m."),
             tables = emptyList(),
-            selectedTable = null,
-            onTableSelected = {},
-            onMakeReservation = {},
-            onDismissRequest = {},
+            isCreateButtonEnabled = false
         )
     }
 }
@@ -283,29 +250,20 @@ private fun NewReservationSheetContentVisitorPreview() {
 @DefaultPreview
 @Composable
 private fun NewReservationSheetContentExistingCustomerPreview() {
-    var customerName by remember { mutableStateOf("Jonson") }
-    var guestCount by remember { mutableIntStateOf(10) }
-
     Column(modifier = Modifier.background(BaseTheme.palette.neutral100)) {
         NewReservationSheetContent(
             locationName = "48 Rustaveli Avenue",
-            customerType = CustomerType.EXISTING_CUSTOMER,
-            onCustomerTypeChanged = {},
-            customerName = customerName,
-            onCustomerNameChanged = { customerName = it },
+            form = ReservationsContract.NewReservationForm(
+                customerType = CustomerType.EXISTING_CUSTOMER,
+                customerName = "Jonson",
+                guestCount = 10,
+                selectedSlot = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")
+            ),
+            onIntent = {},
             customerSuggestions = listOf("Jonson Doe", "Jonson Morar", "Jonson Douglas"),
-            onSuggestionSelected = { customerName = it },
-            guestCount = guestCount,
-            onGuestCountChanged = { guestCount = it },
             fromTimeSlots = listOf(TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")),
-            selectedFromTime = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m."),
-            onFromTimeSelected = {},
-            selectedToTime = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m."),
-            onTableSelected = {},
-            onMakeReservation = {},
-            onDismissRequest = {},
             tables = emptyList(),
-            selectedTable = null
+            isCreateButtonEnabled = true
         )
     }
 }
