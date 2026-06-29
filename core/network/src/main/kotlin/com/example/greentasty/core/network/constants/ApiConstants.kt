@@ -4,7 +4,7 @@ package com.example.greentasty.core.network.constants
 object ApiConstants {
 
     const val HOST = "14hmujl0v1.execute-api.eu-west-1.amazonaws.com"
-    const val BASE_PATH = "/api"
+    const val BASE_PATH = "/api/v1"
 
     const val LOGIN = "$BASE_PATH/auth/signin"
     const val REGISTER = "$BASE_PATH/auth/signup"

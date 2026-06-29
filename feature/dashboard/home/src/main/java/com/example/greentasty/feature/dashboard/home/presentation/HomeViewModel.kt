@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.feature.dashboard.home.domain.usecase.FetchLocationsUseCase
 import com.example.greentasty.feature.dashboard.home.domain.usecase.FetchPopularDishUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
+import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -42,7 +43,8 @@ class HomeViewModel(
 
             HomeContract.Intent.ClearDish -> {
                 setState {
-                    copy(selectedDishId = "")
+                    copy(selectedDishId = "", selectedDish = DishDetailsModel.empty)
+
                 }
             }
         }
