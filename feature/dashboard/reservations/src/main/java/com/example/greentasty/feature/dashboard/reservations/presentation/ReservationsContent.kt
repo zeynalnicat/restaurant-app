@@ -103,7 +103,7 @@ fun ReservationsContent(
             locationName = state.locationAddress ?: "",
             form = state.newReservationForm,
             onIntent = postIntent,
-            customerSuggestions = state.newReservationForm.customerSuggestions,
+            customerSuggestions = state.newReservationForm.customerSearchResults,
             fromTimeSlots = state.availableTimeSlots,
             tables = state.availableTables,
             isCreateButtonEnabled = state.isCreateReservationAvailable

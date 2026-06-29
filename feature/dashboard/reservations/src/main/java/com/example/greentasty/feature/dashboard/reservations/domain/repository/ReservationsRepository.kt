@@ -48,6 +48,7 @@ interface ReservationsRepository {
 
     suspend fun createReservation(
         guestType: CustomerType,
+        customerId: String? = null,
         tableId: String,
         timeSlotId: String,
         date: String,

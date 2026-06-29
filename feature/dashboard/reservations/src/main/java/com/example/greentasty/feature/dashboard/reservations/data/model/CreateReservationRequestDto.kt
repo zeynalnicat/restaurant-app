@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class CreateReservationRequestDto(
     @SerialName("guestType") val guestType: String,
+    @SerialName("customerId") val customerId: String? = null,
     @SerialName("tableId") val tableId: String,
     @SerialName("timeSlotId") val timeSlotId: String,
     @SerialName("date") val date: String,
