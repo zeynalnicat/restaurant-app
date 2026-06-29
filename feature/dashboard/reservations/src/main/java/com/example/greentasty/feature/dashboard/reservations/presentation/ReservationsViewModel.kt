@@ -117,6 +117,47 @@ class ReservationsViewModel(
             ReservationsContract.Intent.SearchReservations -> {
                 viewModelScope.launch { getReservations() }
             }
+
+            is ReservationsContract.Intent.CustomerTypeChanged -> {
+                setState { copy(newReservationForm = newReservationForm.copy(customerType = intent.type)) }
+            }
+
+            is ReservationsContract.Intent.CustomerNameChanged -> {
+                setState { copy(newReservationForm = newReservationForm.copy(customerName = intent.name)) }
+            }
+
+            is ReservationsContract.Intent.GuestCountChanged -> {
+                setState { copy(newReservationForm = newReservationForm.copy(guestCount = intent.count)) }
+            }
+
+            is ReservationsContract.Intent.FromTimeSelected -> {
+                setState { copy(newReservationForm = newReservationForm.copy(selectedSlot = intent.slot)) }
+            }
+
+            is ReservationsContract.Intent.TableSelectedForNew -> {
+                setState { copy(newReservationForm = newReservationForm.copy(selectedTable = intent.table)) }
+            }
+
+            ReservationsContract.Intent.OpenNewReservationSheet -> {
+                setState {
+                    copy(
+                        showNewReservationSheet = true,
+                        newReservationForm = ReservationsContract.NewReservationForm(
+                            selectedSlot = selectedTimeSlot,
+                            selectedTable = selectedTable,
+                        )
+                    )
+                }
+            }
+
+            ReservationsContract.Intent.CloseNewReservationSheet -> {
+                setState { copy(showNewReservationSheet = false) }
+            }
+
+            ReservationsContract.Intent.SubmitNewReservation -> {
+                // TODO: Implement actual submission logic
+                setState { copy(showNewReservationSheet = false) }
+            }
         }
     }
 

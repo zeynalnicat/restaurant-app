@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation.components
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,9 +25,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import com.example.greentasty.feature.dashboard.shared.components.GuestPicker
 import com.example.greentasty.uikit.components.base.BaseBottomSheet
@@ -50,15 +54,13 @@ fun NewReservationBottomSheet(
     onSuggestionSelected: (String) -> Unit,
     guestCount: Int,
     onGuestCountChanged: (Int) -> Unit,
-    fromTimeSlots: List<String>,
-    selectedFromTime: String?,
-    onFromTimeSelected: (String) -> Unit,
-    toTimeSlots: List<String>,
-    selectedToTime: String?,
-    onToTimeSelected: (String) -> Unit,
-    tables: List<String>,
-    selectedTable: String?,
-    onTableSelected: (String) -> Unit,
+    fromTimeSlots: List<TimeSlotModel>,
+    selectedFromTime: TimeSlotModel?,
+    onFromTimeSelected: (TimeSlotModel) -> Unit,
+    selectedToTime: TimeSlotModel?,
+    tables: List<TableModel>,
+    selectedTable: TableModel?,
+    onTableSelected: (TableModel) -> Unit,
     onMakeReservation: () -> Unit,
     onDismissRequest: () -> Unit,
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -82,9 +84,7 @@ fun NewReservationBottomSheet(
             fromTimeSlots = fromTimeSlots,
             selectedFromTime = selectedFromTime,
             onFromTimeSelected = onFromTimeSelected,
-            toTimeSlots = toTimeSlots,
             selectedToTime = selectedToTime,
-            onToTimeSelected = onToTimeSelected,
             tables = tables,
             selectedTable = selectedTable,
             onTableSelected = onTableSelected,
@@ -94,6 +94,7 @@ fun NewReservationBottomSheet(
     }
 }
 
+@SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 private fun NewReservationSheetContent(
     locationName: String,
@@ -105,15 +106,13 @@ private fun NewReservationSheetContent(
     onSuggestionSelected: (String) -> Unit,
     guestCount: Int,
     onGuestCountChanged: (Int) -> Unit,
-    fromTimeSlots: List<String>,
-    selectedFromTime: String?,
-    onFromTimeSelected: (String) -> Unit,
-    toTimeSlots: List<String>,
-    selectedToTime: String?,
-    onToTimeSelected: (String) -> Unit,
-    tables: List<String>,
-    selectedTable: String?,
-    onTableSelected: (String) -> Unit,
+    fromTimeSlots: List<TimeSlotModel>,
+    selectedFromTime: TimeSlotModel?,
+    onFromTimeSelected: (TimeSlotModel) -> Unit,
+    selectedToTime: TimeSlotModel?,
+    tables: List<TableModel>,
+    selectedTable: TableModel?,
+    onTableSelected: (TableModel) -> Unit,
     onMakeReservation: () -> Unit,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
@@ -215,15 +214,17 @@ private fun NewReservationSheetContent(
                 items = fromTimeSlots,
                 selectedItem = selectedFromTime,
                 onItemSelected = onFromTimeSelected,
+                itemLabel = { it.from },
                 label = stringResource(Strings.reservation_modal_from_label),
                 placeholder = "--:--",
                 leadingIcon = ImageVector.vectorResource(Drawables.icon_clock),
                 modifier = Modifier.weight(1f),
             )
             BaseDropdown(
-                items = toTimeSlots,
+                items = emptyList(), // disabled field
                 selectedItem = selectedToTime,
-                onItemSelected = onToTimeSelected,
+                onItemSelected = {  },
+                itemLabel = { it.to },
                 label = stringResource(Strings.reservation_modal_to_label),
                 placeholder = "--:--",
                 leadingIcon = ImageVector.vectorResource(Drawables.icon_clock),
@@ -233,10 +234,12 @@ private fun NewReservationSheetContent(
         }
 
         // Table dropdown
+        val context = LocalContext.current
         BaseDropdown(
             items = tables,
             selectedItem = selectedTable,
             onItemSelected = onTableSelected,
+            itemLabel = { context.getString(Strings.reservation_table_filter_label, it.tableNumber) },
             placeholder = stringResource(Strings.new_reservation_select_table),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -264,14 +267,12 @@ private fun NewReservationSheetContentVisitorPreview() {
             onSuggestionSelected = {},
             guestCount = 10,
             onGuestCountChanged = {},
-            fromTimeSlots = listOf("12:00 p.m.", "12:15 p.m.", "12:30 p.m."),
-            selectedFromTime = "12:15 p.m.",
+            fromTimeSlots = listOf(TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")),
+            selectedFromTime = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m."),
             onFromTimeSelected = {},
-            toTimeSlots = listOf("1:30 p.m.", "1:45 p.m.", "2:00 p.m."),
-            selectedToTime = "1:45 p.m.",
-            onToTimeSelected = {},
-            tables = listOf("Table 1", "Table 2", "Table 3"),
-            selectedTable = "Table 1",
+            selectedToTime = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m."),
+            tables = emptyList(),
+            selectedTable = null,
             onTableSelected = {},
             onMakeReservation = {},
             onDismissRequest = {},
@@ -296,17 +297,15 @@ private fun NewReservationSheetContentExistingCustomerPreview() {
             onSuggestionSelected = { customerName = it },
             guestCount = guestCount,
             onGuestCountChanged = { guestCount = it },
-            fromTimeSlots = listOf("12:00 p.m.", "12:15 p.m.", "12:30 p.m."),
-            selectedFromTime = "12:15 p.m.",
+            fromTimeSlots = listOf(TimeSlotModel("1", "12:00 p.m.", "1:30 p.m.")),
+            selectedFromTime = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m."),
             onFromTimeSelected = {},
-            toTimeSlots = listOf("1:30 p.m.", "1:45 p.m.", "2:00 p.m."),
-            selectedToTime = "1:45 p.m.",
-            onToTimeSelected = {},
-            tables = listOf("Table 1", "Table 2", "Table 3"),
-            selectedTable = "Table 1",
+            selectedToTime = TimeSlotModel("1", "12:00 p.m.", "1:30 p.m."),
             onTableSelected = {},
             onMakeReservation = {},
             onDismissRequest = {},
+            tables = emptyList(),
+            selectedTable = null
         )
     }
 }

@@ -10,15 +10,16 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.GiveFeedbackBottomSheet
@@ -48,28 +49,6 @@ fun ReservationsContent(
     var showDatePicker by remember { mutableStateOf(value = false) }
     var showTimePicker by remember { mutableStateOf(value = false) }
     var showTablePicker by remember { mutableStateOf(value = false) }
-    var showNewReservationSheet by remember { mutableStateOf(value = false) }
-
-    // Default values for New Reservation Form
-    var customerType by remember(showNewReservationSheet) { mutableStateOf(CustomerType.VISITOR) }
-    var customerName by remember(showNewReservationSheet) { mutableStateOf("") }
-    var guestCount by remember(showNewReservationSheet) { mutableIntStateOf(1) }
-
-    // Default from/to from state.selectedTimeSlot
-    var selectedFromTime by remember(showNewReservationSheet) {
-        mutableStateOf(state.selectedTimeSlot?.from)
-    }
-    var selectedToTime by remember(showNewReservationSheet) {
-        mutableStateOf(state.selectedTimeSlot?.to)
-    }
-
-    // Default table from state.selectedTable
-    val defaultTableLabel = state.selectedTable?.let {
-        stringResource(Strings.reservation_table_filter_label, it.tableNumber)
-    }
-    var selectedTableForNew by remember(showNewReservationSheet, defaultTableLabel) {
-        mutableStateOf(defaultTableLabel)
-    }
 
     val feedbackSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -117,34 +96,26 @@ fun ReservationsContent(
         )
     }
 
-    if (showNewReservationSheet) {
+    if (state.showNewReservationSheet) {
         NewReservationBottomSheet(
             locationName = "48 Rustaveli Avenue",
-            customerType = customerType,
-            onCustomerTypeChanged = { customerType = it },
-            customerName = customerName,
-            onCustomerNameChanged = { customerName = it },
+            customerType = state.newReservationForm.customerType,
+            onCustomerTypeChanged = { postIntent(ReservationsContract.Intent.CustomerTypeChanged(it)) },
+            customerName = state.newReservationForm.customerName,
+            onCustomerNameChanged = { postIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
             customerSuggestions = emptyList(),
-            onSuggestionSelected = { customerName = it },
-            guestCount = guestCount,
-            onGuestCountChanged = { guestCount = it },
-            fromTimeSlots = state.availableTimeSlots.map { it.from },
-            selectedFromTime = selectedFromTime,
-            onFromTimeSelected = { fromTime ->
-                selectedFromTime = fromTime
-                selectedToTime = state.availableTimeSlots.find { it.from == fromTime }?.to
-            },
-            toTimeSlots = state.availableTimeSlots.map { it.to },
-            selectedToTime = selectedToTime,
-            onToTimeSelected = { selectedToTime = it },
-            tables = state.availableTables.map { stringResource(Strings.reservation_table_filter_label, it.tableNumber) },
-            selectedTable = selectedTableForNew,
-            onTableSelected = { selectedTableForNew = it },
-            onMakeReservation = {
-                // TODO: Post intent to create reservation
-                showNewReservationSheet = false
-            },
-            onDismissRequest = { showNewReservationSheet = false }
+            onSuggestionSelected = { postIntent(ReservationsContract.Intent.CustomerNameChanged(it)) },
+            guestCount = state.newReservationForm.guestCount,
+            onGuestCountChanged = { postIntent(ReservationsContract.Intent.GuestCountChanged(it)) },
+            fromTimeSlots = state.availableTimeSlots,
+            selectedFromTime = state.newReservationForm.selectedSlot,
+            onFromTimeSelected = { postIntent(ReservationsContract.Intent.FromTimeSelected(it)) },
+            selectedToTime = state.newReservationForm.selectedSlot,
+            tables = state.availableTables,
+            selectedTable = state.newReservationForm.selectedTable,
+            onTableSelected = { postIntent(ReservationsContract.Intent.TableSelectedForNew(it)) },
+            onMakeReservation = { postIntent(ReservationsContract.Intent.SubmitNewReservation) },
+            onDismissRequest = { postIntent(ReservationsContract.Intent.CloseNewReservationSheet) }
         )
     }
 
@@ -212,7 +183,7 @@ fun ReservationsContent(
                 },
                 reservationDate = state.reservations.firstOrNull()?.displayDate
                     ?: state.selectedDisplayDate,
-                onNewReservationClick = { showNewReservationSheet = true }
+                onNewReservationClick = { postIntent(ReservationsContract.Intent.OpenNewReservationSheet) }
             )
         }
 
@@ -228,6 +199,35 @@ fun ReservationsContent(
             postIntent = postIntent,
         )
     }
+}
+
+@DefaultPreview
+@Composable
+fun NewReservationFormRefactoredPreview() {
+    ReservationsContent(
+        state = ReservationsContract.State(
+            showNewReservationSheet = true,
+            newReservationForm = ReservationsContract.NewReservationForm(
+                customerType = CustomerType.EXISTING_CUSTOMER,
+                customerName = "Jane Doe",
+                guestCount = 2,
+                selectedSlot = TimeSlotModel("ts1", "6:00 PM", "8:00 PM"),
+                selectedTable = TableModel("t1", 12, 4)
+            ),
+            availableTimeSlots = listOf(
+                TimeSlotModel("ts1", "6:00 PM", "8:00 PM"),
+                TimeSlotModel("ts2", "8:00 PM", "10:00 PM")
+            ),
+            availableTables = listOf(
+                TableModel("t1", 12, 4),
+                TableModel("t2", 14, 2)
+            ),
+            showWaiterVariant = true
+        ),
+        postIntent = {},
+        navigateMenu = { _, _ -> },
+        navigateBookTable = {}
+    )
 }
 
 @DefaultPreview
