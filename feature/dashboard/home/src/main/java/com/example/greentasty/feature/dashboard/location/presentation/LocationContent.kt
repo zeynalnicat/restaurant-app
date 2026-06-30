@@ -25,6 +25,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
 import com.example.greentasty.feature.dashboard.location.domain.model.SortUiType
@@ -38,6 +39,7 @@ import com.example.greentasty.uikit.components.FilterTag
 import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.components.RatingText
 import com.example.greentasty.uikit.components.Spacer
+import com.example.greentasty.uikit.components.providers.LocalAccountInfo
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseDropdown
@@ -56,9 +58,10 @@ fun LocationContent(
     state: LocationContract.State,
     postIntent: (LocationContract.Intent) -> Unit,
     navigateBack: () -> Unit,
-    navigateBookTable: ()->Unit,
+    navigateBookTable: () -> Unit,
 ) {
 
+    val accountInfo = LocalAccountInfo.current
     val gridState = rememberLazyGridState()
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -374,16 +377,18 @@ fun LocationContent(
 
             }
 
-            BaseButton(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = BaseTheme.dimens.dp16)
-                    .align(Alignment.BottomStart),
-                text = stringResource(Strings.book_table_title),
-                onClick = {
-                    navigateBookTable()
-                }
-            )
+            if (accountInfo.role != AuthenticationRole.WAITER) {
+                BaseButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = BaseTheme.dimens.dp16)
+                        .align(Alignment.BottomStart),
+                    text = stringResource(Strings.book_table_title),
+                    onClick = {
+                        navigateBookTable()
+                    }
+                )
+            }
 
 
         }
