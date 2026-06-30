@@ -16,6 +16,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -37,6 +38,8 @@ import com.example.greentasty.uikit.components.rememberAuthGuard
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import org.koin.androidx.compose.koinViewModel
 
+private val waiterTabs = setOf(BottomTabs.Home, BottomTabs.Reservations, BottomTabs.Profile)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RootView() {
@@ -53,6 +56,10 @@ fun RootView() {
         AppRoute.Splash::class.qualifiedName,
         AppRoute.Register::class.qualifiedName
     )
+
+    val visibleTabs = remember(state.role) {
+        BottomTabs.entries.filter { state.role != AuthenticationRole.WAITER || it in waiterTabs }
+    }
 
     val authGuard = rememberAuthGuard(navController)
     authGuard.AuthSheet()
@@ -73,12 +80,12 @@ fun RootView() {
                         modifier = Modifier.background(BaseTheme.palette.neutral0),
                         containerColor = BaseTheme.palette.neutral0,
                     ) {
-                        BottomTabs.entries.forEach { route ->
+                        visibleTabs.forEach { tabs ->
 
-                            val isSelected = if (route.graphRoutes.isEmpty()) {
-                                currentRoute == route.route::class.qualifiedName
+                            val isSelected = if (tabs.graphRoutes.isEmpty()) {
+                                currentRoute == tabs.route::class.qualifiedName
                             } else {
-                                route.graphRoutes.any { graphRoute ->
+                                tabs.graphRoutes.any { graphRoute ->
                                     val baseRoute = graphRoute.qualifiedName ?: ""
                                     currentRoute?.startsWith(baseRoute) == true
                                 }
@@ -87,13 +94,17 @@ fun RootView() {
                                 selected = isSelected,
                                 onClick = {
                                     if (!isSelected) {
-                                        val authenticatedRoutes = listOf(AppRoute.Profile,AppRoute.Reservations,AppRoute.Cart)
-                                        if ( route.route in authenticatedRoutes &&
+                                        val authenticatedRoutes = listOf(
+                                            AppRoute.Profile,
+                                            AppRoute.Reservations,
+                                            AppRoute.Cart
+                                        )
+                                        if (tabs.route in authenticatedRoutes &&
                                             state.role == AuthenticationRole.GUEST
                                         ) {
                                             authGuard.toggleShowSheet()
                                         } else {
-                                            navController.navigate(route.route) {
+                                            navController.navigate(tabs.route) {
                                                 popUpTo<AppRoute.HomeGraph.Home> {
                                                     saveState = true   // saving backstack
                                                 }
@@ -106,8 +117,8 @@ fun RootView() {
                                 },
                                 icon = {
                                     Icon(
-                                        contentDescription = stringResource(route.titleRes),
-                                        painter = painterResource(route.icon),
+                                        contentDescription = stringResource(tabs.titleRes),
+                                        painter = painterResource(tabs.icon),
                                         tint = if (isSelected)
                                             BaseTheme.palette.green200
                                         else
@@ -118,7 +129,7 @@ fun RootView() {
                                     Text(
                                         overflow = TextOverflow.Ellipsis,
                                         maxLines = 1,
-                                        text = stringResource(route.titleRes),
+                                        text = stringResource(tabs.titleRes),
                                         style = BaseTheme.style.s12Medium.copy(
                                             color = if (isSelected)
                                                 BaseTheme.palette.green200
