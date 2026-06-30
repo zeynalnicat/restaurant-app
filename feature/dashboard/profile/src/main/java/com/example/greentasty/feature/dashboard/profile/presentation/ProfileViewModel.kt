@@ -79,6 +79,12 @@ class ProfileViewModel(
 
             ProfileContract.Intent.GetProfile -> {
                 getProfile()
+                setState {
+                    copy(
+                        newFirstName = profile.firstName,
+                        newLastName = profile.lastName,
+                    )
+                }
             }
 
             is ProfileContract.Intent.ChangeProfileImg -> {

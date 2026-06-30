@@ -133,7 +133,7 @@ fun AccountInfoSection(
         Spacer(BaseTheme.dimens.dp12)
 
         BaseTextField(
-            value = state.newFirstName.ifEmpty { state.profile.firstName },
+            value = state.newFirstName,
             onValueChange = {
                 postIntent(ProfileContract.Intent.FirstNameChanged(it))
             },
@@ -146,7 +146,7 @@ fun AccountInfoSection(
         Spacer(BaseTheme.dimens.dp8)
 
         BaseTextField(
-            value = state.newLastName.ifEmpty { state.profile.lastName },
+            value = state.newLastName,
             onValueChange = {
                 postIntent(ProfileContract.Intent.LastNameChanged(it))
             },
