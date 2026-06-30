@@ -133,11 +133,11 @@ fun AccountInfoSection(
         Spacer(BaseTheme.dimens.dp12)
 
         BaseTextField(
-            value = state.newFirstName.ifEmpty { state.profile.firstName },
+            value = state.newFirstName,
             onValueChange = {
                 postIntent(ProfileContract.Intent.FirstNameChanged(it))
             },
-            error = state.firstNameFieldError.ifEmpty { null },
+            error = state.firstNameError.ifEmpty { null },
             label = stringResource(Strings.auth_register_first_name_label),
             subLabel = stringResource(Strings.profile_first_name_example),
             modifier = Modifier.fillMaxWidth()
@@ -146,11 +146,11 @@ fun AccountInfoSection(
         Spacer(BaseTheme.dimens.dp8)
 
         BaseTextField(
-            value = state.newLastName.ifEmpty { state.profile.lastName },
+            value = state.newLastName,
             onValueChange = {
                 postIntent(ProfileContract.Intent.LastNameChanged(it))
             },
-            error = state.lastNameFieldError.ifEmpty { null },
+            error = state.lastNameError.ifEmpty { null },
             label = stringResource(Strings.auth_register_last_name_label),
             subLabel = stringResource(Strings.profile_last_name_example),
             modifier = Modifier.fillMaxWidth()

@@ -74,11 +74,17 @@ class ProfileViewModel(
             }
 
             ProfileContract.Intent.SignOut -> {
-                  signOut()
+                signOut()
             }
 
             ProfileContract.Intent.GetProfile -> {
                 getProfile()
+                setState {
+                    copy(
+                        newFirstName = profile.firstName,
+                        newLastName = profile.lastName,
+                    )
+                }
             }
 
             is ProfileContract.Intent.ChangeProfileImg -> {
@@ -93,7 +99,7 @@ class ProfileViewModel(
 
 
     private suspend fun getProfile() {
-        if(currentState.profile != ProfileModel.EMPTY) return
+        if (currentState.profile != ProfileModel.EMPTY) return
         showLoading()
         getProfileUseCase(Unit).onSuccess {
             setState { copy(profile = it, isLoading = false) }
@@ -127,6 +133,19 @@ class ProfileViewModel(
     }
 
     private suspend fun saveAccountDetail() {
+
+        setState {
+            copy(
+                firstNameError = if (newFirstName.isBlank()) AppErrors.FIRST_NAME_FIELD_ERROR else "",
+                lastNameError = if (newLastName.isBlank()) AppErrors.LAST_NAME_FIELD_ERROR else ""
+            )
+        }
+
+        if (
+            currentState.firstNameError.isNotBlank() ||
+            currentState.lastNameError.isNotBlank()
+        ) return
+
         showLoading()
         saveAccountInfoUseCase(
             SaveAccountInfoUseCase.Params(
@@ -155,7 +174,7 @@ class ProfileViewModel(
 
     }
 
-    private fun signOut(){
+    private fun signOut() {
         showLoading()
         viewModelScope.launch {
             signOutUseCase(Unit).onSuccess {
