@@ -3,9 +3,7 @@ package com.example.greentasty.feature.dashboard.profile.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
-import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
-import com.example.greentasty.feature.dashboard.profile.domain.validation.ProfileValidation
 import com.example.validation.model.PasswordStrength
 import com.example.validation.model.PasswordValidationRule
 import com.example.validation.model.ValidationStatus
@@ -46,6 +44,8 @@ sealed interface ProfileContract {
         val passwordRules: List<PasswordValidationRule> = PasswordValidator.initialRules,
         val confirmPasswordStatus: ValidationStatus = ValidationStatus.IDLE,
         val newLastName: String = "",
+        val firstNameError: String = "",
+        val lastNameError: String = "",
         val confirmPassword: String = "",
         val errorMessage: String = "",
     ) : UiState {
@@ -53,11 +53,7 @@ sealed interface ProfileContract {
         val passwordStrength: PasswordStrength?
             get() = PasswordValidator.getStrength(passwordRules)
 
-        val firstNameFieldError =
-            if (newFirstName.isNotBlank() && !ProfileValidation.isValidName(newFirstName)) AppErrors.FIRST_NAME_FIELD_ERROR else ""
 
-        val lastNameFieldError =
-            if (newLastName.isNotBlank() && !ProfileValidation.isValidName(newLastName)) AppErrors.LAST_NAME_FIELD_ERROR else ""
     }
 
 
