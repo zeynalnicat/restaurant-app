@@ -26,6 +26,5 @@ sealed interface RootContract {
         val isLoading: Boolean = false,
         val error:String? = null,
         val success: UiText? = null,
-        val themeMode: ThemeMode = ThemeMode.SYSTEM,
     ): UiState
 }
