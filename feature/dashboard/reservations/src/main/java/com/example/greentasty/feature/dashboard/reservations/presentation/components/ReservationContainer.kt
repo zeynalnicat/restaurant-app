@@ -293,7 +293,6 @@ fun ReservationContainer(
                             }
                         }
 
-                        //TODO: where is this location id coming from
                         ReservationActions.PRE_ORDER -> {
                             {
                                 navigateMenu(
