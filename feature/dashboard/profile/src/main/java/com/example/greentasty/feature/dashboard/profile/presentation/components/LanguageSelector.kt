@@ -51,7 +51,7 @@ fun LanguageSection(
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            modifier = Modifier.width(with(density) { buttonWidthPx.toDp() + BaseTheme.dimens.dp68 }).background(
+            modifier = Modifier.width(with(density) { buttonWidthPx.toDp() + BaseTheme.dimens.dp88 }).background(
                 BaseTheme.palette.neutral100
             )
         ) {

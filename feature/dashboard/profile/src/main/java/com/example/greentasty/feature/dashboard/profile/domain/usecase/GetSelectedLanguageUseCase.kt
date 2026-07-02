@@ -1,17 +1,16 @@
 package com.example.greentasty.feature.dashboard.profile.domain.usecase
 
 import com.example.greentasty.core.common.BaseUseCase
-import com.example.greentasty.core.database.UserPreferencesDataSource
-import kotlinx.coroutines.flow.first
+import com.example.greentasty.core.common.manager.LanguageManager
 import org.koin.core.annotation.Factory
 
 @Factory
 class GetSelectedLanguageUseCase(
-    private val userPreferencesDataSource: UserPreferencesDataSource
+    private val languageManager: LanguageManager
 ) : BaseUseCase<Unit, Result<String>>() {
     override suspend fun execute(params: Unit): Result<String> {
         return runCatching {
-            userPreferencesDataSource.language.first()
+            languageManager.getCurrentLanguage()
         }
 
     }

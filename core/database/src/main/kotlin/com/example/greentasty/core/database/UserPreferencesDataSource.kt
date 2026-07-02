@@ -22,7 +22,6 @@ class UserPreferencesDataSource(
         val WAITER_LOCATION_ID_KEY = stringPreferencesKey("waiter_location_id")
         val LOCATION_ADDRESS_KEY = stringPreferencesKey("location_address")
 
-        val LANGUAGE = stringPreferencesKey("language")
     }
 
     val role: Flow<AuthenticationRole> = dataStore.data.map { prefs ->
@@ -41,9 +40,7 @@ class UserPreferencesDataSource(
         prefs[LOCATION_ADDRESS_KEY] ?: ""
     }
 
-    val language: Flow<String> = dataStore.data.map { prefs ->
-        prefs[LANGUAGE] ?: "en"
-    }
+
 
     suspend fun setRole(role: AuthenticationRole) {
         dataStore.edit { prefs ->
@@ -69,10 +66,5 @@ class UserPreferencesDataSource(
         }
     }
 
-    suspend fun setLanguage(language: String?) {
-        dataStore.edit { prefs ->
-            prefs[LANGUAGE] = language ?: ""
-        }
-    }
 
 }
