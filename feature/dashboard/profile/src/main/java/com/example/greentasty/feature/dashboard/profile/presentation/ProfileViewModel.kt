@@ -7,6 +7,8 @@ import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.profile.domain.model.LanguageType
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangeThemeModeUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetCurrentThemeUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetProfileUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetSelectedLanguageUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveAccountInfoUseCase
@@ -23,6 +25,8 @@ class ProfileViewModel(
     private val saveAccountInfoUseCase: SaveAccountInfoUseCase,
     private val setLanguageUseCase: SetLanguageUseCase,
     private val getSelectedLanguageUseCase: GetSelectedLanguageUseCase,
+    private val getCurrentThemeUseCase: GetCurrentThemeUseCase,
+    private val setThemeModeUseCase: ChangeThemeModeUseCase,
     private val signOutUseCase: SignOutUseCase
 ) :
     BaseViewModel<ProfileContract.State, ProfileContract.Intent, ProfileContract.Effect>(
@@ -101,6 +105,13 @@ class ProfileViewModel(
                 setState { copy(selectedLanguage = intent.language) }
                 setLanguage(intent.language)
             }
+
+            is ProfileContract.Intent.ChangeThemeMode -> {
+                setState {
+                    copy(themeMode = intent.themeMode)
+                }
+                changeTheme()
+            }
         }
     }
 
@@ -120,6 +131,11 @@ class ProfileViewModel(
                 )
             }
         }
+
+        getCurrentThemeUseCase(Unit).onSuccess {
+            setState { copy(themeMode = it) }
+        }
+
 
         hideLoading()
     }
@@ -201,6 +217,10 @@ class ProfileViewModel(
     private suspend fun setLanguage(languageType: LanguageType) {
         setLanguageUseCase(SetLanguageUseCase.Params(languageType))
         sendEffect(ProfileContract.Effect.ReloadActivity)
+    }
+
+    private suspend fun changeTheme(){
+        setThemeModeUseCase(ChangeThemeModeUseCase.Params(currentState.themeMode))
     }
 
 

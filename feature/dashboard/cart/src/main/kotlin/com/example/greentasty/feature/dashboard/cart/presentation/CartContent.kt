@@ -59,6 +59,7 @@ fun CartContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(BaseTheme.dimens.dp16)
+                .padding(top = BaseTheme.dimens.dp16)
                 .verticalScroll(scrollState)
         ) {
 

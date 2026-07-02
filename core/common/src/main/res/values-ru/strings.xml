@@ -106,6 +106,10 @@
     <string name="location_popularity_ascending">Популярность по возрастанию</string>
     <string name="location_oldest">Сначала старые</string>
     <string name="location_newest">Сначала новые</string>
+    <string name="location_sort_oldest_first">Сначала старые</string>
+    <string name="location_sort_newest_first">Сначала новые</string>
+    <string name="location_sort_top_rated_first">Сначала с высоким рейтингом</string>
+    <string name="location_sort_low_rated_first">Сначала с низким рейтингом</string>
 
     <string name="menu_calories">Калории:</string>
     <string name="menu_protein">Белки:</string>
@@ -115,6 +119,13 @@
     <string name="menu_gram_value"> %1$s г </string>
     <string name="menu_calories_value">%1$s ккал</string>
     <string name="menu_preorder_success">Блюдо успешно добавлено в корзину.</string>
+    <string name="menu_appetizer">Закуски</string>
+    <string name="menu_main_course">Основные блюда</string>
+    <string name="menu_dessert">Десерты</string>
+    <string name="menu_pop_desc">По убыванию популярности</string>
+    <string name="menu_pop_asc">По возрастанию популярности</string>
+    <string name="menu_price_desc">По убыванию цены</string>
+    <string name="menu_price_asc">По возрастанию цены</string>
 
     <!-- Book Table -->
     <string name="book_table_title">Забронировать столик</string>
@@ -181,7 +192,7 @@
     <string name="cart_add_dishes">Добавить блюда</string>
     <string name="cart_total_payment">Итоговая сумма</string>
     <string name="cart_submit_pre_order">Отправить предзаказ</string>
-    <string name="cart_cancel_order_message">Вы уверены, что хотите отменить предзаказ %1$s?</string>
+    <string name="cart_cancel_order_message">Вы уверены, что хотите отменить предзаказ #%1$s?</string>
     <string name="cart_empty_title">Ваша корзина пуста</string>
     <string name="cart_empty_description">Похоже, вы ещё не добавили блюда в корзину.</string>
     <string name="cart_go_reservations">Перейти к бронированиям</string>

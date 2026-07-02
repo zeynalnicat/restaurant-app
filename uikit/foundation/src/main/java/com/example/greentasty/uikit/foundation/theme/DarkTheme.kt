@@ -8,47 +8,50 @@ import com.example.greentasty.uikit.foundation.palette.Palette
 class DarkTheme : BaseTheme() {
     override val palette: Palette
         get() = Palette(
-            neutral0 = Color(0xFFFFFFFF),
-            neutral100 = Color(0xFFF7F7F7),
-            neutral200 = Color(0xFFDADADA),
-            neutral400 = Color(0xFF898989),
-            neutral600 = Color(0xFF575757),
-            neutral900 = Color(0xFF232323),
-            neutral950 = Color(0xFF231E22),
-            green100 = Color(0xFFE9FFEA),
-            green200 = Color(0xFF00AD0C),
-            green300 = Color(0xFF008209),
-            green400 = Color(0xFF006907),
-            green500 = Color(0xFF33691E),
-            blue100 = Color(0xFFDEE9FF),
-            blue400 = Color(0xFF0E53E9),
-            orange100 = Color(0xFFFFF2D4),
-            orange400 = Color(0xFFFFAE00),
-            red100 = Color(0xFFFCE9ED),
-            red400 = Color(0xFFB70B0B),
+            neutral0 = Color(0xFF121212),
+            neutral100 = Color(0xFF1C1C1C),
+            neutral200 = Color(0xFF2E2E2E),
+            neutral400 = Color(0xFF8A8A8A),
+            neutral600 = Color(0xFFB0B0B0),
+            neutral900 = Color(0xFFE8E8E8),
+            neutral950 = Color(0xFFF7F5F6),
+            green100 = Color(0xFF0F2410),
+            green200 = Color(0xFF17C924),
+            green300 = Color(0xFF2CE23A),
+            green400 = Color(0xFF4CF058),
+            green500 = Color(0xFF6FDB55),
+            blue100 = Color(0xFF14203D),
+            blue400 = Color(0xFF5C8CFF),
+            orange100 = Color(0xFF3D3116),
+            orange400 = Color(0xFFFFC24D),
+            red100 = Color(0xFF3A1A1F),
+            red400 = Color(0xFFFF5C5C),
             homeGradient = Brush.linearGradient(
                 colors = listOf(
-                    Color(0xFF0E0E10),
-                    Color(0xFF0E0E10)
+                    Color(0xFF000000),
+                    Color(0xFF0A0A0B),
+                    Color(0xFF141416),
+                    Color(0xFF201E21)
                 )
             ),
             homeRadialGradient = Brush.radialGradient(
                 colors = listOf(
-                    Color(0xFF151516),
-                    Color(0xFF201E21),
-                    Color(0xFF302B2F)
+                    Color(0xFF0A0A0B),
+                    Color(0xFF141416),
+                    Color(0xFF201E21)
                 ),
                 center = Offset.Unspecified,
                 radius = Float.POSITIVE_INFINITY
             ),
             reservationsGradient = Brush.linearGradient(
                 colors = listOf(
-                    Color(0xFF1F6425),
-                    Color(0xFF2D7B32),
-                    Color(0xFF338738)
+                    Color(0xFF123815),
+                    Color(0xFF1B4A20),
+                    Color(0xFF215626)
                 )
             ),
-            label = Color(0x3C3C4399)
+            label = Color(0xE8E8E399)
+
         )
 
 

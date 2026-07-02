@@ -1,9 +1,11 @@
 package com.example.greentasty.feature.dashboard.menu.domain.model
 
-enum class DishSortType(val title:String) {
+import com.example.greentasty.core.common.constants.Strings
 
-    POPULARITY_DESCENDING("Popularity Descending"),
-    POPULARITY_ASCENDING("Popularity Ascending"),
-    PRICE_DESCENDING("Price Descending"),
-    PRICE_ASCENDING("Price Ascending"),
+enum class DishSortType(val title: Int) {
+
+    POPULARITY_DESCENDING(Strings.menu_pop_desc),
+    POPULARITY_ASCENDING(Strings.menu_pop_asc),
+    PRICE_DESCENDING(Strings.menu_price_desc),
+    PRICE_ASCENDING(Strings.menu_price_asc),
 }

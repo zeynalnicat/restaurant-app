@@ -18,6 +18,7 @@ import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountInfoSection
 import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountPasswordSection
+import com.example.greentasty.feature.dashboard.profile.presentation.components.DarkModeToggle
 import com.example.greentasty.feature.dashboard.profile.presentation.components.LanguageSection
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.Spacer
@@ -60,12 +61,26 @@ fun ProfileContent(
                     style = BaseTheme.style.s32Medium
                 )
 
-                LanguageSection(
-                    selected = state.selectedLanguage,
-                    onLanguageSelected = {
-                        postIntent(ProfileContract.Intent.LanguageChanged(it))
-                    }
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp16)
+                ) {
+
+
+                    DarkModeToggle(
+                        themeMode = state.themeMode,
+                        onToggle = {
+                            postIntent(ProfileContract.Intent.ChangeThemeMode(it))
+                        }
+                    )
+
+                    LanguageSection(
+                        selected = state.selectedLanguage,
+                        onLanguageSelected = {
+                            postIntent(ProfileContract.Intent.LanguageChanged(it))
+                        }
+                    )
+                }
 
 
             }

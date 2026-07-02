@@ -106,6 +106,10 @@
     <string name="location_popularity_ascending">Populyarlıq artan</string>
     <string name="location_oldest">Ən köhnə</string>
     <string name="location_newest">Ən yeni</string>
+    <string name="location_sort_oldest_first">Əvvəlcə köhnə</string>
+    <string name="location_sort_newest_first">Əvvəlcə yeni</string>
+    <string name="location_sort_top_rated_first">Əvvəlcə yüksək reytinqli</string>
+    <string name="location_sort_low_rated_first">Əvvəlcə aşağı reytinqli</string>
 
     <string name="menu_calories">Kalori:</string>
     <string name="menu_protein">Zülal:</string>
@@ -115,6 +119,14 @@
     <string name="menu_gram_value"> %1$s q </string>
     <string name="menu_calories_value">%1$s kkal</string>
     <string name="menu_preorder_success">Yeməyiniz səbətə uğurla əlavə olundu.</string>
+    <string name="menu_appetizer">Qəlyanaltılar</string>
+    <string name="menu_main_course">Əsas yeməklər</string>
+    <string name="menu_dessert">Desertlər</string>
+    <string name="menu_pop_desc">Populyarlığa görə azalan</string>
+    <string name="menu_pop_asc">Populyarlığa görə artan</string>
+    <string name="menu_price_desc">Qiymətə görə azalan</string>
+    <string name="menu_price_asc">Qiymətə görə artan</string>
+
 
     <!-- Book Table -->
     <string name="book_table_title">Masa Sifariş Et</string>
@@ -181,7 +193,7 @@
     <string name="cart_add_dishes">Yemək əlavə et</string>
     <string name="cart_total_payment">Ümumi Ödəniş</string>
     <string name="cart_submit_pre_order">Ön Sifarişi Göndər</string>
-    <string name="cart_cancel_order_message">%1$s ön sifarişini ləğv etmək istədiyinizə əminsiniz?</string>
+    <string name="cart_cancel_order_message">#%1$s ön sifarişini ləğv etmək istədiyinizə əminsiniz?</string>
     <string name="cart_empty_title">Səbətiniz boşdur</string>
     <string name="cart_empty_description">Görünür, hələ səbətə heç bir yemək əlavə etməmisiniz.</string>
     <string name="cart_go_reservations">Rezervasiyalara Get</string>

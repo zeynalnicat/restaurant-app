@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.feature.dashboard.profile.domain.model.LanguageType
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
+import com.example.greentasty.uikit.foundation.constants.ThemeMode
 import com.example.validation.model.PasswordStrength
 import com.example.validation.model.PasswordValidationRule
 import com.example.validation.model.ValidationStatus
@@ -24,6 +25,8 @@ sealed interface ProfileContract {
         data class ConfirmPasswordChanged(val password: String) : Intent
 
         data class ChangeProfileImg(val profileUri: String) : Intent
+
+        data class ChangeThemeMode(val themeMode: ThemeMode) : Intent
 
         data class LanguageChanged(val language: LanguageType) : Intent
 
@@ -54,6 +57,7 @@ sealed interface ProfileContract {
         val confirmPassword: String = "",
         val errorMessage: String = "",
         val selectedLanguage: LanguageType = LanguageType.ENGLISH,
+        val themeMode: ThemeMode = ThemeMode.SYSTEM
     ) : UiState {
 
         val passwordStrength: PasswordStrength?

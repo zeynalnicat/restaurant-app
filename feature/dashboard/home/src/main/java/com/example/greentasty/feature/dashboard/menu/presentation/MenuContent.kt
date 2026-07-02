@@ -101,7 +101,7 @@ fun MenuContent(
                         ) {
                             DishType.entries.forEach {
                                 FilterTag(
-                                    tag = it.title,
+                                    tag = stringResource(it.title),
                                     shape = RoundedCornerShape(BaseTheme.dimens.dp8),
                                     unselectedStyle = ButtonStyle.Secondary,
                                     isSelected = it == state.filterType,
@@ -127,8 +127,7 @@ fun MenuContent(
                                 itemColor = BaseTheme.palette.green200,
                                 items = DishSortType.entries,
                                 selectedItem = state.sortType,
-                                itemLabel = { it.title },
-
+                                itemLabel = { stringResource(it.title) },
                                 onItemSelected = {
                                     postIntent(MenuContract.Intent.SortBy(it))
 
@@ -146,7 +145,7 @@ fun MenuContent(
                 state.dishes.items.isEmpty() &&
                 state.dishes.isLoading
             ) {
-                items(count = 6) { index->
+                items(count = 6) { index ->
 
                     val isLeft = index % 2 == 0
                     val isRight = !isLeft

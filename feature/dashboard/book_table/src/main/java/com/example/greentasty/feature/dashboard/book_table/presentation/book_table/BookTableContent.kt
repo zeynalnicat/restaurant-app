@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,8 +37,8 @@ import com.example.greentasty.feature.dashboard.book_table.domain.model.Location
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.BookTableResults
-import com.example.greentasty.feature.dashboard.shared.components.GuestPicker
 import com.example.greentasty.feature.dashboard.book_table.presentation.components.ReservationModal
+import com.example.greentasty.feature.dashboard.shared.components.GuestPicker
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseBottomSheet
 import com.example.greentasty.uikit.components.base.BaseButton
@@ -226,7 +225,7 @@ fun BookTableContent(
                     }
                 )
             } else if (state.isSearchPerformed) {
-                Text(
+                BaseText(
                     text = AppErrors.noTablesAvailable,
                     style = BaseTheme.style.s20Medium,
                     textAlign = TextAlign.Center,

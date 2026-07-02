@@ -16,7 +16,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @KoinViewModel
 class RootViewModel(
-    private val sessionManager: SessionManager
+    private val sessionManager: SessionManager,
 ) : BaseViewModel<RootContract.State, RootContract.Intent, RootContract.Effect>(
     RootContract.State()
 ) {
