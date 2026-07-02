@@ -1,17 +1,18 @@
 package com.example.greentasty.feature.dashboard.profile.presentation
 
-import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.profile.domain.model.LanguageType
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetProfileUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetSelectedLanguageUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveAccountInfoUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.SetLanguageUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SignOutUseCase
 import com.example.validation.util.PasswordValidator
-import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -20,6 +21,8 @@ class ProfileViewModel(
     private val getProfileUseCase: GetProfileUseCase,
     private val changePasswordUseCase: ChangePasswordUseCase,
     private val saveAccountInfoUseCase: SaveAccountInfoUseCase,
+    private val setLanguageUseCase: SetLanguageUseCase,
+    private val getSelectedLanguageUseCase: GetSelectedLanguageUseCase,
     private val signOutUseCase: SignOutUseCase
 ) :
     BaseViewModel<ProfileContract.State, ProfileContract.Intent, ProfileContract.Effect>(
@@ -57,7 +60,6 @@ class ProfileViewModel(
             }
 
             ProfileContract.Intent.SavePassword -> {
-
                 savePassword()
             }
 
@@ -94,6 +96,11 @@ class ProfileViewModel(
             is ProfileContract.Intent.OldPasswordChanged -> {
                 setState { copy(oldPassword = intent.password) }
             }
+
+            is ProfileContract.Intent.LanguageChanged -> {
+                setState { copy(selectedLanguage = intent.language) }
+                setLanguage(intent.language)
+            }
         }
     }
 
@@ -104,31 +111,38 @@ class ProfileViewModel(
         getProfileUseCase(Unit).onSuccess {
             setState { copy(profile = it, isLoading = false) }
         }
-        hideLoading()
-    }
 
-    private fun savePassword() {
-        showLoading()
-        if (currentState.newPassword != currentState.confirmPassword) {
-            setState { copy(errorMessage = AppErrors.passwordNotMatch) }
-        } else {
-            viewModelScope.launch {
-                changePasswordUseCase(
-                    ChangePasswordUseCase.Params(
-                        currentState.oldPassword,
-                        currentState.newPassword,
-                        currentState.confirmPassword
-                    )
-                ).onSuccess {
-                    showSuccess(UiText.StringResource(Strings.profile_update_success))
-                    setState { copy(oldPassword = "", newPassword = "", confirmPassword = "") }
-                }.onFailure {
-                    showError(it.message ?: AppErrors.UNKNOWN_ERROR)
-                }
-
+        getSelectedLanguageUseCase(Unit).onSuccess { languageCode ->
+            setState {
+                copy(
+                    selectedLanguage = LanguageType.entries.find { it.abb == languageCode }
+                        ?: LanguageType.ENGLISH
+                )
             }
         }
 
+        hideLoading()
+    }
+
+    private suspend fun savePassword() {
+        if (currentState.newPassword != currentState.confirmPassword) {
+            setState { copy(errorMessage = AppErrors.passwordNotMatch) }
+            return
+        }
+
+        showLoading()
+        changePasswordUseCase(
+            ChangePasswordUseCase.Params(
+                currentState.oldPassword,
+                currentState.newPassword,
+                currentState.confirmPassword
+            )
+        ).onSuccess {
+            showSuccess(UiText.StringResource(Strings.profile_update_success))
+            setState { copy(oldPassword = "", newPassword = "", confirmPassword = "") }
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
         hideLoading()
     }
 
@@ -174,15 +188,20 @@ class ProfileViewModel(
 
     }
 
-    private fun signOut() {
+    private suspend fun signOut() {
         showLoading()
-        viewModelScope.launch {
-            signOutUseCase(Unit).onSuccess {
-                sendEffect(ProfileContract.Effect.NavigateToLogin)
-            }.onFailure {
-                showError(it.message ?: AppErrors.UNKNOWN_ERROR)
-            }
+        signOutUseCase(Unit).onSuccess {
+            sendEffect(ProfileContract.Effect.NavigateToLogin)
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
+
+    private suspend fun setLanguage(languageType: LanguageType) {
+        setLanguageUseCase(SetLanguageUseCase.Params(languageType))
+        sendEffect(ProfileContract.Effect.ReloadActivity)
+    }
+
+
 }

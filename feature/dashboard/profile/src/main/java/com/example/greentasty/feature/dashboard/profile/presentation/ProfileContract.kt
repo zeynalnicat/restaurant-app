@@ -3,6 +3,7 @@ package com.example.greentasty.feature.dashboard.profile.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.feature.dashboard.profile.domain.model.LanguageType
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.validation.model.PasswordStrength
 import com.example.validation.model.PasswordValidationRule
@@ -24,6 +25,9 @@ sealed interface ProfileContract {
 
         data class ChangeProfileImg(val profileUri: String) : Intent
 
+        data class LanguageChanged(val language: LanguageType) : Intent
+
+
         data object SignOut: Intent
 
         data object SavePassword : Intent
@@ -32,6 +36,7 @@ sealed interface ProfileContract {
 
     sealed interface Effect : UiEffect {
         data object NavigateToLogin : Effect
+        data object ReloadActivity : Effect
     }
 
     data class State(
@@ -48,6 +53,7 @@ sealed interface ProfileContract {
         val lastNameError: String = "",
         val confirmPassword: String = "",
         val errorMessage: String = "",
+        val selectedLanguage: LanguageType = LanguageType.ENGLISH,
     ) : UiState {
 
         val passwordStrength: PasswordStrength?

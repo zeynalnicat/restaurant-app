@@ -12,6 +12,9 @@
     <string name="common_no">No</string>
     <string name="common_yes_cancel">Yes,Cancel</string>
     <string name="common_add_comments">Add your comments</string>
+    <string name="common_language_azerbaijan">Azerbaijan</string>
+    <string name="common_language_english">English</string>
+    <string name="common_language_russian">Russian</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>

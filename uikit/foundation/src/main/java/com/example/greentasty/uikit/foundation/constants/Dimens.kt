@@ -52,6 +52,8 @@ data object Dimens {
 
     val dp60 = 60.dp
 
+    val dp68 = 68.dp
+
     val dp88 = 88.dp
 
     val dp96 = 96.dp

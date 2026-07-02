@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -19,6 +18,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import com.example.greentasty.uikit.components.ButtonStyle
+import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -86,7 +86,12 @@ fun BaseButton(
                     modifier = Modifier.size(BaseTheme.dimens.dp24)
                 )
             }
-            Text(
+
+            Spacer(
+                BaseTheme.dimens.dp4
+            )
+
+            BaseText(
                 text = text,
                 style = BaseTheme.style.s14SemiBold,
                 color = contentColor
