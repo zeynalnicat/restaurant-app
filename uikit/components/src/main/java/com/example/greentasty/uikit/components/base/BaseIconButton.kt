@@ -14,7 +14,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun BaseIconButton(
     iconRes: Int,
     modifier: Modifier = Modifier,
-    color: Color = BaseTheme.palette.neutral0,
+    color: Color = BaseTheme.palette.neutral100,
     enabled: Boolean = true,
     contentDescription: String? = null,
     onClick: () -> Unit,

@@ -1,8 +1,9 @@
 package com.example.greentasty
 
-import com.example.greentasty.core.network.NetworkModule
 import android.app.Application
+import com.example.greentasty.core.common.injection.CommonModule
 import com.example.greentasty.core.database.injection.DatabaseModule
+import com.example.greentasty.core.network.NetworkModule
 import com.example.greentasty.di.RootModule
 import com.example.greentasty.feature.auth.login.injection.LoginModule
 import com.example.greentasty.feature.dashboard.book_table.injection.BookTableModule
@@ -33,8 +34,10 @@ class GreenTastyApplication : Application() {
                 NetworkModule().module,
                 DatabaseModule().module,
                 RootModule().module,
-                CartModule().module
+                CartModule().module,
+                CommonModule().module
             )
         }
     }
+
 }

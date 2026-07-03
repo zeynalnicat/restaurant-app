@@ -4,9 +4,9 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.toAuthenticationRole
+import com.example.greentasty.uikit.foundation.constants.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.koin.core.annotation.Single
@@ -22,10 +22,18 @@ class UserPreferencesDataSource(
         val WAITER_USERNAME_KEY = stringPreferencesKey("waiter_username")
         val WAITER_LOCATION_ID_KEY = stringPreferencesKey("waiter_location_id")
         val LOCATION_ADDRESS_KEY = stringPreferencesKey("location_address")
+
+        val THEME_MODE = stringPreferencesKey("dark_mode")
+
     }
 
     val role: Flow<AuthenticationRole> = dataStore.data.map { prefs ->
         prefs[ROLE_KEY].toAuthenticationRole()
+    }
+
+    val themeModeFlow = dataStore.data.map { prefs ->
+        val mode = ThemeMode.valueOf(prefs[THEME_MODE] ?: ThemeMode.SYSTEM.name)
+        mode
     }
 
     val waiterUsername: Flow<String> = dataStore.data.map { prefs ->
@@ -39,6 +47,7 @@ class UserPreferencesDataSource(
     val locationAddress: Flow<String> = dataStore.data.map { prefs ->
         prefs[LOCATION_ADDRESS_KEY] ?: ""
     }
+
 
     suspend fun setRole(role: AuthenticationRole) {
         dataStore.edit { prefs ->
@@ -64,4 +73,10 @@ class UserPreferencesDataSource(
         }
     }
 
+    suspend fun setThemeMode(themeMode: ThemeMode) {
+        dataStore.edit { prefs ->
+            prefs[THEME_MODE] = themeMode.name
+        }
+    }
 }
+

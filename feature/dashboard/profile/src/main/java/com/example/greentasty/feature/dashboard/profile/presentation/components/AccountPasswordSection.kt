@@ -1,7 +1,6 @@
 package com.example.greentasty.feature.dashboard.profile.presentation.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -13,6 +12,7 @@ import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.ErrorMessageContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import com.example.validation.components.PasswordTextField
 import com.example.validation.components.PasswordValidationContent
@@ -29,7 +29,7 @@ fun AccountPasswordSection(
     CardContainer(
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text(
+        BaseText(
             text = stringResource(Strings.profile_change_password),
             style = BaseTheme.style.s16Medium,
             modifier = Modifier.align(Alignment.CenterHorizontally)

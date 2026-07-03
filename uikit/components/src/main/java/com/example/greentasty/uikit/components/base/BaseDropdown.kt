@@ -45,7 +45,7 @@ fun <T> BaseDropdown(
     onItemSelected: (T) -> Unit,
     modifier: Modifier = Modifier,
     label: String? = null,
-    itemLabel: (T) -> String = { it.toString() },
+    itemLabel: @Composable (T) -> String = { it.toString() },
     placeholder: String = "",
     borderColor: Color = BaseTheme.palette.neutral200,
     itemColor: Color = BaseTheme.palette.neutral900,

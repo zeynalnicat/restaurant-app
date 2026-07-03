@@ -12,6 +12,9 @@
     <string name="common_no">No</string>
     <string name="common_yes_cancel">Yes,Cancel</string>
     <string name="common_add_comments">Add your comments</string>
+    <string name="common_language_azerbaijan">Azerbaijan</string>
+    <string name="common_language_english">English</string>
+    <string name="common_language_russian">Russian</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -103,6 +106,10 @@
     <string name="location_popularity_ascending">Popularity Ascending</string>
     <string name="location_oldest">Oldest</string>
     <string name="location_newest">Newest</string>
+    <string name="location_sort_oldest_first">Oldest First</string>
+    <string name="location_sort_newest_first">Newest First</string>
+    <string name="location_sort_top_rated_first">Top Rated First</string>
+    <string name="location_sort_low_rated_first">Low Rated First</string>
 
     <string name="menu_calories">Calories:</string>
     <string name="menu_protein">Protein:</string>
@@ -112,6 +119,14 @@
     <string name="menu_gram_value"> %1$s g </string>
     <string name="menu_calories_value">%1$s kcal</string>
     <string name="menu_preorder_success">Your dish has been added to the cart successfully.</string>
+    <string name="menu_appetizer">Appetizers</string>
+    <string name="menu_main_course">Main Courses</string>
+    <string name="menu_dessert">Desserts</string>
+    <string name="menu_pop_desc">Popularity Descending</string>
+    <string name="menu_pop_asc">Popularity Ascending</string>
+    <string name="menu_price_desc">Price Descending</string>
+    <string name="menu_price_asc">Price Ascending</string>
+
 
     <!-- Book Table -->
     <string name="book_table_title">Book a Table</string>
@@ -178,7 +193,7 @@
     <string name="cart_add_dishes">Add Dishes</string>
     <string name="cart_total_payment">Total Payment</string>
     <string name="cart_submit_pre_order">Submit Pre-Order</string>
-    <string name="cart_cancel_order_message">Are you sure you want to cancel the pre-order %1$s?</string>
+    <string name="cart_cancel_order_message">Are you sure you want to cancel the pre-order #%1$s?</string>
     <string name="cart_empty_title">Your cart is empty</string>
     <string name="cart_empty_description">Looks like you haven’t added any dishes to your cart yet.</string>
     <string name="cart_go_reservations">Go to Reservations</string>

@@ -31,6 +31,7 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.greentasty.core.common.AuthenticationRole
+import com.example.greentasty.core.common.ComposableProvider
 import com.example.greentasty.core.common.model.AccountInfo
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
@@ -39,6 +40,7 @@ import com.example.greentasty.uikit.components.SuccessContainer
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.providers.AccountProvider
 import com.example.greentasty.uikit.components.providers.LocalNavigation
+import com.example.greentasty.uikit.components.providers.MultiProvider
 import com.example.greentasty.uikit.components.rememberAuthGuard
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import org.koin.androidx.compose.koinViewModel
@@ -158,14 +160,25 @@ fun RootView() {
         }
     ) {
 
+        val accountInfo = AccountInfo(
+            token = state.token,
+            role = state.role,
+        )
 
-        AccountProvider(
-            accountInfo = AccountInfo(
-                token = state.token,
-                role = state.role,
-            )
-        ).Content {
+        val accountProvider = remember(accountInfo) {
+            AccountProvider(accountInfo)
+        }
 
+
+
+        val providers: List<ComposableProvider> = remember(accountProvider) {
+            listOf(accountProvider)
+        }
+
+
+        MultiProvider(
+            providers = providers
+        ) {
             Box(
                 modifier = Modifier.fillMaxSize()
             ) {
@@ -213,8 +226,6 @@ fun RootView() {
 
 
             }
-
-
         }
 
 

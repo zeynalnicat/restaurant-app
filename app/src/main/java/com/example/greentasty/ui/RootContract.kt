@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.AuthenticationRole
+import com.example.greentasty.uikit.foundation.constants.ThemeMode
 
 sealed interface RootContract {
 

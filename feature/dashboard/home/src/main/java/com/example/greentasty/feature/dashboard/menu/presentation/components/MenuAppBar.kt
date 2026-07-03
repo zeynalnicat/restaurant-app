@@ -8,17 +8,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-
-import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseIconButton
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -49,15 +47,16 @@ fun MenuAppBar(
                 .padding(BaseTheme.dimens.dp16)
         ) {
             BaseIconButton(
-                modifier = Modifier.minimumInteractiveComponentSize(),
-                iconRes = Drawables.icon_back
+                iconRes = Drawables.icon_back,
+                color = Color.White,
             ) {
                 navigateBack()
             }
 
-            Text(
+            BaseText(
                 text = stringResource(Strings.home_menu),
-                style = BaseTheme.style.s32Medium.copy(color = BaseTheme.palette.green200)
+                style = BaseTheme.style.s32Medium,
+                color = BaseTheme.palette.green200
             )
         }
     }

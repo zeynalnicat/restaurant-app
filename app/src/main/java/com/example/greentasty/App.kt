@@ -1,6 +1,5 @@
 package com.example.greentasty
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation.compose.rememberNavController
@@ -13,9 +12,8 @@ import com.example.greentasty.uikit.foundation.constants.ThemeMode
 
 
 @Composable
-fun App() {
+fun App(themeMode: ThemeMode) {
     val navController = rememberNavController()
-    val themeMode = if (isSystemInDarkTheme()) ThemeMode.DARK else ThemeMode.LIGHT
 
     val themeProvider = remember(themeMode) { BaseThemeProvider(themeMode) }
     val navigationProvider = remember(navController) { NavigationProvider(navController) }

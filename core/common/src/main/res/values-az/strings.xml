@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- General -->
+    <string name="app_name">Green&amp;Tasty</string>
+    <string name="common_ok">Tamam</string>
+    <string name="common_cancel">Ləğv et</string>
+    <string name="common_success">Uğurlu</string>
+    <string name="common_error">Xəta</string>
+    <string name="common_price">%1$s $ </string>
+    <string name="common_pre_order">Ön sifariş</string>
+    <string name="common_edit">Redaktə et</string>
+    <string name="common_no">Xeyr</string>
+    <string name="common_yes_cancel">Bəli, Ləğv et</string>
+    <string name="common_add_comments">Şərhinizi əlavə edin</string>
+    <string name="common_language_azerbaijan">Azərbaycan</string>
+    <string name="common_language_english">İngilis</string>
+    <string name="common_language_russian">Rus</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_title_green">Green </string>
+    <string name="splash_title_amp">&amp; </string>
+    <string name="splash_title_tasty">Tasty</string>
+
+    <!-- Auth Common -->
+    <string name="auth_common_email">E-poçt</string>
+    <string name="auth_common_password">Şifrə</string>
+    <string name="auth_common_confirm_password">Şifrəni təsdiqləyin</string>
+    <string name="auth_common_forgot_password">Şifrəni unutmusunuz?</string>
+
+    <!-- Auth Login -->
+    <string name="auth_login_title">Daxil ol</string>
+    <string name="auth_login_email_placeholder">məs. username@domain.com</string>
+    <string name="auth_login_email_hint">E-poçtunuzu daxil edin</string>
+    <string name="auth_login_password_hint">Şifrənizi daxil edin</string>
+    <string name="auth_login_no_account_prompt">Hesabınız yoxdur?</string>
+    <string name="auth_login_create_account_button">Hesab yaradın</string>
+    <string name="auth_login_as_guest">Qonaq kimi davam edin</string>
+
+
+    <!-- Auth Register -->
+    <string name="auth_register_title">Hesab yaradın</string>
+    <string name="auth_register_first_name_label">Ad</string>
+    <string name="auth_register_first_name_hint">Adınızı daxil edin</string>
+    <string name="auth_register_first_name_placeholder">məs. Jonson</string>
+    <string name="auth_register_last_name_label">Soyad</string>
+    <string name="auth_register_last_name_hint">Soyadınızı daxil edin</string>
+    <string name="auth_register_last_name_placeholder">məs. Jonson</string>
+    <string name="auth_register_confirm_password_label">Şifrəni təsdiqləyin</string>
+    <string name="auth_register_confirm_password_error">Təsdiq şifrəsi şifrə ilə uyğun olmalıdır</string>
+    <string name="auth_register_already_have_account_prompt">Artıq hesabınız var?</string>
+    <string name="auth_register_login_button">Daxil ol</string>
+    <string name="auth_register_instead">əvəzinə</string>
+
+    <!-- Auth Password Validation -->
+    <string name="auth_validation_password_uppercase">Ən azı bir böyük hərf tələb olunur</string>
+    <string name="auth_validation_password_lowercase">Ən azı bir kiçik hərf tələb olunur</string>
+    <string name="auth_validation_password_number">Ən azı bir rəqəm tələb olunur</string>
+    <string name="auth_validation_password_special_char">Ən azı bir xüsusi simvol tələb olunur</string>
+    <string name="auth_validation_password_length">Şifrə 8–16 simvol uzunluğunda olmalıdır</string>
+    <string name="auth_validation_password_min_length">Ən azı 8 simvol</string>
+    <string name="auth_validation_password_strength_strong">Güclü</string>
+    <string name="auth_validation_password_strength_weak">Zəif</string>
+
+    <!-- Auth Validation -->
+    <string name="auth_validation_name_length">Maksimum 50 simvol olmalıdır</string>
+    <string name="auth_validation_first_name_invalid">Ad yalnız latın hərflərindən ibarət olmalıdır, defis və apostroflara icazə verilir.</string>
+    <string name="auth_validation_last_name_invalid">Soyad yalnız latın hərflərindən ibarət olmalıdır, defis və apostroflara icazə verilir.</string>
+    <string name="auth_validation_email_invalid">Yanlış e-poçt ünvanı. Zəhmət olmasa, aşağıdakı formata əməl edin: username@domain.com</string>
+
+
+    <!-- Profile -->
+    <string name="profile_upload_photo">Şəkil yüklə</string>
+    <string name="profile_first_name_example">məs. Jonson</string>
+    <string name="profile_old_password">Köhnə şifrə</string>
+    <string name="profile_new_password">Yeni şifrə</string>
+    <string name="profile_confirm_new_password">Yeni şifrəni təsdiqləyin</string>
+    <string name="profile_last_name_example">məs. Doe</string>
+    <string name="profile_change_password">Şifrəni dəyiş</string>
+    <string name="profile_save_changes">Dəyişiklikləri yadda saxla</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_sign_out">Çıxış</string>
+    <string name="profile_update_success">Hesabınız uğurla yeniləndi.</string>
+    <string name="profile_enter_old_password">Zəhmət olmasa, köhnə şifrənizi daxil edin.</string>
+    <string name="profile_enter_new_password">Zəhmət olmasa, yeni şifrənizi daxil edin.</string>
+    <string name="profile_enter_confirm_password">Zəhmət olmasa, yeni şifrənizi təsdiqləyin.</string>
+
+    <!-- Home -->
+    <string name="home_title">Ana səhifə</string>
+    <string name="home_description">Tbilisi, Gürcüstanda yerləşən, sağlamlıq və dayanıqlılığa fokuslanaraq təzə, yerli mənşəli yeməklər təqdim edən restoranlar şəbəkəsi.</string>
+    <string name="home_description2">Müxtəlif menyumuzda müasir toxunuşla zəngin gürcü mətbəxinin dadını vurğulayan vegetarian və vegan seçimlər var.</string>
+    <string name="home_view_menu">Menyuya bax</string>
+    <string name="home_popular_dishes">Ən Populyar Yeməklər</string>
+    <string name="home_menu">Menyu</string>
+    <string name="home_total_capacity">Ümumi tutum: </string>
+    <string name="home_average_occupancy">Orta doluluq: </string>
+    <string name="home_locations">Filiallar</string>
+    <string name="home_location_specialty_dishes">Xüsusi Yeməklər</string>
+
+    <string name="location_customer_reviews">Müştəri Rəyləri</string>
+    <string name="location_no_reviews">Rəy yoxdur</string>
+    <string name="location_no_reviews_description">Görünür, hələ heç kim bu restoran üçün rəy yazmayıb.</string>
+    <string name="location_filter_service">Xidmət</string>
+    <string name="location_filter_cuisine">Mətbəx Təcrübəsi</string>
+    <string name="location_sort_by">Sırala: </string>
+    <string name="location_popularity_descending">Populyarlıq azalan</string>
+    <string name="location_popularity_ascending">Populyarlıq artan</string>
+    <string name="location_oldest">Ən köhnə</string>
+    <string name="location_newest">Ən yeni</string>
+    <string name="location_sort_oldest_first">Əvvəlcə köhnə</string>
+    <string name="location_sort_newest_first">Əvvəlcə yeni</string>
+    <string name="location_sort_top_rated_first">Əvvəlcə yüksək reytinqli</string>
+    <string name="location_sort_low_rated_first">Əvvəlcə aşağı reytinqli</string>
+
+    <string name="menu_calories">Kalori:</string>
+    <string name="menu_protein">Zülal:</string>
+    <string name="menu_fat">Yağlar:</string>
+    <string name="menu_carbs">Karbohidratlar:</string>
+    <string name="menu_vitamins">Vitamin və minerallar:</string>
+    <string name="menu_gram_value"> %1$s q </string>
+    <string name="menu_calories_value">%1$s kkal</string>
+    <string name="menu_preorder_success">Yeməyiniz səbətə uğurla əlavə olundu.</string>
+    <string name="menu_appetizer">Qəlyanaltılar</string>
+    <string name="menu_main_course">Əsas yeməklər</string>
+    <string name="menu_dessert">Desertlər</string>
+    <string name="menu_pop_desc">Populyarlığa görə azalan</string>
+    <string name="menu_pop_asc">Populyarlığa görə artan</string>
+    <string name="menu_price_desc">Qiymətə görə azalan</string>
+    <string name="menu_price_asc">Qiymətə görə artan</string>
+
+
+    <!-- Book Table -->
+    <string name="book_table_title">Masa Sifariş Et</string>
+    <string name="reservation_select_location">Filial seçin</string>
+    <string name="reservation_all_locations">Bütün Filiallar</string>
+    <string name="reservation_select_date">Tarix seçin</string>
+    <string name="reservation_select_time">Vaxt seçin</string>
+    <string name="reservation_select_time_title">Vaxtı seçin</string>
+    <string name="reservation_time_interval_subtitle">Vaxtlar 30 dəqiqəlik aralıqlarla mövcuddur</string>
+    <string name="reservation_guests">Qonaqlar</string>
+    <string name="reservation_find_table">Masa Tap</string>
+    <string name="book_table_show_all">Hamısını göstər</string>
+
+    <!-- Reservation Modal -->
+    <string name="reservation_modal_title">Rezervasiya Et</string>
+    <string name="reservation_modal_close_content_description">Bağla</string>
+    <string name="reservation_modal_summary_prefix">"Siz rezervasiya edirsiniz: "</string>
+    <string name="reservation_modal_summary_table_prefix">"Masa "</string>
+    <string name="reservation_modal_summary_date_prefix">", tarix: "</string>
+    <string name="reservation_modal_guests_title">Qonaqlar</string>
+    <string name="reservation_modal_guests_description">Zəhmət olmasa, qonaqların sayını qeyd edin.</string>
+    <string name="reservation_modal_time_title">Vaxt</string>
+    <string name="reservation_modal_time_description">Zəhmət olmasa, aşağıdakı siyahılardan üstünlük verdiyiniz vaxtı seçin</string>
+    <string name="reservation_confirmed_title">Rezervasiya Təsdiqləndi</string>
+    <string name="reservation_confirmed_restaurant_name">Green &amp; Tasty</string>
+    <string name="reservation_confirmed_modify_note">Rezervasiyanızı dəyişmək və ya ləğv etmək lazımdırsa, bunu rezervasiya vaxtından 30 dəqiqə əvvələ qədər edə bilərsiniz.</string>
+    <string name="reservation_confirmed_edit_button">Rezervasiyanı Redaktə Et</string>
+    <string name="reservation_confirmed_cancel_button">Rezervasiyanı Ləğv Et</string>
+    <string name="reservation_modal_from_label">Başlanğıc</string>
+    <string name="reservation_modal_to_label">Son</string>
+    <string name="reservation_tables_available">%1$d masa mövcuddur</string>
+    <string name="reservation_table_capacity">Masa oturacaq tutumu: %1$d nəfər</string>
+    <string name="reservation_slots_available">%2$s üçün %1$d vaxt mövcuddur:</string>
+    <string name="reservations_feedback_title">Rəy Bildir</string>
+    <string name="reservations_feedback_subtitle">Zəhmət olmasa, təcrübənizi aşağıda qiymətləndirin</string>
+
+    <!-- Reservations -->
+    <string name="reservations_title">Rezervasiyalar</string>
+    <string name="reservation_no_content">Rezervasiya yoxdur </string>
+    <string name="reservation_no_content_description">Görünür, hələ heç bir rezervasiya etməmisiniz.</string>
+    <string name="reservation_waiter_no_content_description">Görünür, hələ heç bir rezervasiyanız yoxdur.</string>
+    <string name="reservation_waiter_role">Ofisiant</string>
+    <string name="reservation_any_table">İstənilən masa</string>
+    <string name="reservation_any_time">İstənilən vaxt</string>
+    <string name="reservation_count_label">%1$d rezervasiya</string>
+    <string name="reservation_new_button">+  Yeni</string>
+    <string name="reservation_rating">%1$d/5 ulduz</string>
+    <string name="common_search">Axtar</string>
+    <string name="reservation_submit_feedback">Rəyi Göndər</string>
+    <string name="reservation_submit_feedback_success">Rəyiniz uğurla göndərildi!</string>
+    <string name="reservation_update_feedback">Rəyi Yenilə</string>
+    <string name="reservation_update_feedback_success">Rəyiniz uğurla yeniləndi!</string>
+
+
+
+    <!-- Cart-->
+    <string name="cart_title">Səbət</string>
+    <string name="cart_not_submitted_orders">Göndərilməmiş ön sifarişlər</string>
+    <string name="cart_submitted_orders">Göndərilmiş ön sifarişlər</string>
+    <string name="cart_submitted_orders_description">Ön sifarişlərinizi rezerv edilmiş masa vaxtından 30 dəqiqə əvvələ qədər dəyişə və ya ləğv edə bilərsiniz.</string>
+    <string name="cart_not_submitted_order_no">%1$s ön sifarişinizi göndərməmisiniz.</string>
+    <string name="cart_pre_order_details">Ön sifariş #%1$s (%2$s, Masa %3$d, %4$s , %5$s)  </string>
+    <string name="cart_expected_time">Gözlənilən hazır olma vaxtı - %1$s</string>
+    <string name="cart_add_dishes">Yemək əlavə et</string>
+    <string name="cart_total_payment">Ümumi Ödəniş</string>
+    <string name="cart_submit_pre_order">Ön Sifarişi Göndər</string>
+    <string name="cart_cancel_order_message">#%1$s ön sifarişini ləğv etmək istədiyinizə əminsiniz?</string>
+    <string name="cart_empty_title">Səbətiniz boşdur</string>
+    <string name="cart_empty_description">Görünür, hələ səbətə heç bir yemək əlavə etməmisiniz.</string>
+    <string name="cart_go_reservations">Rezervasiyalara Get</string>
+    <string name="cart_submit_success">Ön Sifariş Göndərildi!</string>
+
+    <string name="reservation_select_table_title">Masa Seçin</string>
+    <string name="reservation_select_table_subtitle">Konkret masa seçin və ya istənilən</string>
+    <string name="reservation_select_time_subtitle">Vaxt aralığı seçin və ya İstənilən olaraq buraxın</string>
+    <string name="reservation_table_filter_label">Masa %1$d</string>
+
+    <!-- New Reservation Bottom Sheet -->
+    <string name="new_reservation_title">Yeni Rezervasiya</string>
+    <string name="new_reservation_visitor">Ziyarətçi</string>
+    <string name="new_reservation_existing_customer">Mövcud Müştəri</string>
+    <string name="new_reservation_customer_name_label">Müştərinin Adı</string>
+    <string name="new_reservation_customer_name_placeholder">Müştərinin Adını Daxil Edin</string>
+    <string name="new_reservation_customer_name_hint">məs. Jonson Doe</string>
+    <string name="new_reservation_select_table">Masa seçin</string>
+    <string name="new_reservation_create_success">Rezervasiya uğurla yaradıldı!</string>
+</resources>
