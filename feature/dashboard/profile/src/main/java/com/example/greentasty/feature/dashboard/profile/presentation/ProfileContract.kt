@@ -30,6 +30,11 @@ sealed interface ProfileContract {
 
         data class LanguageChanged(val language: LanguageType) : Intent
 
+        data object GetSelectedTheme: Intent
+
+        data object GetSelectedLanguage: Intent
+
+
 
         data object SignOut: Intent
 
@@ -39,7 +44,6 @@ sealed interface ProfileContract {
 
     sealed interface Effect : UiEffect {
         data object NavigateToLogin : Effect
-        data object ReloadActivity : Effect
     }
 
     data class State(

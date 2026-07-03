@@ -37,6 +37,8 @@ fun ProfileContent(
 
     LaunchedEffect(Unit) {
         postIntent(ProfileContract.Intent.GetProfile)
+        postIntent(ProfileContract.Intent.GetSelectedLanguage)
+        postIntent(ProfileContract.Intent.GetSelectedTheme)
     }
 
     Box(

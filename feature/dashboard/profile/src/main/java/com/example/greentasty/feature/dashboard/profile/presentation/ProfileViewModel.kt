@@ -112,6 +112,17 @@ class ProfileViewModel(
                 }
                 changeTheme()
             }
+
+            ProfileContract.Intent.GetSelectedLanguage -> {
+                getSelectedLanguage()
+            }
+
+            ProfileContract.Intent.GetSelectedTheme -> {
+
+                getSelectedTheme()
+
+            }
+
         }
     }
 
@@ -122,20 +133,6 @@ class ProfileViewModel(
         getProfileUseCase(Unit).onSuccess {
             setState { copy(profile = it, isLoading = false) }
         }
-
-        getSelectedLanguageUseCase(Unit).onSuccess { languageCode ->
-            setState {
-                copy(
-                    selectedLanguage = LanguageType.entries.find { it.abb == languageCode }
-                        ?: LanguageType.ENGLISH
-                )
-            }
-        }
-
-        getCurrentThemeUseCase(Unit).onSuccess {
-            setState { copy(themeMode = it) }
-        }
-
 
         hideLoading()
     }
@@ -214,12 +211,29 @@ class ProfileViewModel(
         hideLoading()
     }
 
-    private suspend fun setLanguage(languageType: LanguageType) {
-        setLanguageUseCase(SetLanguageUseCase.Params(languageType))
-        sendEffect(ProfileContract.Effect.ReloadActivity)
+    private suspend fun getSelectedLanguage() {
+        getSelectedLanguageUseCase(Unit).onSuccess { languageCode ->
+            setState {
+                copy(
+                    selectedLanguage = LanguageType.entries.find { it.abb == languageCode }
+                        ?: LanguageType.ENGLISH
+                )
+            }
+        }
     }
 
-    private suspend fun changeTheme(){
+    private suspend fun getSelectedTheme() {
+        getCurrentThemeUseCase(Unit).onSuccess {
+            setState { copy(themeMode = it) }
+        }
+    }
+
+
+    private suspend fun setLanguage(languageType: LanguageType) {
+        setLanguageUseCase(SetLanguageUseCase.Params(languageType))
+    }
+
+    private suspend fun changeTheme() {
         setThemeModeUseCase(ChangeThemeModeUseCase.Params(currentState.themeMode))
     }
 
