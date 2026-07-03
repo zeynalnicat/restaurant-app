@@ -8,8 +8,8 @@ import org.koin.core.annotation.Factory
 @Factory
 class GetReservationFeedbackUseCase(
     private val repository: ReservationsRepository,
-): BaseUseCase<GetReservationFeedbackUseCase.Params,Result<FeedbackDetailModel>>() {
-    override suspend fun execute(params: Params): Result<FeedbackDetailModel> {
+): BaseUseCase<GetReservationFeedbackUseCase.Params,Result<List<FeedbackDetailModel>>>() {
+    override suspend fun execute(params: Params): Result<List<FeedbackDetailModel>> {
         return repository.getFeedback(params.reservationId)
     }
 

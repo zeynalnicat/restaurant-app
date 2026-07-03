@@ -7,6 +7,8 @@ import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.database.SessionManager
+import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestDetailEntity
+import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestEntity
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CreateReservationUseCase
@@ -18,6 +20,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetT
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SearchCustomersUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SubmitFeedbackUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.UpdateReservationFeedbackUseCase
+import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract.NewReservationForm
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -86,7 +89,11 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.FeedbackCommentChanged -> {
-                setState { copy(comment = intent.comment) }
+                if (intent.aboutServiceQuality) {
+                    setState { copy(serviceComment = intent.comment) }
+                    return
+                }
+                setState { copy(cuisineComment = intent.comment) }
             }
 
             is ReservationsContract.Intent.ReservationSelected -> {
@@ -98,15 +105,16 @@ class ReservationsViewModel(
                 setState {
                     copy(
                         selectedReservationId = "",
-                        comment = "",
+                        cuisineComment = "",
+                        serviceComment = "",
                         selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
                         updateFeedback = false,
                     )
                 }
             }
 
-            is ReservationsContract.Intent.SubmitFeedback -> {
-                submitFeedback(intent.rating)
+            ReservationsContract.Intent.SubmitFeedback -> {
+                submitFeedback()
             }
 
             is ReservationsContract.Intent.GetReservationFeedback -> {
@@ -119,8 +127,8 @@ class ReservationsViewModel(
                 getReservationFeedback()
             }
 
-            is ReservationsContract.Intent.UpdateFeedback -> {
-                updateFeedback(intent.rating)
+            ReservationsContract.Intent.UpdateFeedback -> {
+                updateFeedback()
             }
 
             ReservationsContract.Intent.SearchReservations -> {
@@ -187,7 +195,7 @@ class ReservationsViewModel(
                 setState {
                     copy(
                         showNewReservationSheet = true,
-                        newReservationForm = ReservationsContract.NewReservationForm(
+                        newReservationForm = NewReservationForm(
                             selectedSlot = selectedTimeSlot,
                             selectedTable = selectedTable,
                         )
@@ -212,6 +220,16 @@ class ReservationsViewModel(
                     )
                 }
                 getReservations()
+            }
+
+            is ReservationsContract.Intent.RateQuality -> {
+                setState {
+                    copy(
+                        selectedFeedbackTab = if (intent.aboutServiceQuality) FeedbackType.SERVICE_QUALITY else FeedbackType.CUISINE_EXPERIENCE,
+                        serviceRating = if (intent.aboutServiceQuality) intent.rating else serviceRating,
+                        cuisineRating = if (!intent.aboutServiceQuality) intent.rating else cuisineRating,
+                    )
+                }
             }
         }
     }
@@ -339,20 +357,33 @@ class ReservationsViewModel(
         hideLoading()
     }
 
-    private suspend fun submitFeedback(rating: Double) {
+    private suspend fun submitFeedback() {
         showLoading()
         submitFeedbackUseCase(
             params = SubmitFeedbackUseCase.Params(
                 currentState.selectedReservationId,
-                currentState.selectedFeedbackTab,
-                currentState.comment,
-                rating
+                FeedbackRequestEntity(
+                    feedbacks = listOf(
+                        FeedbackRequestDetailEntity(
+                            type = FeedbackType.SERVICE_QUALITY,
+                            description = currentState.serviceComment,
+                            rating = currentState.serviceRating
+                        ),
+                        FeedbackRequestDetailEntity(
+                            type = FeedbackType.CUISINE_EXPERIENCE,
+                            description = currentState.cuisineComment,
+                            rating = currentState.cuisineRating
+                        ),
+                    )
+
+                )
             )
         ).onSuccess {
             setState {
                 copy(
                     selectedReservationId = "",
-                    comment = "",
+                    cuisineComment = "",
+                    serviceComment = "",
                     selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
                     updateFeedback = false
                 )
@@ -370,14 +401,27 @@ class ReservationsViewModel(
 
     private suspend fun getReservationFeedback() {
         showLoading()
-        getReservationFeedbackUseCase(params = GetReservationFeedbackUseCase.Params(currentState.selectedReservationId)).onSuccess {
-            setState {
-                copy(
-                    reservationWaiterDetail = it.waiterDetails,
-                    comment = it.comment,
-                    selectedFeedbackTab = it.type
-                )
+        getReservationFeedbackUseCase(params = GetReservationFeedbackUseCase.Params(currentState.selectedReservationId)).onSuccess { feedbacks ->
+
+            feedbacks.forEach {
+                when (it.type) {
+                    FeedbackType.SERVICE_QUALITY -> setState {
+                        copy(
+                            serviceComment = it.comment,
+                            serviceRating = it.rating,
+                            reservationWaiterDetail = it.waiterDetails
+                        )
+                    }
+
+                    FeedbackType.CUISINE_EXPERIENCE -> setState {
+                        copy(
+                            cuisineComment = it.comment,
+                            cuisineRating = it.rating
+                        )
+                    }
+                }
             }
+
         }
         hideLoading()
     }
@@ -420,14 +464,26 @@ class ReservationsViewModel(
         hideLoading()
     }
 
-    private suspend fun updateFeedback(rating: Double) {
+    private suspend fun updateFeedback() {
         showLoading()
         updateReservationFeedbackUseCase(
             params = UpdateReservationFeedbackUseCase.Params(
                 currentState.selectedReservationId,
-                currentState.selectedFeedbackTab,
-                currentState.comment,
-                rating
+                FeedbackRequestEntity(
+                    feedbacks = listOf(
+                        FeedbackRequestDetailEntity(
+                            type = FeedbackType.SERVICE_QUALITY,
+                            description = currentState.serviceComment,
+                            rating = currentState.serviceRating
+                        ),
+                        FeedbackRequestDetailEntity(
+                            type = FeedbackType.CUISINE_EXPERIENCE,
+                            description = currentState.cuisineComment,
+                            rating = currentState.cuisineRating
+                        ),
+                    )
+
+                )
             )
 
         ).onSuccess {
@@ -435,7 +491,8 @@ class ReservationsViewModel(
             setState {
                 copy(
                     selectedReservationId = "",
-                    comment = "",
+                    cuisineComment = "",
+                    serviceComment = "",
                     selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
                     updateFeedback = false
                 )
