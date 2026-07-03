@@ -86,7 +86,7 @@ fun CloseOrderSlider(
             swipeFraction = swipeFraction,
             modifier = Modifier
                 .align(Alignment.Center)
-                .padding(horizontal = CloseOrderSliderThumbDefaults.Size + 8.dp),
+                .padding(horizontal = CloseOrderSliderThumbDefaults.Size + BaseTheme.dimens.dp8),
         )
 
         CloseOrderSliderThumb(
