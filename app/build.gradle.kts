@@ -17,7 +17,9 @@ firebaseAppDistributionDefault {
         serviceCredentialsFile = file.absolutePath
     }
     artifactType = "APK"
-    releaseNotes = "New release from CI/CD"
+    releaseNotes = System.getenv("CI_MERGE_REQUEST_TITLE") 
+        ?: System.getenv("CI_COMMIT_MESSAGE") 
+        ?: "Manual build from local machine"
     testers = "nicatt.zeynalli@gmail.com, akuabass11@gmail.com, aytan.mirzayeva.qa@gmail.com, tofig_aghazada@epam.com, turabeybaliyevv@gmail.com"
 }
 
@@ -39,9 +41,17 @@ android {
     }
 
     defaultConfig {
+        val ciVersionCode = System.getenv("CI_PIPELINE_IID")?.toIntOrNull() ?: 1
+        val baseVersionName = "2.0"
+        val ciVersionName = if (System.getenv("CI_COMMIT_REF_SLUG") != null) {
+            "$baseVersionName-${System.getenv("CI_COMMIT_REF_SLUG")}"
+        } else {
+            baseVersionName
+        }
+
         applicationId = "com.example.greentasty"
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = ciVersionCode
+        versionName = ciVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

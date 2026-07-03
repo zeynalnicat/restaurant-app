@@ -46,5 +46,5 @@ firebase_debug:
     key: "$CI_COMMIT_REF_SLUG"
     paths:
       - .gradle/
-  only:
-    - develop
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
