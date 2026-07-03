@@ -14,8 +14,9 @@ build_debug:
   image: ghcr.io/cirruslabs/android-sdk:34
   before_script:
     - chmod +x ./gradlew
+    - free -h || true
   script:
-    - ./gradlew assembleDebug -x test -x lint --no-daemon --max-workers=2
+    - ./gradlew assembleDebug -x test -x lint --no-daemon --max-workers=2 --build-cache
   cache:
     key: "$CI_COMMIT_REF_SLUG"
     paths:
@@ -46,5 +47,5 @@ firebase_debug:
     key: "$CI_COMMIT_REF_SLUG"
     paths:
       - .gradle/
-  only:
-    - develop
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
