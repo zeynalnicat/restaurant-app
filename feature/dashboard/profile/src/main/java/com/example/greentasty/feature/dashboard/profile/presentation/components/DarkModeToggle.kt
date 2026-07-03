@@ -42,8 +42,8 @@ fun DarkModeToggle(
                 onToggle(if (it) ThemeMode.DARK else ThemeMode.LIGHT)
             },
             colors = SwitchDefaults.colors(
-                checkedThumbColor = palette.green300,
-                checkedTrackColor = palette.green100,
+                checkedThumbColor = palette.green500,
+                checkedTrackColor = palette.neutral200,
                 uncheckedThumbColor = palette.neutral400,
                 uncheckedTrackColor = palette.neutral200
             )
