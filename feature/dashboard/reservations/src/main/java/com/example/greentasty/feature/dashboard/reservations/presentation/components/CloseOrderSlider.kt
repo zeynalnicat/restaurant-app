@@ -5,6 +5,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.AnchoredDraggableState
 import androidx.compose.foundation.gestures.animateTo
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -21,16 +23,19 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.example.greentasty.core.common.R
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun SlideToClose(
+fun CloseOrderSlider(
     isLoading: Boolean,
     onUnlockRequested: () -> Unit,
     modifier: Modifier = Modifier,
@@ -40,9 +45,9 @@ fun SlideToClose(
 
     val swipeState = remember {
         AnchoredDraggableState(
-            initialValue = if (isLoading) Anchor.End else Anchor.Start,
+            initialValue = if (isLoading) CloseOrderSliderAnchor.End else CloseOrderSliderAnchor.Start,
             positionalThreshold = { distance: Float -> distance * 0.8f },
-            velocityThreshold = { with(density) { 125.dp.toPx() } },
+            velocityThreshold = { with(density) { BaseTheme.dimens.dp120.toPx() } },
             snapAnimationSpec = tween(),
             decayAnimationSpec = exponentialDecay(),
             confirmValueChange = { true }
@@ -52,16 +57,15 @@ fun SlideToClose(
     LaunchedEffect(swipeState) {
         snapshotFlow { swipeState.currentValue }
             .drop(1) // skip initial emission
-            .filter { it == Anchor.End }
+            .filter { it == CloseOrderSliderAnchor.End }
             .collect {
                 hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                 onUnlockRequested()
             }
     }
 
-    // Sync external isLoading -> state
     LaunchedEffect(isLoading) {
-        val target = if (isLoading) Anchor.End else Anchor.Start
+        val target = if (isLoading) CloseOrderSliderAnchor.End else CloseOrderSliderAnchor.Start
         if (swipeState.currentValue != target) {
             swipeState.animateTo(target)
         }
@@ -71,21 +75,21 @@ fun SlideToClose(
         derivedStateOf { calculateSwipeFraction(swipeState) }
     }
 
-    Track(
+    CloseOrderSliderTrack(
         swipeState = swipeState,
         swipeFraction = swipeFraction,
         enabled = !isLoading,
         modifier = modifier,
     ) {
-        Hint(
-            text = "Swipe to unlock reward",
+        CloseOrderSliderHint(
+            text = stringResource(R.string.reservations_swipe_to_close_order),
             swipeFraction = swipeFraction,
             modifier = Modifier
                 .align(Alignment.Center)
-                .padding(horizontal = Thumb.Size + 8.dp),
+                .padding(horizontal = CloseOrderSliderThumbDefaults.Size + 8.dp),
         )
 
-        Thumb(
+        CloseOrderSliderThumb(
             isLoading = isLoading,
             modifier = Modifier.offset {
                 IntOffset(swipeState.requireOffset().roundToInt(), 0)
@@ -95,15 +99,14 @@ fun SlideToClose(
 }
 
 @Composable
-
-fun Hint(
+fun CloseOrderSliderHint(
     text: String,
     swipeFraction: Float,
     modifier: Modifier = Modifier
 ) {
-
-    val hintTextColor by remember(swipeFraction) {
-        derivedStateOf { calculateHintTextColor(swipeFraction) }
+    val palette = BaseTheme.palette
+    val hintTextColor by remember(swipeFraction, palette) {
+        derivedStateOf { calculateHintTextColor(swipeFraction, palette.neutral0) }
     }
     Text(
         text = text,
@@ -112,19 +115,19 @@ fun Hint(
     )
 }
 
-fun calculateHintTextColor(swipeFraction: Float): Color {
+fun calculateHintTextColor(swipeFraction: Float, baseColor: Color): Color {
     val endOfFadeFraction = 0.35f
     val fraction = (swipeFraction / endOfFadeFraction).coerceIn(0f..1f)
-    return lerp(Color.White, Color.White.copy(alpha = 0f), fraction)
+    return lerp(baseColor, baseColor.copy(alpha = 0f), fraction)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
-fun calculateSwipeFraction(state: AnchoredDraggableState<Anchor>): Float {
+fun calculateSwipeFraction(state: AnchoredDraggableState<CloseOrderSliderAnchor>): Float {
     val from = state.currentValue
     val to = state.targetValue
-    val progress = state.progress
+    val progress = state.progress(state.settledValue, state.targetValue)
     val atAnchor = from == to
-    val fromStart = from == Anchor.Start
+    val fromStart = from == CloseOrderSliderAnchor.Start
     return if (atAnchor) {
         if (fromStart) 0f else 1f
     } else {
@@ -134,9 +137,18 @@ fun calculateSwipeFraction(state: AnchoredDraggableState<Anchor>): Float {
 
 @DefaultPreview
 @Composable
-fun PreviewSlideToClose() {
-    SlideToClose(
-        isLoading = false,
-        onUnlockRequested = {}
-    )
+fun PreviewCloseOrderSlider() {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.padding(16.dp)
+    ) {
+        CloseOrderSlider(
+            isLoading = false,
+            onUnlockRequested = {}
+        )
+        CloseOrderSlider(
+            isLoading = true,
+            onUnlockRequested = {}
+        )
+    }
 }

@@ -14,33 +14,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.unit.dp
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
-fun Thumb(
+fun CloseOrderSliderThumb(
     isLoading: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Box(
         modifier = modifier
-            .size(BaseTheme.dimens.dp36)
+            .size(BaseTheme.dimens.dp40)
             .background(color = BaseTheme.palette.neutral0, shape = CircleShape),
         contentAlignment = Alignment.Center
     ) {
         if (isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.padding(BaseTheme.dimens.dp2),
-                color = BaseTheme.palette.green400,
+                color = BaseTheme.palette.green600,
                 strokeWidth = BaseTheme.dimens.dp2
             )
         } else {
             Icon(
-                imageVector = ImageVector.vectorResource(Drawables.icon_back),
+                imageVector = ImageVector.vectorResource(Drawables.icon_arrow_forward),
                 modifier = Modifier.aspectRatio(2f),
                 contentDescription = null,
-                tint = BaseTheme.palette.green400
+                tint = BaseTheme.palette.green600
             )
         }
     }
@@ -48,9 +49,14 @@ fun Thumb(
 
 @DefaultPreview
 @Composable
-fun ThumbPreview() {
-    Thumb(
-        isLoading = false,
-        modifier = Modifier.background(color = Color.Black)
-    )
+fun CloseOrderSliderThumbPreview() {
+    androidx.compose.foundation.layout.Column(
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp),
+        modifier = Modifier
+            .background(color = Color.Gray)
+            .padding(16.dp)
+    ) {
+        CloseOrderSliderThumb(isLoading = false)
+        CloseOrderSliderThumb(isLoading = true)
+    }
 }

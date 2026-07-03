@@ -20,6 +20,8 @@ class DarkTheme : BaseTheme() {
             green300 = Color(0xFF008209),
             green400 = Color(0xFF006907),
             green500 = Color(0xFF33691E),
+            green600 = Color(0xFF639922),
+            green700 = Color(0xFF27500A),
             blue100 = Color(0xFFDEE9FF),
             blue400 = Color(0xFF0E53E9),
             orange100 = Color(0xFFFFF2D4),

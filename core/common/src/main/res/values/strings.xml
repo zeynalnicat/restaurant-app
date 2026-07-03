@@ -165,6 +165,8 @@
     <string name="reservation_update_feedback">Update Feedback</string>
     <string name="reservation_update_feedback_success">Your feedback has been updated successfully!</string>
 
+    <string name="reservations_swipe_to_close_order">Swipe to close order</string>
+
 
 
     <!-- Cart-->

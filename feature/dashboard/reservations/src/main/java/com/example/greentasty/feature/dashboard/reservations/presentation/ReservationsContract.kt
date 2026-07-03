@@ -51,6 +51,8 @@ sealed interface ReservationsContract {
 
         data class GetReservationFeedback(val reservationId: String) : Intent
 
+        data class CloseOrder(val reservationId: String) : Intent
+
         data class UpdateFeedback(val rating: Double) : Intent
 
         data class SubmitFeedback(val rating: Double) : Intent

@@ -119,6 +119,10 @@ class ReservationsViewModel(
                 getReservationFeedback()
             }
 
+            is ReservationsContract.Intent.CloseOrder -> {
+                // TODO: Show bottom sheet with QR code
+            }
+
             is ReservationsContract.Intent.UpdateFeedback -> {
                 updateFeedback(intent.rating)
             }

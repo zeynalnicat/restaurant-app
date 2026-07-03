@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -20,18 +21,19 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.times
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
-enum class Anchor { Start, End }
- object Thumb {
+enum class CloseOrderSliderAnchor { Start, End }
+
+object CloseOrderSliderThumbDefaults {
     val Size = 40.dp
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun Track(
-    swipeState: AnchoredDraggableState<Anchor>,
+fun CloseOrderSliderTrack(
+    swipeState: AnchoredDraggableState<CloseOrderSliderAnchor>,
     swipeFraction: Float,
     enabled: Boolean,
     modifier: Modifier = Modifier,
@@ -39,21 +41,22 @@ fun Track(
 ) {
     val density = LocalDensity.current
     val horizontalPadding = BaseTheme.dimens.dp10
+    val palette = BaseTheme.palette
 
-    val backgroundColor = remember(swipeFraction) {
-        calculateTrackColor(swipeFraction)
+    val backgroundColor = remember(swipeFraction, palette) {
+        calculateTrackColor(swipeFraction, palette.green600, palette.green700)
     }
 
     Box(
         modifier = modifier
             .onSizeChanged { size ->
                 val endOfTrackPx = with(density) {
-                    size.width - (2 * horizontalPadding + Thumb.Size).toPx()
+                    (size.width - (2 * horizontalPadding.toPx() + CloseOrderSliderThumbDefaults.Size.toPx()))
                 }
                 swipeState.updateAnchors(
                     DraggableAnchors {
-                        Anchor.Start at 0f
-                        Anchor.End at endOfTrackPx
+                        CloseOrderSliderAnchor.Start at 0f
+                        CloseOrderSliderAnchor.End at endOfTrackPx
                     }
                 )
             }
@@ -76,11 +79,32 @@ fun Track(
     )
 }
 
-val AlmostBlack = Color(0xFFB6B6B6)
-val Yellow = Color(0xFFFFDB00)
+fun calculateTrackColor(swipeFraction: Float, startColor: Color, endColor: Color): Color {
+    return lerp(startColor, endColor, swipeFraction)
+}
 
-fun calculateTrackColor(swipeFraction: Float): Color {
-    val endOfColorChangeFraction = 0.4f
-    val fraction = (swipeFraction / endOfColorChangeFraction).coerceIn(0f..1f)
-    return lerp(AlmostBlack, Yellow, fraction)
+@OptIn(ExperimentalFoundationApi::class)
+@DefaultPreview
+@Composable
+fun CloseOrderSliderTrackPreview() {
+    val swipeState = remember {
+        AnchoredDraggableState(
+            initialValue = CloseOrderSliderAnchor.Start,
+            positionalThreshold = { it * 0.5f },
+            velocityThreshold = { 0f },
+            snapAnimationSpec = androidx.compose.animation.core.tween(),
+            decayAnimationSpec = androidx.compose.animation.core.exponentialDecay(),
+        )
+    }
+    CloseOrderSliderTrack(
+        swipeState = swipeState,
+        swipeFraction = 0f,
+        enabled = true,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(CloseOrderSliderThumbDefaults.Size)
+                .background(Color.White, androidx.compose.foundation.shape.CircleShape)
+        )
+    }
 }
