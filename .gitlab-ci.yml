@@ -12,8 +12,6 @@ variables:
 build_debug:
   stage: build
   image: ghcr.io/cirruslabs/android-sdk:34
-  tags:
-    - saas-linux-medium-amd64
   before_script:
     - chmod +x ./gradlew
     - free -h || true
