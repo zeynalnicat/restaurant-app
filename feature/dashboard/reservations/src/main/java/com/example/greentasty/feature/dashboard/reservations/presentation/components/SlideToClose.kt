@@ -1,0 +1,142 @@
+package com.example.greentasty.feature.dashboard.reservations.presentation.components
+
+import androidx.compose.animation.core.exponentialDecay
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.AnchoredDraggableState
+import androidx.compose.foundation.gestures.animateTo
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
+import kotlin.math.roundToInt
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun SlideToClose(
+    isLoading: Boolean,
+    onUnlockRequested: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val hapticFeedback = LocalHapticFeedback.current
+    val density = LocalDensity.current
+
+    val swipeState = remember {
+        AnchoredDraggableState(
+            initialValue = if (isLoading) Anchor.End else Anchor.Start,
+            positionalThreshold = { distance: Float -> distance * 0.8f },
+            velocityThreshold = { with(density) { 125.dp.toPx() } },
+            snapAnimationSpec = tween(),
+            decayAnimationSpec = exponentialDecay(),
+            confirmValueChange = { true }
+        )
+    }
+
+    LaunchedEffect(swipeState) {
+        snapshotFlow { swipeState.currentValue }
+            .drop(1) // skip initial emission
+            .filter { it == Anchor.End }
+            .collect {
+                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                onUnlockRequested()
+            }
+    }
+
+    // Sync external isLoading -> state
+    LaunchedEffect(isLoading) {
+        val target = if (isLoading) Anchor.End else Anchor.Start
+        if (swipeState.currentValue != target) {
+            swipeState.animateTo(target)
+        }
+    }
+
+    val swipeFraction by remember {
+        derivedStateOf { calculateSwipeFraction(swipeState) }
+    }
+
+    Track(
+        swipeState = swipeState,
+        swipeFraction = swipeFraction,
+        enabled = !isLoading,
+        modifier = modifier,
+    ) {
+        Hint(
+            text = "Swipe to unlock reward",
+            swipeFraction = swipeFraction,
+            modifier = Modifier
+                .align(Alignment.Center)
+                .padding(horizontal = Thumb.Size + 8.dp),
+        )
+
+        Thumb(
+            isLoading = isLoading,
+            modifier = Modifier.offset {
+                IntOffset(swipeState.requireOffset().roundToInt(), 0)
+            },
+        )
+    }
+}
+
+@Composable
+
+fun Hint(
+    text: String,
+    swipeFraction: Float,
+    modifier: Modifier = Modifier
+) {
+
+    val hintTextColor by remember(swipeFraction) {
+        derivedStateOf { calculateHintTextColor(swipeFraction) }
+    }
+    Text(
+        text = text,
+        color = hintTextColor,
+        modifier = modifier
+    )
+}
+
+fun calculateHintTextColor(swipeFraction: Float): Color {
+    val endOfFadeFraction = 0.35f
+    val fraction = (swipeFraction / endOfFadeFraction).coerceIn(0f..1f)
+    return lerp(Color.White, Color.White.copy(alpha = 0f), fraction)
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+fun calculateSwipeFraction(state: AnchoredDraggableState<Anchor>): Float {
+    val from = state.currentValue
+    val to = state.targetValue
+    val progress = state.progress
+    val atAnchor = from == to
+    val fromStart = from == Anchor.Start
+    return if (atAnchor) {
+        if (fromStart) 0f else 1f
+    } else {
+        if (fromStart) progress else 1f - progress
+    }
+}
+
+@DefaultPreview
+@Composable
+fun PreviewSlideToClose() {
+    SlideToClose(
+        isLoading = false,
+        onUnlockRequested = {}
+    )
+}

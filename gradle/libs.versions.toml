@@ -41,6 +41,7 @@ turbine = "1.2.0"
 gmsGoogleServices = "4.5.0"
 firebaseAppDistribution = "5.3.0"
 foundationLayout = "1.11.2"
+foundationVersion = "1.11.3"
 
 [libraries]
 androidx-activity-compose-v1130 = { module = "androidx.activity:activity-compose", version.ref = "activityComposeVersion" }
@@ -119,6 +120,7 @@ play-services-auth = { group = "com.google.android.gms", name = "play-services-a
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout", version.ref = "foundationLayout" }
+androidx-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundationVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
