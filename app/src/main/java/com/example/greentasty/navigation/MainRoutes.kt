@@ -10,6 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
+import androidx.navigation.toRoute
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.feature.auth.login.presentation.LoginScreen
 import com.example.greentasty.feature.dashboard.book_table.presentation.book_table.BookTableScreen
@@ -26,10 +28,12 @@ import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainRoutes(isChecking: Boolean, role: AuthenticationRole, navController: NavHostController) {
-    
+fun MainRoutes(
+    isChecking: Boolean,
+    role: AuthenticationRole,
+    navController: NavHostController
+) {
     NavHost(
         navController = navController,
         startDestination = AppRoute.Splash,
@@ -38,61 +42,45 @@ fun MainRoutes(isChecking: Boolean, role: AuthenticationRole, navController: Nav
             .background(BaseTheme.palette.neutral100)
     ) {
         composable<AppRoute.Splash> {
-
             LaunchedEffect(isChecking, role) {
                 delay(2000L.milliseconds)
                 if (!isChecking) {
-                    navController.navigate(AppRoute.HomeGraph.Home) {
+                    navController.navigate(AppRoute.HomeGraph) {
                         popUpTo(AppRoute.Splash) { inclusive = true }
                     }
                 }
             }
-
             SplashScreen()
         }
 
-        composable<AppRoute.Register> {
-            RegistrationScreen()
+        composable<AppRoute.Login> { LoginScreen() }
+        composable<AppRoute.Register> { RegistrationScreen() }
+
+        // nested graph for home tab
+        navigation<AppRoute.HomeGraph>(
+            startDestination = AppRoute.HomeGraph.Home
+        ) {
+            composable<AppRoute.HomeGraph.Home> {
+                HomeScreen()
+            }
+
+            composable<AppRoute.HomeGraph.Menu> { backStackEntry ->
+                val args: AppRoute.HomeGraph.Menu = backStackEntry.toRoute()
+                MenuScreen(
+                    locationId = args.locationId,
+                    reservationId = args.reservationId,
+                )
+            }
+
+            composable<AppRoute.HomeGraph.Location> { backStackEntry ->
+                val args: AppRoute.HomeGraph.Location = backStackEntry.toRoute()
+                LocationScreen(locationId = args.locationId)
+            }
         }
 
-        composable<AppRoute.Login> {
-            LoginScreen()
-        }
-
-        composable<AppRoute.HomeGraph.Home> {
-            HomeScreen()
-        }
-
-        composable<AppRoute.BookTable> {
-            BookTableScreen()
-        }
-
-        composable<AppRoute.Reservations> {
-            ReservationsScreen()
-        }
-
-        composable<AppRoute.Profile> {
-            ProfileScreen()
-
-        }
-
-        composable<AppRoute.HomeGraph.Menu> {
-            MenuScreen(
-                locationId = it.arguments?.getString("locationId") ?: "",
-                reservationId = it.arguments?.getString("reservationId") ?: ""
-            )
-        }
-
-        composable<AppRoute.HomeGraph.Location> {
-            LocationScreen(
-                locationId = it.arguments?.getString("locationId") ?: ""
-            )
-        }
-
-        composable<AppRoute.Cart> {
-            CartScreen()
-        }
-
-
+        composable<AppRoute.BookTable> { BookTableScreen() }
+        composable<AppRoute.Cart> { CartScreen() }
+        composable<AppRoute.Reservations> { ReservationsScreen() }
+        composable<AppRoute.Profile> { ProfileScreen() }
     }
 }

@@ -18,21 +18,21 @@ sealed interface AppRoute {
 
 
     @Serializable
-    sealed interface HomeGraph : AppRoute {
+    data object HomeGraph : AppRoute {
         @Serializable
-        data object Home : HomeGraph
+        data object Home : AppRoute
 
 
         @Serializable
-        data class Menu(val locationId: String = "",val reservationId:String = "") : HomeGraph
+        data class Menu(val locationId: String = "", val reservationId: String = "") : AppRoute
 
         @Serializable
-        data class Location(val locationId: String) : HomeGraph
+        data class Location(val locationId: String) : AppRoute
 
     }
 
     @Serializable
-    data object Cart:AppRoute
+    data object Cart : AppRoute
 
     @Serializable
     data object Profile : AppRoute
