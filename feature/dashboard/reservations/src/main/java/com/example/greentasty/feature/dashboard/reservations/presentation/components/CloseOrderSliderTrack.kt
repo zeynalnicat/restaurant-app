@@ -20,14 +20,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.dp
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 enum class CloseOrderSliderAnchor { Start, End }
 
 object CloseOrderSliderThumbDefaults {
-    val Size = 40.dp
+    val Size = BaseTheme.dimens.dp40
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -43,9 +42,7 @@ fun CloseOrderSliderTrack(
     val horizontalPadding = BaseTheme.dimens.dp10
     val palette = BaseTheme.palette
 
-    val backgroundColor = remember(swipeFraction, palette) {
-        calculateTrackColor(swipeFraction, palette.green600, palette.green700)
-    }
+    val backgroundColor = calculateTrackColor(swipeFraction, palette.green600, palette.green700)
 
     Box(
         modifier = modifier

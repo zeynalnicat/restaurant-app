@@ -174,7 +174,7 @@
     <string name="reservations_order_details_time">Time</string>
     <string name="reservations_order_details_items">Items</string>
     <string name="reservations_order_details_total">Total</string>
-
+    <string name="reservations_order_details_date">Date</string>
 
 
     <!-- Cart-->

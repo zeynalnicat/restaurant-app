@@ -47,8 +47,7 @@ enum class ReservationActions(val title: String) {
     CREATE_ORDER("Create order"),
     EDIT_ORDER("Edit order"),
     EDIT_PRE_ORDER("Edit pre-order"),
-
-
+    ANONYMOUS_FEEDBACK("Close order")
 }
 
 enum class ReservationStatus(val title: String) {

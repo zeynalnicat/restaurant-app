@@ -120,7 +120,29 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.CloseOrder -> {
-                // TODO: Show bottom sheet with QR code
+                val selectedReservation =
+                    currentState.reservations.filterIsInstance<ReservationsContract.ReservationListItem.Waiter>()
+                        .map { it.data }.find { it.reservationId == intent.reservationId }
+
+                setState {
+                    copy(
+                        showCloseOrderSheet = true,
+                        selectedForCloseOrder = selectedReservation
+                    )
+                }
+            }
+
+            ReservationsContract.Intent.CloseOrderSheetDismissed -> {
+                setState {
+                    copy(
+                        showCloseOrderSheet = false,
+                        selectedForCloseOrder = null
+                    )
+                }
+            }
+
+            is ReservationsContract.Intent.SwipeToClose -> {
+                // TODO: SENT API REQUEST TO GENERATE QR
             }
 
             is ReservationsContract.Intent.UpdateFeedback -> {

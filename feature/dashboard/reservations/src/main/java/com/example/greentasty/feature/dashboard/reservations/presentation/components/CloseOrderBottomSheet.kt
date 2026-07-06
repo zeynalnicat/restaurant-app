@@ -16,23 +16,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.R
+import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
 import com.example.greentasty.uikit.components.base.BaseBottomSheet
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
-data class CloseOrderDetails(
-    val tableNumber: String,
-    val customerName: String,
-    val guestsCount: Int,
-    val timeSlot: String,
-    val itemsCount: Int,
-    val totalAmount: String
-)
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CloseOrderBottomSheet(
-    details: CloseOrderDetails,
+    details: ReservationsContract.CloseOrderDetails,
     isLoading: Boolean,
     onCloseOrderRequested: () -> Unit,
     onDismissRequest: () -> Unit,
@@ -52,7 +44,7 @@ fun CloseOrderBottomSheet(
 
 @Composable
 fun CloseOrderBottomSheetContent(
-    details: CloseOrderDetails,
+    details: ReservationsContract.CloseOrderDetails,
     isLoading: Boolean,
     onCloseOrderRequested: () -> Unit,
     modifier: Modifier = Modifier
@@ -89,17 +81,8 @@ fun CloseOrderBottomSheetContent(
             value = details.guestsCount.toString()
         )
         OrderDetailsRow(
-            label = stringResource(R.string.reservations_order_details_time),
+            label = stringResource(R.string.reservations_order_details_date),
             value = details.timeSlot
-        )
-        OrderDetailsRow(
-            label = stringResource(R.string.reservations_order_details_items),
-            value = details.itemsCount.toString()
-        )
-        OrderDetailsRow(
-            label = stringResource(R.string.reservations_order_details_total),
-            value = details.totalAmount,
-            isTotal = true
         )
 
         HorizontalDivider(
@@ -149,13 +132,11 @@ private fun OrderDetailsRow(
 @Composable
 fun PreviewCloseOrderBottomSheet() {
     CloseOrderBottomSheet(
-        details = CloseOrderDetails(
+        details = ReservationsContract.CloseOrderDetails(
             tableNumber = "Table 1",
             customerName = "Zlatan Ibra",
             guestsCount = 4,
-            timeSlot = "10:30 a.m. - 12:00 p.m.",
-            itemsCount = 3,
-            totalAmount = "47.00 AZN"
+            timeSlot = "10:30 a.m. - 12:00 p.m."
         ),
         isLoading = false,
         onCloseOrderRequested = {},

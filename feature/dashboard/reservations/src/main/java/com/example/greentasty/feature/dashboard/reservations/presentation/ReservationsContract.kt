@@ -33,7 +33,7 @@ sealed interface ReservationsContract {
 
         data class TableSelectedForNew(val table: TableModel) : Intent
 
-        data class CustomerSuggestionSelected(val name: String,val id: String) : Intent
+        data class CustomerSuggestionSelected(val name: String, val id: String) : Intent
 
         data object SubmitNewReservation : Intent
 
@@ -53,46 +53,22 @@ sealed interface ReservationsContract {
 
         data class CloseOrder(val reservationId: String) : Intent
 
+        data object CloseOrderSheetDismissed: Intent
+        data class SwipeToClose(val id: String) : Intent
+
         data class UpdateFeedback(val rating: Double) : Intent
 
         data class SubmitFeedback(val rating: Double) : Intent
 
-        data object Refresh: Intent
+        data object Refresh : Intent
 
     }
 
     sealed interface Effect : UiEffect
 
-    sealed interface ReservationListItem {
-        val timeFrom: String
-        val displayDate: String
-
-        data class User(val data: UserReservationModel) : ReservationListItem {
-            override val timeFrom: String get() = data.timeFrom
-            override val displayDate: String get() = data.displayDate
-        }
-
-        data class Waiter(val data: WaiterReservationModel) : ReservationListItem {
-            override val timeFrom: String get() = data.timeSlot.from
-            override val displayDate: String get() = data.displayDate
-        }
-    }
-
-    data class NewReservationForm(
-        val customerType: CustomerType = CustomerType.VISITOR,
-        val customerName: String = "",
-        val customerId: String? =null,
-        val guestCount: Int = 1,
-        val selectedSlot: TimeSlotModel? = null,
-        val selectedTable: TableModel? = null,
-        val customerSearchResults: List<CustomerModel> = emptyList(),
-    ) {
-        val customerSuggestions: List<String>
-            get() = customerSearchResults.map { it.fullName }
-    }
-
     data class State(
         val reservations: List<ReservationListItem> = emptyList(),
+        val selectedForCloseOrder: WaiterReservationModel? = null,
         val isLoading: Boolean = false,
         val selectedDate: String = "",
         val availableTimeSlots: List<TimeSlotModel> = emptyList(),
@@ -115,7 +91,8 @@ sealed interface ReservationsContract {
         // new reservation
         val newReservationForm: NewReservationForm = NewReservationForm(),
         val showNewReservationSheet: Boolean = false,
-        val locationAddress: String? = null
+        val locationAddress: String? = null,
+        val showCloseOrderSheet: Boolean = false
     ) : UiState {
 
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)
@@ -124,13 +101,49 @@ sealed interface ReservationsContract {
 
         val isCreateReservationAvailable: Boolean
             get() {
-                val isBasicDetailsValid = newReservationForm.selectedSlot != null && newReservationForm.selectedTable != null
-                val isCustomerValid = if (newReservationForm.customerType == CustomerType.EXISTING_CUSTOMER) {
-                    newReservationForm.customerName.isNotEmpty()
-                } else {
-                    true
-                }
+                val isBasicDetailsValid =
+                    newReservationForm.selectedSlot != null && newReservationForm.selectedTable != null
+                val isCustomerValid =
+                    if (newReservationForm.customerType == CustomerType.EXISTING_CUSTOMER) {
+                        newReservationForm.customerName.isNotEmpty()
+                    } else {
+                        true
+                    }
                 return isBasicDetailsValid && isCustomerValid
             }
     }
+
+
+    sealed interface ReservationListItem {
+        val timeFrom: String
+        val displayDate: String
+
+        data class User(val data: UserReservationModel) : ReservationListItem {
+            override val timeFrom: String get() = data.timeFrom
+            override val displayDate: String get() = data.displayDate
+        }
+
+        data class Waiter(val data: WaiterReservationModel) : ReservationListItem {
+            override val timeFrom: String get() = data.timeSlot.from
+            override val displayDate: String get() = data.displayDate
+        }
+    }
+
+
+    data class NewReservationForm(
+        val customerType: CustomerType = CustomerType.VISITOR,
+        val customerName: String = "",
+        val customerId: String? = null,
+        val guestCount: Int = 1,
+        val selectedSlot: TimeSlotModel? = null,
+        val selectedTable: TableModel? = null,
+        val customerSearchResults: List<CustomerModel> = emptyList(),
+    )
+
+    data class CloseOrderDetails(
+        val tableNumber: String,
+        val customerName: String,
+        val guestsCount: Int,
+        val timeSlot: String
+    )
 }

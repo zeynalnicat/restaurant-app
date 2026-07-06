@@ -267,6 +267,7 @@ fun ReservationContainer(
                         ReservationActions.CANCEL -> ButtonStyle.Tertiary
                         ReservationActions.EDIT,
                         ReservationActions.LEAVE_FEEDBACK,
+                        ReservationActions.ANONYMOUS_FEEDBACK,
                         ReservationActions.UPDATE_FEEDBACK -> ButtonStyle.Secondary
 
                         else -> ButtonStyle.Primary
@@ -293,7 +294,6 @@ fun ReservationContainer(
                             }
                         }
 
-                        //TODO: where is this location id coming from
                         ReservationActions.PRE_ORDER -> {
                             {
                                 navigateMenu(
@@ -313,6 +313,12 @@ fun ReservationContainer(
 
                         ReservationActions.CREATE_ORDER -> {
                             { }
+                        }
+
+                        ReservationActions.ANONYMOUS_FEEDBACK -> {
+                            {
+                                postIntent(ReservationsContract.Intent.CloseOrder(model.reservationId))
+                            }
                         }
                     }
 

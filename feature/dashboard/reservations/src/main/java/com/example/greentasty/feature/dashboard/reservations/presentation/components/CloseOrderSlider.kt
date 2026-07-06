@@ -105,9 +105,8 @@ fun CloseOrderSliderHint(
     modifier: Modifier = Modifier
 ) {
     val palette = BaseTheme.palette
-    val hintTextColor by remember(swipeFraction, palette) {
-        derivedStateOf { calculateHintTextColor(swipeFraction, palette.neutral0) }
-    }
+    val hintTextColor = calculateHintTextColor(swipeFraction, palette.neutral0)
+
     Text(
         text = text,
         color = hintTextColor,
@@ -123,16 +122,17 @@ fun calculateHintTextColor(swipeFraction: Float, baseColor: Color): Color {
 
 @OptIn(ExperimentalFoundationApi::class)
 fun calculateSwipeFraction(state: AnchoredDraggableState<CloseOrderSliderAnchor>): Float {
-    val from = state.currentValue
-    val to = state.targetValue
-    val progress = state.progress(state.settledValue, state.targetValue)
-    val atAnchor = from == to
-    val fromStart = from == CloseOrderSliderAnchor.Start
-    return if (atAnchor) {
-        if (fromStart) 0f else 1f
-    } else {
-        if (fromStart) progress else 1f - progress
-    }
+    val totalDistance = state.anchors.positionOf(CloseOrderSliderAnchor.End) -
+            state.anchors.positionOf(CloseOrderSliderAnchor.Start)
+
+    if (totalDistance == 0f) return 0f
+
+    val currentOffset = state.offset.coerceIn(
+        state.anchors.positionOf(CloseOrderSliderAnchor.Start),
+        state.anchors.positionOf(CloseOrderSliderAnchor.End)
+    )
+
+    return (currentOffset - state.anchors.positionOf(CloseOrderSliderAnchor.Start)) / totalDistance
 }
 
 @DefaultPreview
