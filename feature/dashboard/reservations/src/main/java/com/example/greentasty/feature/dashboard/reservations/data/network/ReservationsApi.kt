@@ -3,6 +3,7 @@ package com.example.greentasty.feature.dashboard.reservations.data.network
 import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.network.constants.ApiConstants
+import com.example.greentasty.feature.dashboard.reservations.data.model.AnonymousFeedbackQrResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CustomerDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.FeedbackDetailResponseDto
@@ -139,5 +140,13 @@ class ReservationsApi(
         return httpClient.post(ApiConstants.WAITER_RESERVATIONS) {
             setBody(request)
         }.body()
+    }
+
+    suspend fun generateAnonymousFeedbackQr(
+        reservationId: String
+    ): NetworkResponseModel<AnonymousFeedbackQrResponseDto> {
+        return httpClient.post(
+            ApiConstants.GENERATE_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
+        ).body()
     }
 }

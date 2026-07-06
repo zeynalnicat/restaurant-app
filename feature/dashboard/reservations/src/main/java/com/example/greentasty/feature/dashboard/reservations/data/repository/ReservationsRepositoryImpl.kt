@@ -6,6 +6,7 @@ import com.example.greentasty.feature.dashboard.reservations.data.mapper.toDto
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.network.ReservationsApi
+import com.example.greentasty.feature.dashboard.reservations.domain.model.AnonymousFeedbackQrModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackDetailModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestEntity
@@ -148,6 +149,14 @@ class ReservationsRepositoryImpl(
                     guests = guests,
                 )
             )
+            response.data?.toModel()
+                ?: throw AppException.HttpException(code = 500, response.message)
+        }
+    }
+
+    override suspend fun generateAnonymousFeedbackQr(reservationId: String): Result<AnonymousFeedbackQrModel> {
+        return safeResult {
+            val response = reservationsApi.generateAnonymousFeedbackQr(reservationId)
             response.data?.toModel()
                 ?: throw AppException.HttpException(code = 500, response.message)
         }

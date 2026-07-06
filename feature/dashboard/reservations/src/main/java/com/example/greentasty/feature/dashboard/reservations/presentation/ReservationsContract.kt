@@ -99,7 +99,8 @@ sealed interface ReservationsContract {
         val newReservationForm: NewReservationForm = NewReservationForm(),
         val showNewReservationSheet: Boolean = false,
         val locationAddress: String? = null,
-        val showCloseOrderSheet: Boolean = false
+        val showCloseOrderSheet: Boolean = false,
+        val anonymousFeedbackUrl: String = ""
     ) : UiState {
 
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)

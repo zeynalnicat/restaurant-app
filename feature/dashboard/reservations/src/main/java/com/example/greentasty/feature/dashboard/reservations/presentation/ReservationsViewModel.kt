@@ -12,6 +12,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.Feedba
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CreateReservationUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GenerateAnonymousFeedbackQrUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationFeedbackUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationWaiterDetailsUseCase
@@ -44,6 +45,7 @@ class ReservationsViewModel(
     private val updateReservationFeedbackUseCase: UpdateReservationFeedbackUseCase,
     private val searchCustomersUseCase: SearchCustomersUseCase,
     private val createReservationUseCase: CreateReservationUseCase,
+    private val generateAnonymousFeedbackQrUseCase: GenerateAnonymousFeedbackQrUseCase,
     private val sessionManager: SessionManager,
 ) :
     BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
@@ -150,7 +152,7 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.SwipeToClose -> {
-                // TODO: SENT API REQUEST TO GENERATE QR
+                generateAnonymousFeedbackQr(intent.id)
             }
 
             ReservationsContract.Intent.UpdateFeedback -> {
@@ -543,6 +545,26 @@ class ReservationsViewModel(
         }
         hideLoading()
 
+    }
+
+    private fun generateAnonymousFeedbackQr(reservationId: String) {
+        viewModelScope.launch {
+            setState { copy(isLoading = true) }
+            generateAnonymousFeedbackQrUseCase(reservationId).fold(
+                onSuccess = { qrModel ->
+                    setState {
+                        copy(
+                            isLoading = false,
+                            anonymousFeedbackUrl = qrModel.feedbackUrl
+                        )
+                    }
+                },
+                onFailure = {
+                    setState { copy(isLoading = false) }
+                    showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+                }
+            )
+        }
     }
 }
 
