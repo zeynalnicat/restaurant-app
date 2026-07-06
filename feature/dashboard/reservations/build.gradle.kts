@@ -39,4 +39,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit)
+
+    //ZXing ("Zebra Crossing") - for generating QR
+    implementation(libs.core)
 }

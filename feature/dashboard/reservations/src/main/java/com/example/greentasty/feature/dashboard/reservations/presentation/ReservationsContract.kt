@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
+import androidx.compose.ui.graphics.ImageBitmap
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
@@ -100,7 +101,7 @@ sealed interface ReservationsContract {
         val showNewReservationSheet: Boolean = false,
         val locationAddress: String? = null,
         val showCloseOrderSheet: Boolean = false,
-        val anonymousFeedbackUrl: String = ""
+        val qrBitmap: ImageBitmap? = null
     ) : UiState {
 
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)

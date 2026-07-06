@@ -2,6 +2,7 @@
 activityComposeVersion = "1.13.0"
 agp = "9.0.0"
 coilComposeVersion = "2.7.0"
+core = "3.5.4"
 datastorePreferences = "1.2.1"
 coilCompose = "3.4.0"
 firebaseBom = "34.15.0"
@@ -52,6 +53,7 @@ androidx-security-crypto = { module = "androidx.security:security-crypto", versi
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
 coil-kt-coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilComposeVersion" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
+core = { module = "com.google.zxing:core", version.ref = "core" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }

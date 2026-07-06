@@ -1,5 +1,10 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
+import android.annotation.SuppressLint
+import android.graphics.Bitmap
+import android.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
@@ -23,6 +28,10 @@ import com.example.greentasty.feature.dashboard.reservations.domain.usecase.Subm
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.UpdateReservationFeedbackUseCase
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract.NewReservationForm
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -32,6 +41,7 @@ import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.core.graphics.set
 
 @KoinViewModel
 class ReservationsViewModel(
@@ -152,6 +162,7 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.SwipeToClose -> {
+                setState { copy(showCloseOrderSheet = false, selectedForCloseOrder = null) }
                 generateAnonymousFeedbackQr(intent.id)
             }
 
@@ -555,7 +566,7 @@ class ReservationsViewModel(
                     setState {
                         copy(
                             isLoading = false,
-                            anonymousFeedbackUrl = qrModel.feedbackUrl
+                            qrBitmap = generateQrCode(qrModel.feedbackUrl)
                         )
                     }
                 },
@@ -564,6 +575,35 @@ class ReservationsViewModel(
                     showError(it.message ?: AppErrors.UNKNOWN_ERROR)
                 }
             )
+        }
+    }
+
+    @SuppressLint("UseKtx")
+    fun generateQrCode(content: String, size: Int = 512): ImageBitmap? {
+        return try {
+            val hints = mapOf(
+                EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.H,
+                EncodeHintType.MARGIN to 1
+            )
+
+            val bitMatrix = QRCodeWriter().encode(
+                content,
+                BarcodeFormat.QR_CODE,
+                size,
+                size,
+                hints
+            )
+
+            val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            for (x in 0 until size) {
+                for (y in 0 until size) {
+                    bitmap[x, y] = if (bitMatrix[x, y]) Color.BLACK else Color.WHITE
+                }
+            }
+            bitmap.asImageBitmap()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
         }
     }
 }
