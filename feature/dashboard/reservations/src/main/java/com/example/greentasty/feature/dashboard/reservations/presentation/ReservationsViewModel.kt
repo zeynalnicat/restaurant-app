@@ -1,5 +1,10 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
+import android.annotation.SuppressLint
+import android.graphics.Bitmap
+import android.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
@@ -12,6 +17,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.Feedba
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CreateReservationUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GenerateAnonymousFeedbackQrUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationFeedbackUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationWaiterDetailsUseCase
@@ -22,6 +28,10 @@ import com.example.greentasty.feature.dashboard.reservations.domain.usecase.Subm
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.UpdateReservationFeedbackUseCase
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract.NewReservationForm
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -31,6 +41,7 @@ import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.core.graphics.set
 
 @KoinViewModel
 class ReservationsViewModel(
@@ -44,6 +55,7 @@ class ReservationsViewModel(
     private val updateReservationFeedbackUseCase: UpdateReservationFeedbackUseCase,
     private val searchCustomersUseCase: SearchCustomersUseCase,
     private val createReservationUseCase: CreateReservationUseCase,
+    private val generateAnonymousFeedbackQrUseCase: GenerateAnonymousFeedbackQrUseCase,
     private val sessionManager: SessionManager,
 ) :
     BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
@@ -125,6 +137,45 @@ class ReservationsViewModel(
                     )
                 }
                 getReservationFeedback()
+            }
+
+            is ReservationsContract.Intent.CloseOrder -> {
+                val selectedReservation =
+                    currentState.reservations.filterIsInstance<ReservationsContract.ReservationListItem.Waiter>()
+                        .map { it.data }.find { it.reservationId == intent.reservationId }
+
+                setState {
+                    copy(
+                        showCloseOrderSheet = true,
+                        selectedForCloseOrder = selectedReservation
+                    )
+                }
+            }
+
+            ReservationsContract.Intent.CloseOrderSheetDismissed -> {
+                setState {
+                    copy(
+                        showCloseOrderSheet = false,
+                        selectedForCloseOrder = null
+                    )
+                }
+            }
+
+            ReservationsContract.Intent.DismissQrDialog -> {
+                setState {
+                    copy(
+                        showQrDialog = false,
+                        qrBitmap = null
+                    )
+                }
+            }
+
+            is ReservationsContract.Intent.SwipeToClose -> {
+                setState { copy(isLoading = true) }
+                delay(500)
+                // fake loading and delay to see animation)
+                setState { copy(showCloseOrderSheet = false, selectedForCloseOrder = null) }
+                generateAnonymousFeedbackQr(intent.id)
             }
 
             ReservationsContract.Intent.UpdateFeedback -> {
@@ -278,7 +329,11 @@ class ReservationsViewModel(
         getReservationsUseCase(Unit).onSuccess { userList ->
             setState {
                 copy(
-                    reservations = userList.map { ReservationsContract.ReservationListItem.User(it) },
+                    reservations = userList.map {
+                        ReservationsContract.ReservationListItem.User(
+                            it
+                        )
+                    },
                     hasLoadedReservations = true,
                     isLoading = false
                 )
@@ -347,7 +402,11 @@ class ReservationsViewModel(
 
     private suspend fun getFeedbackWaiterDetails() {
         showLoading()
-        getFeedbackDetailsUseCase(params = GetReservationWaiterDetailsUseCase.Params(currentState.selectedReservationId)).onSuccess {
+        getFeedbackDetailsUseCase(
+            params = GetReservationWaiterDetailsUseCase.Params(
+                currentState.selectedReservationId
+            )
+        ).onSuccess {
             setState {
                 copy(
                     reservationWaiterDetail = it
@@ -429,7 +488,13 @@ class ReservationsViewModel(
     private suspend fun searchCustomers(query: String) {
         searchCustomersUseCase(query)
             .onSuccess { customers ->
-                setState { copy(newReservationForm = newReservationForm.copy(customerSearchResults = customers)) }
+                setState {
+                    copy(
+                        newReservationForm = newReservationForm.copy(
+                            customerSearchResults = customers
+                        )
+                    )
+                }
             }
             .onFailure { it.printStackTrace() }
     }
@@ -503,6 +568,56 @@ class ReservationsViewModel(
         }
         hideLoading()
 
+    }
+
+    private fun generateAnonymousFeedbackQr(reservationId: String) {
+        viewModelScope.launch {
+            setState { copy(isLoading = true) }
+            generateAnonymousFeedbackQrUseCase(reservationId).fold(
+                onSuccess = { qrModel ->
+                    setState {
+                        copy(
+                            isLoading = false,
+                            qrBitmap = generateQrCode(qrModel.feedbackUrl),
+                            showQrDialog = true
+                        )
+                    }
+                },
+                onFailure = {
+                    setState { copy(isLoading = false) }
+                    showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+                }
+            )
+        }
+    }
+
+    @SuppressLint("UseKtx")
+    fun generateQrCode(content: String, size: Int = 512): ImageBitmap? {
+        return try {
+            val hints = mapOf(
+                EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.H,
+                EncodeHintType.MARGIN to 1
+            )
+
+            val bitMatrix = QRCodeWriter().encode(
+                content,
+                BarcodeFormat.QR_CODE,
+                size,
+                size,
+                hints
+            )
+
+            val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            for (x in 0 until size) {
+                for (y in 0 until size) {
+                    bitmap[x, y] = if (bitMatrix[x, y]) Color.BLACK else Color.WHITE
+                }
+            }
+            bitmap.asImageBitmap()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
     }
 }
 

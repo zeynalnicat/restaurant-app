@@ -169,6 +169,7 @@
     <string name="reservation_no_content_description">Görünür, hələ heç bir rezervasiya etməmisiniz.</string>
     <string name="reservation_waiter_no_content_description">Görünür, hələ heç bir rezervasiyanız yoxdur.</string>
     <string name="reservation_waiter_role">Ofisiant</string>
+    <string name="reservation_waiter_greeting">Salam, %1$s</string>
     <string name="reservation_any_table">İstənilən masa</string>
     <string name="reservation_any_time">İstənilən vaxt</string>
     <string name="reservation_count_label">%1$d rezervasiya</string>
@@ -179,6 +180,17 @@
     <string name="reservation_submit_feedback_success">Rəyiniz uğurla göndərildi!</string>
     <string name="reservation_update_feedback">Rəyi Yenilə</string>
     <string name="reservation_update_feedback_success">Rəyiniz uğurla yeniləndi!</string>
+
+    <string name="reservations_swipe_to_close_order">Sifarişi bağlamaq üçün sürüşdürün</string>
+
+    <string name="reservations_order_details_title">Sifariş təfərrüatları</string>
+    <string name="reservations_order_details_table">Masa</string>
+    <string name="reservations_order_details_customer">Müştəri</string>
+    <string name="reservations_order_details_guests">Qonaqlar</string>
+    <string name="reservations_order_details_time">Vaxt</string>
+    <string name="reservations_order_details_items">Məhsullar</string>
+    <string name="reservations_order_details_total">Cəmi</string>
+    <string name="reservations_order_details_date">Tarix</string>
 
 
 
@@ -213,4 +225,8 @@
     <string name="new_reservation_customer_name_hint">məs. Jonson Doe</string>
     <string name="new_reservation_select_table">Masa seçin</string>
     <string name="new_reservation_create_success">Rezervasiya uğurla yaradıldı!</string>
+
+    <!-- Anonymous Feedback QR Dialog -->
+    <string name="anonymous_feedback_qr_title">Sifariş bağlandı</string>
+    <string name="anonymous_feedback_qr_subtitle">Rəy üçün bu QR-ı qonağa göstərin</string>
 </resources>

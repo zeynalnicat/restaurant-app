@@ -14,7 +14,8 @@ fun UserReservationModel.toCardUiModel() = ReservationCardUiModel(
     timeTo = timeTo,
     guests = guests,
     availableActions = availableActions,
-    locationId = locationId
+    locationId = locationId,
+    canCloseOrder = false
 )
 
 fun WaiterReservationModel.toCardUiModel() = ReservationCardUiModel(
@@ -31,4 +32,5 @@ fun WaiterReservationModel.toCardUiModel() = ReservationCardUiModel(
     displayName = displayName,
     hasPreOrders = hasPreOrders,
     preOrdersCount = preOrdersCount,
+    canCloseOrder = false
 )

@@ -1,14 +1,17 @@
 package com.example.greentasty.feature.dashboard.reservations.data.mapper
 
+import com.example.greentasty.feature.dashboard.reservations.data.model.AnonymousFeedbackQrResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.AvailableActions
 import com.example.greentasty.feature.dashboard.reservations.data.model.Status
 import com.example.greentasty.feature.dashboard.reservations.data.model.UserReservationsResponseModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.WaiterReservationDto
+import com.example.greentasty.feature.dashboard.reservations.domain.model.AnonymousFeedbackQrModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationActions
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
 
 
 fun UserReservationsResponseModel.toModel(): UserReservationModel {
@@ -66,6 +69,7 @@ fun String.toActionsDomain(): ReservationActions {
         "PRE_ORDER" -> ReservationActions.PRE_ORDER
         "CREATE_ORDER" -> ReservationActions.CREATE_ORDER
         "EDIT_ORDER" -> ReservationActions.EDIT_ORDER
+        "ANONYMOUS_FEEDBACK" -> ReservationActions.ANONYMOUS_FEEDBACK
         else -> ReservationActions.EDIT
     }
 }
@@ -93,5 +97,18 @@ fun AvailableActions.toDomain(): ReservationActions {
         AvailableActions.CREATE_ORDER -> ReservationActions.CREATE_ORDER
 
     }
+}
 
+fun WaiterReservationModel.toCloseOrderDetails() = ReservationsContract.CloseOrderDetails(
+    tableNumber = tableNumber.toString(),
+    customerName = displayName ?: "",
+    guestsCount = guestsCount,
+    timeSlot = displayDate
+)
+
+fun AnonymousFeedbackQrResponseDto.toModel(): AnonymousFeedbackQrModel {
+    return AnonymousFeedbackQrModel(
+        reservationId = this.reservationId.orEmpty(),
+        feedbackUrl = this.feedbackUrl.orEmpty()
+    )
 }

@@ -19,9 +19,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.dashboard.reservations.data.mapper.toCloseOrderDetails
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.AnonymousFeedbackQrDialog
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.CloseOrderBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.GiveFeedbackBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.NewReservationBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
@@ -52,6 +55,7 @@ fun ReservationsContent(
     var showDatePicker by remember { mutableStateOf(value = false) }
     var showTimePicker by remember { mutableStateOf(value = false) }
     var showTablePicker by remember { mutableStateOf(value = false) }
+
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
 
@@ -84,7 +88,6 @@ fun ReservationsContent(
     }
 
     if (showTablePicker) {
-
         BaseOptionPicker(
             title = stringResource(Strings.reservation_select_table_title),
             subtitle = stringResource(Strings.reservation_select_table_subtitle),
@@ -99,6 +102,21 @@ fun ReservationsContent(
         )
     }
 
+    state.selectedForCloseOrder?.let { reservation ->
+        CloseOrderBottomSheet(
+            details = reservation.toCloseOrderDetails(),
+            isLoading = state.isLoading,
+            onCloseOrderRequested = {
+                postIntent(
+                    ReservationsContract.Intent.SwipeToClose(
+                        reservation.reservationId
+                    )
+                )
+            },
+            onDismissRequest = { postIntent(ReservationsContract.Intent.CloseOrderSheetDismissed) }
+        )
+    }
+
     if (state.showNewReservationSheet) {
         NewReservationBottomSheet(
             locationName = state.locationAddress ?: "",
@@ -108,6 +126,13 @@ fun ReservationsContent(
             fromTimeSlots = state.availableTimeSlots,
             tables = state.availableTables,
             isCreateButtonEnabled = state.isCreateReservationAvailable
+        )
+    }
+
+    if (state.showQrDialog) {
+        AnonymousFeedbackQrDialog(
+            qrBitmap = state.qrBitmap,
+            onDismiss = { postIntent(ReservationsContract.Intent.DismissQrDialog) }
         )
     }
 
@@ -144,7 +169,7 @@ fun ReservationsContent(
             if (state.showWaiterVariant) {
                 Spacer(Modifier.height(BaseTheme.dimens.dp20))
                 WaiterGreetingBox(
-                    title = "Hello, ${state.waiterName}",
+                    title = stringResource(Strings.reservation_waiter_greeting, state.waiterName),
                     role = stringResource(Strings.reservation_waiter_role)
                 )
             }

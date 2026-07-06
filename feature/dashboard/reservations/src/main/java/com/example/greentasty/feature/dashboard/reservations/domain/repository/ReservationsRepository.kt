@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.reservations.domain.repository
 
+import com.example.greentasty.feature.dashboard.reservations.domain.model.AnonymousFeedbackQrModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackDetailModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestEntity
@@ -50,4 +51,6 @@ interface ReservationsRepository {
         date: String,
         guests: Int,
     ): Result<WaiterReservationModel>
+
+    suspend fun generateAnonymousFeedbackQr(reservationId: String): Result<AnonymousFeedbackQrModel>
 }
