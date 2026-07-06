@@ -168,6 +168,7 @@
     <string name="reservation_no_content_description">Похоже, вы ещё не сделали ни одного бронирования.</string>
     <string name="reservation_waiter_no_content_description">Похоже, у вас пока нет бронирований.</string>
     <string name="reservation_waiter_role">Официант</string>
+    <string name="reservation_waiter_greeting">Здравствуйте, %1$s</string>
     <string name="reservation_any_table">Любой столик</string>
     <string name="reservation_any_time">Любое время</string>
     <string name="reservation_count_label">%1$d бронирований</string>
@@ -178,6 +179,17 @@
     <string name="reservation_submit_feedback_success">Ваш отзыв успешно отправлен!</string>
     <string name="reservation_update_feedback">Обновить отзыв</string>
     <string name="reservation_update_feedback_success">Ваш отзыв успешно обновлён!</string>
+
+    <string name="reservations_swipe_to_close_order">Проведите, чтобы закрыть заказ</string>
+
+    <string name="reservations_order_details_title">Детали заказа</string>
+    <string name="reservations_order_details_table">Столик</string>
+    <string name="reservations_order_details_customer">Клиент</string>
+    <string name="reservations_order_details_guests">Гости</string>
+    <string name="reservations_order_details_time">Время</string>
+    <string name="reservations_order_details_items">Блюда</string>
+    <string name="reservations_order_details_total">Итого</string>
+    <string name="reservations_order_details_date">Дата</string>
 
 
 

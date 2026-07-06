@@ -161,7 +161,7 @@ fun ReservationsContent(
             if (state.showWaiterVariant) {
                 Spacer(Modifier.height(BaseTheme.dimens.dp20))
                 WaiterGreetingBox(
-                    title = "Hello, ${state.waiterName}",
+                    title = stringResource(Strings.reservation_waiter_greeting, state.waiterName),
                     role = stringResource(Strings.reservation_waiter_role)
                 )
             }
