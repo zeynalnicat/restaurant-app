@@ -7,17 +7,17 @@ import kotlinx.serialization.Serializable
 data class FeedbackDetailResponseDto(
 
     @SerialName("feedbackId")
-    val feedbackId: String,
+    val feedbackId: String? = null,
     @SerialName("type")
-    val type: FeedbackTypeDto,
+    val type: FeedbackTypeDto? = null,
     @SerialName("comment")
-    val comment: String,
+    val comment: String? = null,
     @SerialName("rating")
-    val rating: Double,
+    val rating: Double? = null,
     @SerialName("createdAt")
-    val createdAt: String,
+    val createdAt: String? = null,
     @SerialName("waiterDetails")
-    val waiterDetails: WaiterDetailsResponseDto
+    val waiterDetails: WaiterDetailsResponseDto? = null
 
 
 )
