@@ -224,4 +224,8 @@
     <string name="new_reservation_customer_name_hint">напр. Jonson Doe</string>
     <string name="new_reservation_select_table">Выберите столик</string>
     <string name="new_reservation_create_success">Бронирование успешно создано!</string>
+
+    <!-- Anonymous Feedback QR Dialog -->
+    <string name="anonymous_feedback_qr_title">Заказ закрыт</string>
+    <string name="anonymous_feedback_qr_subtitle">Покажите этот QR-код гостю для отзыва</string>
 </resources>

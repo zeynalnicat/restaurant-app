@@ -225,4 +225,8 @@
     <string name="new_reservation_customer_name_hint">məs. Jonson Doe</string>
     <string name="new_reservation_select_table">Masa seçin</string>
     <string name="new_reservation_create_success">Rezervasiya uğurla yaradıldı!</string>
+
+    <!-- Anonymous Feedback QR Dialog -->
+    <string name="anonymous_feedback_qr_title">Sifariş bağlandı</string>
+    <string name="anonymous_feedback_qr_subtitle">Rəy üçün bu QR-ı qonağa göstərin</string>
 </resources>

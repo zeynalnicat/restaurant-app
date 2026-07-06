@@ -60,6 +60,7 @@ sealed interface ReservationsContract {
 
         data class RateQuality(val rating: Double,val aboutServiceQuality: Boolean) : Intent
 
+        data object DismissQrDialog : Intent
 
         data object UpdateFeedback : Intent
 
@@ -101,7 +102,8 @@ sealed interface ReservationsContract {
         val showNewReservationSheet: Boolean = false,
         val locationAddress: String? = null,
         val showCloseOrderSheet: Boolean = false,
-        val qrBitmap: ImageBitmap? = null
+        val qrBitmap: ImageBitmap? = null,
+        val showQrDialog: Boolean = false
     ) : UiState {
 
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)

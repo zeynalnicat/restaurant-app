@@ -161,6 +161,15 @@ class ReservationsViewModel(
                 }
             }
 
+            ReservationsContract.Intent.DismissQrDialog -> {
+                setState {
+                    copy(
+                        showQrDialog = false,
+                        qrBitmap = null
+                    )
+                }
+            }
+
             is ReservationsContract.Intent.SwipeToClose -> {
                 setState { copy(showCloseOrderSheet = false, selectedForCloseOrder = null) }
                 generateAnonymousFeedbackQr(intent.id)
@@ -566,7 +575,8 @@ class ReservationsViewModel(
                     setState {
                         copy(
                             isLoading = false,
-                            qrBitmap = generateQrCode(qrModel.feedbackUrl)
+                            qrBitmap = generateQrCode(qrModel.feedbackUrl),
+                            showQrDialog = true
                         )
                     }
                 },

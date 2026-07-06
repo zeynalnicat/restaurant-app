@@ -23,6 +23,7 @@ import com.example.greentasty.feature.dashboard.reservations.data.mapper.toClose
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.AnonymousFeedbackQrDialog
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.CloseOrderBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.GiveFeedbackBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.NewReservationBottomSheet
@@ -125,6 +126,13 @@ fun ReservationsContent(
             fromTimeSlots = state.availableTimeSlots,
             tables = state.availableTables,
             isCreateButtonEnabled = state.isCreateReservationAvailable
+        )
+    }
+
+    if (state.showQrDialog) {
+        AnonymousFeedbackQrDialog(
+            qrBitmap = state.qrBitmap,
+            onDismiss = { postIntent(ReservationsContract.Intent.DismissQrDialog) }
         )
     }
 

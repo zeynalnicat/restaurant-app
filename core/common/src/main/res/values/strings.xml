@@ -224,5 +224,9 @@
     <string name="new_reservation_customer_name_hint">e.g. Jonson Doe</string>
     <string name="new_reservation_select_table">Select a table</string>
     <string name="new_reservation_create_success">Reservation has been created successfully!</string>
+
+    <!-- Anonymous Feedback QR Dialog -->
+    <string name="anonymous_feedback_qr_title">Order closed</string>
+    <string name="anonymous_feedback_qr_subtitle">Show this QR to the guest for feedback</string>
 </resources>
 
