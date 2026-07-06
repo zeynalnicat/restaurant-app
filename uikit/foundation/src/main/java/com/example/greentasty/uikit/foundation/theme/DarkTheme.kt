@@ -30,27 +30,30 @@ class DarkTheme : BaseTheme() {
             red400 = Color(0xFFB70B0B),
             homeGradient = Brush.linearGradient(
                 colors = listOf(
-                    Color(0xFF0E0E10),
-                    Color(0xFF0E0E10)
+                    Color(0xFF000000),
+                    Color(0xFF0A0A0B),
+                    Color(0xFF141416),
+                    Color(0xFF201E21)
                 )
             ),
             homeRadialGradient = Brush.radialGradient(
                 colors = listOf(
-                    Color(0xFF151516),
-                    Color(0xFF201E21),
-                    Color(0xFF302B2F)
+                    Color(0xFF0A0A0B),
+                    Color(0xFF141416),
+                    Color(0xFF201E21)
                 ),
                 center = Offset.Unspecified,
                 radius = Float.POSITIVE_INFINITY
             ),
             reservationsGradient = Brush.linearGradient(
                 colors = listOf(
-                    Color(0xFF1F6425),
-                    Color(0xFF2D7B32),
-                    Color(0xFF338738)
+                    Color(0xFF123815),
+                    Color(0xFF1B4A20),
+                    Color(0xFF215626)
                 )
             ),
-            label = Color(0x3C3C4399)
+            label = Color(0xE8E8E399)
+
         )
 
 

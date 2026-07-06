@@ -1,5 +1,6 @@
 plugins {
     id("greentasty.android.library.compose")
+    alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
 }
 
@@ -19,4 +20,10 @@ dependencies {
 
     implementation(libs.androidx.activity.compose.v1130)
     implementation(libs.coil.kt.coil.compose)
+
+    // koin
+    implementation(libs.koin.androidx.compose)
+    implementation(libs.koin.annotations)
+    implementation(libs.androidx.navigation.runtime.ktx)
+    ksp(libs.koin.ksp.compiler)
 }

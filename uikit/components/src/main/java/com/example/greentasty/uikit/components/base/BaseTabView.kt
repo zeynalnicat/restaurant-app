@@ -30,6 +30,10 @@ fun BaseTabView(
             contentColor = BaseTheme.palette.green200,
             indicator = {
                 HorizontalDivider(
+                    modifier = Modifier.tabIndicatorOffset(
+                        selectedTabIndex = selectedIndex,
+                        matchContentSize = true
+                    ),
                     thickness = BaseTheme.dimens.dp1,
                     color = BaseTheme.palette.green200
                 )

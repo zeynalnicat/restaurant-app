@@ -1,6 +1,7 @@
 package com.example.greentasty.ui
 
 import AppRoute
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +16,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -24,8 +26,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.greentasty.core.common.AuthenticationRole
+import com.example.greentasty.core.common.ComposableProvider
 import com.example.greentasty.core.common.model.AccountInfo
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
@@ -34,12 +40,14 @@ import com.example.greentasty.uikit.components.SuccessContainer
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.providers.AccountProvider
 import com.example.greentasty.uikit.components.providers.LocalNavigation
+import com.example.greentasty.uikit.components.providers.MultiProvider
 import com.example.greentasty.uikit.components.rememberAuthGuard
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import org.koin.androidx.compose.koinViewModel
 
 private val waiterTabs = setOf(BottomTabs.Home, BottomTabs.Reservations, BottomTabs.Profile)
 
+@SuppressLint("RestrictedApi")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RootView() {
@@ -51,11 +59,13 @@ fun RootView() {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry?.destination?.route
 
-    val hiddenRoutes = listOf(
-        AppRoute.Login::class.qualifiedName,
-        AppRoute.Splash::class.qualifiedName,
-        AppRoute.Register::class.qualifiedName
-    )
+    val hideBottomBar = currentBackStackEntry?.destination?.let { dest ->
+        dest.hasRoute<AppRoute.Login>()
+                || dest.hasRoute<AppRoute.Register>()
+                || dest.hasRoute<AppRoute.Splash>()
+                || dest.hasRoute<AppRoute.HomeGraph.Menu>()
+                || dest.hasRoute<AppRoute.HomeGraph.Location>()
+    } ?: false
 
     val visibleTabs = remember(state.role) {
         BottomTabs.entries.filter { state.role != AuthenticationRole.WAITER || it in waiterTabs }
@@ -64,10 +74,18 @@ fun RootView() {
     val authGuard = rememberAuthGuard(navController)
     authGuard.AuthSheet()
 
+    LaunchedEffect(currentBackStackEntry) {
+        val stack = navController.currentBackStack.value
+            .mapNotNull { it.destination.route }
+        println("🧭 Back stack: $stack")
+        println("🎯 Current: ${currentBackStackEntry?.destination?.route}")
+        println("📐 Hierarchy: ${currentBackStackEntry?.destination?.hierarchy?.map { it.route }?.toList()}")
+    }
+
     BaseScaffold(
         containerColor = BaseTheme.palette.neutral100,
         bottomBar = {
-            if (currentRoute !in hiddenRoutes) {
+            if (!hideBottomBar) {
 
                 Box(
                     modifier = Modifier
@@ -80,16 +98,10 @@ fun RootView() {
                         modifier = Modifier.background(BaseTheme.palette.neutral0),
                         containerColor = BaseTheme.palette.neutral0,
                     ) {
-                        visibleTabs.forEach { tabs ->
+                        visibleTabs.forEach { tab ->
+                            val isSelected =
+                                currentBackStackEntry?.destination?.hierarchy?.any { it.hasRoute(tab.graphRoute) } == true
 
-                            val isSelected = if (tabs.graphRoutes.isEmpty()) {
-                                currentRoute == tabs.route::class.qualifiedName
-                            } else {
-                                tabs.graphRoutes.any { graphRoute ->
-                                    val baseRoute = graphRoute.qualifiedName ?: ""
-                                    currentRoute?.startsWith(baseRoute) == true
-                                }
-                            }
                             NavigationBarItem(
                                 selected = isSelected,
                                 onClick = {
@@ -99,26 +111,25 @@ fun RootView() {
                                             AppRoute.Reservations,
                                             AppRoute.Cart
                                         )
-                                        if (tabs.route in authenticatedRoutes &&
+                                        if (tab.route in authenticatedRoutes &&
                                             state.role == AuthenticationRole.GUEST
                                         ) {
                                             authGuard.toggleShowSheet()
                                         } else {
-                                            navController.navigate(tabs.route) {
-                                                popUpTo<AppRoute.HomeGraph.Home> {
-                                                    saveState = true   // saving backstack
+                                            navController.navigate(tab.route) {
+                                                popUpTo(AppRoute.HomeGraph.Home) {
+                                                    saveState = true
                                                 }
                                                 launchSingleTop = true
-                                                restoreState =
-                                                    true  // restore backstack for target tab
+                                                restoreState = true
                                             }
                                         }
                                     }
                                 },
                                 icon = {
                                     Icon(
-                                        contentDescription = stringResource(tabs.titleRes),
-                                        painter = painterResource(tabs.icon),
+                                        contentDescription = stringResource(tab.titleRes),
+                                        painter = painterResource(tab.icon),
                                         tint = if (isSelected)
                                             BaseTheme.palette.green200
                                         else
@@ -129,7 +140,7 @@ fun RootView() {
                                     Text(
                                         overflow = TextOverflow.Ellipsis,
                                         maxLines = 1,
-                                        text = stringResource(tabs.titleRes),
+                                        text = stringResource(tab.titleRes),
                                         style = BaseTheme.style.s12Medium.copy(
                                             color = if (isSelected)
                                                 BaseTheme.palette.green200
@@ -149,14 +160,25 @@ fun RootView() {
         }
     ) {
 
+        val accountInfo = AccountInfo(
+            token = state.token,
+            role = state.role,
+        )
 
-        AccountProvider(
-            accountInfo = AccountInfo(
-                token = state.token,
-                role = state.role,
-            )
-        ).Content {
+        val accountProvider = remember(accountInfo) {
+            AccountProvider(accountInfo)
+        }
 
+
+
+        val providers: List<ComposableProvider> = remember(accountProvider) {
+            listOf(accountProvider)
+        }
+
+
+        MultiProvider(
+            providers = providers
+        ) {
             Box(
                 modifier = Modifier.fillMaxSize()
             ) {
@@ -204,8 +226,6 @@ fun RootView() {
 
 
             }
-
-
         }
 
 

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -87,7 +86,7 @@ fun AccountInfoSection(
                 size = BaseTheme.dimens.dp96
             )
 
-            Text(
+            BaseText(
                 text = stringResource(Strings.profile_upload_photo),
                 style = BaseTheme.style.s14Medium.copy(
                     textDecoration = TextDecoration.Underline,
@@ -104,13 +103,13 @@ fun AccountInfoSection(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column {
-                Text(
+                BaseText(
                     modifier = Modifier.align(Alignment.Start),
                     text = state.profile.fulName,
                     style = BaseTheme.style.s14Medium
                 )
 
-                Text(
+                BaseText(
                     modifier = Modifier.align(Alignment.Start),
                     text = state.profile.email,
                     style = BaseTheme.style.s14Regular

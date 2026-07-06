@@ -1,8 +1,10 @@
 package com.example.greentasty.feature.dashboard.location.domain.model
 
-enum class SortUiType(val title:String) {
-    OLDEST_FIRST("Oldest First"),
-    NEWEST_FIRST("Newest First"),
-    TOP_RATED_FIRST("Top Rated First"),
-    LOW_RATED_FIRST("Low Rated First")
+import com.example.greentasty.core.common.constants.Strings
+
+enum class SortUiType(val title:Int) {
+    OLDEST_FIRST(Strings.location_sort_oldest_first),
+    NEWEST_FIRST(Strings.location_sort_newest_first),
+    TOP_RATED_FIRST(Strings.location_sort_top_rated_first),
+    LOW_RATED_FIRST(Strings.location_sort_low_rated_first)
 }

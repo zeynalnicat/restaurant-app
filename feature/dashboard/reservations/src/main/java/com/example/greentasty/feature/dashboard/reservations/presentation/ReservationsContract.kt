@@ -43,7 +43,7 @@ sealed interface ReservationsContract {
 
         data class FeedbackTypeChanged(val type: FeedbackType) : Intent
 
-        data class FeedbackCommentChanged(val comment: String) : Intent
+        data class FeedbackCommentChanged(val comment: String,val aboutServiceQuality: Boolean) : Intent
 
         data class ReservationSelected(val reservationId: String) : Intent
 
@@ -54,11 +54,15 @@ sealed interface ReservationsContract {
         data class CloseOrder(val reservationId: String) : Intent
 
         data object CloseOrderSheetDismissed: Intent
+
         data class SwipeToClose(val id: String) : Intent
 
-        data class UpdateFeedback(val rating: Double) : Intent
+        data class RateQuality(val rating: Double,val aboutServiceQuality: Boolean) : Intent
 
-        data class SubmitFeedback(val rating: Double) : Intent
+
+        data object UpdateFeedback : Intent
+
+        data object SubmitFeedback : Intent
 
         data object Refresh : Intent
 
@@ -84,7 +88,10 @@ sealed interface ReservationsContract {
         val showFilters: Boolean = false,
         val showManagementBar: Boolean = false,
         val reservationWaiterDetail: WaiterDetailsModel = WaiterDetailsModel.EMPTY,
-        val comment: String = "",
+        val serviceComment: String = "",
+        val cuisineComment: String = "",
+        val serviceRating: Double = 2.0,
+        val cuisineRating: Double = 2.0,
         val selectedReservationId: String = "",
         val updateFeedback: Boolean = false,
         val selectedFeedbackTab: FeedbackType = FeedbackType.SERVICE_QUALITY,

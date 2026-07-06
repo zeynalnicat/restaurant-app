@@ -116,7 +116,7 @@ class ReservationsApi(
 
     suspend fun getFeedback(
         reservationId: String
-    ): NetworkResponseModel<FeedbackDetailResponseDto> {
+    ): NetworkResponseModel<List<FeedbackDetailResponseDto>> {
         return httpClient.get(
             ApiConstants.RESERVATION_FEEDBACK.replace(
                 "{id}",

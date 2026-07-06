@@ -5,11 +5,10 @@ import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toDto
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
-import com.example.greentasty.feature.dashboard.reservations.data.model.SubmitFeedbackRequestDto
-import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.data.network.ReservationsApi
+import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackDetailModel
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
+import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestEntity
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
@@ -67,6 +66,7 @@ class ReservationsRepositoryImpl(
             timeSlots.map { it.toModel() }
         }
     }
+
     override suspend fun getFeedbackDetails(reservationId: String): Result<WaiterDetailsModel> {
         return safeResult {
             val response = reservationsApi.fetchFeedbackDetails(reservationId)
@@ -78,46 +78,35 @@ class ReservationsRepositoryImpl(
 
     override suspend fun submitFeedback(
         reservationId: String,
-        type: FeedbackType,
-        description: String,
-        rating: Double
+        feedbacks: FeedbackRequestEntity,
     ): Result<Unit> {
         return safeResult {
             reservationsApi.submitFeedback(
                 reservationId,
-                SubmitFeedbackRequestDto(
-                    type = type.toDto(),
-                    description = description,
-                    rating = rating
-                )
+                feedbacks.toDto()
             )
 
         }
     }
 
-    override suspend fun getFeedback(reservationId: String): Result<FeedbackDetailModel> {
+    override suspend fun getFeedback(reservationId: String): Result<List<FeedbackDetailModel>> {
         return safeResult {
             val response = reservationsApi.getFeedback(reservationId)
-            val feedback =
+            val feedbacks =
                 response.data ?: throw AppException.HttpException(code = 500, response.message)
-            feedback.toModel()
+            feedbacks.map { it.toModel() }
         }
     }
 
     override suspend fun updateFeedback(
         reservationId: String,
-        type: FeedbackType,
-        description: String,
-        rating: Double
+        feedbacks: FeedbackRequestEntity
     ): Result<Unit> {
         return safeResult {
             reservationsApi.updateFeedback(
                 reservationId,
-                SubmitFeedbackRequestDto(
-                    type = type.toDto(),
-                    description = description,
-                    rating = rating
-                )
+                feedbacks.toDto()
+
             )
         }
     }

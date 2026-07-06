@@ -4,18 +4,18 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -32,6 +32,7 @@ import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import kotlinx.coroutines.launch
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,7 +43,13 @@ fun GiveFeedbackBottomSheet(
     sheetState: SheetState,
 ) {
 
-    var ratingScore by rememberSaveable { mutableIntStateOf(4) }
+    val scope = rememberCoroutineScope()
+
+    val pagerState = rememberPagerState(
+        initialPage = 0,
+        initialPageOffsetFraction = 0f,
+        pageCount = { FeedbackType.entries.size }
+    )
 
 
     BaseBottomSheet(
@@ -91,9 +98,10 @@ fun GiveFeedbackBottomSheet(
                 tabs = FeedbackType.entries.map { it.title },
                 selectedIndex = state.selectedFeedbackTab.ordinal,
                 onTabSelected = {
-                    if(!state.updateFeedback){
-                        postIntent(ReservationsContract.Intent.FeedbackTypeChanged(FeedbackType.entries[it]))
+                    scope.launch {
+                        pagerState.animateScrollToPage(it)
                     }
+                    postIntent(ReservationsContract.Intent.FeedbackTypeChanged(FeedbackType.entries[it]))
 
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -101,60 +109,158 @@ fun GiveFeedbackBottomSheet(
 
             Spacer(BaseTheme.dimens.dp16)
 
-            Row(
+            HorizontalPager(
+                userScrollEnabled = false,
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row {
-                    (1..5).forEach { star ->
-                        Icon(
-                            painter = painterResource(Drawables.icon_rating),
-                            contentDescription = null,
-                            tint = if (star <= ratingScore)
-                                BaseTheme.palette.orange400 else BaseTheme.palette.neutral200,
-                            modifier = Modifier
-                                .size(BaseTheme.dimens.dp24)
-                                .clickable { ratingScore = star }
+                state = pagerState
+            ) { index ->
+
+                when (index) {
+                    0 -> {
+                        FeedbackPageContent(
+                            comment = state.serviceComment,
+                            onChangeComment = {
+                                postIntent(
+                                    ReservationsContract.Intent.FeedbackCommentChanged(
+                                        it,
+                                        aboutServiceQuality = true
+                                    )
+                                )
+                            },
+                            ratingScore = state.serviceRating.toInt(),
+                            isUpdateFeedback = state.updateFeedback,
+                            onSubmitFeedback = {
+                                if (state.updateFeedback) {
+                                    postIntent(ReservationsContract.Intent.UpdateFeedback)
+                                } else {
+                                    postIntent(
+                                        ReservationsContract.Intent.SubmitFeedback
+                                    )
+                                }
+
+
+                            },
+                            onRateChanged = {
+                                postIntent(
+                                    ReservationsContract.Intent.RateQuality(
+                                        it.toDouble(),
+                                        aboutServiceQuality = true
+                                    )
+                                )
+                            }
+
                         )
 
-                        Spacer(BaseTheme.dimens.dp4)
+                    }
+
+                    1 -> {
+                        FeedbackPageContent(
+                            comment = state.cuisineComment,
+                            onChangeComment = {
+                                postIntent(
+                                    ReservationsContract.Intent.FeedbackCommentChanged(
+                                        it,
+                                        aboutServiceQuality = false
+                                    )
+                                )
+                            },
+                            ratingScore = state.cuisineRating.toInt(),
+                            isUpdateFeedback = state.updateFeedback,
+                            onSubmitFeedback = {
+                                if (state.updateFeedback) {
+                                    postIntent(ReservationsContract.Intent.UpdateFeedback)
+                                } else {
+                                    postIntent(
+                                        ReservationsContract.Intent.SubmitFeedback
+                                    )
+                                }
+
+                            },
+                            onRateChanged = {
+                                postIntent(
+                                    ReservationsContract.Intent.RateQuality(
+                                        it.toDouble(),
+                                        aboutServiceQuality = false
+                                    )
+                                )
+                            }
+
+                        )
                     }
                 }
-                BaseText(
-                    text = stringResource(Strings.reservation_rating, ratingScore),
-                    style = BaseTheme.style.s16Medium,
-                    color = BaseTheme.palette.neutral900
-                )
             }
 
 
-            BaseTextField(
-                value = state.comment,
-                onValueChange = { postIntent(ReservationsContract.Intent.FeedbackCommentChanged(it)) },
-                placeholder = stringResource(Strings.common_add_comments),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(BaseTheme.dimens.dp100),
-                label = ""
-            )
+        }
 
-            Spacer(BaseTheme.dimens.dp12)
 
-            BaseButton(
-                text = stringResource(if(!state.updateFeedback) Strings.reservation_submit_feedback else Strings.reservation_update_feedback),
-                onClick = {
-                    if(!state.updateFeedback){
-                        postIntent(ReservationsContract.Intent.SubmitFeedback(ratingScore.toDouble()))
-                    }else{
-                        postIntent(ReservationsContract.Intent.UpdateFeedback(ratingScore.toDouble()))
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
+    }
+
+}
+
+
+@Composable
+private fun FeedbackPageContent(
+    comment: String,
+    ratingScore: Int = 2,
+    onChangeComment: (String) -> Unit,
+    isUpdateFeedback: Boolean,
+    onSubmitFeedback: () -> Unit,
+    onRateChanged: (Int) -> Unit,
+
+    ) {
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row {
+                (1..5).forEach { star ->
+                    Icon(
+                        painter = painterResource(Drawables.icon_rating),
+                        contentDescription = null,
+                        tint = if (star <= ratingScore)
+                            BaseTheme.palette.orange400 else BaseTheme.palette.neutral200,
+                        modifier = Modifier
+                            .size(BaseTheme.dimens.dp24)
+                            .clickable { onRateChanged(star) }
+                    )
+
+                    Spacer(BaseTheme.dimens.dp4)
+                }
+            }
+            BaseText(
+                text = stringResource(Strings.reservation_rating, ratingScore),
+                style = BaseTheme.style.s16Medium,
+                color = BaseTheme.palette.neutral900
             )
         }
 
 
+        BaseTextField(
+            value = comment,
+            onValueChange = onChangeComment,
+            placeholder = stringResource(Strings.common_add_comments),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(BaseTheme.dimens.dp100),
+            label = ""
+        )
+
+        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp12))
+
+        BaseButton(
+            text = stringResource(if (!isUpdateFeedback) Strings.reservation_submit_feedback else Strings.reservation_update_feedback),
+            onClick = {
+                onSubmitFeedback()
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 
 }
