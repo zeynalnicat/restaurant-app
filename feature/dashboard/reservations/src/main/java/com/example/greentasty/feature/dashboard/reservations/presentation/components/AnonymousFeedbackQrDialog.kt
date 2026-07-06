@@ -52,7 +52,7 @@ fun AnonymousFeedbackQrDialog(
                 modifier = Modifier
                     .size(qrContainerSize)
                     .background(
-                        color = BaseTheme.palette.green100,
+                        color = BaseTheme.palette.green400,
                         shape = RoundedCornerShape(BaseTheme.dimens.dp16)
                     )
                     .padding(BaseTheme.dimens.dp16),

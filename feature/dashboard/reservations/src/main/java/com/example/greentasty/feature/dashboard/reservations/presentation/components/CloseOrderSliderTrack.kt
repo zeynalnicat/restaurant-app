@@ -42,7 +42,7 @@ fun CloseOrderSliderTrack(
     val horizontalPadding = BaseTheme.dimens.dp10
     val palette = BaseTheme.palette
 
-    val backgroundColor = calculateTrackColor(swipeFraction, palette.green600, palette.green700)
+    val backgroundColor = calculateTrackColor(swipeFraction, palette.green200, palette.green700)
 
     Box(
         modifier = modifier

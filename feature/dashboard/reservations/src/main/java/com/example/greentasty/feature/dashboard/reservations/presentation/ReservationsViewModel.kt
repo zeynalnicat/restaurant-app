@@ -171,6 +171,9 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.SwipeToClose -> {
+                setState { copy(isLoading = true) }
+                delay(500)
+                // fake loading and delay to see animation)
                 setState { copy(showCloseOrderSheet = false, selectedForCloseOrder = null) }
                 generateAnonymousFeedbackQr(intent.id)
             }
