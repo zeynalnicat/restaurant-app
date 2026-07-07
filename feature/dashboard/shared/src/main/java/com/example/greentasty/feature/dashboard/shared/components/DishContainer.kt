@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.shared.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,7 +48,6 @@ fun DishContainer(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-
     ) {
         CardContainer(
             modifier = Modifier
@@ -96,30 +95,10 @@ fun DishContainer(
             }
 
 
-            Spacer(BaseTheme.dimens.dp16)
+            Spacer(BaseTheme.dimens.dp8)
 
-            if (dish.quantity > 0) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .background(BaseTheme.palette.orange400, CircleShape)
-                            .clip(CircleShape)
-                            .padding(BaseTheme.dimens.dp4)
 
-                    ) {
-                        BaseText(
-                            text = dish.quantity.toString(),
-                            color = BaseTheme.palette.green700,
-                            modifier = Modifier.align(Alignment.Center)
-                        )
-                    }
-                }
-
-            }
+            Spacer(BaseTheme.dimens.dp8)
 
 
             Text(
@@ -162,6 +141,32 @@ fun DishContainer(
                     onClick = {
                         preOrder()
                     }
+                )
+            }
+
+
+        }
+
+        if (dish.quantity > 0) {
+
+            Box(
+                modifier = Modifier
+                    .padding(BaseTheme.dimens.dp16)
+                    .align(Alignment.TopStart)
+                    .border(
+                        BaseTheme.dimens.dp2,
+                        BaseTheme.palette.badgeBorder,
+                        RoundedCornerShape(BaseTheme.dimens.dp8)
+                    )
+                    .background(BaseTheme.palette.badgeColor, RoundedCornerShape(BaseTheme.dimens.dp8))
+                    .clip(RoundedCornerShape(BaseTheme.dimens.dp8))
+                    .padding(horizontal = BaseTheme.dimens.dp10, vertical = BaseTheme.dimens.dp4)
+            ) {
+                BaseText(
+                    text = dish.quantity.toString(),
+                    color = BaseTheme.palette.badgeText,
+                    style = BaseTheme.style.s16SemiBold,
+                    modifier = Modifier.align(Alignment.Center)
                 )
             }
 
