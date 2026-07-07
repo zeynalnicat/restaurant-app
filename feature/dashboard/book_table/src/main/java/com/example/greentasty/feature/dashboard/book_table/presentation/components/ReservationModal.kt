@@ -24,6 +24,7 @@ fun ReservationModal(
     onGuestsChanged: (Int) -> Unit,
     onSlotChanged: (TimeSlotModel) -> Unit,
     onMakeReservation: () -> Unit,
+    onCancel: (String)->Unit,
     modifier: Modifier = Modifier,
 ) {
     AnimatedContent(
@@ -43,7 +44,8 @@ fun ReservationModal(
             ReservationConfirmedContent(
                 reservation = confirmed,
                 onClose = onClose,
-                modifier = modifier
+                modifier = modifier,
+                onCancel = onCancel
             )
         } else if (table != null) {
             MakeReservationContent(
@@ -82,7 +84,8 @@ fun ReservationModalPreview() {
         onClose = {},
         onGuestsChanged = {},
         onSlotChanged = {},
-        onMakeReservation = {}
+        onMakeReservation = {},
+        onCancel = {}
     )
 }
 
@@ -108,6 +111,7 @@ fun ReservationModalConfirmedPreview() {
         onClose = {},
         onGuestsChanged = {},
         onSlotChanged = {},
-        onMakeReservation = {}
+        onMakeReservation = {},
+        onCancel = {}
     )
 }

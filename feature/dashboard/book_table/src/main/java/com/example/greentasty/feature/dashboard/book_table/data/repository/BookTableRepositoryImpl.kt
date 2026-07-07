@@ -60,4 +60,10 @@ class BookTableRepositoryImpl(
             response.data?.toModel() ?: throw Exception("Data is null")
         }
     }
+
+    override suspend fun cancelReservation(reservationId: String): Result<Unit> {
+        return safeResult {
+            apiService.cancelReservation(reservationId)
+        }
+    }
 }

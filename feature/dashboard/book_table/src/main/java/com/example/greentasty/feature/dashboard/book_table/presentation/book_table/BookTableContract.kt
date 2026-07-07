@@ -19,6 +19,8 @@ sealed interface BookTableContract {
 
         data class SelectSlot(val table: TableModel, val slot: TimeSlotModel) : Intent
         data object CloseReservationModal : Intent
+
+        data class CancelReservation(val reservationId: String) : Intent
         data class ReservationGuestsChanged(val count: Int) : Intent
         data class ReservationSlotChanged(val slot: TimeSlotModel) : Intent
         data object MakeReservation : Intent

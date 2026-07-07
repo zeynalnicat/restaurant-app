@@ -1,16 +1,18 @@
 package com.example.greentasty.feature.dashboard.book_table.presentation.book_table
 
-import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.util.TimeUtils
+import com.example.greentasty.feature.dashboard.book_table.domain.usecase.CancelReservationUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.FetchRestaurantLocationsUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.MakeReservationUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.SearchAvailableTablesUseCase
-import com.example.greentasty.core.common.util.TimeUtils
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -19,6 +21,7 @@ class BookTableViewModel(
     private val fetchLocationsUseCase: FetchRestaurantLocationsUseCase,
     private val searchTablesUseCase: SearchAvailableTablesUseCase,
     private val makeReservationUseCase: MakeReservationUseCase,
+    private val cancelReservationUseCase: CancelReservationUseCase
 ) : BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
     BookTableContract.State()
 ) {
@@ -66,7 +69,8 @@ class BookTableViewModel(
             }
 
             is BookTableContract.Intent.SelectSlot -> {
-                val location = currentState.locations.find { it.name == intent.table.locationAddress }
+                val location =
+                    currentState.locations.find { it.name == intent.table.locationAddress }
                 setState {
                     copy(
                         selectedTable = intent.table,
@@ -111,6 +115,10 @@ class BookTableViewModel(
 
             BookTableContract.Intent.MakeReservation -> {
                 viewModelScope.launch { makeReservation() }
+            }
+
+            is BookTableContract.Intent.CancelReservation -> {
+                cancelReservation(intent.reservationId)
             }
         }
     }
@@ -171,5 +179,16 @@ class BookTableViewModel(
     private fun updateAvailableTimeSlots() {
         val slots = TimeUtils.generateTimeSlots(currentState.selectedDate)
         setState { copy(availableTimeSlots = slots) }
+    }
+
+    private suspend fun cancelReservation(reservationId: String) {
+        showLoading()
+        cancelReservationUseCase(CancelReservationUseCase.Params(reservationId)).onSuccess {
+            setState { copy(confirmedReservation = null, isReservationModalVisible = false) }
+            showSuccess(UiText.StringResource(Strings.reservation_success_cancel))
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
     }
 }
