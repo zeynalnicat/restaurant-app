@@ -323,8 +323,9 @@ fun ReservationContainer(
                         ReservationActions.PRE_ORDER -> {
                             {
                                 navigateMenu(
+                                    model.locationId ?: "",
                                     model.reservationId,
-                                    model.locationId ?: ""
+
                                 )
                             }
                         }

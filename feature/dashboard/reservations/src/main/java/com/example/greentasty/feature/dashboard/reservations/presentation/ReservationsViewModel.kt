@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.set
 import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
@@ -15,7 +16,9 @@ import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestDetailEntity
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestEntity
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
+import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CancelReservationUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CreateReservationUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GenerateAnonymousFeedbackQrUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
@@ -41,9 +44,6 @@ import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import androidx.core.graphics.set
-import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
-import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CancelReservationUseCase
 
 @KoinViewModel
 class ReservationsViewModel(
@@ -71,7 +71,6 @@ class ReservationsViewModel(
 
     init {
         observeRole()
-        viewModelScope.launch { getReservations() }
         getAvailableTimes()
         getTables()
     }
@@ -176,7 +175,7 @@ class ReservationsViewModel(
             is ReservationsContract.Intent.SwipeToClose -> {
                 setState { copy(isLoading = true) }
                 delay(500)
-                // fake loading and delay to see animation)
+                // fake loading and delay to see animation
                 setState { copy(showCloseOrderSheet = false, selectedForCloseOrder = null) }
                 generateAnonymousFeedbackQr(intent.id)
             }
@@ -295,8 +294,8 @@ class ReservationsViewModel(
 
 
     private suspend fun getReservations() {
+        if(currentState.hasLoadedReservations) return
         setState { copy(isLoading = true) }
-
         val role = sessionManager.session.first().role
 
         if (role == AuthenticationRole.WAITER) fetchWaiterReservations()
@@ -382,6 +381,7 @@ class ReservationsViewModel(
     }
 
     private fun observeRole() {
+        if(currentState.hasLoadedReservations) return
         viewModelScope.launch {
             sessionManager.session.collect { session ->
                 val isStaff = session.role == AuthenticationRole.WAITER
@@ -394,9 +394,9 @@ class ReservationsViewModel(
                     )
                 }
 
-                if (session.isAuthorized) {
+                if (session.isAuthorized && !currentState.hasLoadedReservations) {
                     getReservations()
-                } else {
+                }else {
                     setState {
                         copy(
                             reservations = emptyList(),
