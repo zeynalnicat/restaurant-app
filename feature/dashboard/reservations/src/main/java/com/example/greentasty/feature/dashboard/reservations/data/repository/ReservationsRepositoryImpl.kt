@@ -161,4 +161,10 @@ class ReservationsRepositoryImpl(
                 ?: throw AppException.HttpException(code = 500, response.message)
         }
     }
+
+    override suspend fun cancelReservation(reservationId: String): Result<Unit> {
+         return safeResult {
+             reservationsApi.cancelReservation(reservationId)
+         }
+    }
 }

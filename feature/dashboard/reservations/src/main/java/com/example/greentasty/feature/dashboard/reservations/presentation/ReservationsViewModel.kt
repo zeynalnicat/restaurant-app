@@ -42,6 +42,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.core.graphics.set
+import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CancelReservationUseCase
 
 @KoinViewModel
 class ReservationsViewModel(
@@ -55,6 +57,7 @@ class ReservationsViewModel(
     private val updateReservationFeedbackUseCase: UpdateReservationFeedbackUseCase,
     private val searchCustomersUseCase: SearchCustomersUseCase,
     private val createReservationUseCase: CreateReservationUseCase,
+    private val cancelReservationUseCase: CancelReservationUseCase,
     private val generateAnonymousFeedbackQrUseCase: GenerateAnonymousFeedbackQrUseCase,
     private val sessionManager: SessionManager,
 ) :
@@ -282,6 +285,11 @@ class ReservationsViewModel(
                     )
                 }
             }
+
+            is ReservationsContract.Intent.CancelReservation -> {
+                cancelReservation(intent.reservationId)
+            }
+
         }
     }
 
@@ -589,6 +597,55 @@ class ReservationsViewModel(
                 }
             )
         }
+    }
+
+    private suspend fun cancelReservation(reservationId: String) {
+        showLoading()
+        cancelReservationUseCase(CancelReservationUseCase.Params(reservationId)).onSuccess {
+            val searchedReservation = currentState.reservations.find {
+                when (it) {
+                    is ReservationsContract.ReservationListItem.User -> it.data.reservationId == reservationId
+                    is ReservationsContract.ReservationListItem.Waiter -> it.data.reservationId == reservationId
+                }
+            }
+
+            val modifiedReservation = when (searchedReservation) {
+                is ReservationsContract.ReservationListItem.User ->
+                    searchedReservation.copy(
+                        data = searchedReservation.data.copy(
+                            status = ReservationStatus.CANCELLED,
+                            availableActions = emptyList()
+                        )
+                    )
+
+                is ReservationsContract.ReservationListItem.Waiter ->
+                    searchedReservation.copy(
+                        data = searchedReservation.data.copy(
+                            status = ReservationStatus.CANCELLED,
+                            availableActions = emptyList()
+                        )
+                    )
+
+                null -> null
+            }
+
+            if (modifiedReservation != null) {
+                setState {
+                    copy(
+                        reservations = reservations.map {
+                            if (it === searchedReservation) modifiedReservation else it
+                        }
+                    )
+                }
+            }
+
+
+            showSuccess(UiText.StringResource(Strings.reservation_success_cancel))
+
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
     }
 
     @SuppressLint("UseKtx")

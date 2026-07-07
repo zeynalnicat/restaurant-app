@@ -68,6 +68,8 @@ sealed interface ReservationsContract {
 
         data object Refresh : Intent
 
+        data class CancelReservation(val reservationId:String):Intent
+
     }
 
     sealed interface Effect : UiEffect

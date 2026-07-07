@@ -15,6 +15,7 @@
     <string name="common_language_azerbaijan">Azerbaijan</string>
     <string name="common_language_english">English</string>
     <string name="common_language_russian">Russian</string>
+    <string name="common_confirm">Confirm</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -183,6 +184,32 @@
 
     <string name="reservations_swipe_to_close_order">Swipe to close order</string>
 
+    <!-- Reservation Actions -->
+    <string name="reservation_action_cancel">Cancel</string>
+    <string name="reservation_action_edit">Edit</string>
+    <string name="reservation_action_leave_feedback">Leave feedback</string>
+    <string name="reservation_action_update_feedback">Update feedback</string>
+    <string name="reservation_action_pre_order">Pre-order</string>
+    <string name="reservation_action_create_order">Create order</string>
+    <string name="reservation_action_edit_order">Edit order</string>
+    <string name="reservation_action_edit_pre_order">Edit pre-order</string>
+    <string name="reservation_action_close_order">Close order</string>
+
+    <string name="reservation_feedback_cuisine">Cuisine Experience</string>
+    <string name="reservation_feedback_service">Service Quality</string>
+    <string name="reservation_confirm_cancel">Are you sure to cancel this reservation?</string>
+    <string name="reservation_success_cancel"> Your reservation has been canceled successfully!</string>
+
+
+
+    <!-- Reservation Status -->
+    <string name="reservation_status_reserved">Reserved</string>
+    <string name="reservation_status_cancelled">Cancelled</string>
+    <string name="reservation_status_completed">Completed</string>
+    <string name="reservation_status_in_progress">In Progress</string>
+    <string name="reservation_status_finished">Finished</string>
+    <string name="reservation_status_unknown">Unknown</string>
+
     <string name="reservations_order_details_title">Order details</string>
     <string name="reservations_order_details_table">Table</string>
     <string name="reservations_order_details_customer">Customer</string>
@@ -191,6 +218,7 @@
     <string name="reservations_order_details_items">Items</string>
     <string name="reservations_order_details_total">Total</string>
     <string name="reservations_order_details_date">Date</string>
+
 
 
     <!-- Cart-->

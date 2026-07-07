@@ -15,6 +15,7 @@ import com.example.greentasty.feature.dashboard.reservations.data.model.WaiterDe
 import com.example.greentasty.feature.dashboard.reservations.data.model.WaiterReservationDto
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
@@ -148,5 +149,14 @@ class ReservationsApi(
         return httpClient.post(
             ApiConstants.GENERATE_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
         ).body()
+    }
+
+    suspend fun cancelReservation(
+        reservationId: String
+    ): NetworkResponseModel<Unit> {
+        return httpClient.delete(
+            ApiConstants.RESERVATION_MODIFY.replace("{id}", reservationId)
+        ).body()
+
     }
 }
