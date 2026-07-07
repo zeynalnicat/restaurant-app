@@ -50,6 +50,7 @@ fun ReservationsContent(
     postIntent: (ReservationsContract.Intent) -> Unit,
     navigateBookTable: () -> Unit,
     navigateMenu: (String, String) -> Unit,
+    navigateCart: (String) -> Unit,
 ) {
 
     var showDatePicker by remember { mutableStateOf(value = false) }
@@ -57,6 +58,7 @@ fun ReservationsContent(
     var showTablePicker by remember { mutableStateOf(value = false) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
 
 
     if (showDatePicker) {
@@ -200,7 +202,8 @@ fun ReservationsContent(
                         model = ReservationCardUiModel.mock,
                         postIntent = postIntent,
                         navigateMenu = navigateMenu,
-                        isLoading = true
+                        isLoading = true,
+                        navigateCart = navigateCart
                     )
 
                     Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
@@ -236,6 +239,7 @@ fun ReservationsContent(
                 isWaiter = state.showWaiterVariant,
                 navigateMenu = navigateMenu,
                 postIntent = postIntent,
+                navigateCart = navigateCart
             )
         }
     }
@@ -266,7 +270,8 @@ fun NewReservationFormRefactoredPreview() {
         ),
         postIntent = {},
         navigateMenu = { _, _ -> },
-        navigateBookTable = {}
+        navigateBookTable = {},
+        navigateCart = {}
     )
 }
 
@@ -291,7 +296,8 @@ fun ReservationsContentPreview() {
         ),
         postIntent = {},
         navigateMenu = { _, _ -> },
-        navigateBookTable = {}
+        navigateBookTable = {},
+        navigateCart = { }
     )
 }
 
@@ -303,6 +309,7 @@ fun ReservationsEmptyContentPreview() {
         state = ReservationsContract.State(),
         postIntent = {},
         navigateMenu = { _, _ -> },
-        navigateBookTable = {}
+        navigateBookTable = {},
+        navigateCart = {}
     )
 }

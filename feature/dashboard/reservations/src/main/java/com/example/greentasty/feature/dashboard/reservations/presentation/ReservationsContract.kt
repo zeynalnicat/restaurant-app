@@ -74,6 +74,7 @@ sealed interface ReservationsContract {
 
     sealed interface Effect : UiEffect
 
+
     data class State(
         val reservations: List<ReservationListItem> = emptyList(),
         val selectedForCloseOrder: WaiterReservationModel? = null,

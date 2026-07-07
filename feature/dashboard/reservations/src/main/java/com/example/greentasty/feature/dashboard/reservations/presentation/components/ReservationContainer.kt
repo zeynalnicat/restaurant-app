@@ -52,6 +52,7 @@ fun ReservationContainer(
     model: ReservationCardUiModel,
     postIntent: (ReservationsContract.Intent) -> Unit,
     navigateMenu: (String, String) -> Unit,
+    navigateCart: (String) -> Unit,
     isLoading: Boolean = false,
 ) {
     var isExpanded by remember { mutableStateOf(false) }
@@ -63,7 +64,8 @@ fun ReservationContainer(
     ) {
         ConfirmationDialog(
             onDismiss = {
-                showCancelDialog = false },
+                showCancelDialog = false
+            },
             onConfirm = {
                 postIntent(ReservationsContract.Intent.CancelReservation(model.reservationId))
                 showCancelDialog = false
@@ -301,7 +303,9 @@ fun ReservationContainer(
                         }
 
                         ReservationActions.EDIT -> {
-                            { }
+                            {
+
+                            }
                         }
 
                         ReservationActions.LEAVE_FEEDBACK -> {
@@ -319,14 +323,16 @@ fun ReservationContainer(
                         ReservationActions.PRE_ORDER -> {
                             {
                                 navigateMenu(
-                                    model.locationId ?: "",
-                                    model.reservationId
+                                    model.reservationId,
+                                    model.locationId ?: ""
                                 )
                             }
                         }
 
                         ReservationActions.EDIT_PRE_ORDER -> {
-                            { }
+                            {
+                                navigateCart(model.reservationId)
+                            }
                         }
 
                         ReservationActions.EDIT_ORDER -> {
@@ -367,6 +373,7 @@ private fun ReservationContainerPreview() {
     ReservationContainer(
         model = ReservationCardUiModel.mock,
         navigateMenu = { _, _ -> },
-        postIntent = {}
+        postIntent = {},
+        navigateCart = { }
     )
 }

@@ -3,7 +3,6 @@ package com.example.greentasty.navigation
 import AppRoute
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -80,7 +79,21 @@ fun MainRoutes(
 
         composable<AppRoute.BookTable> { BookTableScreen() }
         composable<AppRoute.Cart> { CartScreen() }
-        composable<AppRoute.Reservations> { ReservationsScreen() }
+
+        navigation<AppRoute.ReservationsGraph>(
+            startDestination = AppRoute.ReservationsGraph.Reservations
+        ) {
+            composable<AppRoute.ReservationsGraph.Reservations> { ReservationsScreen() }
+            composable<AppRoute.ReservationsGraph.Cart> { backStackEntry ->
+
+                val args: AppRoute.ReservationsGraph.Cart = backStackEntry.toRoute()
+
+                CartScreen(
+                    reservationId = args.reservationId,
+                )
+            }
+        }
         composable<AppRoute.Profile> { ProfileScreen() }
+
     }
 }

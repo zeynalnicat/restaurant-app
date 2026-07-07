@@ -69,7 +69,9 @@ fun NotSubmittedOrderContainer(
                 style = ButtonStyle.Secondary,
                 leadingIconRes = Drawables.icon_plus,
                 text = stringResource(Strings.cart_add_dishes),
-                onClick = {}
+                onClick = {
+                    postIntent(CartContract.Intent.AddDish(cartModel.reservationId, cartModel.locationId))
+                }
             )
 
             Spacer(BaseTheme.dimens.dp10)
@@ -97,7 +99,6 @@ fun NotSubmittedOrderContainer(
             BaseButton(
                 modifier = Modifier.fillMaxWidth(),
                 style = ButtonStyle.Primary,
-                leadingIconRes = Drawables.icon_plus,
                 text = stringResource(Strings.cart_submit_pre_order),
                 onClick = {
                     postIntent(CartContract.Intent.SubmitOrder(cartModel.reservationId))

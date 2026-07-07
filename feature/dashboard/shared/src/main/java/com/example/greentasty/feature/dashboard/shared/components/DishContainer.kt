@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.shared.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +29,7 @@ import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.modifier.applyIf
@@ -68,7 +71,7 @@ fun DishContainer(
                 return@CardContainer
             }
 
-            if(dish.imageUrl.isEmpty()){
+            if (dish.imageUrl.isEmpty()) {
                 Image(
                     painter = painterResource(Drawables.no_image),
                     contentDescription = dish.name,
@@ -79,7 +82,7 @@ fun DishContainer(
                         .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
 
                 )
-            }else{
+            } else {
                 AsyncImage(
                     model = dish.imageUrl,
                     contentDescription = dish.name,
@@ -95,6 +98,30 @@ fun DishContainer(
 
             Spacer(BaseTheme.dimens.dp16)
 
+            if (dish.quantity > 0) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .background(BaseTheme.palette.orange400, CircleShape)
+                            .clip(CircleShape)
+                            .padding(BaseTheme.dimens.dp4)
+
+                    ) {
+                        BaseText(
+                            text = dish.quantity.toString(),
+                            color = BaseTheme.palette.green700,
+                            modifier = Modifier.align(Alignment.Center)
+                        )
+                    }
+                }
+
+            }
+
+
             Text(
                 text = dish.name,
                 maxLines = 2,
@@ -103,6 +130,8 @@ fun DishContainer(
             )
 
             Spacer(BaseTheme.dimens.dp4)
+
+
 
             Row(
                 modifier = Modifier.fillMaxWidth(),

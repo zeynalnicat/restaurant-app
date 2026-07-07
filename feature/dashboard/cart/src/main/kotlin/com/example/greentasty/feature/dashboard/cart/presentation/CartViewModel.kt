@@ -16,6 +16,7 @@ import com.example.greentasty.feature.dashboard.cart.domain.usecase.DeleteDishUs
 import com.example.greentasty.feature.dashboard.cart.domain.usecase.EditSubmittedOrderUseCase
 import com.example.greentasty.feature.dashboard.cart.domain.usecase.GetOrdersUseCase
 import com.example.greentasty.feature.dashboard.cart.domain.usecase.SubmitOrderUseCase
+import com.example.greentasty.feature.dashboard.shared.interactor.DishInteractor
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -28,6 +29,7 @@ class CartViewModel(
     private val cancelOrderUseCase: CancelOrderUseCase,
     private val editSubmittedOrderUseCase: EditSubmittedOrderUseCase,
     private val sessionManager: SessionManager,
+    private val dishInteractor: DishInteractor,
 ) : BaseViewModel<CartContract.State, CartContract.Intent, CartContract.Effect>(
     CartContract.State()
 ) {
@@ -39,7 +41,13 @@ class CartViewModel(
 
     override suspend fun handleIntent(intent: CartContract.Intent) {
         when (intent) {
-            is CartContract.Intent.FetchOrders -> fetchOrders()
+            is CartContract.Intent.FetchOrders ->
+            {
+                setState {
+                    copy(filterByReservationId = intent.reservationId)
+                }
+                fetchOrders()
+            }
             is CartContract.Intent.IncrementQuantity -> {
                 incrementQuantity(intent.reservationId, intent.dishId)
             }
@@ -88,6 +96,11 @@ class CartViewModel(
                 }
                 fetchOrders()
             }
+
+            is CartContract.Intent.AddDish -> {
+                addDish(intent.reservationId, intent.locationId)
+            }
+
         }
     }
 
@@ -252,12 +265,31 @@ class CartViewModel(
         showLoading()
         setState { copy(isLoading = true) }
 
-        getOrdersUseCase(Unit).onSuccess {
-            setState {
-                copy(
-                    cart = it,
-                    isLoading = false
-                )
+        getOrdersUseCase(Unit).onSuccess { cartModel ->
+
+            if(currentState.filterByReservationId.isNotEmpty()){
+                val submittedOrder = cartModel.submittedOrders
+                    .find { it.reservationId == currentState.filterByReservationId}
+
+                val draftOrder = cartModel.draftOrders
+                    .find { it.reservationId == currentState.filterByReservationId}
+
+                if(submittedOrder !=null){
+                    setState {
+                        copy(cart = cart.copy(submittedOrders = listOf(submittedOrder), draftOrders = emptyList()))
+                    }
+                }else if(draftOrder != null){
+                    setState {
+                        copy(cart = cart.copy(draftOrders = listOf(draftOrder), submittedOrders = emptyList()))
+                    }
+                }
+            }else{
+                setState {
+                    copy(
+                        cart = cartModel,
+                        isLoading = false
+                    )
+                }
             }
         }.onFailure {
             setState {
@@ -315,6 +347,28 @@ class CartViewModel(
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
+    }
+
+
+    private fun addDish(reservationId: String, locationId: String) {
+        val draftOrderDishes =
+            currentState.cart.draftOrders.find { it.reservationId == reservationId }?.items
+                ?: return
+
+        draftOrderDishes.forEach { dish ->
+            if (dishInteractor.existInMenu(dish.dishId)) {
+                dishInteractor.updateMenu(dish.dishId, dish.quantity)
+            } else {
+                dishInteractor.addMenu(dish.dishId, dish.quantity)
+            }
+        }
+
+        sendEffect(
+            CartContract.Effect.NavigateMenu(
+                reservationId = reservationId,
+                locationId = locationId
+            )
+        )
     }
 
 

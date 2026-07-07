@@ -108,6 +108,8 @@ dependencies {
     implementation(project(":feature:dashboard:profile"))
     implementation(project(":feature:auth:register"))
     implementation(project(":feature:dashboard:cart"))
+    implementation(project(":feature:dashboard:shared"))
+
 
     // UI Kit Modules
     implementation(project(":uikit:foundation"))
