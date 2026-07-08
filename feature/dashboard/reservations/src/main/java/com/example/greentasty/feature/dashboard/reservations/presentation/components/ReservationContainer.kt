@@ -304,7 +304,7 @@ fun ReservationContainer(
 
                         ReservationActions.EDIT -> {
                             {
-
+                                  postIntent(ReservationsContract.Intent.EditReservation(model))
                             }
                         }
 

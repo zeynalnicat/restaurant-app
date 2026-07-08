@@ -13,6 +13,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.UserRe
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
 
 
 sealed interface ReservationsContract {
@@ -70,6 +71,13 @@ sealed interface ReservationsContract {
 
         data class CancelReservation(val reservationId:String):Intent
 
+        data class EditReservation(val reservation: ReservationCardUiModel):Intent
+
+        data object CloseEditReservationSheet: Intent
+
+        data object SubmitEditReservation: Intent
+
+
     }
 
     sealed interface Effect : UiEffect
@@ -81,6 +89,7 @@ sealed interface ReservationsContract {
         val isLoading: Boolean = false,
         val selectedDate: String = "",
         val availableTimeSlots: List<TimeSlotModel> = emptyList(),
+        val guestCount: Int = 2,
         val selectedTimeSlot: TimeSlotModel? = null,
         val availableTables: List<TableModel> = emptyList(),
         val selectedTable: TableModel? = null,
@@ -106,7 +115,9 @@ sealed interface ReservationsContract {
         val locationAddress: String? = null,
         val showCloseOrderSheet: Boolean = false,
         val qrBitmap: ImageBitmap? = null,
-        val showQrDialog: Boolean = false
+        val showQrDialog: Boolean = false,
+        val editedReservationModel: ReservationCardUiModel? = null,
+
     ) : UiState {
 
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)
@@ -153,6 +164,7 @@ sealed interface ReservationsContract {
         val selectedTable: TableModel? = null,
         val customerSearchResults: List<CustomerModel> = emptyList(),
     )
+
 
     data class CloseOrderDetails(
         val tableNumber: String,

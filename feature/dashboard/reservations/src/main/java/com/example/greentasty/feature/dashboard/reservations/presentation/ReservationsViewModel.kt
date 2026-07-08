@@ -17,9 +17,11 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.Feedba
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestEntity
 import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
+import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CancelReservationUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CreateReservationUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.EditReservationUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GenerateAnonymousFeedbackQrUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationFeedbackUseCase
@@ -44,6 +46,7 @@ import org.koin.android.annotation.KoinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.time.Duration.Companion.milliseconds
 
 @KoinViewModel
 class ReservationsViewModel(
@@ -59,6 +62,7 @@ class ReservationsViewModel(
     private val createReservationUseCase: CreateReservationUseCase,
     private val cancelReservationUseCase: CancelReservationUseCase,
     private val generateAnonymousFeedbackQrUseCase: GenerateAnonymousFeedbackQrUseCase,
+    private val editReservationUseCase: EditReservationUseCase,
     private val sessionManager: SessionManager,
 ) :
     BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
@@ -174,7 +178,7 @@ class ReservationsViewModel(
 
             is ReservationsContract.Intent.SwipeToClose -> {
                 setState { copy(isLoading = true) }
-                delay(500)
+                delay(500.milliseconds)
                 // fake loading and delay to see animation
                 setState { copy(showCloseOrderSheet = false, selectedForCloseOrder = null) }
                 generateAnonymousFeedbackQr(intent.id)
@@ -214,7 +218,7 @@ class ReservationsViewModel(
                     return
                 }
                 customerSearchJob = viewModelScope.launch {
-                    delay(200)
+                    delay(200.milliseconds)
                     searchCustomers(intent.name)
                 }
             }
@@ -233,10 +237,26 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.GuestCountChanged -> {
+                if (currentState.editedReservationModel != null) {
+                    setState {
+                        copy(
+                            guestCount = intent.count
+                        )
+                    }
+                    return
+                }
                 setState { copy(newReservationForm = newReservationForm.copy(guestCount = intent.count)) }
             }
 
             is ReservationsContract.Intent.FromTimeSelected -> {
+                if (currentState.editedReservationModel != null) {
+                    setState {
+                        copy(
+                            selectedTimeSlot = intent.slot
+                        )
+                    }
+                    return
+                }
                 setState { copy(newReservationForm = newReservationForm.copy(selectedSlot = intent.slot)) }
             }
 
@@ -289,12 +309,44 @@ class ReservationsViewModel(
                 cancelReservation(intent.reservationId)
             }
 
+            is ReservationsContract.Intent.EditReservation -> {
+                setState {
+                    copy(
+                        editedReservationModel = intent.reservation,
+                        selectedDate = intent.reservation.displayDate,
+                        selectedTimeSlot = TimeSlotModel(
+                            id = currentState.availableTimeSlots.find { it.to == intent.reservation.timeTo }?.id
+                                ?: "",
+                            from = intent.reservation.timeFrom,
+                            to = intent.reservation.timeTo,
+                        ),
+                        guestCount = intent.reservation.guests
+
+                    )
+                }
+
+            }
+
+            ReservationsContract.Intent.CloseEditReservationSheet -> {
+                setState {
+                    copy(
+                        editedReservationModel = null,
+                        selectedDate = "",
+                        selectedTimeSlot = null,
+                        guestCount = 2
+                    )
+                }
+            }
+
+            ReservationsContract.Intent.SubmitEditReservation -> {
+                editReservation()
+            }
         }
     }
 
 
     private suspend fun getReservations() {
-        if(currentState.hasLoadedReservations) return
+        if (currentState.hasLoadedReservations) return
         setState { copy(isLoading = true) }
         val role = sessionManager.session.first().role
 
@@ -381,7 +433,7 @@ class ReservationsViewModel(
     }
 
     private fun observeRole() {
-        if(currentState.hasLoadedReservations) return
+        if (currentState.hasLoadedReservations) return
         viewModelScope.launch {
             sessionManager.session.collect { session ->
                 val isStaff = session.role == AuthenticationRole.WAITER
@@ -396,7 +448,7 @@ class ReservationsViewModel(
 
                 if (session.isAuthorized && !currentState.hasLoadedReservations) {
                     getReservations()
-                }else {
+                } else {
                     setState {
                         copy(
                             reservations = emptyList(),
@@ -675,6 +727,54 @@ class ReservationsViewModel(
             e.printStackTrace()
             null
         }
+    }
+
+    private suspend fun editReservation() {
+        if (currentState.editedReservationModel == null) return
+
+        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val formattedDate =
+            formatter.format(Date(currentState.editedReservationModel!!.displayDate))
+        showLoading()
+        editReservationUseCase(
+            EditReservationUseCase.Params(
+                currentState.editedReservationModel!!.reservationId,
+                formattedDate,
+                currentState.selectedTimeSlot!!.id,
+                currentState.guestCount
+            )
+        ).onSuccess {
+            showSuccess(
+                UiText.StringResource(Strings.reservation_success_edit)
+            )
+            val modifiedReservations = currentState.reservations.map { reservation ->
+                if (reservation is ReservationsContract.ReservationListItem.User &&
+                    reservation.data.reservationId == currentState.editedReservationModel!!.reservationId
+                ) {
+                    reservation.copy(
+                        data = reservation.data.copy(
+                            timeFrom = currentState.selectedTimeSlot!!.from,
+                            timeTo = currentState.selectedTimeSlot!!.to,
+                            guests = currentState.guestCount
+                        )
+                    )
+                } else {
+                    reservation
+                }
+            }
+            setState {
+                copy(
+                    editedReservationModel = null,
+                    selectedDate = "",
+                    selectedTimeSlot = null,
+                    guestCount = 2,
+                    reservations = modifiedReservations
+                )
+            }
+        }.onFailure {
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
     }
 }
 

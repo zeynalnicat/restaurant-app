@@ -163,6 +163,7 @@
     <string name="reservations_feedback_title">Оставить отзыв</string>
     <string name="reservations_feedback_subtitle">Пожалуйста, оцените ваш опыт ниже</string>
     <string name="reservations_edit">Редактировать бронирование</string>
+    <string name="reservation_success_edit">Ваше бронирование успешно изменено!</string>
 
 
     <!-- Reservations -->

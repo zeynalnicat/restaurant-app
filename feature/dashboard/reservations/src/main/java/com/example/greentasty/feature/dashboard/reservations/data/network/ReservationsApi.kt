@@ -6,6 +6,7 @@ import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.feature.dashboard.reservations.data.model.AnonymousFeedbackQrResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CustomerDto
+import com.example.greentasty.feature.dashboard.reservations.data.model.EditReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.FeedbackDetailResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.SubmitFeedbackRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.TableDto
@@ -159,4 +160,17 @@ class ReservationsApi(
         ).body()
 
     }
+
+    suspend fun editReservation(
+        reservationId: String,
+        request: EditReservationRequestDto,
+    ): NetworkResponseModel<UserReservationsResponseModel> {
+        return httpClient.put(
+            ApiConstants.RESERVATION_MODIFY.replace("{id}", reservationId)
+        ) {
+            setBody(request)
+        }.body()
+
+    }
+
 }

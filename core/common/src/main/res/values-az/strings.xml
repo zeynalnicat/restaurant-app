@@ -164,6 +164,7 @@
     <string name="reservations_feedback_title">Rəy Bildir</string>
     <string name="reservations_feedback_subtitle">Zəhmət olmasa, təcrübənizi aşağıda qiymətləndirin</string>
     <string name="reservations_edit">Rezervasiyanı redaktə edin</string>
+    <string name="reservation_success_edit">Rezervasiyanız uğurla dəyişdirildi!</string>
 
     <!-- Reservations -->
     <string name="reservations_title">Rezervasiyalar</string>
