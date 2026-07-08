@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.reservations.domain.model
+package com.example.greentasty.feature.dashboard.shared.domain
 
 data class FeedbackRequestEntity(
     val feedbacks: List<FeedbackRequestDetailEntity>

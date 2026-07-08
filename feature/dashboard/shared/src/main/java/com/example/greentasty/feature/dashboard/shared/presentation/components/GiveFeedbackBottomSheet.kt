@@ -1,10 +1,9 @@
-package com.example.greentasty.feature.dashboard.reservations.presentation.components
+package com.example.greentasty.feature.dashboard.shared.presentation.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,8 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
-import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
+import com.example.greentasty.feature.dashboard.shared.domain.FeedbackType
+import com.example.greentasty.feature.dashboard.shared.presentation.FeedbackContract
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseBottomSheet
 import com.example.greentasty.uikit.components.base.BaseButton
@@ -34,15 +33,13 @@ import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import kotlinx.coroutines.launch
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GiveFeedbackBottomSheet(
-    state: ReservationsContract.State,
-    postIntent: (ReservationsContract.Intent) -> Unit,
+    state: FeedbackContract.State,
+    postIntent: (FeedbackContract.Intent) -> Unit,
     sheetState: SheetState,
 ) {
-
     val scope = rememberCoroutineScope()
 
     val pagerState = rememberPagerState(
@@ -51,35 +48,26 @@ fun GiveFeedbackBottomSheet(
         pageCount = { FeedbackType.entries.size }
     )
 
-
     BaseBottomSheet(
         sheetState = sheetState,
-        onDismissRequest = {
-            postIntent(ReservationsContract.Intent.ClearSelectedReservation(state.selectedReservationId))
-        }
+        onDismissRequest = { postIntent(FeedbackContract.Intent.ClearFeedback) }
     ) {
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(
-                    horizontal = BaseTheme.dimens.dp16,
-                )
+                .padding(horizontal = BaseTheme.dimens.dp16)
         ) {
             BaseIconButton(
                 modifier = Modifier.align(Alignment.End),
                 iconRes = Drawables.icon_cancel,
                 color = BaseTheme.palette.neutral900,
-                onClick = {
-                    postIntent(ReservationsContract.Intent.ClearSelectedReservation(state.selectedReservationId))
-                }
+                onClick = { postIntent(FeedbackContract.Intent.ClearFeedback) }
             )
 
             BaseText(
                 text = stringResource(Strings.reservations_feedback_title),
                 style = BaseTheme.style.s20Medium,
-
-                )
+            )
 
             BaseText(
                 text = stringResource(Strings.reservations_feedback_subtitle),
@@ -87,9 +75,7 @@ fun GiveFeedbackBottomSheet(
 
             if (state.selectedFeedbackTab == FeedbackType.SERVICE_QUALITY) {
                 Spacer(BaseTheme.dimens.dp16)
-                FeedbackWaiterDetail(
-                    waiterDetails = state.reservationWaiterDetail,
-                )
+                FeedbackWaiterDetail(waiterDetails = state.waiterDetails)
             }
 
             Spacer(BaseTheme.dimens.dp16)
@@ -98,11 +84,8 @@ fun GiveFeedbackBottomSheet(
                 tabs = FeedbackType.entries.map { it.title },
                 selectedIndex = state.selectedFeedbackTab.ordinal,
                 onTabSelected = {
-                    scope.launch {
-                        pagerState.animateScrollToPage(it)
-                    }
-                    postIntent(ReservationsContract.Intent.FeedbackTypeChanged(FeedbackType.entries[it]))
-
+                    scope.launch { pagerState.animateScrollToPage(it) }
+                    postIntent(FeedbackContract.Intent.FeedbackTypeChanged(FeedbackType.entries[it]))
                 },
                 modifier = Modifier.fillMaxWidth()
             )
@@ -114,102 +97,53 @@ fun GiveFeedbackBottomSheet(
                 modifier = Modifier.fillMaxWidth(),
                 state = pagerState
             ) { index ->
-
                 when (index) {
-                    0 -> {
-                        FeedbackPageContent(
-                            comment = state.serviceComment,
-                            onChangeComment = {
-                                postIntent(
-                                    ReservationsContract.Intent.FeedbackCommentChanged(
-                                        it,
-                                        aboutServiceQuality = true
-                                    )
-                                )
-                            },
-                            ratingScore = state.serviceRating.toInt(),
-                            isUpdateFeedback = state.updateFeedback,
-                            onSubmitFeedback = {
-                                if (state.updateFeedback) {
-                                    postIntent(ReservationsContract.Intent.UpdateFeedback)
-                                } else {
-                                    postIntent(
-                                        ReservationsContract.Intent.SubmitFeedback
-                                    )
-                                }
+                    0 -> FeedbackPageContent(
+                        comment = state.serviceComment,
+                        ratingScore = state.serviceRating.toInt(),
+                        isUpdateFeedback = state.isUpdateMode,
+                        onChangeComment = {
+                            postIntent(FeedbackContract.Intent.FeedbackCommentChanged(it, aboutServiceQuality = true))
+                        },
+                        onSubmitFeedback = {
+                            if (state.isUpdateMode) postIntent(FeedbackContract.Intent.UpdateFeedback)
+                            else postIntent(FeedbackContract.Intent.SubmitFeedback)
+                        },
+                        onRateChanged = {
+                            postIntent(FeedbackContract.Intent.RateQuality(it.toDouble(), aboutServiceQuality = true))
+                        }
+                    )
 
-
-                            },
-                            onRateChanged = {
-                                postIntent(
-                                    ReservationsContract.Intent.RateQuality(
-                                        it.toDouble(),
-                                        aboutServiceQuality = true
-                                    )
-                                )
-                            }
-
-                        )
-
-                    }
-
-                    1 -> {
-                        FeedbackPageContent(
-                            comment = state.cuisineComment,
-                            onChangeComment = {
-                                postIntent(
-                                    ReservationsContract.Intent.FeedbackCommentChanged(
-                                        it,
-                                        aboutServiceQuality = false
-                                    )
-                                )
-                            },
-                            ratingScore = state.cuisineRating.toInt(),
-                            isUpdateFeedback = state.updateFeedback,
-                            onSubmitFeedback = {
-                                if (state.updateFeedback) {
-                                    postIntent(ReservationsContract.Intent.UpdateFeedback)
-                                } else {
-                                    postIntent(
-                                        ReservationsContract.Intent.SubmitFeedback
-                                    )
-                                }
-
-                            },
-                            onRateChanged = {
-                                postIntent(
-                                    ReservationsContract.Intent.RateQuality(
-                                        it.toDouble(),
-                                        aboutServiceQuality = false
-                                    )
-                                )
-                            }
-
-                        )
-                    }
+                    1 -> FeedbackPageContent(
+                        comment = state.cuisineComment,
+                        ratingScore = state.cuisineRating.toInt(),
+                        isUpdateFeedback = state.isUpdateMode,
+                        onChangeComment = {
+                            postIntent(FeedbackContract.Intent.FeedbackCommentChanged(it, aboutServiceQuality = false))
+                        },
+                        onSubmitFeedback = {
+                            if (state.isUpdateMode) postIntent(FeedbackContract.Intent.UpdateFeedback)
+                            else postIntent(FeedbackContract.Intent.SubmitFeedback)
+                        },
+                        onRateChanged = {
+                            postIntent(FeedbackContract.Intent.RateQuality(it.toDouble(), aboutServiceQuality = false))
+                        }
+                    )
                 }
             }
-
-
         }
-
-
     }
-
 }
-
 
 @Composable
 private fun FeedbackPageContent(
     comment: String,
     ratingScore: Int = 2,
-    onChangeComment: (String) -> Unit,
     isUpdateFeedback: Boolean,
+    onChangeComment: (String) -> Unit,
     onSubmitFeedback: () -> Unit,
     onRateChanged: (Int) -> Unit,
-
-    ) {
-
+) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -224,13 +158,11 @@ private fun FeedbackPageContent(
                     Icon(
                         painter = painterResource(Drawables.icon_rating),
                         contentDescription = null,
-                        tint = if (star <= ratingScore)
-                            BaseTheme.palette.orange400 else BaseTheme.palette.neutral200,
+                        tint = if (star <= ratingScore) BaseTheme.palette.orange400 else BaseTheme.palette.neutral200,
                         modifier = Modifier
                             .size(BaseTheme.dimens.dp24)
                             .clickable { onRateChanged(star) }
                     )
-
                     Spacer(BaseTheme.dimens.dp4)
                 }
             }
@@ -240,7 +172,6 @@ private fun FeedbackPageContent(
                 color = BaseTheme.palette.neutral900
             )
         }
-
 
         BaseTextField(
             value = comment,
@@ -256,11 +187,8 @@ private fun FeedbackPageContent(
 
         BaseButton(
             text = stringResource(if (!isUpdateFeedback) Strings.reservation_submit_feedback else Strings.reservation_update_feedback),
-            onClick = {
-                onSubmitFeedback()
-            },
+            onClick = onSubmitFeedback,
             modifier = Modifier.fillMaxWidth()
         )
     }
-
 }

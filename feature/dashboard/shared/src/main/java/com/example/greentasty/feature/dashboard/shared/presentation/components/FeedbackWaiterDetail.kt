@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.reservations.presentation.components
+package com.example.greentasty.feature.dashboard.shared.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,13 +13,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.util.toCleanString
-import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
+import com.example.greentasty.feature.dashboard.shared.domain.WaiterDetailsModel
 import com.example.greentasty.uikit.components.ProfileAvatar
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
-
 
 @Composable
 fun FeedbackWaiterDetail(

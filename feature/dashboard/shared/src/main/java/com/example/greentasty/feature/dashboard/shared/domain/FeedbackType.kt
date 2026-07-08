@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.reservations.domain.model
+package com.example.greentasty.feature.dashboard.shared.domain
 
 enum class FeedbackType(val title: String) {
     SERVICE_QUALITY("Service Quality"),
