@@ -23,4 +23,11 @@ interface BookTableRepository {
     ): Result<ConfirmedReservationModel>
 
     suspend fun cancelReservation(reservationId: String): Result<Unit>
+
+    suspend fun editReservation(
+        reservationId: String,
+        timeSlotId: String,
+        date: String,
+        guests: Int
+    ):Result<ConfirmedReservationModel>
 }

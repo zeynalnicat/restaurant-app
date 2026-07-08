@@ -130,7 +130,9 @@ fun BookTableContent(
                 onGuestsChanged = { postIntent(BookTableContract.Intent.ReservationGuestsChanged(it)) },
                 onSlotChanged = { postIntent(BookTableContract.Intent.ReservationSlotChanged(it)) },
                 onMakeReservation = { postIntent(BookTableContract.Intent.MakeReservation) },
-                onCancel = { postIntent(BookTableContract.Intent.CancelReservation(it)) }
+                onCancel = { postIntent(BookTableContract.Intent.CancelReservation(it)) },
+                onEdit = { postIntent(BookTableContract.Intent.EditReservation(it)) },
+                editReservationId = state.editedReservationId
             )
         }
     }

@@ -41,7 +41,9 @@ fun MakeReservationContent(
     onGuestsChanged: (Int) -> Unit,
     onSlotChanged: (TimeSlotModel) -> Unit,
     onMakeReservation: () -> Unit,
+    editReservationId:String,
     modifier: Modifier = Modifier,
+
 ) {
     Column(
         modifier = modifier
@@ -52,7 +54,7 @@ fun MakeReservationContent(
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             BaseText(
-                text = stringResource(Strings.reservation_modal_title),
+                text = if(editReservationId.isEmpty()) stringResource(Strings.reservation_modal_title) else stringResource(Strings.reservations_edit),
                 style = BaseTheme.style.s20Medium,
                 color = BaseTheme.palette.neutral900,
                 modifier = Modifier.align(Alignment.CenterStart)
@@ -140,7 +142,8 @@ fun MakeReservationContent(
         Spacer(modifier = Modifier.height(BaseTheme.dimens.dp32))
 
         BaseButton(
-            text = stringResource(Strings.reservation_modal_title),
+            text = if(editReservationId.isEmpty()) stringResource(Strings.reservation_modal_title) else stringResource(
+                Strings.common_edit),
             onClick = onMakeReservation,
             modifier = Modifier.fillMaxWidth()
         )
@@ -175,7 +178,8 @@ private fun MakeReservationContentPreview() {
         onGuestsChanged = {},
         onSlotChanged = {},
         onMakeReservation = {},
-        modifier = Modifier
+        modifier = Modifier,
+        editReservationId = ""
     )
 }
 

@@ -7,6 +7,7 @@ import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.util.TimeUtils
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.CancelReservationUseCase
+import com.example.greentasty.feature.dashboard.book_table.domain.usecase.EditReservationUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.FetchRestaurantLocationsUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.MakeReservationUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.SearchAvailableTablesUseCase
@@ -21,7 +22,8 @@ class BookTableViewModel(
     private val fetchLocationsUseCase: FetchRestaurantLocationsUseCase,
     private val searchTablesUseCase: SearchAvailableTablesUseCase,
     private val makeReservationUseCase: MakeReservationUseCase,
-    private val cancelReservationUseCase: CancelReservationUseCase
+    private val cancelReservationUseCase: CancelReservationUseCase,
+    private val editReservationUseCase: EditReservationUseCase,
 ) : BaseViewModel<BookTableContract.State, BookTableContract.Intent, BookTableContract.Effect>(
     BookTableContract.State()
 ) {
@@ -91,7 +93,8 @@ class BookTableViewModel(
                         isReservationModalVisible = false,
                         confirmedReservation = null,
                         selectedTable = null,
-                        selectedSlot = null
+                        selectedSlot = null,
+                        editedReservationId = ""
                     )
                 }
                 if (wasConfirmed) {
@@ -120,6 +123,10 @@ class BookTableViewModel(
             is BookTableContract.Intent.CancelReservation -> {
                 cancelReservation(intent.reservationId)
             }
+
+            is BookTableContract.Intent.EditReservation -> {
+                setState { copy(editedReservationId = intent.reservationId) }
+            }
         }
     }
 
@@ -129,24 +136,48 @@ class BookTableViewModel(
         val selectedLocation = currentState.selectedLocation ?: return
 
         showLoading()
-        val result = makeReservationUseCase(
-            MakeReservationUseCase.Params(
-                tableId = selectedTable.tableId,
-                timeSlotId = selectedSlot.timeSlotId,
-                locationId = selectedLocation.id,
+
+        if (currentState.editedReservationId.isNotEmpty()) {
+            editReservation()
+        } else {
+            val result = makeReservationUseCase(
+                MakeReservationUseCase.Params(
+                    tableId = selectedTable.tableId,
+                    timeSlotId = selectedSlot.timeSlotId,
+                    locationId = selectedLocation.id,
+                    date = currentState.selectedDate,
+                    guests = currentState.reservationGuestCount
+                )
+            )
+
+            result.fold(
+                onSuccess = {
+                    setState { copy(confirmedReservation = it) }
+                }
+            ) {
+                // TODO: Handle error
+            }
+        }
+
+        hideLoading()
+    }
+
+    private suspend fun editReservation() {
+        val result = editReservationUseCase(
+            EditReservationUseCase.Params(
+                reservationId = currentState.editedReservationId,
+                timeSlotId = currentState.selectedSlot!!.timeSlotId,
                 date = currentState.selectedDate,
                 guests = currentState.reservationGuestCount
             )
         )
-
         result.fold(
             onSuccess = {
-                setState { copy(confirmedReservation = it) }
+                setState { copy(confirmedReservation = it, editedReservationId = "") }
             }
         ) {
-            // TODO: Handle error
+            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
-        hideLoading()
     }
 
     private suspend fun searchAvailableTables() {

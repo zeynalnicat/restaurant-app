@@ -1,10 +1,12 @@
 package com.example.greentasty.feature.dashboard.book_table.data.repository
 
+import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.util.DateTimeUtils
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.book_table.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.book_table.data.remote.BookTableApi
 import com.example.greentasty.feature.dashboard.book_table.data.remote.model.AvailableTablesRequest
+import com.example.greentasty.feature.dashboard.book_table.data.remote.model.EditReservationRequest
 import com.example.greentasty.feature.dashboard.book_table.data.remote.model.MakeReservationRequest
 import com.example.greentasty.feature.dashboard.book_table.domain.BookTableRepository
 import com.example.greentasty.feature.dashboard.book_table.domain.model.ConfirmedReservationModel
@@ -64,6 +66,23 @@ class BookTableRepositoryImpl(
     override suspend fun cancelReservation(reservationId: String): Result<Unit> {
         return safeResult {
             apiService.cancelReservation(reservationId)
+        }
+    }
+
+    override suspend fun editReservation(
+        reservationId: String,
+        timeSlotId: String,
+        date: String,
+        guests: Int
+    ): Result<ConfirmedReservationModel> {
+        return safeResult {
+            val request = EditReservationRequest(
+                timeSlotId = timeSlotId,
+                date = date,
+                guests = guests
+            )
+            val response = apiService.editReservation(reservationId, request)
+            response.data?.toModel() ?: throw Exception(AppErrors.UNKNOWN_ERROR)
         }
     }
 }

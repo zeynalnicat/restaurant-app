@@ -38,7 +38,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun ReservationConfirmedContent(
     reservation: ConfirmedReservationModel,
     onClose: () -> Unit,
-    onCancel: (String)->Unit,
+    onCancel: (String) -> Unit,
+    onEdit: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -153,7 +154,9 @@ fun ReservationConfirmedContent(
 
         BaseButton(
             text = stringResource(Strings.reservation_confirmed_edit_button),
-            onClick = { /* Handle edit */ },
+            onClick = {
+                onEdit(reservation.reservationId)
+            },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -163,7 +166,7 @@ fun ReservationConfirmedContent(
             text = stringResource(Strings.reservation_confirmed_cancel_button),
             onClick = {
                 onCancel(reservation.reservationId)
-            } ,
+            },
             style = ButtonStyle.Secondary,
             modifier = Modifier.fillMaxWidth()
         )
@@ -211,6 +214,7 @@ private fun ReservationConfirmedContentPreview() {
         onClose = {
 
         },
-        onCancel = {}
+        onCancel = {},
+        onEdit = {}
     )
 }

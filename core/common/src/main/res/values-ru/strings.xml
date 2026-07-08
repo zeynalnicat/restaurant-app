@@ -162,6 +162,8 @@
     <string name="reservation_slots_available">Доступно слотов на %2$s: %1$d</string>
     <string name="reservations_feedback_title">Оставить отзыв</string>
     <string name="reservations_feedback_subtitle">Пожалуйста, оцените ваш опыт ниже</string>
+    <string name="reservations_edit">Редактировать бронирование</string>
+
 
     <!-- Reservations -->
     <string name="reservations_title">Бронирования</string>

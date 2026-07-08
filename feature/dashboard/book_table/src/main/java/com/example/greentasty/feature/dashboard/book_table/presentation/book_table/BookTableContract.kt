@@ -24,6 +24,8 @@ sealed interface BookTableContract {
         data class ReservationGuestsChanged(val count: Int) : Intent
         data class ReservationSlotChanged(val slot: TimeSlotModel) : Intent
         data object MakeReservation : Intent
+
+        data class EditReservation(val reservationId:String) : Intent
     }
 
     sealed interface Effect : UiEffect {
@@ -46,7 +48,8 @@ sealed interface BookTableContract {
         val reservationStartTime: String = "",
         val reservationEndTime: String = "",
         val isReservationModalVisible: Boolean = false,
-        val confirmedReservation: ConfirmedReservationModel? = null
+        val confirmedReservation: ConfirmedReservationModel? = null,
+        val editedReservationId: String = ""
     ) : UiState {
         val isFindTableEnabled: Boolean
             get() = selectedDate.isNotEmpty() && selectedTime.isNotEmpty()
