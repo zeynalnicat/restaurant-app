@@ -1,20 +1,23 @@
 package com.example.greentasty.feature.dashboard.profile.data.network
 
-import com.example.greentasty.core.common.ApiResult
-import com.example.greentasty.core.common.NetworkResponseModel
+import com.example.greentasty.core.common.ApiResponseWrapper
+import com.example.greentasty.core.common.model.ApiError
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.database.SecureTokenStorage
+import com.example.greentasty.core.network.clearTokens
 import com.example.greentasty.core.network.constants.ApiConstants
+import com.example.greentasty.core.network.toResult
 import com.example.greentasty.feature.dashboard.profile.data.model.ProfileResponseModel
 import com.example.greentasty.feature.dashboard.profile.data.model.SignOutRequestModel
 import com.example.greentasty.feature.dashboard.profile.data.model.UpdatePasswordRequestModel
 import com.example.greentasty.feature.dashboard.profile.data.model.UpdateProfileRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import com.example.greentasty.core.network.clearTokens
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
+import io.ktor.http.isSuccess
 import org.koin.core.annotation.Single
 
 
@@ -24,9 +27,9 @@ class ProfileApi(
     private val secureTokenStorage: SecureTokenStorage,
 ) {
 
-    suspend fun getProfile(): NetworkResponseModel<ProfileResponseModel> {
+    suspend fun getProfile(): NetworkResult<ProfileResponseModel> {
         return httpClient.get(ApiConstants.CURRENT_PROFILE) {
-        }.body()
+        }.toResult()
 
     }
 
@@ -34,7 +37,7 @@ class ProfileApi(
         oldPassword: String,
         newPassword: String,
         confirmPassword: String
-    ): ApiResult<NetworkResponseModel<Unit>> {
+    ): ApiResponseWrapper<Unit> {
         val response = httpClient.put(ApiConstants.PROFILE_UPDATE_PASSWORD) {
             setBody(
                 UpdatePasswordRequestModel(
@@ -45,7 +48,22 @@ class ProfileApi(
             )
         }
 
-        return ApiResult(response.status.value, response.body())
+        return if (response.status.isSuccess()) {
+            ApiResponseWrapper(
+                statusCode = response.status.value,
+                body = response.body()
+            )
+
+        } else {
+            ApiResponseWrapper(
+                statusCode = response.status.value,
+                error = runCatching {
+                    response.body<ApiError>()
+                }.getOrNull()
+            )
+        }
+
+
     }
 
 
@@ -53,7 +71,7 @@ class ProfileApi(
         firstName: String,
         lastName: String,
         profileBase64: String?
-    ): ApiResult<NetworkResponseModel<Unit>> {
+    ): ApiResponseWrapper<Unit> {
         val response = httpClient.put(ApiConstants.PROFILE_UPDATE_DETAIL) {
             setBody(
                 UpdateProfileRequest(
@@ -64,10 +82,24 @@ class ProfileApi(
             )
         }
 
-        return ApiResult(response.status.value, response.body())
+        return if(response.status.isSuccess()){
+            ApiResponseWrapper(
+                statusCode = response.status.value,
+                body = response.body()
+            )
+
+        }else{
+            ApiResponseWrapper(
+                statusCode = response.status.value,
+                error = runCatching {
+                    response.body<ApiError>()
+                }.getOrNull()
+            )
+        }
+
     }
 
-    suspend fun signOut(): ApiResult<NetworkResponseModel<Unit>> {
+    suspend fun signOut(): NetworkResult<Unit> {
         val refreshToken = secureTokenStorage.getRefreshToken() ?: ""
         val response = httpClient.post(ApiConstants.SIGN_OUT) {
             setBody(SignOutRequestModel(refreshToken))
@@ -75,7 +107,7 @@ class ProfileApi(
 
         httpClient.clearTokens()
 
-        return ApiResult(response.status.value, response.body())
+        return response.toResult()
     }
 
 }
