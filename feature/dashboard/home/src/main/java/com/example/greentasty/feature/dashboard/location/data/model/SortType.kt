@@ -1,8 +1,12 @@
 package com.example.greentasty.feature.dashboard.location.data.model
 
-enum class SortType(title:String) {
-    OLDEST_FIRST("Oldest first"),
-    NEWEST_FIRST("Newest first"),
-    TOP_RATED_FIRST("Top rated first"),
-    LOW_RATED_FIRST("Low rated first")
+import kotlinx.serialization.Serializable
+
+
+@Serializable
+enum class SortType(val value:String) {
+    OLDEST_FIRST("date,asc"),
+    NEWEST_FIRST("date,desc"),
+    TOP_RATED_FIRST("rate,desc"),
+    LOW_RATED_FIRST("rate,asc")
 }

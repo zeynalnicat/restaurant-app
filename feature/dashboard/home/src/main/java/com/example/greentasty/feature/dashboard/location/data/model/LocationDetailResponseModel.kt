@@ -14,10 +14,14 @@ data class LocationDetailResponseModel(
     val name: String?=null,
     @SerialName("restaurantName")
     val restaurantName: String?=null,
+    @SerialName("totalCapacity")
+    val totalCapacity: Int?=null,
     @SerialName("description")
     val description: String?=null,
     @SerialName("overallRating")
     val overallRating: Double?=null,
+    @SerialName("averageOccupancy")
+    val averageOccupancy: Double?=null,
     @SerialName("imageUrl")
     val imageUrl: String? = null
 ) {

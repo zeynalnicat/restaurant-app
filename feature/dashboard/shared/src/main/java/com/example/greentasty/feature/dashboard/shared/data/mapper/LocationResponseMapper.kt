@@ -8,7 +8,6 @@ fun LocationResponseModel.toModel(): LocationModel {
     return LocationModel(
         id = id ?: "",
         address = address?: "",
-        name = name?: "",
         description = description?: "",
         totalCapacity = totalCapacity?: 0,
         averageOccupancy = averageOccupancy?: 0.0,

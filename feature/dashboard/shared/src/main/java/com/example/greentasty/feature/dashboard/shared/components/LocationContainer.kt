@@ -54,7 +54,7 @@ fun LocationContainer(
 
         AsyncImage(
             model = location.imageUrl,
-            contentDescription = location.name,
+            contentDescription = location.address,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()

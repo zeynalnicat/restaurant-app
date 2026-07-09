@@ -9,13 +9,13 @@ data class ReviewResponseModel(
 
     @SerialName("reviewId")
     val id:String? = null,
-    @SerialName("reviewerName")
+    @SerialName("userName")
     val reviewerName:String? = null,
-    @SerialName("description")
+    @SerialName("comment")
     val description:String? = null,
-    @SerialName("reviewerImageUrl")
+    @SerialName("userAvatarUrl")
     val reviewerImageUrl:String? = null,
-    @SerialName("rating")
+    @SerialName("rate")
     val rating:Double? = null,
     @SerialName("date")
     val date:String? = null
