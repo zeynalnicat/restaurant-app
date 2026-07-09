@@ -1,8 +1,8 @@
 package com.example.greentasty.core.network
 
 import android.util.Log
-import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.database.SecureTokenStorage
+import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.core.network.constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.DefaultRequest
@@ -76,7 +76,8 @@ class NetworkModule {
 
     @Single
     fun provideHttpClient(
-        tokenManager: SecureTokenStorage,
+        sessionManager: SessionManager,
+        tokenStorage: SecureTokenStorage,
         tokenApi: TokenApi
     ): HttpClient {
 
@@ -98,8 +99,8 @@ class NetworkModule {
                 bearer {
 
                     loadTokens {
-                        val access = tokenManager.getAccessToken()
-                        val refresh = tokenManager.getRefreshToken()
+                        val access = tokenStorage.getAccessToken()
+                        val refresh = tokenStorage.getRefreshToken()
 
                         if (access != null && refresh != null) {
                             BearerTokens(access, refresh)
@@ -109,24 +110,27 @@ class NetworkModule {
                     refreshTokens {
 
                         val oldRefreshToken =
-                            tokenManager.getRefreshToken()
+                            tokenStorage.getRefreshToken()
                                 ?: return@refreshTokens null
 
                         try {
-                            when (val response = tokenApi.refresh(oldRefreshToken)) {
-                                is NetworkResult.Failure -> return@refreshTokens null
-                                is NetworkResult.Success<RefreshTokenResponseModel> -> {
-                                    val data = response.data
-                                    val newAccessToken =
-                                        data.accessToken ?: return@refreshTokens null
-                                    tokenManager.saveAccessToken(newAccessToken)
-                                    BearerTokens(
-                                        accessToken = newAccessToken,
-                                        refreshToken = oldRefreshToken
-                                    )
+                            val response = tokenApi.refresh(oldRefreshToken)
 
-                                }
+                            if (response.statusCode == 401) {
+                                sessionManager.clearSession()
+                                return@refreshTokens null
                             }
+
+                            val data = response.body ?: return@refreshTokens null
+                            val newAccessToken =
+                                data.accessToken ?: return@refreshTokens null
+                            val newRefreshToken = data.refreshToken ?: return@refreshTokens null
+                            tokenStorage.saveAccessToken(newAccessToken)
+                            tokenStorage.saveRefreshToken(newRefreshToken)
+                            BearerTokens(
+                                accessToken = newAccessToken,
+                                refreshToken = newRefreshToken
+                            )
 
 
                         } catch (e: Exception) {

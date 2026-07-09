@@ -28,4 +28,11 @@ class SessionManager(
             isAuthorized = authorized
         )
     }
+
+    suspend fun clearSession() {
+        tokenStorage.clear()
+        userPreferencesDataSource.setRole(AuthenticationRole.GUEST)
+        userPreferencesDataSource.setWaiterUsername(null)
+        userPreferencesDataSource.setWaiterLocationId(null)
+    }
 }
