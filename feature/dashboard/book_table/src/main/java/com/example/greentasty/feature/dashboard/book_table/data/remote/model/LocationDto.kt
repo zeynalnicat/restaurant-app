@@ -7,6 +7,6 @@ import kotlinx.serialization.Serializable
 data class LocationDto(
     @SerialName("id")
     val id: String,
-    @SerialName("name")
+    @SerialName("address")
     val name: String
 )

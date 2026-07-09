@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.book_table.data.repository
 
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.common.util.DateTimeUtils
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.book_table.data.mapper.toModel
@@ -21,7 +22,16 @@ class BookTableRepositoryImpl(
 
     override suspend fun fetchRestaurantLocations(): Result<List<LocationModel>> {
         return safeResult {
-            apiService.fetchRestaurantLocations().data?.map { it.toModel() } ?: emptyList()
+            when (val response = apiService.fetchRestaurantLocations()) {
+                is NetworkResult.Failure -> {
+                    emptyList()
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.map { it.toModel() }
+                }
+            }
+
         }
     }
 
@@ -39,7 +49,15 @@ class BookTableRepositoryImpl(
                 time = isoTime,
                 guests = guests
             )
-            apiService.searchAvailableTables(request).data?.map { it.toModel() } ?: emptyList()
+            when (val response = apiService.searchAvailableTables(request)) {
+                is NetworkResult.Failure -> {
+                    emptyList()
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.map { it.toModel() }
+                }
+            }
         }
     }
 
@@ -58,8 +76,15 @@ class BookTableRepositoryImpl(
                 date = date,
                 guests = guests
             )
-            val response = apiService.makeReservation(request)
-            response.data?.toModel() ?: throw Exception("Data is null")
+            when (val response = apiService.makeReservation(request)) {
+                is NetworkResult.Failure -> {
+                    throw Exception(AppErrors.UNKNOWN_ERROR)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
         }
     }
 
@@ -81,8 +106,15 @@ class BookTableRepositoryImpl(
                 date = date,
                 guests = guests
             )
-            val response = apiService.editReservation(reservationId, request)
-            response.data?.toModel() ?: throw Exception(AppErrors.UNKNOWN_ERROR)
+            when (val response = apiService.editReservation(reservationId, request)) {
+                is NetworkResult.Failure -> {
+                    throw Exception(AppErrors.UNKNOWN_ERROR)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
         }
     }
 }
