@@ -1,5 +1,6 @@
 import kotlinx.serialization.Serializable
 
+@Serializable
 sealed interface AppRoute {
     @Serializable
     data object Splash : AppRoute
@@ -16,20 +17,20 @@ sealed interface AppRoute {
     @Serializable
     data object Reservations : AppRoute
 
+    @Serializable
+    data object HomeGraph : AppRoute
 
     @Serializable
-    data object HomeGraph : AppRoute {
-        @Serializable
-        data object Home : AppRoute
+    data class Home(
+        val anonymousFeedbackReservationId: String? = null,
+        val anonymousFeedbackToken: String? = null,
+    ) : AppRoute
 
+    @Serializable
+    data class Menu(val locationId: String = "", val reservationId: String = "") : AppRoute
 
-        @Serializable
-        data class Menu(val locationId: String = "", val reservationId: String = "") : AppRoute
-
-        @Serializable
-        data class Location(val locationId: String) : AppRoute
-
-    }
+    @Serializable
+    data class Location(val locationId: String) : AppRoute
 
     @Serializable
     data object Cart : AppRoute

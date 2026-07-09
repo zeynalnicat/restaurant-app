@@ -205,8 +205,8 @@ class FeedbackViewModel(
         )
     )
 
-    private fun handleSuccess(stringRes: Int) {
-        setEffect { FeedbackContract.Effect.FeedbackSubmitted }
+    private suspend fun handleSuccess(stringRes: Int) {
+        sendEffect(FeedbackContract.Effect.FeedbackSubmitted)
         showSuccess(UiText.StringResource(stringRes))
         setState {
             copy(

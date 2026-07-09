@@ -6,7 +6,9 @@ import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import org.koin.core.annotation.Single
 
+@Single
 class DeepLinkHandler {
 
     private val _events = MutableSharedFlow<DeepLinkEvent>(

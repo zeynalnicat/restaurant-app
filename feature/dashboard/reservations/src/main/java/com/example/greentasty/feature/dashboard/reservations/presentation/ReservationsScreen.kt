@@ -23,7 +23,6 @@ fun ReservationsScreen() {
     ReservationsContent(
         state = state,
         postIntent = { intent ->
-            // Bridge feedback-triggering intents to FeedbackViewModel; all others go to ReservationsViewModel.
             when (intent) {
                 is ReservationsContract.Intent.ReservationSelected ->
                     feedbackViewModel.onIntent(FeedbackContract.Intent.ReservationSelected(intent.reservationId))
@@ -42,7 +41,7 @@ fun ReservationsScreen() {
             }
         },
         navigateMenu = { locationId, reservationId ->
-            navHostController.navigate(AppRoute.HomeGraph.Menu(locationId, reservationId))
+            navHostController.navigate(AppRoute.Menu(locationId, reservationId))
         }
     )
 }

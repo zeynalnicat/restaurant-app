@@ -103,14 +103,24 @@ fun GiveFeedbackBottomSheet(
                         ratingScore = state.serviceRating.toInt(),
                         isUpdateFeedback = state.isUpdateMode,
                         onChangeComment = {
-                            postIntent(FeedbackContract.Intent.FeedbackCommentChanged(it, aboutServiceQuality = true))
+                            postIntent(
+                                FeedbackContract.Intent.FeedbackCommentChanged(
+                                    it,
+                                    aboutServiceQuality = true
+                                )
+                            )
                         },
                         onSubmitFeedback = {
                             if (state.isUpdateMode) postIntent(FeedbackContract.Intent.UpdateFeedback)
                             else postIntent(FeedbackContract.Intent.SubmitFeedback)
                         },
                         onRateChanged = {
-                            postIntent(FeedbackContract.Intent.RateQuality(it.toDouble(), aboutServiceQuality = true))
+                            postIntent(
+                                FeedbackContract.Intent.RateQuality(
+                                    it.toDouble(),
+                                    aboutServiceQuality = true
+                                )
+                            )
                         }
                     )
 
@@ -119,14 +129,24 @@ fun GiveFeedbackBottomSheet(
                         ratingScore = state.cuisineRating.toInt(),
                         isUpdateFeedback = state.isUpdateMode,
                         onChangeComment = {
-                            postIntent(FeedbackContract.Intent.FeedbackCommentChanged(it, aboutServiceQuality = false))
+                            postIntent(
+                                FeedbackContract.Intent.FeedbackCommentChanged(
+                                    it,
+                                    aboutServiceQuality = false
+                                )
+                            )
                         },
                         onSubmitFeedback = {
                             if (state.isUpdateMode) postIntent(FeedbackContract.Intent.UpdateFeedback)
                             else postIntent(FeedbackContract.Intent.SubmitFeedback)
                         },
                         onRateChanged = {
-                            postIntent(FeedbackContract.Intent.RateQuality(it.toDouble(), aboutServiceQuality = false))
+                            postIntent(
+                                FeedbackContract.Intent.RateQuality(
+                                    it.toDouble(),
+                                    aboutServiceQuality = false
+                                )
+                            )
                         }
                     )
                 }
@@ -183,7 +203,7 @@ private fun FeedbackPageContent(
             label = ""
         )
 
-        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp12))
+        Spacer(height = BaseTheme.dimens.dp12)
 
         BaseButton(
             text = stringResource(if (!isUpdateFeedback) Strings.reservation_submit_feedback else Strings.reservation_update_feedback),
