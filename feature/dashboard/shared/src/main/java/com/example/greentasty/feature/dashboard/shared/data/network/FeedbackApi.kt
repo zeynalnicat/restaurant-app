@@ -14,6 +14,8 @@ import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.client.request.parameter
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import org.koin.core.annotation.Single
 
 @Single
@@ -21,13 +23,14 @@ class FeedbackApi(
     private val httpClient: HttpClient
 ) {
 
-    suspend fun fetchFeedbackDetails(reservationId: String): NetworkResponseModel<WaiterDetailsResponseDto> {
-        return httpClient.get(
+    suspend fun fetchFeedbackDetails(reservationId: String): WaiterDetailsResponseDto? {
+        val response: NetworkResponseModel<WaiterDetailsResponseDto> = httpClient.get(
             ApiConstants.RESERVATIONS_WAITER_DETAIL.replace(
                 "{id}",
                 reservationId
             )
         ).body()
+        return response.data
     }
 
     suspend fun submitFeedback(
@@ -40,6 +43,7 @@ class FeedbackApi(
                 reservationId
             )
         ) {
+            contentType(ContentType.Application.Json)
             setBody(submitFeedbackRequestDto)
         }
 
@@ -59,6 +63,7 @@ class FeedbackApi(
                 reservationId
             )
         ) {
+            contentType(ContentType.Application.Json)
             setBody(submitFeedbackRequestDto)
         }
 
@@ -70,13 +75,14 @@ class FeedbackApi(
 
     suspend fun getFeedback(
         reservationId: String
-    ): NetworkResponseModel<List<FeedbackDetailResponseDto>> {
-        return httpClient.get(
+    ): List<FeedbackDetailResponseDto>? {
+        val response: NetworkResponseModel<List<FeedbackDetailResponseDto>> = httpClient.get(
             ApiConstants.RESERVATION_FEEDBACK.replace(
                 "{id}",
                 reservationId
             )
         ).body()
+        return response.data
     }
 
     suspend fun submitAnonymousFeedback(
@@ -87,6 +93,7 @@ class FeedbackApi(
         val response = httpClient.post(
             ApiConstants.SUBMIT_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
         ) {
+            contentType(ContentType.Application.Json)
             parameter("token", token)
             setBody(submitFeedbackRequestDto)
         }
