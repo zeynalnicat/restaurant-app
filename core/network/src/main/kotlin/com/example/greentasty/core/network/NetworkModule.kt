@@ -1,6 +1,7 @@
 package com.example.greentasty.core.network
 
 import android.util.Log
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.constants.ApiConstants
 import io.ktor.client.HttpClient
@@ -97,7 +98,7 @@ class NetworkModule {
                 bearer {
 
                     loadTokens {
-                        val access = tokenManager.getIdToken()
+                        val access = tokenManager.getAccessToken()
                         val refresh = tokenManager.getRefreshToken()
 
                         if (access != null && refresh != null) {
@@ -112,21 +113,21 @@ class NetworkModule {
                                 ?: return@refreshTokens null
 
                         try {
-                            val response = tokenApi.refresh(oldRefreshToken)
+                            when (val response = tokenApi.refresh(oldRefreshToken)) {
+                                is NetworkResult.Failure -> return@refreshTokens null
+                                is NetworkResult.Success<RefreshTokenResponseModel> -> {
+                                    val data = response.data
+                                    val newAccessToken =
+                                        data.accessToken ?: return@refreshTokens null
+                                    tokenManager.saveAccessToken(newAccessToken)
+                                    BearerTokens(
+                                        accessToken = newAccessToken,
+                                        refreshToken = oldRefreshToken
+                                    )
 
-                            val data =
-                                response.data ?: return@refreshTokens null
+                                }
+                            }
 
-                            val newAccessToken = data.idToken ?: return@refreshTokens null
-
-
-
-                            tokenManager.saveIdToken(newAccessToken)
-
-                            BearerTokens(
-                                accessToken = newAccessToken,
-                                refreshToken = oldRefreshToken
-                            )
 
                         } catch (e: Exception) {
                             null
