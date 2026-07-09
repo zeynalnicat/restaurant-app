@@ -32,7 +32,7 @@ class NetworkModule {
     @Named("authClient")
     fun provideAuthClient(): HttpClient {
         return HttpClient {
-            expectSuccess = true
+            expectSuccess = false
 
             install(ContentNegotiation) {
                 json(
@@ -121,10 +121,21 @@ class NetworkModule {
                                 return@refreshTokens null
                             }
 
-                            val data = response.body ?: return@refreshTokens null
+                            val data = response.body ?: run {
+                                sessionManager.clearSession()
+                                return@refreshTokens null
+                            }
+
                             val newAccessToken =
-                                data.accessToken ?: return@refreshTokens null
-                            val newRefreshToken = data.refreshToken ?: return@refreshTokens null
+                                data.accessToken ?: run {
+                                    sessionManager.clearSession()
+                                    return@refreshTokens null
+                                }
+                            val newRefreshToken = data.refreshToken ?: run {
+                                sessionManager.clearSession()
+                                return@refreshTokens null
+                            }
+                            
                             tokenStorage.saveAccessToken(newAccessToken)
                             tokenStorage.saveRefreshToken(newRefreshToken)
                             BearerTokens(
@@ -134,6 +145,7 @@ class NetworkModule {
 
 
                         } catch (e: Exception) {
+                            sessionManager.clearSession()
                             null
                         }
                     }

@@ -11,46 +11,50 @@ import com.example.greentasty.feature.dashboard.cart.domain.model.OrderStatus
 
 
 fun CartResponseModel.toModel(): CartModel {
-
+    val orders = content?.map { it.toModel() } ?: emptyList()
+    
     return CartModel(
-        draftOrders = notSubmitted?.map { it.toModel() } ?: emptyList(),
-        submittedOrders = submitted?.map { it.toModel() } ?: emptyList(),
+        draftOrders = orders.filter { it.status == OrderStatus.DRAFT },
+        submittedOrders = orders.filter { it.status == OrderStatus.SUBMITTED },
     )
 }
 
 
 fun OrdersResponseModel.toModel(): OrderModel {
+    val items = dishItems?.map { it.toModel() } ?: emptyList()
+    val totalPrice = items.sumOf { it.price * it.quantity }
+
     return OrderModel(
-        id = preOrderId ?: "",
+        id = id ?: "",
         reservationId = reservationId ?: "",
-        locationName = locationName ?: "",
+        locationName = "",
         address = address ?: "",
         date = date?.let {
             DateTimeUtils.formatToDisplayDate(date)
         } ?: "",
-        time = timeFrom ?: "",
-        tableNumber = tableNumber ?: 0,
-        status = when (preOrderStatus) {
+        time = timeSlot ?: "",
+        tableNumber = 0,
+        status = when (state) {
             "DRAFT" -> OrderStatus.DRAFT
             "SUBMITTED" -> OrderStatus.SUBMITTED
             else -> OrderStatus.UNKNOWN
         },
-        items = items?.map { it.toModel() } ?: emptyList(),
-        totalPrice = totalPrice ?: 0.0,
-        locationId = locationId ?: ""
+        items = items,
+        totalPrice = totalPrice,
+        locationId = ""
     )
 }
 
 fun OrderDishResponseModel.toModel(): CartDishModel {
     return CartDishModel(
-        id = itemId ?: "",
+        id = dishId ?: "",
         dishId = dishId ?: "",
         name = dishName ?: "",
-        imageUrl = imageUrl ?: "",
-        price = price ?: 0.0,
-        weight = weight ?: 0.0,
-        quantity = quantity ?: 0,
-        status = itemStatus,
-        expectedReadyTime = expectedReadyTime ?: ""
+        imageUrl = dishImageUrl ?: "",
+        price = dishPrice?.toDoubleOrNull() ?: 0.0,
+        weight = 0.0, // Not provided in new response
+        quantity = dishQuantity ?: 0,
+        status = null,
+        expectedReadyTime = ""
     )
 }

@@ -7,15 +7,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class CartResponseModel(
 
-    @SerialName("notSubmitted")
-    val notSubmitted: List<OrdersResponseModel>? = null,
-
-    @SerialName("submitted")
-    val submitted: List<OrdersResponseModel>? = null,
-
-
-
+    @SerialName("content")
+    val content: List<OrdersResponseModel>? = null,
 
     )
+
 
 

@@ -60,7 +60,7 @@ object ApiConstants {
 
 
     // Cart
-    const val CART = "$BASE_PATH/pre-orders/cart"
+    const val CART = "$BASE_PATH/cart"
 
 
     // Bookings

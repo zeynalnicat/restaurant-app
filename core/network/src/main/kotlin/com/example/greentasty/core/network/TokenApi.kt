@@ -19,9 +19,10 @@ class TokenApi(
             setBody(mapOf("refreshToken" to refreshToken))
         }
 
-
-
-        return ApiResponseWrapper(response.status.value, response.body())
-
+        return if (response.status.value == 200) {
+            ApiResponseWrapper(response.status.value, response.body())
+        } else {
+            ApiResponseWrapper(response.status.value, null)
+        }
     }
 }
