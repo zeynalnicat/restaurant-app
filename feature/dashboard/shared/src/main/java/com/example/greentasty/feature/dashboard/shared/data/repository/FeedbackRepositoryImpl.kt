@@ -30,10 +30,17 @@ class FeedbackRepositoryImpl(
         feedbacks: FeedbackRequestEntity,
     ): Result<Unit> {
         return safeResult {
-            feedbackApi.submitFeedback(
+            val response = feedbackApi.submitFeedback(
                 reservationId,
                 feedbacks.toDto()
             )
+
+            if (response.statusCode !in 200..299) {
+                throw AppException.HttpException(
+                    code = response.statusCode,
+                    errorBody = response.body.message
+                )
+            }
         }
     }
 
@@ -51,10 +58,17 @@ class FeedbackRepositoryImpl(
         feedbacks: FeedbackRequestEntity,
     ): Result<Unit> {
         return safeResult {
-            feedbackApi.updateFeedback(
+            val response = feedbackApi.updateFeedback(
                 reservationId,
                 feedbacks.toDto()
             )
+
+            if (response.statusCode !in 200..299) {
+                throw AppException.HttpException(
+                    code = response.statusCode,
+                    errorBody = response.body.message
+                )
+            }
         }
     }
 
@@ -62,13 +76,21 @@ class FeedbackRepositoryImpl(
         reservationId: String,
         token: String,
         feedbacks: FeedbackRequestEntity,
-    ): Result<Unit> {
+    ): Result<String?> {
         return safeResult {
-            feedbackApi.submitAnonymousFeedback(
+            val response = feedbackApi.submitAnonymousFeedback(
                 reservationId,
                 token,
                 feedbacks.toDto()
             )
+
+            if (response.statusCode !in 200..299) {
+                throw AppException.HttpException(
+                    code = response.statusCode,
+                    errorBody = response.body.message
+                )
+            }
+            response.body.message
         }
     }
 }

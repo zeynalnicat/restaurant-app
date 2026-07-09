@@ -8,8 +8,8 @@ import org.koin.core.annotation.Factory
 @Factory
 class SubmitAnonymousFeedbackUseCase(
     private val repository: FeedbackRepository
-) : BaseUseCase<SubmitAnonymousFeedbackUseCase.Params, Result<Unit>>() {
-    override suspend fun execute(params: Params): Result<Unit> {
+) : BaseUseCase<SubmitAnonymousFeedbackUseCase.Params, Result<String?>>() {
+    override suspend fun execute(params: Params): Result<String?> {
         return repository.submitAnonymousFeedback(
             reservationId = params.reservationId,
             token = params.token,

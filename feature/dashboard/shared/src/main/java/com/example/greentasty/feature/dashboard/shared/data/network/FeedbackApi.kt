@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.ApiResult
 import com.example.greentasty.core.common.NetworkResponseModel
 import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.feature.dashboard.shared.data.model.FeedbackDetailResponseDto
+import com.example.greentasty.feature.dashboard.shared.data.model.SubmitAnonymousFeedbackResponseDto
 import com.example.greentasty.feature.dashboard.shared.data.model.SubmitFeedbackRequestDto
 import com.example.greentasty.feature.dashboard.shared.data.model.WaiterDetailsResponseDto
 import io.ktor.client.HttpClient
@@ -82,9 +83,9 @@ class FeedbackApi(
         reservationId: String,
         token: String,
         submitFeedbackRequestDto: SubmitFeedbackRequestDto
-    ): ApiResult<NetworkResponseModel<Unit>> {
+    ): ApiResult<NetworkResponseModel<SubmitAnonymousFeedbackResponseDto>> {
         val response = httpClient.post(
-            ApiConstants.RESERVATION_FEEDBACK.replace("{id}", reservationId) + "/anonymous" // Hypothetical endpoint
+            ApiConstants.SUBMIT_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
         ) {
             parameter("token", token)
             setBody(submitFeedbackRequestDto)

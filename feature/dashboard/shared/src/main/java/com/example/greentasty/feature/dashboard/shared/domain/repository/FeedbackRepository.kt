@@ -24,5 +24,5 @@ interface FeedbackRepository {
         reservationId: String,
         token: String,
         feedbacks: FeedbackRequestEntity
-    ): Result<Unit>
+    ): Result<String?>
 }

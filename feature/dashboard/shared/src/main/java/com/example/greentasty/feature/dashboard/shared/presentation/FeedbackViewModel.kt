@@ -1,6 +1,5 @@
 package com.example.greentasty.feature.dashboard.shared.presentation
 
-import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
@@ -125,7 +124,7 @@ class FeedbackViewModel(
                 createFeedbackRequest()
             )
         ).onSuccess {
-            handleSuccess(Strings.reservation_submit_feedback_success)
+            handleSuccess(UiText.StringResource(Strings.reservation_submit_feedback_success))
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
@@ -141,8 +140,10 @@ class FeedbackViewModel(
                 token,
                 createFeedbackRequest()
             )
-        ).onSuccess {
-            handleSuccess(Strings.reservation_submit_feedback_success)
+        ).onSuccess { message ->
+            val successMessage = message?.let { UiText.DynamicString(it) }
+                ?: UiText.StringResource(Strings.reservation_submit_feedback_success)
+            handleSuccess(successMessage)
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
@@ -157,7 +158,7 @@ class FeedbackViewModel(
                 createFeedbackRequest()
             )
         ).onSuccess {
-            handleSuccess(Strings.reservation_update_feedback_success)
+            handleSuccess(UiText.StringResource(Strings.reservation_update_feedback_success))
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
@@ -205,9 +206,9 @@ class FeedbackViewModel(
         )
     )
 
-    private suspend fun handleSuccess(stringRes: Int) {
+    private suspend fun handleSuccess(uiText: UiText) {
         sendEffect(FeedbackContract.Effect.FeedbackSubmitted)
-        showSuccess(UiText.StringResource(stringRes))
+        showSuccess(uiText)
         setState {
             copy(
                 reservationId = "",
