@@ -145,7 +145,7 @@ fun MenuContent(
                 state.dishes.items.isEmpty() &&
                 state.dishes.isLoading
             ) {
-                items(count = 6) { index ->
+                items(count = 6, key = { "loading_menu_$it" }) { index ->
 
                     val isLeft = index % 2 == 0
                     val isRight = !isLeft
@@ -174,7 +174,9 @@ fun MenuContent(
             paginatedItems(
                 contentItems = state.dishes.items,
                 isLoadingMore = state.dishes.isLoading,
-                key = { it.id },
+                key = { index, dish ->
+                    if (dish.id.isEmpty()) "menu_dish_$index" else "dish_${dish.id}"
+                },
                 content = { dish, _ ->
                     DishContainer(
                         dish = dish,

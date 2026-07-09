@@ -18,7 +18,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun <T> LazyGridScope.paginatedItems(
     contentItems: List<T>,
     isLoadingMore: Boolean,
-    key: (T) -> Any,
+    key: ((Int, T) -> Any)? = null,
     columns: Int = 2,
     spans: Int = 1,
     itemSpacing: Dp = BaseTheme.dimens.dp12,
@@ -29,7 +29,7 @@ fun <T> LazyGridScope.paginatedItems(
     items(
         span = { GridItemSpan(spans) },
         count = contentItems.size,
-        key = { index -> key(contentItems[index]) }
+        key = key?.let { k -> { index -> k(index, contentItems[index]) } }
     ) { index ->
 
         val isLeft = index % columns == 0

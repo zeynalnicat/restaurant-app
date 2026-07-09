@@ -2,12 +2,10 @@ package com.example.greentasty.feature.dashboard.location.presentation
 
 import android.util.Log
 import com.example.greentasty.core.common.BaseViewModel
-import com.example.greentasty.feature.dashboard.location.domain.model.ReviewUiType
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetLocationDetailUseCase
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetReviewsUseCase
 import com.example.greentasty.feature.dashboard.location.domain.usecase.GetSpecialtyDishesUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
-import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
 import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
 import org.koin.android.annotation.KoinViewModel
@@ -96,15 +94,14 @@ class LocationViewModel(
         getSpecialtyDishesUseCase(
             GetSpecialtyDishesUseCase.Params(
                 locationId,
-                currentState.dishes.page
             )
         ).onSuccess { page ->
             setState {
                 copy(
                     dishes = dishes.copy(
                         items = dishes.items + page.items,
-                        page = dishes.page + 1,
-                        isLast = page.isLast,
+                        isLast = true,
+                        hasLoaded = true,
                         isLoading = false
                     )
                 )
