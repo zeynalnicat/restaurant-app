@@ -6,6 +6,7 @@ import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.feature.dashboard.reservations.data.model.AnonymousFeedbackQrResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CustomerDto
+import com.example.greentasty.feature.dashboard.reservations.data.model.EditReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.FeedbackDetailResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.SubmitFeedbackRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.TableDto
@@ -15,6 +16,7 @@ import com.example.greentasty.feature.dashboard.reservations.data.model.WaiterDe
 import com.example.greentasty.feature.dashboard.reservations.data.model.WaiterReservationDto
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
@@ -149,4 +151,26 @@ class ReservationsApi(
             ApiConstants.GENERATE_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
         ).body()
     }
+
+    suspend fun cancelReservation(
+        reservationId: String
+    ): NetworkResponseModel<Unit> {
+        return httpClient.delete(
+            ApiConstants.RESERVATION_MODIFY.replace("{id}", reservationId)
+        ).body()
+
+    }
+
+    suspend fun editReservation(
+        reservationId: String,
+        request: EditReservationRequestDto,
+    ): NetworkResponseModel<UserReservationsResponseModel> {
+        return httpClient.put(
+            ApiConstants.RESERVATION_MODIFY.replace("{id}", reservationId)
+        ) {
+            setBody(request)
+        }.body()
+
+    }
+
 }

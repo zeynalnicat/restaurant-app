@@ -26,6 +26,7 @@ fun ReservationList(
     onNoContentAction: () -> Unit,
     isWaiter: Boolean = false,
     navigateMenu: (String, String)->Unit,
+    navigateCart: (String) -> Unit,
     postIntent: (ReservationsContract.Intent) -> Unit,
 ) {
     when {
@@ -72,6 +73,7 @@ fun ReservationList(
                     model = cardModel,
                     navigateMenu = navigateMenu,
                     postIntent = postIntent,
+                    navigateCart =navigateCart
                 )
             }
         }
@@ -87,5 +89,6 @@ private fun ReservationListPreview() {
         hasLoaded = true,
         navigateMenu = {_,_->},
         postIntent = {},
+        navigateCart = {}
     )
 }

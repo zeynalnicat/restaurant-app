@@ -15,6 +15,7 @@
     <string name="common_language_azerbaijan">Azərbaycan</string>
     <string name="common_language_english">İngilis</string>
     <string name="common_language_russian">Rus</string>
+    <string name="common_confirm">Təsdiqləyin</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -162,6 +163,8 @@
     <string name="reservation_slots_available">%2$s üçün %1$d vaxt mövcuddur:</string>
     <string name="reservations_feedback_title">Rəy Bildir</string>
     <string name="reservations_feedback_subtitle">Zəhmət olmasa, təcrübənizi aşağıda qiymətləndirin</string>
+    <string name="reservations_edit">Rezervasiyanı redaktə edin</string>
+    <string name="reservation_success_edit">Rezervasiyanız uğurla dəyişdirildi!</string>
 
     <!-- Reservations -->
     <string name="reservations_title">Rezervasiyalar</string>
@@ -182,6 +185,29 @@
     <string name="reservation_update_feedback_success">Rəyiniz uğurla yeniləndi!</string>
 
     <string name="reservations_swipe_to_close_order">Sifarişi bağlamaq üçün sürüşdürün</string>
+
+    <string name="reservation_action_cancel">Ləğv et</string>
+    <string name="reservation_action_edit">Redaktə et</string>
+    <string name="reservation_action_leave_feedback">Rəy bildirin</string>
+    <string name="reservation_action_update_feedback">Rəyi yenilə</string>
+    <string name="reservation_action_pre_order">Öncədən sifariş</string>
+    <string name="reservation_action_create_order">Sifariş yaradın</string>
+    <string name="reservation_action_edit_order">Sifarişi redaktə et</string>
+    <string name="reservation_action_edit_pre_order">Öncədən sifarişi redaktə et</string>
+    <string name="reservation_action_close_order">Sifarişi bağla</string>
+
+    <string name="reservation_feedback_cuisine">Mətbəx Təcrübəsi</string>
+    <string name="reservation_feedback_service">Xidmət Keyfiyyəti</string>
+    <string name="reservation_confirm_cancel">Bu rezervasiyanı ləğv etməkdən əminsinizmi?</string>
+    <string name="reservation_success_cancel"> Rezervasiyanız uğurla ləğv edildi!</string>
+
+
+    <string name="reservation_status_reserved">Rezerv edilib</string>
+    <string name="reservation_status_cancelled">Ləğv edildi</string>
+    <string name="reservation_status_completed">Tamamlandı</string>
+    <string name="reservation_status_in_progress">Davam edir</string>
+    <string name="reservation_status_finished">Tamamlandı</string>
+    <string name="reservation_status_unknown">Naməlum</string>
 
     <string name="reservations_order_details_title">Sifariş təfərrüatları</string>
     <string name="reservations_order_details_table">Masa</string>

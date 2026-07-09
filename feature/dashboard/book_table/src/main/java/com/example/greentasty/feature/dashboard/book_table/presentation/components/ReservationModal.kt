@@ -24,6 +24,9 @@ fun ReservationModal(
     onGuestsChanged: (Int) -> Unit,
     onSlotChanged: (TimeSlotModel) -> Unit,
     onMakeReservation: () -> Unit,
+    onCancel: (String)->Unit,
+    onEdit: (String) -> Unit,
+    editReservationId:String,
     modifier: Modifier = Modifier,
 ) {
     AnimatedContent(
@@ -39,11 +42,13 @@ fun ReservationModal(
         },
         label = "ReservationModalContentTransition"
     ) { confirmed ->
-        if (confirmed != null) {
+        if (confirmed != null && editReservationId.isEmpty()) {
             ReservationConfirmedContent(
                 reservation = confirmed,
                 onClose = onClose,
-                modifier = modifier
+                modifier = modifier,
+                onCancel = onCancel,
+                onEdit = onEdit
             )
         } else if (table != null) {
             MakeReservationContent(
@@ -55,7 +60,9 @@ fun ReservationModal(
                 onGuestsChanged = onGuestsChanged,
                 onSlotChanged = onSlotChanged,
                 onMakeReservation = onMakeReservation,
-                modifier = modifier
+                modifier = modifier,
+                editReservationId = editReservationId
+
             )
         }
     }
@@ -82,7 +89,10 @@ fun ReservationModalPreview() {
         onClose = {},
         onGuestsChanged = {},
         onSlotChanged = {},
-        onMakeReservation = {}
+        onMakeReservation = {},
+        onCancel = {},
+        onEdit = {},
+        editReservationId =""
     )
 }
 
@@ -108,6 +118,9 @@ fun ReservationModalConfirmedPreview() {
         onClose = {},
         onGuestsChanged = {},
         onSlotChanged = {},
-        onMakeReservation = {}
+        onMakeReservation = {},
+        onCancel = {},
+        onEdit = {},
+        editReservationId = ""
     )
 }

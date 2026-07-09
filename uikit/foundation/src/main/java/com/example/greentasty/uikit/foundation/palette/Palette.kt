@@ -34,5 +34,8 @@ data class Palette(
 
     val red100: Color,
     val red400: Color,
-    val label: Color
+    val label: Color,
+    val badgeColor: Color,
+    val badgeBorder: Color,
+    val badgeText: Color,
 )

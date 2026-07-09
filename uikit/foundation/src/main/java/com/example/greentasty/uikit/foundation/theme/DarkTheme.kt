@@ -52,7 +52,10 @@ class DarkTheme : BaseTheme() {
                     Color(0xFF215626)
                 )
             ),
-            label = Color(0xE8E8E399)
+            label = Color(0xE8E8E399),
+            badgeColor = Color(0xFFDCCB31),
+            badgeText = Color(0xFF100F0E),
+            badgeBorder = Color(0xFFDCCB31),
 
         )
 

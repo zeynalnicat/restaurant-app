@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.cart.presentation.components
+package com.example.greentasty.uikit.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -8,8 +8,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.uikit.components.ButtonStyle
-import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseDialog
 import com.example.greentasty.uikit.components.base.BaseIconButton
@@ -19,8 +17,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
  fun ConfirmationDialog(
-    orderIndex: Int,
     onDismiss: () -> Unit,
+    confirmationText: String,
     onConfirm: () -> Unit,
 ) {
     BaseDialog(onDismiss = onDismiss) {
@@ -31,7 +29,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
             verticalAlignment = Alignment.CenterVertically
         ) {
             BaseText(
-                text = stringResource(Strings.common_cancel),
+                text = stringResource(Strings.common_confirm),
                 style = BaseTheme.style.s20SemiBold,
             )
 
@@ -46,7 +44,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 
         BaseText(
-            text = stringResource(Strings.cart_cancel_order_message, orderIndex.toString()),
+            text = confirmationText
         )
 
         Spacer(BaseTheme.dimens.dp24)
@@ -57,7 +55,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
         ) {
             BaseButton(
                 onClick = onDismiss,
-                text = stringResource(Strings.common_cancel),
+                text = stringResource(Strings.common_no),
                 modifier = Modifier.weight(1f),
                 style = ButtonStyle.Secondary
             )

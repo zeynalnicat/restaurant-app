@@ -54,7 +54,10 @@ class LightTheme : BaseTheme() {
                     Color(0xFF338738)
                 )
             ),
-            label = Color(0x3C3C4399)
+            label = Color(0x3C3C4399),
+            badgeColor = Color(0xFFDCCB31),
+            badgeText = Color(0xFF100F0E),
+            badgeBorder = Color(0xFFD9C313),
 
         )
 

@@ -28,7 +28,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.ComposableProvider
@@ -65,6 +64,7 @@ fun RootView() {
                 || dest.hasRoute<AppRoute.Splash>()
                 || dest.hasRoute<AppRoute.HomeGraph.Menu>()
                 || dest.hasRoute<AppRoute.HomeGraph.Location>()
+                || dest.hasRoute<AppRoute.ReservationsGraph.Cart>()
     } ?: false
 
     val visibleTabs = remember(state.role) {
@@ -108,7 +108,7 @@ fun RootView() {
                                     if (!isSelected) {
                                         val authenticatedRoutes = listOf(
                                             AppRoute.Profile,
-                                            AppRoute.Reservations,
+                                            AppRoute.ReservationsGraph.Reservations,
                                             AppRoute.Cart
                                         )
                                         if (tab.route in authenticatedRoutes &&

@@ -53,4 +53,13 @@ interface ReservationsRepository {
     ): Result<WaiterReservationModel>
 
     suspend fun generateAnonymousFeedbackQr(reservationId: String): Result<AnonymousFeedbackQrModel>
+
+    suspend fun cancelReservation(reservationId: String): Result<Unit>
+
+    suspend fun editReservation(
+        reservationId: String,
+        date: String,
+        timeSlotId: String,
+        guestCount: Int,
+    ):Result<UserReservationModel>
 }

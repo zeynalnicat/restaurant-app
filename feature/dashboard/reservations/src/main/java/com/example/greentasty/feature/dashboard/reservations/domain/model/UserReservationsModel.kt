@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.reservations.domain.model
 
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.util.DateTimeUtils
 
 data class UserReservationModel(
@@ -38,23 +39,23 @@ data class UserReservationModel(
     }
 }
 
-enum class ReservationActions(val title: String) {
-    CANCEL("Cancel"),
-    EDIT("Edit"),
-    LEAVE_FEEDBACK("Leave feedback"),
-    UPDATE_FEEDBACK("Update feedback"),
-    PRE_ORDER("Pre-order"),
-    CREATE_ORDER("Create order"),
-    EDIT_ORDER("Edit order"),
-    EDIT_PRE_ORDER("Edit pre-order"),
-    ANONYMOUS_FEEDBACK("Close order")
+enum class ReservationActions(val title: Int) {
+    CANCEL(Strings.reservation_action_cancel),
+    EDIT(Strings.reservation_action_edit),
+    LEAVE_FEEDBACK(Strings.reservation_action_leave_feedback),
+    UPDATE_FEEDBACK(Strings.reservation_action_update_feedback),
+    PRE_ORDER(Strings.reservation_action_pre_order),
+    CREATE_ORDER(Strings.reservation_action_create_order),
+    EDIT_ORDER(Strings.reservation_action_edit_order),
+    EDIT_PRE_ORDER(Strings.reservation_action_edit_pre_order),
+    ANONYMOUS_FEEDBACK(Strings.reservation_action_close_order)
 }
 
-enum class ReservationStatus(val title: String) {
-    RESERVED("Reserved"),
-    CANCELLED("Cancelled"),
-    COMPLETED("Completed"),
-    IN_PROGRESS("In Progress"),
-    FINISHED("Finished"),
-    UNKNOWN("Unknown")
+enum class ReservationStatus(val title: Int) {
+    RESERVED(Strings.reservation_status_reserved),
+    CANCELLED(Strings.reservation_status_cancelled),
+    COMPLETED(Strings.reservation_status_completed),
+    IN_PROGRESS(Strings.reservation_status_in_progress),
+    FINISHED(Strings.reservation_status_finished),
+    UNKNOWN(Strings.reservation_status_unknown)
 }

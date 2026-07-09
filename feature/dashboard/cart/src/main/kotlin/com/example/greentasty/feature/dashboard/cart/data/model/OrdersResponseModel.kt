@@ -13,6 +13,8 @@ data class OrdersResponseModel(
     val reservationId: String?=null,
     @SerialName("locationName")
     val locationName: String?=null,
+    @SerialName("locationId")
+    val locationId:String? = null,
     @SerialName("address")
     val address: String?=null,
     @SerialName("date")

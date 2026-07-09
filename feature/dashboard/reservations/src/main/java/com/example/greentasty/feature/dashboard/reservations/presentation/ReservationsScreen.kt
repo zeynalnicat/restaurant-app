@@ -25,6 +25,9 @@ fun ReservationsScreen() {
         },
         navigateMenu = { locationId, reservationId ->
             navHostController.navigate(AppRoute.HomeGraph.Menu(locationId, reservationId))
+        },
+        navigateCart = { reservationId ->
+            navHostController.navigate(AppRoute.ReservationsGraph.Cart(reservationId))
         }
     )
 }

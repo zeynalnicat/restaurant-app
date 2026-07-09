@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -27,13 +28,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationActions
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
 import com.example.greentasty.uikit.components.ButtonStyle
+import com.example.greentasty.uikit.components.ConfirmationDialog
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseText
@@ -48,9 +52,27 @@ fun ReservationContainer(
     model: ReservationCardUiModel,
     postIntent: (ReservationsContract.Intent) -> Unit,
     navigateMenu: (String, String) -> Unit,
+    navigateCart: (String) -> Unit,
     isLoading: Boolean = false,
 ) {
     var isExpanded by remember { mutableStateOf(false) }
+
+    var showCancelDialog by remember { mutableStateOf(false) }
+
+    AnimatedVisibility(
+        visible = showCancelDialog
+    ) {
+        ConfirmationDialog(
+            onDismiss = {
+                showCancelDialog = false
+            },
+            onConfirm = {
+                postIntent(ReservationsContract.Intent.CancelReservation(model.reservationId))
+                showCancelDialog = false
+            },
+            confirmationText = stringResource(Strings.reservation_confirm_cancel),
+        )
+    }
 
     Box(
         modifier = Modifier
@@ -275,11 +297,15 @@ fun ReservationContainer(
 
                     val onClick: () -> Unit = when (action) {
                         ReservationActions.CANCEL -> {
-                            { }
+                            {
+                                showCancelDialog = true
+                            }
                         }
 
                         ReservationActions.EDIT -> {
-                            { }
+                            {
+                                  postIntent(ReservationsContract.Intent.EditReservation(model))
+                            }
                         }
 
                         ReservationActions.LEAVE_FEEDBACK -> {
@@ -298,13 +324,16 @@ fun ReservationContainer(
                             {
                                 navigateMenu(
                                     model.locationId ?: "",
-                                    model.reservationId
+                                    model.reservationId,
+
                                 )
                             }
                         }
 
                         ReservationActions.EDIT_PRE_ORDER -> {
-                            { }
+                            {
+                                navigateCart(model.reservationId)
+                            }
                         }
 
                         ReservationActions.EDIT_ORDER -> {
@@ -324,7 +353,7 @@ fun ReservationContainer(
 
                     BaseButton(
                         modifier = Modifier.weight(1f),
-                        text = action.title,
+                        text = stringResource(action.title),
                         style = style,
                         height = BaseTheme.dimens.dp40,
                         shape = RoundedCornerShape(BaseTheme.dimens.dp16),
@@ -345,6 +374,7 @@ private fun ReservationContainerPreview() {
     ReservationContainer(
         model = ReservationCardUiModel.mock,
         navigateMenu = { _, _ -> },
-        postIntent = {}
+        postIntent = {},
+        navigateCart = { }
     )
 }
