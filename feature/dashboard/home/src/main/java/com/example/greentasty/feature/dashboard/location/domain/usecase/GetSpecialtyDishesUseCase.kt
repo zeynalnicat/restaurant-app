@@ -15,13 +15,11 @@ class GetSpecialtyDishesUseCase(
 
 
     override suspend fun execute(params: Params): Result<Page<MenuDishModel>> {
-        return locationRepository.getSpecialtyDishes(params.locationId, params.page, params.size)
+        return locationRepository.getSpecialtyDishes(params.locationId)
     }
 
 
     data class Params(
         val locationId: String,
-        val page: Int,
-        val size: Int = 10
     )
 }

@@ -10,8 +10,6 @@ data class LocationResponseModel(
     val id: String? = null,
     @SerialName("address")
     val address: String?= null,
-    @SerialName("name")
-    val name: String?= null,
     @SerialName("description")
     val description: String?= null,
     @SerialName("totalCapacity")
@@ -22,8 +20,6 @@ data class LocationResponseModel(
     val imageUrl: String?= null,
     @SerialName("rating")
     val rating: Double?= null,
-    @SerialName("createdAt")
-    val createdAt: String?= null,
 
 
     )

@@ -90,7 +90,7 @@ fun HomeContent(
         }
 
         if (state.popularDishes.items.isEmpty() && state.popularDishes.isLoading) {
-            items(4) { index ->
+            items(4, key = { "loading_popular_$it" }) { index ->
                 val isLeft = index % 2 == 0
                 val isRight = !isLeft
                 Box(
@@ -113,7 +113,9 @@ fun HomeContent(
         paginatedItems(
             contentItems = state.popularDishes.items,
             isLoadingMore = state.popularDishes.isLoading,
-            key = { it.id },
+            key = { index, dish ->
+                if (dish.id.isEmpty()) "popular_dish_$index" else "dish_${dish.id}"
+            },
             columns = 2,
         ) { item, _ ->
             DishContainer(
@@ -147,7 +149,8 @@ fun HomeContent(
 
         items(
             span = { GridItemSpan(maxLineSpan) },
-            count = state.locations.size, key = { index -> state.locations[index].id }) {
+            count = state.locations.size,
+            key = { index -> "location_${state.locations[index].id}" }) {
 
             Box(
                 modifier = Modifier

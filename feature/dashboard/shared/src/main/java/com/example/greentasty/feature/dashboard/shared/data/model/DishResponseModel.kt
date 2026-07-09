@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class DishResponseModel(
 
-    @SerialName("dishId")
+    @SerialName("id")
     val id:String? = null,
     @SerialName("name")
     val name:String? = null,
