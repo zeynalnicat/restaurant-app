@@ -19,8 +19,7 @@ class FeedbackRepositoryImpl(
     override suspend fun getFeedbackDetails(reservationId: String): Result<WaiterDetailsModel> {
         return safeResult {
             val response = feedbackApi.fetchFeedbackDetails(reservationId)
-            val feedback =
-                response.data ?: throw AppException.HttpException(code = 500, response.message)
+            val feedback = response ?: throw AppException.HttpException(code = 500)
             feedback.toModel()
         }
     }
@@ -47,8 +46,7 @@ class FeedbackRepositoryImpl(
     override suspend fun getFeedback(reservationId: String): Result<List<FeedbackDetailModel>> {
         return safeResult {
             val response = feedbackApi.getFeedback(reservationId)
-            val feedbacks =
-                response.data ?: throw AppException.HttpException(code = 500, response.message)
+            val feedbacks = response ?: throw AppException.HttpException(code = 500)
             feedbacks.map { it.toModel() }
         }
     }

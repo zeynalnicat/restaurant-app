@@ -44,6 +44,8 @@ abstract class BaseRepository {
             )
         } catch (e: IOException) {
             throw AppException.NoInternetException(cause = e)
+        } catch (e: AppException) {
+            throw e
         } catch (e: Exception) {
             throw AppException.UnknownException(cause = e)
         }
