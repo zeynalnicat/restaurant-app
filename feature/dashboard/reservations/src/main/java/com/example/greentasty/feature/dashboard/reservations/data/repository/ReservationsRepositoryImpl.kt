@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.reservations.data.repository
 
 import com.example.greentasty.core.common.AppException
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
@@ -23,9 +24,16 @@ class ReservationsRepositoryImpl(
 
     override suspend fun getUserReservations(): Result<List<UserReservationModel>> {
         return safeResult {
-            val response = reservationsApi.fetchUserReservations()
-            val reservations = response.data ?: emptyList()
-            reservations.map { it.toModel() }
+            when (val response = reservationsApi.fetchUserReservations()) {
+                is NetworkResult.Failure -> {
+                    emptyList()
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.map { it.toModel() }
+                }
+            }
+
         }
     }
 
@@ -37,38 +45,66 @@ class ReservationsRepositoryImpl(
         size: Int
     ): Result<List<WaiterReservationModel>> {
         return safeResult {
-            val response = reservationsApi.fetchWaiterReservations(
+            when (val response = reservationsApi.fetchWaiterReservations(
                 date = date,
                 timeSlotId = timeSlotId,
                 tableId = tableId,
                 page = page,
                 size = size
-            )
-            val reservations = response.data ?: emptyList()
-            reservations.map { it.toModel() }
+            )) {
+                is NetworkResult.Failure -> {
+                    emptyList()
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.map { it.toModel() }
+                }
+            }
+
         }
     }
 
     override suspend fun getAvailableTimes(): Result<List<TimeSlotModel>> {
         return safeResult {
-            val response = reservationsApi.getAvailableTimes()
-            val timeSlots = response.data ?: emptyList()
-            timeSlots.map { it.toModel() }
+            when (val response = reservationsApi.getAvailableTimes()) {
+                is NetworkResult.Failure -> {
+                    emptyList()
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.map { it.toModel() }
+                }
+            }
         }
     }
 
     override suspend fun getTables(locationId: String): Result<List<TableModel>> {
         return safeResult {
-            val response = reservationsApi.fetchTables(locationId)
-            val tables = response.data ?: emptyList()
-            tables.map { it.toModel() }
+            when (val response = reservationsApi.fetchTables(locationId)) {
+                is NetworkResult.Failure -> {
+                    emptyList()
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.map { it.toModel() }
+                }
+            }
+
         }
     }
 
     override suspend fun searchCustomers(query: String): Result<List<CustomerModel>> {
         return safeResult {
-            val response = reservationsApi.searchCustomers(query)
-            response.data?.map { it.toModel() } ?: emptyList()
+            when (val response = reservationsApi.searchCustomers(query)) {
+                is NetworkResult.Failure -> {
+                    emptyList()
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.map { it.toModel() }
+                }
+            }
+
         }
     }
 
@@ -81,7 +117,7 @@ class ReservationsRepositoryImpl(
         guests: Int,
     ): Result<WaiterReservationModel> {
         return safeResult {
-            val response = reservationsApi.createReservation(
+            when (val response = reservationsApi.createReservation(
                 CreateReservationRequestDto(
                     guestType = guestType.title,
                     customerId = customerId,
@@ -90,24 +126,38 @@ class ReservationsRepositoryImpl(
                     date = date,
                     guests = guests,
                 )
-            )
-            response.data?.toModel()
-                ?: throw AppException.HttpException(code = 500, response.message)
+            )) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
+
         }
     }
 
     override suspend fun generateAnonymousFeedbackQr(reservationId: String): Result<AnonymousFeedbackQrModel> {
         return safeResult {
-            val response = reservationsApi.generateAnonymousFeedbackQr(reservationId)
-            response.data?.toModel()
-                ?: throw AppException.HttpException(code = 500, response.message)
+            when (val response = reservationsApi.generateAnonymousFeedbackQr(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
+
         }
     }
 
     override suspend fun cancelReservation(reservationId: String): Result<Unit> {
-         return safeResult {
-             reservationsApi.cancelReservation(reservationId)
-         }
+        return safeResult {
+            reservationsApi.cancelReservation(reservationId)
+        }
     }
 
     override suspend fun editReservation(
@@ -117,16 +167,22 @@ class ReservationsRepositoryImpl(
         guestCount: Int
     ): Result<UserReservationModel> {
         return safeResult {
-            val response = reservationsApi.editReservation(
+            when (val response = reservationsApi.editReservation(
                 reservationId,
                 EditReservationRequestDto(
                     date = date,
                     timeSlotId = timeSlotId,
                     guests = guestCount
                 )
-            )
-            response.data?.toModel()
-                ?: throw AppException.HttpException(code = 500, response.message)
+            )) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
         }
     }
 }

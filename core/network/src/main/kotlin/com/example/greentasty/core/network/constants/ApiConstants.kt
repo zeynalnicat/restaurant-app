@@ -69,9 +69,9 @@ object ApiConstants {
 
     const val RESERVATION_FEEDBACK = "$BASE_PATH/bookings/reservations/{id}/feedbacks"
 
-    const val USER_RESERVATIONS = "$BASE_PATH/bookings/my-reservations"
+    const val USER_RESERVATIONS = "$BASE_PATH/reservations"
 
-    const val WAITER_RESERVATIONS = "$BASE_PATH/bookings/waiter/reservations"
+    const val WAITER_RESERVATIONS = "$BASE_PATH/bookings/reservations/waiter"
     const val SEARCH_TABLES = "$BASE_PATH/bookings/tables"
     const val MAKE_RESERVATION = "$BASE_PATH/bookings/reservations"
 

@@ -5,10 +5,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class TimeSlotDto(
-    @SerialName("id")
+    @SerialName("timeSlotId")
     val id: String,
-    @SerialName("from")
+    @SerialName("timeFrom")
     val from: String,
-    @SerialName("to")
+    @SerialName("timeTo")
     val to: String
 )

@@ -8,13 +8,13 @@ import com.example.greentasty.feature.dashboard.book_table.domain.model.TimeSlot
 
 fun TableDto.toModel(): TableModel {
     return TableModel(
-        tableId = tableId,
-        tableNumber = tableNumber,
-        capacity = capacity,
-        locationAddress = locationAddress,
-        imageUrl = imageUrl,
-        date = DateTimeUtils.formatToDisplayDate(date),
-        availableSlots = availableSlots.map { it.toModel() }
+        tableId = tableId.orEmpty(),
+        tableNumber = tableNumber ?: 0,
+        capacity = capacity?: 0,
+        locationAddress = locationAddress.orEmpty(),
+        imageUrl = imageUrl.orEmpty(),
+        date = DateTimeUtils.formatToDisplayDate(date?:""),
+        availableSlots = availableSlots?.map { it.toModel() } ?: emptyList()
     )
 }
 

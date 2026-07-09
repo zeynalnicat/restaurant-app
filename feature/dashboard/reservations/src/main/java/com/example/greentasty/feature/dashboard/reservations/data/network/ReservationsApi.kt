@@ -1,7 +1,8 @@
 package com.example.greentasty.feature.dashboard.reservations.data.network
 
-import com.example.greentasty.core.common.NetworkResponseModel
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.network.constants.ApiConstants
+import com.example.greentasty.core.network.toResult
 import com.example.greentasty.feature.dashboard.reservations.data.model.AnonymousFeedbackQrResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CustomerDto
@@ -25,8 +26,8 @@ class ReservationsApi(
     private val httpClient: HttpClient
 ) {
 
-    suspend fun fetchUserReservations(): NetworkResponseModel<List<UserReservationsResponseModel>> {
-        return httpClient.get(ApiConstants.USER_RESERVATIONS).body()
+    suspend fun fetchUserReservations(): NetworkResult<List<UserReservationsResponseModel>> {
+        return httpClient.get(ApiConstants.USER_RESERVATIONS).toResult()
     }
 
     suspend fun fetchWaiterReservations(
@@ -35,65 +36,65 @@ class ReservationsApi(
         tableId: String? = null,
         page: Int = 0,
         size: Int = 10
-    ): NetworkResponseModel<List<WaiterReservationDto>> {
+    ): NetworkResult<List<WaiterReservationDto>> {
         return httpClient.get(ApiConstants.WAITER_RESERVATIONS) {
             parameter("date", date)
             parameter("timeSlotId", timeSlotId)
             parameter("tableId", tableId)
             parameter("page", page)
             parameter("size", size)
-        }.body()
+        }.toResult()
     }
 
-    suspend fun getAvailableTimes(): NetworkResponseModel<List<TimeSlotDto>> {
+    suspend fun getAvailableTimes(): NetworkResult<List<TimeSlotDto>> {
         return httpClient.get(ApiConstants.RESERVATION_TIMESLOTS).body()
     }
 
-    suspend fun fetchTables(locationId: String): NetworkResponseModel<List<TableDto>> {
+    suspend fun fetchTables(locationId: String): NetworkResult<List<TableDto>> {
         return httpClient.get(ApiConstants.LOCATION_TABLES.replace("{locationId}", locationId))
-            .body()
+            .toResult()
     }
 
-    suspend fun searchCustomers(query: String): NetworkResponseModel<List<CustomerDto>> {
+    suspend fun searchCustomers(query: String): NetworkResult<List<CustomerDto>> {
         return httpClient.get(ApiConstants.CUSTOMER_SEARCH) {
             parameter("search", query)
-        }.body()
+        }.toResult()
     }
 
     suspend fun createReservation(
         request: CreateReservationRequestDto,
-    ): NetworkResponseModel<WaiterReservationDto> {
+    ): NetworkResult<WaiterReservationDto> {
         return httpClient.post(ApiConstants.WAITER_RESERVATIONS) {
             setBody(request)
-        }.body()
+        }.toResult()
     }
 
     suspend fun generateAnonymousFeedbackQr(
         reservationId: String
-    ): NetworkResponseModel<AnonymousFeedbackQrResponseDto> {
+    ): NetworkResult<AnonymousFeedbackQrResponseDto> {
         return httpClient.post(
             ApiConstants.GENERATE_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
-        ).body()
+        ).toResult()
     }
 
     suspend fun cancelReservation(
         reservationId: String
-    ): NetworkResponseModel<Unit> {
+    ): NetworkResult<Unit> {
         return httpClient.delete(
             ApiConstants.RESERVATION_MODIFY.replace("{id}", reservationId)
-        ).body()
+        ).toResult()
 
     }
 
     suspend fun editReservation(
         reservationId: String,
         request: EditReservationRequestDto,
-    ): NetworkResponseModel<UserReservationsResponseModel> {
+    ): NetworkResult<UserReservationsResponseModel> {
         return httpClient.put(
             ApiConstants.RESERVATION_MODIFY.replace("{id}", reservationId)
         ) {
             setBody(request)
-        }.body()
+        }.toResult()
 
     }
 
