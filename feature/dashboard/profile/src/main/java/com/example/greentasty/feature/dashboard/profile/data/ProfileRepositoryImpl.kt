@@ -1,9 +1,11 @@
 package com.example.greentasty.feature.dashboard.profile.data
 
 import com.example.greentasty.core.common.AppException
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.profile.data.mapper.toModel
+import com.example.greentasty.feature.dashboard.profile.data.model.ProfileResponseModel
 import com.example.greentasty.feature.dashboard.profile.data.network.ProfileApi
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.repository.ProfileRepository
@@ -18,12 +20,18 @@ class ProfileRepositoryImpl(
 
     override suspend fun getProfile(): Result<ProfileModel> {
         return safeResult {
-            val response = profileApi.getProfile()
 
-            val data =
-                response.data ?: throw AppException.HttpException(code = 500, response.message)
+            when (val response = profileApi.getProfile()) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500)
+                }
 
-            data.toModel()
+                is NetworkResult.Success<ProfileResponseModel> -> {
+                    response.data.toModel()
+                }
+
+            }
+
 
         }
     }
@@ -34,6 +42,7 @@ class ProfileRepositoryImpl(
     ): Result<Unit> {
         return safeResult {
             val response = profileApi.changePassword(oldPassword, newPassword, confirmPassword)
+
             if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode)
         }
     }
