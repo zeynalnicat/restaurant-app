@@ -7,23 +7,15 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class OrderDishResponseModel(
 
-    @SerialName("itemId")
-    val itemId: String?=null,
     @SerialName("dishId")
     val dishId: String?=null,
     @SerialName("dishName")
     val dishName: String?=null,
-    @SerialName("imageUrl")
-    val imageUrl: String?=null,
-    @SerialName("price")
-    val price: Double?=null,
-    @SerialName("weight")
-    val weight: Double?=null,
-    @SerialName("quantity")
-    val quantity: Int?=null,
-    @SerialName("itemStatus")
-    val itemStatus: String? = null,
-    @SerialName("expectedReadyTime")
-    val expectedReadyTime: String? = null
+    @SerialName("dishImageUrl")
+    val dishImageUrl: String?=null,
+    @SerialName("dishPrice")
+    val dishPrice: String?=null,
+    @SerialName("dishQuantity")
+    val dishQuantity: Int?=null
 
 )
