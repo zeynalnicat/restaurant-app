@@ -3,11 +3,17 @@ package com.example.greentasty.core.network.constants
 
 object ApiConstants {
 
-    const val HOST = "14hmujl0v1.execute-api.eu-west-1.amazonaws.com"
+    const val HOST = "api-handler-run25-team1-microservices-dev.development.krci-dev.cloudmentor.academy"
     const val BASE_PATH = "/api/v1"
 
-    const val LOGIN = "$BASE_PATH/auth/signin"
-    const val REGISTER = "$BASE_PATH/auth/signup"
+
+    // Authentication
+    const val LOGIN = "$BASE_PATH/auth/sign-in"
+    const val REGISTER = "$BASE_PATH/auth/sign-up"
+    const val SIGN_OUT = "$BASE_PATH/auth/sign-out"
+    const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh-token"
+
+
     const val POPULAR_DISHES = "$BASE_PATH/dishes/popular"
 
     const val LOCATIONS = "$BASE_PATH/locations"
@@ -35,7 +41,7 @@ object ApiConstants {
     const val LOCATION_TABLES = "$BASE_PATH/locations/{locationId}/tables"
     const val WAITER_RESERVATIONS = "$BASE_PATH/bookings/waiter/reservations"
 
-    const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh"
+
 
     const val CART = "$BASE_PATH/pre-orders/cart"
 
@@ -49,7 +55,7 @@ object ApiConstants {
 
     const val PROFILE_UPDATE_PASSWORD = "$BASE_PATH/users/profile/password"
 
-    const val SIGN_OUT = "$BASE_PATH/auth/logout"
+
 
     const val MENU_PRE_ORDER_DISH = "$BASE_PATH/pre-orders/cart/{reservationId}/items"
 

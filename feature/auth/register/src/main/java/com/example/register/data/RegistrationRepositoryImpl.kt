@@ -1,5 +1,7 @@
 package com.example.register.data
 
+import com.example.greentasty.core.common.AppException
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.network.BaseRepository
 import com.example.register.domain.RegistrationRepository
 import org.koin.core.annotation.Single
@@ -16,13 +18,20 @@ class RegistrationRepositoryImpl(
         password: String
     ): Result<Unit> {
         return safeResult {
-            apiService.signUp(
+            when(val response = apiService.signUp(
                 firstName,
                 lastName,
                 email,
                 password
-            )
-        }.map { it.message.orEmpty() }
+            )) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
+                is NetworkResult.Success<*> ->{
+                    response.data
+                }
+            }
+        }
     }
 
 }

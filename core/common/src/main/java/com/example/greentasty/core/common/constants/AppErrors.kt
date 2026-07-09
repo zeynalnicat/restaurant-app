@@ -29,7 +29,10 @@ object AppErrors {
     const val INVALID_EMAIL =
         "Invalid email address. Please ensure it follows the format: username@domain.com"
 
-    const val INVALID_WARNING = "Invalid credentials. You have 1 attempt remaining before your account is temporarily locked."
+    const val INVALID_PASSWORD =
+        "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one digit, and one special character."
 
+    const val INVALID_WARNING =
+        "Invalid credentials. You have 1 attempt remaining before your account is temporarily locked."
 
 }
