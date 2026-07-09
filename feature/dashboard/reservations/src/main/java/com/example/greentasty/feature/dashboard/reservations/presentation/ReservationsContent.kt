@@ -25,6 +25,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSl
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.AnonymousFeedbackQrDialog
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.CloseOrderBottomSheet
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.EditReservationBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.NewReservationBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
@@ -53,6 +54,7 @@ fun ReservationsContent(
     postFeedbackIntent: (FeedbackContract.Intent) -> Unit,
     navigateBookTable: () -> Unit,
     navigateMenu: (String, String) -> Unit,
+    navigateCart: (String) -> Unit,
 ) {
 
     var showDatePicker by remember { mutableStateOf(value = false) }
@@ -145,6 +147,16 @@ fun ReservationsContent(
         )
     }
 
+    AnimatedVisibility(
+        visible = state.editedReservationModel != null
+    ) {
+        EditReservationBottomSheet(
+            sheetState = sheetState,
+            state = state,
+            postIntent = postIntent
+        )
+    }
+
     BasePullToRefresh(
         isRefreshing = state.isLoading && state.reservations.isNotEmpty(),
         onRefresh = { postIntent(ReservationsContract.Intent.Refresh) }
@@ -198,7 +210,8 @@ fun ReservationsContent(
                         model = ReservationCardUiModel.mock,
                         postIntent = postIntent,
                         navigateMenu = navigateMenu,
-                        isLoading = true
+                        isLoading = true,
+                        navigateCart = navigateCart
                     )
 
                     Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
@@ -234,6 +247,7 @@ fun ReservationsContent(
                 isWaiter = state.showWaiterVariant,
                 navigateMenu = navigateMenu,
                 postIntent = postIntent,
+                navigateCart = navigateCart
             )
         }
     }
@@ -266,7 +280,8 @@ fun NewReservationFormRefactoredPreview() {
         feedbackState = FeedbackContract.State(),
         postFeedbackIntent = {},
         navigateMenu = { _, _ -> },
-        navigateBookTable = {}
+        navigateBookTable = {},
+        navigateCart = {}
     )
 }
 
@@ -293,7 +308,8 @@ fun ReservationsContentPreview() {
         feedbackState = FeedbackContract.State(),
         postFeedbackIntent = {},
         navigateMenu = { _, _ -> },
-        navigateBookTable = {}
+        navigateBookTable = {},
+        navigateCart = { }
     )
 }
 
@@ -307,6 +323,7 @@ fun ReservationsEmptyContentPreview() {
         feedbackState = FeedbackContract.State(),
         postFeedbackIntent = {},
         navigateMenu = { _, _ -> },
-        navigateBookTable = {}
+        navigateBookTable = {},
+        navigateCart = {}
     )
 }

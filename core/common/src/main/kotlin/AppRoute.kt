@@ -15,7 +15,15 @@ sealed interface AppRoute {
     data object BookTable : AppRoute
 
     @Serializable
-    data object Reservations : AppRoute
+    data object ReservationsGraph : AppRoute {
+
+        @Serializable
+        data object Reservations : AppRoute
+
+        @Serializable
+        data class Cart(val reservationId: String = "") : AppRoute
+    }
+
 
     @Serializable
     data object HomeGraph : AppRoute

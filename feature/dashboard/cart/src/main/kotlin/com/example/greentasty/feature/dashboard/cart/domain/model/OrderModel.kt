@@ -4,6 +4,7 @@ data class OrderModel(
     val id: String,
     val reservationId: String,
     val locationName: String,
+    val locationId:String,
     val address: String,
     val date: String,
     val time: String,
@@ -23,7 +24,8 @@ data class OrderModel(
             tableNumber = 0,
             status = OrderStatus.UNKNOWN,
             items = emptyList(),
-            totalPrice = 0.0
+            totalPrice = 0.0,
+            locationId = ""
 
         )
     }

@@ -8,6 +8,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
@@ -34,7 +35,7 @@ fun StatusContainer(
             modifier = Modifier.padding(
                  horizontal = BaseTheme.dimens.dp16, vertical = BaseTheme.dimens.dp4
             ),
-            text = status.title,
+            text = stringResource(status.title),
             style = BaseTheme.style.s12Regular,
         )
 

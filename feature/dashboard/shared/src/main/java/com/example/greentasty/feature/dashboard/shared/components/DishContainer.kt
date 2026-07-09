@@ -1,6 +1,8 @@
 package com.example.greentasty.feature.dashboard.shared.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +29,7 @@ import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.modifier.applyIf
@@ -45,7 +48,6 @@ fun DishContainer(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-
     ) {
         CardContainer(
             modifier = Modifier
@@ -68,7 +70,7 @@ fun DishContainer(
                 return@CardContainer
             }
 
-            if(dish.imageUrl.isEmpty()){
+            if (dish.imageUrl.isEmpty()) {
                 Image(
                     painter = painterResource(Drawables.no_image),
                     contentDescription = dish.name,
@@ -79,7 +81,7 @@ fun DishContainer(
                         .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
 
                 )
-            }else{
+            } else {
                 AsyncImage(
                     model = dish.imageUrl,
                     contentDescription = dish.name,
@@ -93,7 +95,11 @@ fun DishContainer(
             }
 
 
-            Spacer(BaseTheme.dimens.dp16)
+            Spacer(BaseTheme.dimens.dp8)
+
+
+            Spacer(BaseTheme.dimens.dp8)
+
 
             Text(
                 text = dish.name,
@@ -103,6 +109,8 @@ fun DishContainer(
             )
 
             Spacer(BaseTheme.dimens.dp4)
+
+
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -133,6 +141,32 @@ fun DishContainer(
                     onClick = {
                         preOrder()
                     }
+                )
+            }
+
+
+        }
+
+        if (dish.quantity > 0) {
+
+            Box(
+                modifier = Modifier
+                    .padding(BaseTheme.dimens.dp16)
+                    .align(Alignment.TopStart)
+                    .border(
+                        BaseTheme.dimens.dp2,
+                        BaseTheme.palette.badgeBorder,
+                        RoundedCornerShape(BaseTheme.dimens.dp8)
+                    )
+                    .background(BaseTheme.palette.badgeColor, RoundedCornerShape(BaseTheme.dimens.dp8))
+                    .clip(RoundedCornerShape(BaseTheme.dimens.dp8))
+                    .padding(horizontal = BaseTheme.dimens.dp10, vertical = BaseTheme.dimens.dp4)
+            ) {
+                BaseText(
+                    text = dish.quantity.toString(),
+                    color = BaseTheme.palette.badgeText,
+                    style = BaseTheme.style.s16SemiBold,
+                    modifier = Modifier.align(Alignment.Center)
                 )
             }
 

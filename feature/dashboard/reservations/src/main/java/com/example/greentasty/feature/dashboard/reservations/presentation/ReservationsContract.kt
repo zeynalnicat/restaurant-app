@@ -11,6 +11,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSl
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
+import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
 
 
 sealed interface ReservationsContract {
@@ -40,8 +41,6 @@ sealed interface ReservationsContract {
 
         data object CloseNewReservationSheet : Intent
 
-        // ReservationSelected and GetReservationFeedback are kept here because
-        // ReservationContainer dispatches them; ReservationsScreen bridges them to FeedbackViewModel.
         data class ReservationSelected(val reservationId: String) : Intent
 
         data class GetReservationFeedback(val reservationId: String) : Intent
@@ -55,6 +54,14 @@ sealed interface ReservationsContract {
         data object DismissQrDialog : Intent
 
         data object Refresh : Intent
+
+        data class CancelReservation(val reservationId:String):Intent
+
+        data class EditReservation(val reservation: ReservationCardUiModel):Intent
+
+        data object CloseEditReservationSheet: Intent
+
+        data object SubmitEditReservation: Intent
     }
 
     sealed interface Effect : UiEffect
@@ -65,6 +72,7 @@ sealed interface ReservationsContract {
         val isLoading: Boolean = false,
         val selectedDate: String = "",
         val availableTimeSlots: List<TimeSlotModel> = emptyList(),
+        val guestCount: Int = 2,
         val selectedTimeSlot: TimeSlotModel? = null,
         val availableTables: List<TableModel> = emptyList(),
         val selectedTable: TableModel? = null,
@@ -82,7 +90,9 @@ sealed interface ReservationsContract {
         val locationAddress: String? = null,
         val showCloseOrderSheet: Boolean = false,
         val qrBitmap: ImageBitmap? = null,
-        val showQrDialog: Boolean = false
+        val showQrDialog: Boolean = false,
+        val editedReservationModel: ReservationCardUiModel? = null,
+
     ) : UiState {
 
         val activeDisplayDate: String get() = DateTimeUtils.formatToDisplayDate(selectedDate)

@@ -28,6 +28,7 @@ import com.example.greentasty.core.common.util.toCleanString
 import com.example.greentasty.feature.dashboard.cart.domain.model.OrderModel
 import com.example.greentasty.feature.dashboard.cart.presentation.CartContract
 import com.example.greentasty.uikit.components.CardContainer
+import com.example.greentasty.uikit.components.ConfirmationDialog
 import com.example.greentasty.uikit.components.base.BaseIconButton
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
@@ -49,12 +50,12 @@ fun SubmittedDishContainer(
         visible = showCancelDialog
     ) {
         ConfirmationDialog(
-            orderIndex = index + 1,
             onDismiss = { showCancelDialog = false },
             onConfirm = {
                 postIntent(CartContract.Intent.CancelOrder(cartModel.reservationId))
                 showCancelDialog = false
-            }
+            },
+            confirmationText = stringResource(Strings.cart_cancel_order_message, (index+1).toString()),
         )
     }
 

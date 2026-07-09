@@ -9,7 +9,7 @@ import com.example.greentasty.feature.dashboard.cart.domain.model.OrderModel
 sealed interface CartContract {
 
     sealed interface Intent : UiIntent {
-        data object FetchOrders : Intent
+        data class FetchOrders(val reservationId:String) : Intent
 
         data class EditPreOrder(val reservationId:String): Intent
 
@@ -21,8 +21,10 @@ sealed interface CartContract {
 
         data class ModifyQuantity(val reservationId:String,val dishId:String,val delta:Int) : Intent
 
+        data class AddDish(val reservationId:String,val locationId:String) : Intent
 
         data class DeleteDish(val reservationId:String,val dishId:String) : Intent
+
 
         data class SubmitOrder(val reservationId:String) : Intent
 
@@ -35,11 +37,15 @@ sealed interface CartContract {
     }
 
 
-    sealed interface Effect : UiEffect
+    sealed interface Effect : UiEffect {
+        data class NavigateMenu(val locationId:String,val reservationId:String) : Effect
+    }
+
     data class State(
         val cart: CartModel = CartModel.EMPTY,
         val isLoading: Boolean = false,
         val selectedPreOrder: OrderModel? = null,
+        val filterByReservationId: String = ""
 
         ) : UiState
 

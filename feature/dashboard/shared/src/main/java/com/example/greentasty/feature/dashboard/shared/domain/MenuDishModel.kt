@@ -9,6 +9,7 @@ data class MenuDishModel(
     val locationId:String,
     val category: String = "",
     val state: DishState,
+    val quantity: Int = 0,
 ) {
 
     companion object {

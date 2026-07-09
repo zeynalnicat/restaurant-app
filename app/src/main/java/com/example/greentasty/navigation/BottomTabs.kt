@@ -30,8 +30,8 @@ enum class BottomTabs(
         icon = Drawables.icon_cart,
     ),
     Reservations(
-        AppRoute.Reservations,
-        AppRoute.Reservations::class,
+        AppRoute.ReservationsGraph.Reservations,
+        AppRoute.ReservationsGraph::class,
         Strings.reservations_title,
         Drawables.icon_reservation
     ),

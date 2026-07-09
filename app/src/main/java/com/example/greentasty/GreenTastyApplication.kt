@@ -37,7 +37,8 @@ class GreenTastyApplication : Application() {
                 DatabaseModule().module,
                 RootModule().module,
                 CartModule().module,
-                CommonModule().module
+                CommonModule().module,
+                SharedModule().module
             )
         }
     }

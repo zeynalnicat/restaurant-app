@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
+import com.example.greentasty.feature.dashboard.reservations.data.model.EditReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.network.ReservationsApi
 import com.example.greentasty.feature.dashboard.reservations.domain.model.AnonymousFeedbackQrModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
@@ -98,6 +99,32 @@ class ReservationsRepositoryImpl(
     override suspend fun generateAnonymousFeedbackQr(reservationId: String): Result<AnonymousFeedbackQrModel> {
         return safeResult {
             val response = reservationsApi.generateAnonymousFeedbackQr(reservationId)
+            response.data?.toModel()
+                ?: throw AppException.HttpException(code = 500, response.message)
+        }
+    }
+
+    override suspend fun cancelReservation(reservationId: String): Result<Unit> {
+         return safeResult {
+             reservationsApi.cancelReservation(reservationId)
+         }
+    }
+
+    override suspend fun editReservation(
+        reservationId: String,
+        date: String,
+        timeSlotId: String,
+        guestCount: Int
+    ): Result<UserReservationModel> {
+        return safeResult {
+            val response = reservationsApi.editReservation(
+                reservationId,
+                EditReservationRequestDto(
+                    date = date,
+                    timeSlotId = timeSlotId,
+                    guests = guestCount
+                )
+            )
             response.data?.toModel()
                 ?: throw AppException.HttpException(code = 500, response.message)
         }

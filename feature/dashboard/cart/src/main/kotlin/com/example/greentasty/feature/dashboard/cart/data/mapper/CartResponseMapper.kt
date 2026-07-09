@@ -36,7 +36,8 @@ fun OrdersResponseModel.toModel(): OrderModel {
             else -> OrderStatus.UNKNOWN
         },
         items = items?.map { it.toModel() } ?: emptyList(),
-        totalPrice = totalPrice ?: 0.0
+        totalPrice = totalPrice ?: 0.0,
+        locationId = locationId ?: ""
     )
 }
 

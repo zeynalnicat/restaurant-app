@@ -15,6 +15,7 @@
     <string name="common_language_azerbaijan">Азербайджанский</string>
     <string name="common_language_english">Английский</string>
     <string name="common_language_russian">Русский</string>
+    <string name="common_confirm">Подтвердить</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -161,6 +162,9 @@
     <string name="reservation_slots_available">Доступно слотов на %2$s: %1$d</string>
     <string name="reservations_feedback_title">Оставить отзыв</string>
     <string name="reservations_feedback_subtitle">Пожалуйста, оцените ваш опыт ниже</string>
+    <string name="reservations_edit">Редактировать бронирование</string>
+    <string name="reservation_success_edit">Ваше бронирование успешно изменено!</string>
+
 
     <!-- Reservations -->
     <string name="reservations_title">Бронирования</string>
@@ -180,7 +184,29 @@
     <string name="reservation_update_feedback">Обновить отзыв</string>
     <string name="reservation_update_feedback_success">Ваш отзыв успешно обновлён!</string>
 
+    <string name="reservation_feedback_cuisine">Кулинарный опыт</string>
+    <string name="reservation_feedback_service">Качество обслуживания</string>
+    <string name="reservation_confirm_cancel">Вы уверены, что отмените это бронирование?</string>
+    <string name="reservation_success_cancel">Ваша бронь успешно отменена!</string>
+
     <string name="reservations_swipe_to_close_order">Проведите, чтобы закрыть заказ</string>
+
+    <string name="reservation_action_cancel">Отменить</string>
+    <string name="reservation_action_edit">Редактировать</string>
+    <string name="reservation_action_leave_feedback">Оставить отзыв</string>
+    <string name="reservation_action_update_feedback">Обновить отзыв</string>
+    <string name="reservation_action_pre_order">Предварительный заказ</string>
+    <string name="reservation_action_create_order">Создать заказ</string>
+    <string name="reservation_action_edit_order">Редактировать заказ</string>
+    <string name="reservation_action_edit_pre_order">Редактировать предварительный заказ</string>
+    <string name="reservation_action_close_order">Закрыть заказ</string>
+
+    <string name="reservation_status_reserved">Зарезервировано</string>
+    <string name="reservation_status_cancelled">Отменено</string>
+    <string name="reservation_status_completed">Завершено</string>
+    <string name="reservation_status_in_progress">В процессе</string>
+    <string name="reservation_status_finished">Завершено</string>
+    <string name="reservation_status_unknown">Неизвестно</string>
 
     <string name="reservations_order_details_title">Детали заказа</string>
     <string name="reservations_order_details_table">Столик</string>

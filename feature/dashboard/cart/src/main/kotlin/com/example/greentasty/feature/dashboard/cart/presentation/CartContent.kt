@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -25,11 +24,10 @@ import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
 import com.example.greentasty.feature.dashboard.cart.presentation.components.NotSubmittedDishContainer
 import com.example.greentasty.feature.dashboard.cart.presentation.components.NotSubmittedSection
 import com.example.greentasty.feature.dashboard.cart.presentation.components.SubmittedSection
-import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.NoContentContainer
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseBottomSheet
-import com.example.greentasty.uikit.components.base.BaseButton
+import com.example.greentasty.uikit.components.base.BaseIconButton
 import com.example.greentasty.uikit.components.base.BasePullToRefresh
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
@@ -41,16 +39,15 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun CartContent(
     state: CartContract.State,
     postIntent: (CartContract.Intent) -> Unit,
-    navigateReservations: () -> Unit
+    navigateReservations: () -> Unit,
+    navigateBack: () -> Unit
 ) {
 
     val scrollState = rememberScrollState()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
 
-    LaunchedEffect(Unit) {
-        postIntent(CartContract.Intent.FetchOrders)
-    }
+
 
     BasePullToRefresh(
         isRefreshing = state.isLoading && (state.cart.draftOrders.isNotEmpty() || state.cart.submittedOrders.isNotEmpty()),
@@ -64,14 +61,29 @@ fun CartContent(
                 .verticalScroll(scrollState)
         ) {
 
-            BaseText(
-                text = stringResource(Strings.cart_title),
-                style = BaseTheme.style.s32Medium,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp16),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (state.filterByReservationId.isNotEmpty()) {
+                    BaseIconButton(
+                        onClick = navigateBack,
+                        iconRes = Drawables.icon_back,
+                        color = BaseTheme.palette.neutral900
+                    )
+                }
+                BaseText(
+                    text = stringResource(Strings.cart_title),
+                    style = BaseTheme.style.s32Medium,
+                )
+            }
+
+
 
             Spacer(BaseTheme.dimens.dp24)
 
-            if (state.cart == CartModel.EMPTY && !state.isLoading ) {
+            if (state.cart == CartModel.EMPTY && !state.isLoading) {
                 Box(
                     modifier = Modifier.weight(1f),
                     contentAlignment = Alignment.Center
@@ -106,7 +118,7 @@ fun CartContent(
 
                 NotSubmittedSection(
                     state = state,
-                    postIntent = postIntent
+                    postIntent = postIntent,
                 )
 
                 Spacer(BaseTheme.dimens.dp16)
@@ -150,15 +162,15 @@ fun CartContent(
 
 
                             Spacer(BaseTheme.dimens.dp8)
-                            BaseButton(
-                                modifier = Modifier.fillMaxWidth(),
-                                style = ButtonStyle.Secondary,
-                                leadingIconRes = Drawables.icon_plus,
-                                text = stringResource(Strings.cart_add_dishes),
-                                onClick = {}
-                            )
+//                            BaseButton(
+//                                modifier = Modifier.fillMaxWidth(),
+//                                style = ButtonStyle.Secondary,
+//                                leadingIconRes = Drawables.icon_plus,
+//                                text = stringResource(Strings.cart_add_dishes),
+//                                onClick = {}
+//                            )
 
-                            Spacer(BaseTheme.dimens.dp10)
+//                            Spacer(BaseTheme.dimens.dp10)
 
                             Row(
                                 modifier = Modifier.fillMaxWidth(),

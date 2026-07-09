@@ -64,4 +64,7 @@ object ApiConstants {
     const val GENERATE_ANONYMOUS_FEEDBACK_QR = "$BASE_PATH/bookings/reservations/{id}/feedback/anonymous/qr/generate"
     const val SUBMIT_ANONYMOUS_FEEDBACK_QR = "$BASE_PATH/bookings/reservations/{id}/feedback/anonymous/qr"
 
+    const val RESERVATION_MODIFY = "$BASE_PATH/bookings/reservations/{id}"
+
+
 }

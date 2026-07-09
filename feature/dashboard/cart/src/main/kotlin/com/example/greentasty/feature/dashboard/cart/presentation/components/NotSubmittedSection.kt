@@ -27,7 +27,7 @@ fun NotSubmittedSection(
 
         NotSubmittedOrderContainer(
             state = state,
-            postIntent = postIntent
+            postIntent = postIntent,
         )
 
     }

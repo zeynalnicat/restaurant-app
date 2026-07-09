@@ -1,6 +1,8 @@
 package com.example.greentasty.feature.dashboard.shared.domain
 
-enum class FeedbackType(val title: String) {
-    SERVICE_QUALITY("Service Quality"),
-    CUISINE_EXPERIENCE("Cuisine Experience")
+import com.example.greentasty.core.common.constants.Strings
+
+enum class FeedbackType(val title: Int) {
+    SERVICE_QUALITY(Strings.reservation_feedback_service),
+    CUISINE_EXPERIENCE(Strings.reservation_feedback_cuisine)
 }

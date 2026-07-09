@@ -65,7 +65,8 @@ fun GiveFeedbackBottomSheet(
             )
 
             BaseText(
-                text = stringResource(Strings.reservations_feedback_title),
+                text = if (state.isUpdateMode) stringResource(Strings.reservation_update_feedback) else
+                    stringResource(Strings.reservations_feedback_title),
                 style = BaseTheme.style.s20Medium,
             )
 
@@ -81,7 +82,7 @@ fun GiveFeedbackBottomSheet(
             Spacer(BaseTheme.dimens.dp16)
 
             BaseTabView(
-                tabs = FeedbackType.entries.map { it.title },
+                tabs = FeedbackType.entries.map { stringResource(it.title) },
                 selectedIndex = state.selectedFeedbackTab.ordinal,
                 onTabSelected = {
                     scope.launch { pagerState.animateScrollToPage(it) }
