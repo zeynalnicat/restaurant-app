@@ -20,7 +20,7 @@ class SecureTokenStorage(
 ) : TokenStorage {
 
     private val REFRESH_TOKEN = stringPreferencesKey("refresh_token")
-    private val ID_TOKEN = stringPreferencesKey("id_token")
+    private val ACCESS_TOKEN = stringPreferencesKey("access_token")
 
     val refreshTokenFlow: Flow<String?> = context.dataStore.data
         .map { prefs ->
@@ -29,9 +29,9 @@ class SecureTokenStorage(
         }
 
 
-    val idTokenFlow: Flow<String?> = context.dataStore.data
+    val accessTokenFlow: Flow<String?> = context.dataStore.data
         .map { prefs ->
-            val encrypted = prefs[ID_TOKEN]
+            val encrypted = prefs[ACCESS_TOKEN]
             if (encrypted == null) null else cryptoManager.decrypt(encrypted)
         }
 
@@ -51,17 +51,17 @@ class SecureTokenStorage(
     }
 
 
-    override suspend fun saveIdToken(token: String) {
+    override suspend fun saveAccessToken(token: String) {
         val encrypted = cryptoManager.encrypt(token)
 
         context.dataStore.edit { prefs ->
-            prefs[ID_TOKEN] = encrypted
+            prefs[ACCESS_TOKEN] = encrypted
         }
     }
 
-    override suspend fun getIdToken(): String? {
+    override suspend fun getAccessToken(): String? {
         val prefs = context.dataStore.data.first()
-        val encrypted = prefs[ID_TOKEN] ?: return null
+        val encrypted = prefs[ACCESS_TOKEN] ?: return null
 
         return cryptoManager.decrypt(encrypted)
     }

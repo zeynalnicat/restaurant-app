@@ -5,7 +5,9 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginAsGuestUseCase
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
+import com.example.validation.model.ValidationStatus
 import com.example.validation.util.FieldValidator
+import com.example.validation.util.PasswordValidator
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -58,6 +60,13 @@ class LoginViewModel(
 
         if (FieldValidator.validateEmail(currentState.email) != null) {
             setState { copy(emailFieldError = AppErrors.INVALID_EMAIL, isLoading = false) }
+            hideLoading()
+            return
+        }
+
+        if(PasswordValidator.validate(currentState.password).any { it.status != ValidationStatus.PASSED }){
+            setState { copy(passwordFieldError = AppErrors.INVALID_PASSWORD, isLoading = false) }
+            hideLoading()
             return
         }
 
