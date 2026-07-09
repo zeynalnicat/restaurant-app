@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.reservations.data.model
+package com.example.greentasty.feature.dashboard.shared.data.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -21,4 +21,3 @@ data class FeedbackDetailResponseDto(
 
 
 )
-

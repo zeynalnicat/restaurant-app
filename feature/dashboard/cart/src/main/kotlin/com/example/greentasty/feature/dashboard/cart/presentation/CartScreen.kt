@@ -27,7 +27,7 @@ fun CartScreen(
             when (effect) {
                 is CartContract.Effect.NavigateMenu -> {
                     navHost.navigate(
-                        AppRoute.HomeGraph.Menu(
+                        AppRoute.Menu(
                             reservationId = effect.reservationId,
                             locationId = effect.locationId
                         )

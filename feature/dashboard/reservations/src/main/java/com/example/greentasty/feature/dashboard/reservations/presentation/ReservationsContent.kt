@@ -26,7 +26,6 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.UserRe
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.AnonymousFeedbackQrDialog
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.CloseOrderBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.EditReservationBottomSheet
-import com.example.greentasty.feature.dashboard.reservations.presentation.components.GiveFeedbackBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.NewReservationBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
@@ -35,6 +34,8 @@ import com.example.greentasty.feature.dashboard.reservations.presentation.compon
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.WaiterGreetingBox
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
+import com.example.greentasty.feature.dashboard.shared.presentation.FeedbackContract
+import com.example.greentasty.feature.dashboard.shared.presentation.components.GiveFeedbackBottomSheet
 import com.example.greentasty.uikit.components.base.BaseDatePicker
 import com.example.greentasty.uikit.components.base.BaseOptionPicker
 import com.example.greentasty.uikit.components.base.BasePullToRefresh
@@ -49,6 +50,8 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun ReservationsContent(
     state: ReservationsContract.State,
     postIntent: (ReservationsContract.Intent) -> Unit,
+    feedbackState: FeedbackContract.State,
+    postFeedbackIntent: (FeedbackContract.Intent) -> Unit,
     navigateBookTable: () -> Unit,
     navigateMenu: (String, String) -> Unit,
     navigateCart: (String) -> Unit,
@@ -59,7 +62,6 @@ fun ReservationsContent(
     var showTablePicker by remember { mutableStateOf(value = false) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
 
 
     if (showDatePicker) {
@@ -110,11 +112,7 @@ fun ReservationsContent(
             details = reservation.toCloseOrderDetails(),
             isLoading = state.isLoading,
             onCloseOrderRequested = {
-                postIntent(
-                    ReservationsContract.Intent.SwipeToClose(
-                        reservation.reservationId
-                    )
-                )
+                postIntent(ReservationsContract.Intent.SwipeToClose(reservation.reservationId))
             },
             onDismissRequest = { postIntent(ReservationsContract.Intent.CloseOrderSheetDismissed) }
         )
@@ -140,12 +138,13 @@ fun ReservationsContent(
     }
 
     AnimatedVisibility(
-        visible = state.selectedReservationId.isNotEmpty(),
+        visible = feedbackState.reservationId.isNotEmpty(),
     ) {
         GiveFeedbackBottomSheet(
             sheetState = sheetState,
-            postIntent = postIntent,
-            state = state, )
+            postIntent = postFeedbackIntent,
+            state = feedbackState,
+        )
     }
 
     AnimatedVisibility(
@@ -278,6 +277,8 @@ fun NewReservationFormRefactoredPreview() {
             showWaiterVariant = true
         ),
         postIntent = {},
+        feedbackState = FeedbackContract.State(),
+        postFeedbackIntent = {},
         navigateMenu = { _, _ -> },
         navigateBookTable = {},
         navigateCart = {}
@@ -304,6 +305,8 @@ fun ReservationsContentPreview() {
             hasLoadedReservations = true
         ),
         postIntent = {},
+        feedbackState = FeedbackContract.State(),
+        postFeedbackIntent = {},
         navigateMenu = { _, _ -> },
         navigateBookTable = {},
         navigateCart = { }
@@ -317,6 +320,8 @@ fun ReservationsEmptyContentPreview() {
     ReservationsContent(
         state = ReservationsContract.State(),
         postIntent = {},
+        feedbackState = FeedbackContract.State(),
+        postFeedbackIntent = {},
         navigateMenu = { _, _ -> },
         navigateBookTable = {},
         navigateCart = {}

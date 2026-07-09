@@ -31,6 +31,8 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.ComposableProvider
+import com.example.greentasty.core.common.DeepLinkEvent
+import com.example.greentasty.core.common.DeepLinkHandler
 import com.example.greentasty.core.common.model.AccountInfo
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
@@ -43,6 +45,7 @@ import com.example.greentasty.uikit.components.providers.MultiProvider
 import com.example.greentasty.uikit.components.rememberAuthGuard
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 private val waiterTabs = setOf(BottomTabs.Home, BottomTabs.Reservations, BottomTabs.Profile)
 
@@ -62,8 +65,8 @@ fun RootView() {
         dest.hasRoute<AppRoute.Login>()
                 || dest.hasRoute<AppRoute.Register>()
                 || dest.hasRoute<AppRoute.Splash>()
-                || dest.hasRoute<AppRoute.HomeGraph.Menu>()
-                || dest.hasRoute<AppRoute.HomeGraph.Location>()
+                || dest.hasRoute<AppRoute.Menu>()
+                || dest.hasRoute<AppRoute.Location>()
                 || dest.hasRoute<AppRoute.ReservationsGraph.Cart>()
     } ?: false
 
@@ -74,12 +77,34 @@ fun RootView() {
     val authGuard = rememberAuthGuard(navController)
     authGuard.AuthSheet()
 
-    LaunchedEffect(currentBackStackEntry) {
-        val stack = navController.currentBackStack.value
-            .mapNotNull { it.destination.route }
-        println("🧭 Back stack: $stack")
-        println("🎯 Current: ${currentBackStackEntry?.destination?.route}")
-        println("📐 Hierarchy: ${currentBackStackEntry?.destination?.hierarchy?.map { it.route }?.toList()}")
+    val deepLinkHandler: DeepLinkHandler = koinInject()
+
+    LaunchedEffect(Unit) {
+        deepLinkHandler.events.collect { event ->
+            when (event) {
+                is DeepLinkEvent.AnonymousFeedback -> {
+                    navController.navigate(
+                        AppRoute.Home(
+                            anonymousFeedbackReservationId = event.reservationId,
+                            anonymousFeedbackToken = event.token,
+                        )
+                    ) {
+                        // Reset to Home tab, don't stack duplicates
+                        popUpTo(AppRoute.HomeGraph) {
+                            inclusive = false
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                    }
+                    deepLinkHandler.consumeEvent()
+                }
+
+                is DeepLinkEvent.Unknown -> {
+                    // Ignore silently — could add logging here later
+                    deepLinkHandler.consumeEvent()
+                }
+            }
+        }
     }
 
     BaseScaffold(
@@ -117,7 +142,7 @@ fun RootView() {
                                             authGuard.toggleShowSheet()
                                         } else {
                                             navController.navigate(tab.route) {
-                                                popUpTo(AppRoute.HomeGraph.Home) {
+                                                popUpTo<AppRoute.Home> {
                                                     saveState = true
                                                 }
                                                 launchSingleTop = true

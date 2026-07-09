@@ -13,9 +13,6 @@ import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.database.SessionManager
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestDetailEntity
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestEntity
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
@@ -24,13 +21,9 @@ import com.example.greentasty.feature.dashboard.reservations.domain.usecase.Crea
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.EditReservationUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GenerateAnonymousFeedbackQrUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
-import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationFeedbackUseCase
-import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationWaiterDetailsUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationsUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetTablesUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SearchCustomersUseCase
-import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SubmitFeedbackUseCase
-import com.example.greentasty.feature.dashboard.reservations.domain.usecase.UpdateReservationFeedbackUseCase
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract.NewReservationForm
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import com.google.zxing.BarcodeFormat
@@ -54,22 +47,17 @@ class ReservationsViewModel(
     private val getAvailableTimesUseCase: GetAvailableTimesUseCase,
     private val getTablesUseCase: GetTablesUseCase,
     private val reservationsRepository: ReservationsRepository,
-    private val getFeedbackDetailsUseCase: GetReservationWaiterDetailsUseCase,
-    private val submitFeedbackUseCase: SubmitFeedbackUseCase,
-    private val getReservationFeedbackUseCase: GetReservationFeedbackUseCase,
-    private val updateReservationFeedbackUseCase: UpdateReservationFeedbackUseCase,
     private val searchCustomersUseCase: SearchCustomersUseCase,
     private val createReservationUseCase: CreateReservationUseCase,
     private val cancelReservationUseCase: CancelReservationUseCase,
     private val generateAnonymousFeedbackQrUseCase: GenerateAnonymousFeedbackQrUseCase,
     private val editReservationUseCase: EditReservationUseCase,
     private val sessionManager: SessionManager,
-) :
-    BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
-        ReservationsContract.State(
-            selectedDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()),
-        )
-    ) {
+) : BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
+    ReservationsContract.State(
+        selectedDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()),
+    )
+) {
 
     private var customerSearchJob: Job? = null
 
@@ -84,15 +72,12 @@ class ReservationsViewModel(
             is ReservationsContract.Intent.DateChanged -> {
                 val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
                 val formattedDate = formatter.format(Date(intent.date))
-
                 setState { copy(selectedDate = formattedDate) }
             }
 
             is ReservationsContract.Intent.TimeChanged -> {
                 setState {
-                    copy(
-                        selectedTimeSlot = if (selectedTimeSlot?.id == intent.slot?.id) null else intent.slot
-                    )
+                    copy(selectedTimeSlot = if (selectedTimeSlot?.id == intent.slot?.id) null else intent.slot)
                 }
             }
 
@@ -102,54 +87,10 @@ class ReservationsViewModel(
                 }
             }
 
-            is ReservationsContract.Intent.FeedbackTypeChanged -> {
-                setState { copy(selectedFeedbackTab = intent.type) }
-            }
-
-            is ReservationsContract.Intent.FeedbackCommentChanged -> {
-                if (intent.aboutServiceQuality) {
-                    setState { copy(serviceComment = intent.comment) }
-                    return
-                }
-                setState { copy(cuisineComment = intent.comment) }
-            }
-
-            is ReservationsContract.Intent.ReservationSelected -> {
-                setState { copy(selectedReservationId = intent.reservationId) }
-                getFeedbackWaiterDetails()
-            }
-
-            is ReservationsContract.Intent.ClearSelectedReservation -> {
-                setState {
-                    copy(
-                        selectedReservationId = "",
-                        cuisineComment = "",
-                        serviceComment = "",
-                        selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
-                        updateFeedback = false,
-                    )
-                }
-            }
-
-            ReservationsContract.Intent.SubmitFeedback -> {
-                submitFeedback()
-            }
-
-            is ReservationsContract.Intent.GetReservationFeedback -> {
-                setState {
-                    copy(
-                        selectedReservationId = intent.reservationId,
-                        updateFeedback = true
-                    )
-                }
-                getReservationFeedback()
-            }
-
             is ReservationsContract.Intent.CloseOrder -> {
                 val selectedReservation =
                     currentState.reservations.filterIsInstance<ReservationsContract.ReservationListItem.Waiter>()
                         .map { it.data }.find { it.reservationId == intent.reservationId }
-
                 setState {
                     copy(
                         showCloseOrderSheet = true,
@@ -160,20 +101,12 @@ class ReservationsViewModel(
 
             ReservationsContract.Intent.CloseOrderSheetDismissed -> {
                 setState {
-                    copy(
-                        showCloseOrderSheet = false,
-                        selectedForCloseOrder = null
-                    )
+                    copy(showCloseOrderSheet = false, selectedForCloseOrder = null)
                 }
             }
 
             ReservationsContract.Intent.DismissQrDialog -> {
-                setState {
-                    copy(
-                        showQrDialog = false,
-                        qrBitmap = null
-                    )
-                }
+                setState { copy(showQrDialog = false, qrBitmap = null) }
             }
 
             is ReservationsContract.Intent.SwipeToClose -> {
@@ -182,10 +115,6 @@ class ReservationsViewModel(
                 // fake loading and delay to see animation
                 setState { copy(showCloseOrderSheet = false, selectedForCloseOrder = null) }
                 generateAnonymousFeedbackQr(intent.id)
-            }
-
-            ReservationsContract.Intent.UpdateFeedback -> {
-                updateFeedback()
             }
 
             ReservationsContract.Intent.SearchReservations -> {
@@ -209,11 +138,7 @@ class ReservationsViewModel(
                 customerSearchJob?.cancel()
                 if (intent.name.isBlank() || currentState.newReservationForm.customerType != CustomerType.EXISTING_CUSTOMER) {
                     setState {
-                        copy(
-                            newReservationForm = newReservationForm.copy(
-                                customerSearchResults = emptyList()
-                            )
-                        )
+                        copy(newReservationForm = newReservationForm.copy(customerSearchResults = emptyList()))
                     }
                     return
                 }
@@ -295,15 +220,8 @@ class ReservationsViewModel(
                 getReservations()
             }
 
-            is ReservationsContract.Intent.RateQuality -> {
-                setState {
-                    copy(
-                        selectedFeedbackTab = if (intent.aboutServiceQuality) FeedbackType.SERVICE_QUALITY else FeedbackType.CUISINE_EXPERIENCE,
-                        serviceRating = if (intent.aboutServiceQuality) intent.rating else serviceRating,
-                        cuisineRating = if (!intent.aboutServiceQuality) intent.rating else cuisineRating,
-                    )
-                }
-            }
+            is ReservationsContract.Intent.ReservationSelected -> Unit
+            is ReservationsContract.Intent.GetReservationFeedback -> Unit
 
             is ReservationsContract.Intent.CancelReservation -> {
                 cancelReservation(intent.reservationId)
@@ -344,12 +262,10 @@ class ReservationsViewModel(
         }
     }
 
-
     private suspend fun getReservations() {
         if (currentState.hasLoadedReservations) return
         setState { copy(isLoading = true) }
         val role = sessionManager.session.first().role
-
         if (role == AuthenticationRole.WAITER) fetchWaiterReservations()
         else fetchUserReservations()
     }
@@ -374,12 +290,7 @@ class ReservationsViewModel(
                 )
             }
         }.onFailure {
-            setState {
-                copy(
-                    hasLoadedReservations = true,
-                    isLoading = false
-                )
-            }
+            setState { copy(hasLoadedReservations = true, isLoading = false) }
             it.printStackTrace()
         }
     }
@@ -388,22 +299,13 @@ class ReservationsViewModel(
         getReservationsUseCase(Unit).onSuccess { userList ->
             setState {
                 copy(
-                    reservations = userList.map {
-                        ReservationsContract.ReservationListItem.User(
-                            it
-                        )
-                    },
+                    reservations = userList.map { ReservationsContract.ReservationListItem.User(it) },
                     hasLoadedReservations = true,
                     isLoading = false
                 )
             }
         }.onFailure {
-            setState {
-                copy(
-                    hasLoadedReservations = true,
-                    isLoading = false
-                )
-            }
+            setState { copy(hasLoadedReservations = true, isLoading = false) }
             it.printStackTrace()
         }
     }
@@ -411,12 +313,8 @@ class ReservationsViewModel(
     private fun getAvailableTimes() {
         viewModelScope.launch {
             getAvailableTimesUseCase(Unit).onSuccess { times ->
-                setState {
-                    copy(availableTimeSlots = times)
-                }
-            }.onFailure {
-                it.printStackTrace()
-            }
+                setState { copy(availableTimeSlots = times) }
+            }.onFailure { it.printStackTrace() }
         }
     }
 
@@ -424,7 +322,7 @@ class ReservationsViewModel(
         viewModelScope.launch {
             val locationId = sessionManager.session
                 .map { it.waiterLocationId }
-                .first { it.isNotBlank() }   // wait until we have a real location
+                .first { it.isNotBlank() }
 
             getTablesUseCase(locationId)
                 .onSuccess { tables -> setState { copy(availableTables = tables) } }
@@ -437,7 +335,6 @@ class ReservationsViewModel(
         viewModelScope.launch {
             sessionManager.session.collect { session ->
                 val isStaff = session.role == AuthenticationRole.WAITER
-
                 setState {
                     copy(
                         waiterName = session.waiterUsername,
@@ -445,116 +342,19 @@ class ReservationsViewModel(
                         locationAddress = session.locationAddress
                     )
                 }
-
                 if (session.isAuthorized && !currentState.hasLoadedReservations) {
                     getReservations()
                 } else {
-                    setState {
-                        copy(
-                            reservations = emptyList(),
-                            hasLoadedReservations = false
-                        )
-                    }
+                    setState { copy(reservations = emptyList(), hasLoadedReservations = false) }
                 }
             }
         }
-    }
-
-    private suspend fun getFeedbackWaiterDetails() {
-        showLoading()
-        getFeedbackDetailsUseCase(
-            params = GetReservationWaiterDetailsUseCase.Params(
-                currentState.selectedReservationId
-            )
-        ).onSuccess {
-            setState {
-                copy(
-                    reservationWaiterDetail = it
-                )
-            }
-        }
-        hideLoading()
-    }
-
-    private suspend fun submitFeedback() {
-        showLoading()
-        submitFeedbackUseCase(
-            params = SubmitFeedbackUseCase.Params(
-                currentState.selectedReservationId,
-                FeedbackRequestEntity(
-                    feedbacks = listOf(
-                        FeedbackRequestDetailEntity(
-                            type = FeedbackType.SERVICE_QUALITY,
-                            description = currentState.serviceComment,
-                            rating = currentState.serviceRating
-                        ),
-                        FeedbackRequestDetailEntity(
-                            type = FeedbackType.CUISINE_EXPERIENCE,
-                            description = currentState.cuisineComment,
-                            rating = currentState.cuisineRating
-                        ),
-                    )
-
-                )
-            )
-        ).onSuccess {
-            setState {
-                copy(
-                    selectedReservationId = "",
-                    cuisineComment = "",
-                    serviceComment = "",
-                    selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
-                    updateFeedback = false
-                )
-
-
-            }
-            showSuccess(UiText.StringResource(Strings.reservation_submit_feedback_success))
-        }
-            .onFailure {
-                showError(it.message ?: AppErrors.UNKNOWN_ERROR)
-            }
-
-        hideLoading()
-    }
-
-    private suspend fun getReservationFeedback() {
-        showLoading()
-        getReservationFeedbackUseCase(params = GetReservationFeedbackUseCase.Params(currentState.selectedReservationId)).onSuccess { feedbacks ->
-
-            feedbacks.forEach {
-                when (it.type) {
-                    FeedbackType.SERVICE_QUALITY -> setState {
-                        copy(
-                            serviceComment = it.comment,
-                            serviceRating = it.rating,
-                            reservationWaiterDetail = it.waiterDetails
-                        )
-                    }
-
-                    FeedbackType.CUISINE_EXPERIENCE -> setState {
-                        copy(
-                            cuisineComment = it.comment,
-                            cuisineRating = it.rating
-                        )
-                    }
-                }
-            }
-
-        }
-        hideLoading()
     }
 
     private suspend fun searchCustomers(query: String) {
         searchCustomersUseCase(query)
             .onSuccess { customers ->
-                setState {
-                    copy(
-                        newReservationForm = newReservationForm.copy(
-                            customerSearchResults = customers
-                        )
-                    )
-                }
+                setState { copy(newReservationForm = newReservationForm.copy(customerSearchResults = customers)) }
             }
             .onFailure { it.printStackTrace() }
     }
@@ -578,7 +378,7 @@ class ReservationsViewModel(
             setState {
                 copy(
                     showNewReservationSheet = false,
-                    newReservationForm = ReservationsContract.NewReservationForm(), // clean form
+                    newReservationForm = ReservationsContract.NewReservationForm()
                 )
             }
             showSuccess(UiText.StringResource(Strings.new_reservation_create_success))
@@ -587,47 +387,6 @@ class ReservationsViewModel(
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
-    }
-
-    private suspend fun updateFeedback() {
-        showLoading()
-        updateReservationFeedbackUseCase(
-            params = UpdateReservationFeedbackUseCase.Params(
-                currentState.selectedReservationId,
-                FeedbackRequestEntity(
-                    feedbacks = listOf(
-                        FeedbackRequestDetailEntity(
-                            type = FeedbackType.SERVICE_QUALITY,
-                            description = currentState.serviceComment,
-                            rating = currentState.serviceRating
-                        ),
-                        FeedbackRequestDetailEntity(
-                            type = FeedbackType.CUISINE_EXPERIENCE,
-                            description = currentState.cuisineComment,
-                            rating = currentState.cuisineRating
-                        ),
-                    )
-
-                )
-            )
-
-        ).onSuccess {
-            showSuccess(UiText.StringResource(Strings.reservation_update_feedback_success))
-            setState {
-                copy(
-                    selectedReservationId = "",
-                    cuisineComment = "",
-                    serviceComment = "",
-                    selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
-                    updateFeedback = false
-                )
-            }
-
-        }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
-        }
-        hideLoading()
-
     }
 
     private fun generateAnonymousFeedbackQr(reservationId: String) {
@@ -707,15 +466,7 @@ class ReservationsViewModel(
                 EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.H,
                 EncodeHintType.MARGIN to 1
             )
-
-            val bitMatrix = QRCodeWriter().encode(
-                content,
-                BarcodeFormat.QR_CODE,
-                size,
-                size,
-                hints
-            )
-
+            val bitMatrix = QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, size, size, hints)
             val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
             for (x in 0 until size) {
                 for (y in 0 until size) {
@@ -777,4 +528,3 @@ class ReservationsViewModel(
         hideLoading()
     }
 }
-

@@ -12,7 +12,7 @@ enum class BottomTabs(
     val icon: Int,
 ) {
     Home(
-        route = AppRoute.HomeGraph.Home,
+        route = AppRoute.Home(),
         graphRoute = AppRoute.HomeGraph::class,
         titleRes = Strings.home_title,
         icon = Drawables.icon_home,

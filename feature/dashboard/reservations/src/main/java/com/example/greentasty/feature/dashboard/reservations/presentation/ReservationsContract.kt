@@ -6,11 +6,9 @@ import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.core.common.util.DateTimeUtils
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackType
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
-import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
@@ -43,29 +41,17 @@ sealed interface ReservationsContract {
 
         data object CloseNewReservationSheet : Intent
 
-        data class FeedbackTypeChanged(val type: FeedbackType) : Intent
-
-        data class FeedbackCommentChanged(val comment: String,val aboutServiceQuality: Boolean) : Intent
-
         data class ReservationSelected(val reservationId: String) : Intent
-
-        data class ClearSelectedReservation(val reservationId: String) : Intent
 
         data class GetReservationFeedback(val reservationId: String) : Intent
 
         data class CloseOrder(val reservationId: String) : Intent
 
-        data object CloseOrderSheetDismissed: Intent
+        data object CloseOrderSheetDismissed : Intent
 
         data class SwipeToClose(val id: String) : Intent
 
-        data class RateQuality(val rating: Double,val aboutServiceQuality: Boolean) : Intent
-
         data object DismissQrDialog : Intent
-
-        data object UpdateFeedback : Intent
-
-        data object SubmitFeedback : Intent
 
         data object Refresh : Intent
 
@@ -76,12 +62,9 @@ sealed interface ReservationsContract {
         data object CloseEditReservationSheet: Intent
 
         data object SubmitEditReservation: Intent
-
-
     }
 
     sealed interface Effect : UiEffect
-
 
     data class State(
         val reservations: List<ReservationListItem> = emptyList(),
@@ -101,14 +84,6 @@ sealed interface ReservationsContract {
         val showWaiterGreeting: Boolean = false,
         val showFilters: Boolean = false,
         val showManagementBar: Boolean = false,
-        val reservationWaiterDetail: WaiterDetailsModel = WaiterDetailsModel.EMPTY,
-        val serviceComment: String = "",
-        val cuisineComment: String = "",
-        val serviceRating: Double = 2.0,
-        val cuisineRating: Double = 2.0,
-        val selectedReservationId: String = "",
-        val updateFeedback: Boolean = false,
-        val selectedFeedbackTab: FeedbackType = FeedbackType.SERVICE_QUALITY,
         // new reservation
         val newReservationForm: NewReservationForm = NewReservationForm(),
         val showNewReservationSheet: Boolean = false,
@@ -164,7 +139,6 @@ sealed interface ReservationsContract {
         val selectedTable: TableModel? = null,
         val customerSearchResults: List<CustomerModel> = emptyList(),
     )
-
 
     data class CloseOrderDetails(
         val tableNumber: String,

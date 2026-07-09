@@ -27,6 +27,12 @@ dependencies {
     implementation(libs.coil.network.okhttp)
 
     implementation(project(":core:common"))
+    implementation(project(":core:network"))
     implementation(project(":uikit:foundation"))
     implementation(project(":uikit:components"))
+
+    // Ktor
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.logging)
+    implementation(libs.ktor.serialization.kotlinx.json)
 }

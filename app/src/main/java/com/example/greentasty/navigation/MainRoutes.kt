@@ -57,22 +57,26 @@ fun MainRoutes(
 
         // nested graph for home tab
         navigation<AppRoute.HomeGraph>(
-            startDestination = AppRoute.HomeGraph.Home
+            startDestination = AppRoute.Home()
         ) {
-            composable<AppRoute.HomeGraph.Home> {
-                HomeScreen()
+            composable<AppRoute.Home> { backStackEntry ->
+                val args: AppRoute.Home = backStackEntry.toRoute()
+                HomeScreen(
+                    anonymousFeedbackReservationId = args.anonymousFeedbackReservationId,
+                    anonymousFeedbackToken = args.anonymousFeedbackToken,
+                )
             }
 
-            composable<AppRoute.HomeGraph.Menu> { backStackEntry ->
-                val args: AppRoute.HomeGraph.Menu = backStackEntry.toRoute()
+            composable<AppRoute.Menu> { backStackEntry ->
+                val args: AppRoute.Menu = backStackEntry.toRoute()
                 MenuScreen(
                     locationId = args.locationId,
                     reservationId = args.reservationId,
                 )
             }
 
-            composable<AppRoute.HomeGraph.Location> { backStackEntry ->
-                val args: AppRoute.HomeGraph.Location = backStackEntry.toRoute()
+            composable<AppRoute.Location> { backStackEntry ->
+                val args: AppRoute.Location = backStackEntry.toRoute()
                 LocationScreen(locationId = args.locationId)
             }
         }

@@ -2,12 +2,9 @@ package com.example.greentasty.feature.dashboard.reservations.domain.repository
 
 import com.example.greentasty.feature.dashboard.reservations.domain.model.AnonymousFeedbackQrModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackDetailModel
-import com.example.greentasty.feature.dashboard.reservations.domain.model.FeedbackRequestEntity
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
-import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterDetailsModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.WaiterReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 
@@ -26,20 +23,6 @@ interface ReservationsRepository {
     suspend fun getAvailableTimes(): Result<List<TimeSlotModel>>
 
     suspend fun getTables(locationId: String): Result<List<TableModel>>
-
-    suspend fun getFeedbackDetails(reservationId: String): Result<WaiterDetailsModel>
-
-    suspend fun submitFeedback(
-        reservationId: String,
-        feedbacks: FeedbackRequestEntity
-    ): Result<Unit>
-
-    suspend fun getFeedback(reservationId: String): Result<List<FeedbackDetailModel>>
-
-    suspend fun updateFeedback(
-        reservationId: String,
-        feedbacks: FeedbackRequestEntity
-    ): Result<Unit>
 
     suspend fun searchCustomers(query: String): Result<List<CustomerModel>>
 
