@@ -6,11 +6,11 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class UserReservationsResponseModel(
 
-    @SerialName("reservationId")
+    @SerialName("id")
     val reservationId: String?=null,
     @SerialName("locationId")
     val locationId: String?=null,
-    @SerialName("locationName")
+    @SerialName("locationAddress")
     val locationName: String?=null,
     @SerialName("date")
     val date: String?=null,
@@ -18,7 +18,9 @@ data class UserReservationsResponseModel(
     val timeFrom: String?=null,
     @SerialName("timeTo")
     val timeTo: String?=null,
-    @SerialName("guests")
+    @SerialName("timeSlot")
+    val timeSlot: String?=null,
+    @SerialName("guestsNumber")
     val guests: Int?=null,
     @SerialName("tableNumber")
     val tableNumber: Int?=null,

@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.book_table.data.repository
 
+import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.common.util.DateTimeUtils
@@ -90,7 +91,19 @@ class BookTableRepositoryImpl(
 
     override suspend fun cancelReservation(reservationId: String): Result<Unit> {
         return safeResult {
-            apiService.cancelReservation(reservationId)
+            when (val response = apiService.cancelReservation(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
+                }
+
+                is NetworkResult.Success -> {
+                    Unit
+                }
+            }
+
         }
     }
 
@@ -108,7 +121,10 @@ class BookTableRepositoryImpl(
             )
             when (val response = apiService.editReservation(reservationId, request)) {
                 is NetworkResult.Failure -> {
-                    throw Exception(AppErrors.UNKNOWN_ERROR)
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
                 }
 
                 is NetworkResult.Success -> {

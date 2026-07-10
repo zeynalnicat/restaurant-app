@@ -83,7 +83,7 @@ class NetworkModule {
 
         return HttpClient {
 
-            expectSuccess = true
+            expectSuccess = false
 
             install(ContentNegotiation) {
                 json(

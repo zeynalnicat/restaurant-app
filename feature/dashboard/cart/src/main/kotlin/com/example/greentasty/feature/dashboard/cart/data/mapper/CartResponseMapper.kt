@@ -11,11 +11,12 @@ import com.example.greentasty.feature.dashboard.cart.domain.model.OrderStatus
 
 
 fun CartResponseModel.toModel(): CartModel {
-    val orders = content?.map { it.toModel() } ?: emptyList()
+    val notSubmitted = notSubmitted ?: emptyList()
+    val submitted = submitted ?: emptyList()
     
     return CartModel(
-        draftOrders = orders.filter { it.status == OrderStatus.DRAFT },
-        submittedOrders = orders.filter { it.status == OrderStatus.SUBMITTED },
+        draftOrders = notSubmitted.map { it.toModel() },
+        submittedOrders = submitted.map { it.toModel() },
     )
 }
 
@@ -27,34 +28,35 @@ fun OrdersResponseModel.toModel(): OrderModel {
     return OrderModel(
         id = id ?: "",
         reservationId = reservationId ?: "",
-        locationName = "",
+        locationName = locationName ?: "",
         address = address ?: "",
         date = date?.let {
             DateTimeUtils.formatToDisplayDate(date)
         } ?: "",
-        time = timeSlot ?: "",
-        tableNumber = 0,
+        time = timeFrom ?: "",
+        tableNumber = tableNumber ?: 0,
         status = when (state) {
             "DRAFT" -> OrderStatus.DRAFT
             "SUBMITTED" -> OrderStatus.SUBMITTED
             else -> OrderStatus.UNKNOWN
         },
-        items = items,
+        items = items ?: emptyList(),
         totalPrice = totalPrice,
-        locationId = ""
+        locationId = locationId ?: "",
     )
 }
 
 fun OrderDishResponseModel.toModel(): CartDishModel {
     return CartDishModel(
-        id = dishId ?: "",
+        id = itemId ?: "",
         dishId = dishId ?: "",
         name = dishName ?: "",
         imageUrl = dishImageUrl ?: "",
         price = dishPrice?.toDoubleOrNull() ?: 0.0,
-        weight = 0.0, // Not provided in new response
+        weight = weight ?: 0.0,
         quantity = dishQuantity ?: 0,
-        status = null,
-        expectedReadyTime = ""
+        status = status ?: "",
+        expectedReadyTime = expectedReadyTime ?: "",
+
     )
 }

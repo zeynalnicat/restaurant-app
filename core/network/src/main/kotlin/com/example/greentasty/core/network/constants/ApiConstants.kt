@@ -45,7 +45,7 @@ object ApiConstants {
 
 
 
-    const val RESERVATION_TIMESLOTS = "$BASE_PATH/timeslots/select-options"
+
 
 
     // Pre order
@@ -58,9 +58,8 @@ object ApiConstants {
 
     const val CANCEL_ORDER = "$BASE_PATH/pre-orders/{reservationId}"
 
+    const val CART = "$BASE_PATH/pre-orders/cart"
 
-    // Cart
-    const val CART = "$BASE_PATH/cart"
 
 
     // Bookings
@@ -75,6 +74,12 @@ object ApiConstants {
     const val SEARCH_TABLES = "$BASE_PATH/bookings/tables"
     const val MAKE_RESERVATION = "$BASE_PATH/bookings/reservations"
 
+    const val RESERVATION_MODIFY = "$BASE_PATH/bookings/reservations/{id}"
+
+    const val RESERVATION_DELETE = "$BASE_PATH/reservations/{id}"
+
+    const val RESERVATION_TIMESLOTS = "$BASE_PATH/reservations/timeslots/select-options"
+
 
 
 
@@ -84,7 +89,7 @@ object ApiConstants {
     const val GENERATE_ANONYMOUS_FEEDBACK_QR = "$BASE_PATH/bookings/reservations/{id}/feedback/anonymous/qr/generate"
     const val SUBMIT_ANONYMOUS_FEEDBACK_QR = "$BASE_PATH/bookings/reservations/{id}/feedback/anonymous/qr"
 
-    const val RESERVATION_MODIFY = "$BASE_PATH/bookings/reservations/{id}"
+
 
 
 }

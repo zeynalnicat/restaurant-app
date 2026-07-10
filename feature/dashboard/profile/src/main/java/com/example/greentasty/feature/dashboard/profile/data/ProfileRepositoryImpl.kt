@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.profile.data
 
 import com.example.greentasty.core.common.AppException
+import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.BaseRepository
@@ -43,7 +44,7 @@ class ProfileRepositoryImpl(
         return safeResult {
             val response = profileApi.changePassword(oldPassword, newPassword, confirmPassword)
 
-            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode)
+            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode, errorBody = response.error?.message ?: AppErrors.UNKNOWN_ERROR)
         }
     }
 
@@ -55,7 +56,7 @@ class ProfileRepositoryImpl(
         return safeResult {
             val response = profileApi.saveAccountInfo(firstName, lastName, profileUri)
 
-            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode)
+            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode, errorBody = response.error?.message ?: AppErrors.UNKNOWN_ERROR)
         }
 
 

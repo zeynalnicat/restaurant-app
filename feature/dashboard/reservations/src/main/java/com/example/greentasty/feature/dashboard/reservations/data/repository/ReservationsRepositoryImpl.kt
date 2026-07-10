@@ -128,7 +128,10 @@ class ReservationsRepositoryImpl(
                 )
             )) {
                 is NetworkResult.Failure -> {
-                    throw AppException.HttpException(code = 500, response.message)
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
                 }
 
                 is NetworkResult.Success -> {
@@ -143,7 +146,10 @@ class ReservationsRepositoryImpl(
         return safeResult {
             when (val response = reservationsApi.generateAnonymousFeedbackQr(reservationId)) {
                 is NetworkResult.Failure -> {
-                    throw AppException.HttpException(code = 500, response.message)
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
                 }
 
                 is NetworkResult.Success -> {
@@ -156,7 +162,16 @@ class ReservationsRepositoryImpl(
 
     override suspend fun cancelReservation(reservationId: String): Result<Unit> {
         return safeResult {
-            reservationsApi.cancelReservation(reservationId)
+            when (val response = reservationsApi.cancelReservation(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
+                }
+
+                is NetworkResult.Success -> Unit
+            }
         }
     }
 
@@ -176,7 +191,10 @@ class ReservationsRepositoryImpl(
                 )
             )) {
                 is NetworkResult.Failure -> {
-                    throw AppException.HttpException(code = 500, response.message)
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
                 }
 
                 is NetworkResult.Success -> {

@@ -12,7 +12,6 @@ import com.example.greentasty.feature.dashboard.reservations.data.model.TimeSlot
 import com.example.greentasty.feature.dashboard.reservations.data.model.UserReservationsResponseModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.WaiterReservationDto
 import io.ktor.client.HttpClient
-import io.ktor.client.call.body
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
@@ -47,7 +46,7 @@ class ReservationsApi(
     }
 
     suspend fun getAvailableTimes(): NetworkResult<List<TimeSlotDto>> {
-        return httpClient.get(ApiConstants.RESERVATION_TIMESLOTS).body()
+        return httpClient.get(ApiConstants.RESERVATION_TIMESLOTS).toResult()
     }
 
     suspend fun fetchTables(locationId: String): NetworkResult<List<TableDto>> {
@@ -81,7 +80,7 @@ class ReservationsApi(
         reservationId: String
     ): NetworkResult<Unit> {
         return httpClient.delete(
-            ApiConstants.RESERVATION_MODIFY.replace("{id}", reservationId)
+            ApiConstants.RESERVATION_DELETE.replace("{id}", reservationId)
         ).toResult()
 
     }
