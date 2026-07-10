@@ -12,7 +12,10 @@ suspend inline fun <reified T> HttpResponse.toResult(): NetworkResult<T> {
             NetworkResult.Success(body())
         } else {
             val error = runCatching { body<ApiError>() }.getOrNull()
-            NetworkResult.Failure(error?.message ?: "Unknown error")
+            NetworkResult.Failure(
+                message = error?.message ?: "Unknown error",
+                statusCode = status.value
+            )
         }
     } catch (e: Exception) {
         NetworkResult.Failure(e.message ?: "Parsing error")

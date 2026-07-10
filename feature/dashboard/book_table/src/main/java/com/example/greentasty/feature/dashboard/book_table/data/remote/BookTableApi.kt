@@ -41,7 +41,7 @@ class BookTableApi(private val httpClient: HttpClient) {
     }
 
     suspend fun cancelReservation(reservationId: String): NetworkResult<Unit> {
-        return httpClient.delete(ApiConstants.RESERVATION_MODIFY.replace("{id}", reservationId))
+        return httpClient.delete(ApiConstants.RESERVATION_DELETE.replace("{id}", reservationId))
             .toResult()
     }
 
