@@ -11,13 +11,11 @@ class UpdateReservationFeedbackUseCase(
 ) : BaseUseCase<UpdateReservationFeedbackUseCase.Params, Result<Unit>>() {
     override suspend fun execute(params: Params): Result<Unit> {
         return repository.updateFeedback(
-            reservationId = params.reservationId,
             feedbacks = params.feedbacks
         )
     }
 
     data class Params(
-        val reservationId: String,
         val feedbacks: FeedbackRequestEntity
     )
 }

@@ -8,12 +8,14 @@ data class FeedbackDetailResponseDto(
 
     @SerialName("feedbackId")
     val feedbackId: String? = null,
-    @SerialName("type")
-    val type: FeedbackTypeDto? = null,
-    @SerialName("comment")
-    val comment: String? = null,
-    @SerialName("rating")
-    val rating: Double? = null,
+    @SerialName("serviceRating")
+    val serviceRating: Double? = null,
+    @SerialName("serviceComment")
+    val serviceComment: String? = null,
+    @SerialName("cuisineRating")
+    val cuisineRating: Double? = null,
+    @SerialName("cuisineComment")
+    val cuisineComment: String? = null,
     @SerialName("createdAt")
     val createdAt: String? = null,
     @SerialName("waiterDetails")

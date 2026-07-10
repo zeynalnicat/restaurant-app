@@ -88,44 +88,46 @@ class LoginViewModel(
         }.onFailure {
 
             when (it) {
-
-                is AppException.HttpException if it.isInvalidEmail -> {
-                    setState {
-                        copy(
-                            emailFieldError = it.message,
-                            isLoading = false
-                        )
-                    }
-                }
-
-                is AppException.HttpException if it.isForbidden -> {
-                    setState {
-                        copy(
-                            emailFieldError = it.message,
-                            isLoading = false
-                        )
-                    }
-                }
-
-                is AppException.HttpException if it.isUnauthorized -> {
-
-                    if (it.message == AppErrors.INVALID_WARNING) {
-                        setState {
-                            copy(
-                                errorMessage = it.message,
-                                isLoading = false
-                            )
+                is AppException.HttpException -> {
+                    when {
+                        it.isInvalidEmail || it.isForbidden -> {
+                            setState {
+                                copy(
+                                    emailFieldError = it.message,
+                                    isLoading = false
+                                )
+                            }
                         }
-                    } else {
-                        setState {
-                            copy(
-                                emailFieldError = AppErrors.incorrectEmailOrPassword,
-                                passwordFieldError = AppErrors.incorrectEmailOrPassword,
-                                isLoading = false
-                            )
+
+                        it.isUnauthorized -> {
+                            if (it.identifier == "INVALID_CREDENTIALS" || it.message == AppErrors.INVALID_WARNING) {
+                                setState {
+                                    copy(
+                                        errorMessage = it.message,
+                                        isLoading = false
+                                    )
+                                }
+                            } else {
+                                setState {
+                                    copy(
+                                        emailFieldError = AppErrors.incorrectEmailOrPassword,
+                                        passwordFieldError = AppErrors.incorrectEmailOrPassword,
+                                        isLoading = false
+                                    )
+                                }
+                            }
+                        }
+
+                        else -> {
+                            setState {
+                                copy(
+                                    emailFieldError = it.message,
+                                    passwordFieldError = it.message,
+                                    isLoading = false
+                                )
+                            }
                         }
                     }
-
                 }
 
                 else -> {

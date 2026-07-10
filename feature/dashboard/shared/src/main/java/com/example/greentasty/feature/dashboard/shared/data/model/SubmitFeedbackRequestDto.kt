@@ -7,18 +7,16 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class SubmitFeedbackRequestDto(
 
-    @SerialName("feedbacks")
-    val feedbacks: List<SubmitFeedbackRequestDetailDto>
+    @SerialName("reservationId")
+    val reservationId: String,
+    @SerialName("serviceRating")
+    val serviceRating: Double,
+    @SerialName("serviceComment")
+    val serviceComment: String,
+    @SerialName("cuisineRating")
+    val cuisineRating: Double,
+    @SerialName("cuisineComment")
+    val cuisineComment: String,
 
 )
 
-
-@Serializable
-data class SubmitFeedbackRequestDetailDto(
-    @SerialName("type")
-    val type: FeedbackTypeDto,
-    @SerialName("description")
-    val description: String,
-    @SerialName("rating")
-    val rating: Double,
-)

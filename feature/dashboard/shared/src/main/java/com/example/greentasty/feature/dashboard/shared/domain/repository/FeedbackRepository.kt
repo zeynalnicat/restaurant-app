@@ -9,14 +9,12 @@ interface FeedbackRepository {
     suspend fun getFeedbackDetails(reservationId: String): Result<WaiterDetailsModel>
 
     suspend fun submitFeedback(
-        reservationId: String,
         feedbacks: FeedbackRequestEntity
     ): Result<Unit>
 
-    suspend fun getFeedback(reservationId: String): Result<List<FeedbackDetailModel>>
+    suspend fun getFeedback(reservationId: String): Result<FeedbackDetailModel>
 
     suspend fun updateFeedback(
-        reservationId: String,
         feedbacks: FeedbackRequestEntity
     ): Result<Unit>
     
@@ -24,5 +22,5 @@ interface FeedbackRepository {
         reservationId: String,
         token: String,
         feedbacks: FeedbackRequestEntity
-    ): Result<String?>
+    ): Result<Unit>
 }

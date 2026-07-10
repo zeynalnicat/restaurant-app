@@ -113,16 +113,21 @@ class NetworkModule {
                             tokenStorage.getRefreshToken()
                                 ?: return@refreshTokens null
 
+                        val currentAccessToken = tokenStorage.getAccessToken()
+                        if (currentAccessToken != null && oldTokens?.accessToken != currentAccessToken) {
+                            return@refreshTokens BearerTokens(currentAccessToken, oldRefreshToken)
+                        }
+
                         try {
                             val response = tokenApi.refresh(oldRefreshToken)
-
-                            if (response.statusCode == 401) {
-                                sessionManager.clearSession()
-                                return@refreshTokens null
-                            }
+//
+//                            if (response.statusCode == 401) {
+//                                sessionManager.clearSession()
+//                                return@refreshTokens null
+//                            }
 
                             val data = response.body ?: run {
-                                sessionManager.clearSession()
+//                                sessionManager.clearSession()
                                 return@refreshTokens null
                             }
 

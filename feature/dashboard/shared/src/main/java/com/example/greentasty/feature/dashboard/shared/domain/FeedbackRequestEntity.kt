@@ -1,11 +1,11 @@
 package com.example.greentasty.feature.dashboard.shared.domain
 
 data class FeedbackRequestEntity(
-    val feedbacks: List<FeedbackRequestDetailEntity>
+    val reservationId:String,
+    val serviceRating: Double,
+    val serviceComment: String,
+    val cuisineRating: Double,
+    val cuisineComment: String,
+
 )
 
-data class FeedbackRequestDetailEntity(
-    val type: FeedbackType,
-    val description: String,
-    val rating: Double
-)
