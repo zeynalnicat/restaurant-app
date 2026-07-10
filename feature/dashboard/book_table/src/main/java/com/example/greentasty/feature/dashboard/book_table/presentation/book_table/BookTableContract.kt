@@ -33,6 +33,7 @@ sealed interface BookTableContract {
     }
 
     data class State(
+        val isLoading: Boolean = false,
         val locations: List<LocationModel> = emptyList(),
         val selectedLocation: LocationModel? = null,
         val selectedDate: String = "",
