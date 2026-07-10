@@ -38,16 +38,6 @@ object ApiConstants {
     const val PROFILE_UPDATE_PASSWORD = "$BASE_PATH/users/profile/password"
 
 
-    // Reservations
-
-
-
-
-
-
-
-
-
     // Pre order
     const val CART_ITEM = "$BASE_PATH/pre-orders/cart/{reservationId}/items/{itemId}"
 
@@ -66,7 +56,6 @@ object ApiConstants {
 
     const val RESERVATIONS_WAITER_DETAIL = "$BASE_PATH/bookings/reservations/{id}/waiter"
 
-    const val RESERVATION_FEEDBACK = "$BASE_PATH/bookings/reservations/{id}/feedbacks"
 
     const val USER_RESERVATIONS = "$BASE_PATH/reservations"
 
@@ -82,12 +71,15 @@ object ApiConstants {
 
 
 
+    // Feedbacks
+    const val RESERVATION_FEEDBACK = "$BASE_PATH/feedbacks"
 
 
-    const val CUSTOMER_SEARCH = "$BASE_PATH/users/customers/search"
 
-    const val GENERATE_ANONYMOUS_FEEDBACK_QR = "$BASE_PATH/bookings/reservations/{id}/feedback/anonymous/qr/generate"
-    const val SUBMIT_ANONYMOUS_FEEDBACK_QR = "$BASE_PATH/bookings/reservations/{id}/feedback/anonymous/qr"
+    const val CUSTOMER_SEARCH = "$BASE_PATH/users/profile/customers/search"
+
+    const val GENERATE_ANONYMOUS_FEEDBACK_QR = "$BASE_PATH/feedbacks/visitor/qr/generate"
+    const val SUBMIT_ANONYMOUS_FEEDBACK_QR = "$BASE_PATH/feedbacks/visitor/qr"
 
 
 

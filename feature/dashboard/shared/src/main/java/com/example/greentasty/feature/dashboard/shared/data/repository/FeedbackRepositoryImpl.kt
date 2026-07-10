@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.shared.data.repository
 
 import com.example.greentasty.core.common.AppException
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.shared.data.mapper.toDto
 import com.example.greentasty.feature.dashboard.shared.data.mapper.toModel
@@ -18,55 +19,82 @@ class FeedbackRepositoryImpl(
 
     override suspend fun getFeedbackDetails(reservationId: String): Result<WaiterDetailsModel> {
         return safeResult {
-            val response = feedbackApi.fetchFeedbackDetails(reservationId)
-            val feedback = response ?: throw AppException.HttpException(code = 500)
-            feedback.toModel()
+            when (val response = feedbackApi.fetchFeedbackDetails(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message,
+                    )
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
+
         }
     }
 
     override suspend fun submitFeedback(
-        reservationId: String,
         feedbacks: FeedbackRequestEntity,
     ): Result<Unit> {
         return safeResult {
-            val response = feedbackApi.submitFeedback(
-                reservationId,
+            when (val response = feedbackApi.submitFeedback(
                 feedbacks.toDto()
-            )
+            )) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message,
+                    )
+                }
 
-            if (response.statusCode !in 200..299) {
-                throw AppException.HttpException(
-                    code = response.statusCode,
-                    errorBody = response.body.message
-                )
+                is NetworkResult.Success -> {
+                    Unit
+                }
             }
+
         }
     }
 
-    override suspend fun getFeedback(reservationId: String): Result<List<FeedbackDetailModel>> {
+    override suspend fun getFeedback(reservationId: String): Result<FeedbackDetailModel> {
         return safeResult {
-            val response = feedbackApi.getFeedback(reservationId)
-            val feedbacks = response ?: throw AppException.HttpException(code = 500)
-            feedbacks.map { it.toModel() }
+            when (val response = feedbackApi.getFeedback(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message,
+                    )
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
+
         }
     }
 
     override suspend fun updateFeedback(
-        reservationId: String,
         feedbacks: FeedbackRequestEntity,
     ): Result<Unit> {
         return safeResult {
-            val response = feedbackApi.updateFeedback(
-                reservationId,
+            when (val response = feedbackApi.updateFeedback(
                 feedbacks.toDto()
-            )
+            )) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message,
+                    )
+                }
 
-            if (response.statusCode !in 200..299) {
-                throw AppException.HttpException(
-                    code = response.statusCode,
-                    errorBody = response.body.message
-                )
+                is NetworkResult.Success -> {
+                    Unit
+                }
             }
+
+
         }
     }
 
@@ -74,21 +102,25 @@ class FeedbackRepositoryImpl(
         reservationId: String,
         token: String,
         feedbacks: FeedbackRequestEntity,
-    ): Result<String?> {
+    ): Result<Unit> {
         return safeResult {
-            val response = feedbackApi.submitAnonymousFeedback(
+            when (val response = feedbackApi.submitAnonymousFeedback(
                 reservationId,
                 token,
                 feedbacks.toDto()
-            )
+            )) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message,
+                    )
+                }
 
-            if (response.statusCode !in 200..299) {
-                throw AppException.HttpException(
-                    code = response.statusCode,
-                    errorBody = response.body.message
-                )
+                is NetworkResult.Success -> {
+                    Unit
+                }
             }
-            response.body.message
+
         }
     }
 }

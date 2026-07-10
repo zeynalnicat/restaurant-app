@@ -8,6 +8,7 @@ sealed class AppException(
     data class HttpException(
         val code: Int,
         val errorBody: String? = null,
+        val identifier: String? = null,
         override val cause: Throwable? = null
     ) : AppException(
         message = errorBody ?: getDefaultMessage(code),

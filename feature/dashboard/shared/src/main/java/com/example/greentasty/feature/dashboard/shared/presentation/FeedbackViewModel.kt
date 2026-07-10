@@ -4,7 +4,6 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestDetailEntity
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestEntity
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackType
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.GetReservationFeedbackUseCase
@@ -12,7 +11,6 @@ import com.example.greentasty.feature.dashboard.shared.domain.usecase.GetReserva
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.SubmitAnonymousFeedbackUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.SubmitFeedbackUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.UpdateReservationFeedbackUseCase
-import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
@@ -120,7 +118,6 @@ class FeedbackViewModel(
         showLoading()
         submitFeedbackUseCase(
             params = SubmitFeedbackUseCase.Params(
-                currentState.reservationId,
                 createFeedbackRequest()
             )
         ).onSuccess {
@@ -141,8 +138,7 @@ class FeedbackViewModel(
                 createFeedbackRequest()
             )
         ).onSuccess { message ->
-            val successMessage = message?.let { UiText.DynamicString(it) }
-                ?: UiText.StringResource(Strings.reservation_submit_feedback_success)
+            val successMessage = UiText.StringResource(Strings.reservation_submit_feedback_success)
             handleSuccess(successMessage)
         }.onFailure {
             showError(it.message ?: AppErrors.UNKNOWN_ERROR)
@@ -154,7 +150,6 @@ class FeedbackViewModel(
         showLoading()
         updateReservationFeedbackUseCase(
             params = UpdateReservationFeedbackUseCase.Params(
-                currentState.reservationId,
                 createFeedbackRequest()
             )
         ).onSuccess {
@@ -170,40 +165,27 @@ class FeedbackViewModel(
         getReservationFeedbackUseCase(
             params = GetReservationFeedbackUseCase.Params(currentState.reservationId)
         ).onSuccess { feedbacks ->
-            feedbacks.forEach {
-                when (it.type) {
-                    FeedbackType.SERVICE_QUALITY -> setState {
-                        copy(
-                            serviceComment = it.comment,
-                            serviceRating = it.rating,
-                            waiterDetails = it.waiterDetails
-                        )
-                    }
-                    FeedbackType.CUISINE_EXPERIENCE -> setState {
-                        copy(
-                            cuisineComment = it.comment,
-                            cuisineRating = it.rating
-                        )
-                    }
-                }
+
+            setState {
+                copy(
+                    serviceRating = feedbacks.serviceRating,
+                    serviceComment = feedbacks.serviceComment,
+                    cuisineRating = feedbacks.cuisineRating,
+                    cuisineComment = feedbacks.cuisineComment,
+                    waiterDetails = feedbacks.waiterDetails
+                )
             }
+
         }
         hideLoading()
     }
 
     private fun createFeedbackRequest() = FeedbackRequestEntity(
-        feedbacks = listOf(
-            FeedbackRequestDetailEntity(
-                type = FeedbackType.SERVICE_QUALITY,
-                description = currentState.serviceComment,
-                rating = currentState.serviceRating
-            ),
-            FeedbackRequestDetailEntity(
-                type = FeedbackType.CUISINE_EXPERIENCE,
-                description = currentState.cuisineComment,
-                rating = currentState.cuisineRating
-            ),
-        )
+        reservationId = currentState.reservationId,
+        serviceRating = currentState.serviceRating,
+        serviceComment = currentState.serviceComment,
+        cuisineRating = currentState.cuisineRating,
+        cuisineComment = currentState.cuisineComment
     )
 
     private suspend fun handleSuccess(uiText: UiText) {

@@ -41,14 +41,16 @@ class CartRepositoryImpl(
         quantity: Int
     ): Result<CartDishModel> {
         return safeResult {
-            val response = cartApi.modifyQuantity(reservationId, itemId, quantity)
+            when (val response = cartApi.modifyQuantity(reservationId, itemId, quantity)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
 
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
 
-            val data = response.body ?: throw AppException.HttpException(
-                code = response.statusCode
-            )
-
-            data.toModel()
         }
 
     }
@@ -59,12 +61,16 @@ class CartRepositoryImpl(
     ): Result<Unit> {
         return safeResult {
 
-            val response = cartApi.deleteDish(reservationId, itemId)
-            if (response.statusCode != 200) {
-                throw AppException.HttpException(
-                    code = response.statusCode
-                )
+            when (val response = cartApi.deleteDish(reservationId, itemId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data
+                }
             }
+
 
         }
     }
@@ -72,10 +78,11 @@ class CartRepositoryImpl(
     override suspend fun submitOrder(reservationId: String): Result<OrderModel> {
         return safeResult {
 
-            when(val response = cartApi.submitOrder(reservationId)){
+            when (val response = cartApi.submitOrder(reservationId)) {
                 is NetworkResult.Failure -> {
                     throw AppException.HttpException(code = 500, errorBody = response.message)
                 }
+
                 is NetworkResult.Success -> {
                     response.data.toModel()
                 }
@@ -87,12 +94,16 @@ class CartRepositoryImpl(
 
     override suspend fun cancelOrder(reservationId: String): Result<Unit> {
         return safeResult {
-            val response = cartApi.cancelOrder(reservationId)
-            if (response.statusCode != 200) {
-                throw AppException.HttpException(
-                    code = response.statusCode
-                )
+            when (val response = cartApi.cancelOrder(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data
+                }
             }
+
         }
     }
 
@@ -102,11 +113,16 @@ class CartRepositoryImpl(
         orderRequestModel: Order
     ): Result<OrderModel> {
         return safeResult {
-            val response = cartApi.modifySubmittedOrder(reservationId, orderRequestModel.toDto())
-            val data = response.body ?: throw AppException.HttpException(
-                code = response.statusCode
-            )
-            data.toModel()
+            when (val response =
+                cartApi.modifySubmittedOrder(reservationId, orderRequestModel.toDto())) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
         }
     }
 

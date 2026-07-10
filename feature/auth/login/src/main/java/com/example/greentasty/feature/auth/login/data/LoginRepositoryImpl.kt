@@ -3,6 +3,7 @@ package com.example.greentasty.feature.auth.login.data
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.common.toAuthenticationRole
 import com.example.greentasty.core.database.TokenStorage
 import com.example.greentasty.core.database.UserPreferencesDataSource
@@ -24,20 +25,21 @@ class LoginRepositoryImpl(
     override suspend fun login(email: String, password: String): Result<Unit> {
         return safeResult {
 
-            val response = loginApi.login(email, password)
+            val loginResponse = when (val response = loginApi.login(email, password)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message,
+                        identifier = response.identifier
+                    )
+                }
 
-
-            if (response.statusCode !in (200..299)) {
-                throw AppException.HttpException(
-                    code = response.statusCode,
-                )
+                is NetworkResult.Success -> {
+                    response.data
+                }
             }
 
 
-            val loginResponse = response.body
-                ?: throw AppException.UnknownException(
-                    Throwable(AppErrors.UNKNOWN_ERROR)
-                )
             val refreshToken = loginResponse.refreshToken ?: ""
             val accessToken = loginResponse.accessToken ?: ""
 

@@ -1,6 +1,5 @@
 package com.example.greentasty.feature.dashboard.cart.data.network
 
-import com.example.greentasty.core.common.ApiResponseWrapper
 import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.core.network.toResult
@@ -9,7 +8,6 @@ import com.example.greentasty.feature.dashboard.cart.data.model.OrderDishRespons
 import com.example.greentasty.feature.dashboard.cart.data.model.OrderRequestDto
 import com.example.greentasty.feature.dashboard.cart.data.model.OrdersResponseModel
 import io.ktor.client.HttpClient
-import io.ktor.client.call.body
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.post
@@ -31,34 +29,27 @@ class CartApi(
         reservationId: String,
         dishId: String,
         quantity: Int,
-    ): ApiResponseWrapper<OrderDishResponseModel> {
-        val httpResponse = httpClient.put(
+    ): NetworkResult<OrderDishResponseModel> {
+        return httpClient.put(
             ApiConstants.CART_ITEM.replace("{reservationId}", reservationId)
                 .replace("{itemId}", dishId)
         ) {
             setBody(mapOf("quantity" to quantity))
 
-        }
-        return ApiResponseWrapper(
-            body = httpResponse.body(),
-            statusCode = httpResponse.status.value,
-        )
+        }.toResult()
+
 
     }
 
     suspend fun deleteDish(
         reservationId: String,
         dishId: String,
-    ): ApiResponseWrapper<Unit> {
-        val httpResponse = httpClient.delete(
+    ): NetworkResult<Unit> {
+        return httpClient.delete(
             ApiConstants.CART_ITEM.replace("{reservationId}", reservationId)
                 .replace("{itemId}", dishId)
-        )
+        ).toResult()
 
-        return ApiResponseWrapper(
-            body = httpResponse.body(),
-            statusCode = httpResponse.status.value,
-        )
     }
 
     suspend fun submitOrder(
@@ -75,24 +66,22 @@ class CartApi(
 
     suspend fun cancelOrder(
         reservationId: String,
-    ): ApiResponseWrapper<Unit> {
+    ): NetworkResult<Unit> {
         val httpResponse = httpClient.delete(
             ApiConstants.CANCEL_ORDER.replace(
                 "{reservationId}",
                 reservationId
             )
         )
-        return ApiResponseWrapper(
-            body = httpResponse.body(),
-            statusCode = httpResponse.status.value,
-        )
+
+        return httpResponse.toResult()
 
     }
 
     suspend fun modifySubmittedOrder(
         reservationId: String,
         orderRequestDto: OrderRequestDto,
-    ): ApiResponseWrapper<OrdersResponseModel> {
+    ): NetworkResult<OrdersResponseModel> {
         val httpResponse = httpClient.put(
             ApiConstants.CART_EDIT_SUBMITTED_ORDER.replace(
                 "{reservationId}",
@@ -103,10 +92,7 @@ class CartApi(
                 orderRequestDto
             )
         }
-        return ApiResponseWrapper(
-            body = httpResponse.body(),
-            statusCode = httpResponse.status.value,
-        )
+        return httpResponse.toResult()
 
     }
 }
