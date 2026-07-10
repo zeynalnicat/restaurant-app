@@ -28,6 +28,10 @@ fun ReservationList(
     navigateMenu: (String, String)->Unit,
     navigateCart: (String) -> Unit,
     postIntent: (ReservationsContract.Intent) -> Unit,
+    showSummary: Boolean = false,
+    reservationCount: Int = 0,
+    reservationDate: String = "",
+    reservationTime: String = "",
 ) {
     when {
         !hasLoaded -> {
@@ -56,6 +60,16 @@ fun ReservationList(
             contentPadding = PaddingValues(vertical = BaseTheme.dimens.dp16),
             verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp16)
         ) {
+            if (isWaiter && showSummary) {
+                item {
+                    ReservationManagementBar(
+                        reservationCount = reservationCount,
+                        reservationDate = reservationDate,
+                        reservationTime = reservationTime
+                    )
+                }
+            }
+
             items(
                 items = reservations,
                 key = { item ->
