@@ -161,7 +161,7 @@ fun ReservationsContent(
             .fillMaxSize()
             .statusBarsPadding()
     ) {
-        // Fixed header
+        // header
         Column(modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)) {
             Spacer(Modifier.height(BaseTheme.dimens.dp24))
             BaseText(
