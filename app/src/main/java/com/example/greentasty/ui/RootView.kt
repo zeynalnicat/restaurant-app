@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.ComposableProvider
@@ -132,9 +133,9 @@ fun RootView() {
                                 onClick = {
                                     if (!isSelected) {
                                         val authenticatedRoutes = listOf(
-                                            AppRoute.Profile,
-                                            AppRoute.ReservationsGraph.Reservations,
-                                            AppRoute.Cart
+                                            AppRoute.ProfileGraph,
+                                            AppRoute.ReservationsGraph,
+                                            AppRoute.CartGraph
                                         )
                                         if (tab.route in authenticatedRoutes &&
                                             state.role == AuthenticationRole.GUEST
@@ -142,7 +143,7 @@ fun RootView() {
                                             authGuard.toggleShowSheet()
                                         } else {
                                             navController.navigate(tab.route) {
-                                                popUpTo<AppRoute.Home> {
+                                                popUpTo(navController.graph.findStartDestination().id) {
                                                     saveState = true
                                                 }
                                                 launchSingleTop = true

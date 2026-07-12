@@ -81,8 +81,16 @@ fun MainRoutes(
             }
         }
 
-        composable<AppRoute.BookTable> { BookTableScreen() }
-        composable<AppRoute.Cart> { CartScreen() }
+        navigation<AppRoute.BookTableGraph>(
+            startDestination = AppRoute.BookTable
+        ) {
+            composable<AppRoute.BookTable> { BookTableScreen() }
+        }
+        navigation<AppRoute.CartGraph>(
+            startDestination = AppRoute.Cart
+        ) {
+            composable<AppRoute.Cart> { CartScreen() }
+        }
 
         navigation<AppRoute.ReservationsGraph>(
             startDestination = AppRoute.ReservationsGraph.Reservations
@@ -97,7 +105,11 @@ fun MainRoutes(
                 )
             }
         }
-        composable<AppRoute.Profile> { ProfileScreen() }
+        navigation<AppRoute.ProfileGraph>(
+            startDestination = AppRoute.Profile
+        ) {
+            composable<AppRoute.Profile> { ProfileScreen() }
+        }
 
     }
 }
