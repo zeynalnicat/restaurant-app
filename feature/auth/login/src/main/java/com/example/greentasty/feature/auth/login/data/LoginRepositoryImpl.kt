@@ -44,8 +44,9 @@ class LoginRepositoryImpl(
             val accessToken = loginResponse.accessToken ?: ""
 
             if (refreshToken.isBlank() || accessToken.isBlank()) {
-                throw AppException.UnknownException(
-                    Throwable(AppErrors.EMPTY_TOKEN)
+                throw AppException.HttpException(
+                    code = 403,
+                    customUiText = AppErrors.EMPTY_TOKEN
                 )
             }
 

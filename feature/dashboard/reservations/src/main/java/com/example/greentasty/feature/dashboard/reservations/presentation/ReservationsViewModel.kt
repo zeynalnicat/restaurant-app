@@ -12,6 +12,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
@@ -402,7 +403,7 @@ class ReservationsViewModel(
             showSuccess(UiText.StringResource(Strings.new_reservation_create_success))
             getReservations()
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
@@ -422,7 +423,7 @@ class ReservationsViewModel(
                 },
                 onFailure = {
                     setState { copy(isLoading = false) }
-                    showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+                    showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
                 }
             )
         }
@@ -472,7 +473,7 @@ class ReservationsViewModel(
             showSuccess(UiText.StringResource(Strings.reservation_success_cancel))
 
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
@@ -522,9 +523,9 @@ class ReservationsViewModel(
                 ) {
                     reservation.copy(
                         data = reservation.data.copy(
-                            timeFrom = currentState.selectedTimeSlot!!.from,
-                            timeTo = currentState.selectedTimeSlot!!.to,
-                            guests = currentState.guestCount
+                            timeFrom = currentState.editReservationForm.selectedSlot!!.from,
+                            timeTo = currentState.editReservationForm.selectedSlot!!.to,
+                            guests = currentState.editReservationForm.guestCount
                         )
                     )
                 } else {
@@ -539,8 +540,9 @@ class ReservationsViewModel(
                 )
             }
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
+
         hideLoading()
     }
 }

@@ -18,7 +18,9 @@ abstract class BaseRepository {
             block()
         } catch (e: CancellationException) {
             throw e
-        } catch (e: ResponseException) {  // catches everything except 2xx. (4xx,5xx,3xx)
+        } catch (e: AppException) {
+            throw e
+        } catch (e: ResponseException) {
             val statusCode = e.response.status.value
             val errorBody = try {
                 e.response.bodyAsText()

@@ -194,7 +194,6 @@ fun RootView() {
         }
 
 
-
         val providers: List<ComposableProvider> = remember(accountProvider) {
             listOf(accountProvider)
         }
@@ -230,7 +229,7 @@ fun RootView() {
                             .width(BaseTheme.dimens.message_container_width)
                             .align(Alignment.TopCenter)
                             .offset(y = BaseTheme.dimens.dp28),
-                        message = state.error!!,
+                        message = state.error?.asString() ?: "",
                         onDismiss = { viewModel.onIntent(RootContract.Intent.ClearError) }
 
                     )

@@ -23,6 +23,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
+import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -34,7 +36,7 @@ fun BaseTextField(
     onValueChange: (String) -> Unit,
     label: String,
     placeholder: String = "",
-    error: String? = null,
+    error: UiText? = null,
     showErrorBorder: Boolean = false,
     subLabel: String? = null,
     textStyle: TextStyle = BaseTheme.style.s14Regular,
@@ -137,7 +139,7 @@ private fun BaseTextFieldErrorPreview() {
             label = "Label",
             placeholder = "Placeholder",
             subLabel = "Sublabel",
-            error = "Error",
+            error = "Error".ui(),
         )
     }
 

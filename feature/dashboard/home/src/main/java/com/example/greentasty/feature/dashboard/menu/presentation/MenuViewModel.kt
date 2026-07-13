@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesForVisitorUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchMenuDishesUseCase
@@ -212,7 +213,7 @@ class MenuViewModel(
                 )
             }
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }

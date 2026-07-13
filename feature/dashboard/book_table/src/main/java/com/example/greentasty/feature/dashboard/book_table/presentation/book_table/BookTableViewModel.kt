@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.core.common.util.TimeUtils
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.CancelReservationUseCase
 import com.example.greentasty.feature.dashboard.book_table.domain.usecase.EditReservationUseCase
@@ -176,7 +177,7 @@ class BookTableViewModel(
                 setState { copy(confirmedReservation = it, editedReservationId = "") }
             }
         ) {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
     }
 
@@ -218,7 +219,7 @@ class BookTableViewModel(
             setState { copy(confirmedReservation = null, isReservationModalVisible = false) }
             showSuccess(UiText.StringResource(Strings.reservation_success_cancel))
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
