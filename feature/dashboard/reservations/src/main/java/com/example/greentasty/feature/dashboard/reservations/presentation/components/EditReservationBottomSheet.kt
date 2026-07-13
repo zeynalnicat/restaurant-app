@@ -76,8 +76,8 @@ fun EditReservationBottomSheet(
 
 
             GuestPicker(
-                count = state.guestCount,
-                onCountChanged = { postIntent(ReservationsContract.Intent.GuestCountChanged(it)) },
+                count = state.editReservationForm.guestCount,
+                onCountChanged = { postIntent(ReservationsContract.Intent.EditReservationGuestCountChanged(it)) },
             )
 
             Column(
@@ -103,8 +103,8 @@ fun EditReservationBottomSheet(
 
                 BaseDropdown(
                     items = state.availableTimeSlots,
-                    selectedItem = state.selectedTimeSlot,
-                    onItemSelected = { postIntent(ReservationsContract.Intent.FromTimeSelected(it)) },
+                    selectedItem = state.editReservationForm.selectedSlot,
+                    onItemSelected = { postIntent(ReservationsContract.Intent.EditReservationTimeSelected(it)) },
                     label = stringResource(Strings.reservation_modal_from_label),
                     itemLabel = { it.from },
                     placeholder = "--:--",
@@ -114,7 +114,7 @@ fun EditReservationBottomSheet(
 
                 BaseDropdown(
                     items = state.availableTimeSlots,
-                    selectedItem = state.selectedTimeSlot,
+                    selectedItem = state.editReservationForm.selectedSlot,
                     onItemSelected = {},
                     label = stringResource(Strings.reservation_modal_to_label),
                     itemLabel = { it.to },

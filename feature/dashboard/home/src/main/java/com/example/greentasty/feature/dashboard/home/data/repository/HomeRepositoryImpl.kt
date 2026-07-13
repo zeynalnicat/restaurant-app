@@ -3,8 +3,6 @@ package com.example.greentasty.feature.dashboard.home.data.repository
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.common.pagination.Page
-import com.example.greentasty.core.common.pagination.PaginationResponseModel
-import com.example.greentasty.core.common.pagination.mapper.toPageModel
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.home.data.network.HomeApi
 import com.example.greentasty.feature.dashboard.home.domain.repository.HomeRepository
@@ -27,13 +25,18 @@ class HomeRepositoryImpl(
     ): Result<Page<MenuDishModel>> {
 
         return safeResult {
-            when (val response = homeApi.fetchPopularDishes(page, size)) {
+            when (val response = homeApi.fetchPopularDishes()) {
                 is NetworkResult.Failure -> {
                     throw AppException.HttpException(code = 500)
                 }
 
-                is NetworkResult.Success<PaginationResponseModel<DishResponseModel>> -> {
-                    response.data.toPageModel { it.toModel() }
+                is NetworkResult.Success<List<DishResponseModel>> -> {
+                    Page(
+                        items = response.data.map { it.toModel() },
+                        page = 0,
+                        totalPages = 1,
+                        isLast = true
+                    )
                 }
             }
 

@@ -6,7 +6,7 @@
     <string name="common_cancel">Ləğv et</string>
     <string name="common_success">Uğurlu</string>
     <string name="common_error">Xəta</string>
-    <string name="common_price">%1$s $ </string>
+    <string name="common_price">%1$s ₼</string>
     <string name="common_pre_order">Ön sifariş</string>
     <string name="common_edit">Redaktə et</string>
     <string name="common_no">Xeyr</string>

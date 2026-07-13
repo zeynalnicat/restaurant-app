@@ -6,7 +6,7 @@
     <string name="common_cancel">Отмена</string>
     <string name="common_success">Успешно</string>
     <string name="common_error">Ошибка</string>
-    <string name="common_price">%1$s $ </string>
+    <string name="common_price">%1$s ₼</string>
     <string name="common_pre_order">Предзаказ</string>
     <string name="common_edit">Изменить</string>
     <string name="common_no">Нет</string>

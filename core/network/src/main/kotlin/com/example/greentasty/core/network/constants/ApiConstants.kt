@@ -59,7 +59,7 @@ object ApiConstants {
 
     const val USER_RESERVATIONS = "$BASE_PATH/reservations"
 
-    const val WAITER_RESERVATIONS = "$BASE_PATH/bookings/reservations/waiter"
+    const val WAITER_RESERVATIONS = "$BASE_PATH/bookings/waiter/reservations"
     const val SEARCH_TABLES = "$BASE_PATH/bookings/tables"
     const val MAKE_RESERVATION = "$BASE_PATH/bookings/reservations"
 

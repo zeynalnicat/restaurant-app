@@ -118,7 +118,8 @@ fun DishContainer(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${dish.price.toCleanString()} $",
+
+                    text = stringResource(Strings.common_price,dish.price.toCleanString()),
                     style = BaseTheme.style.s14Regular
 
                 )

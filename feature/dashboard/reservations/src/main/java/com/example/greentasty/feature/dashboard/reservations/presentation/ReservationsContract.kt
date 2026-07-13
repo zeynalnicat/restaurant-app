@@ -31,6 +31,11 @@ sealed interface ReservationsContract {
 
         data class FromTimeSelected(val slot: TimeSlotModel) : Intent
 
+        data class EditReservationTimeSelected(val slot: TimeSlotModel): Intent
+
+        data class EditReservationGuestCountChanged(val count: Int): Intent
+
+
         data class TableSelectedForNew(val table: TableModel) : Intent
 
         data class CustomerSuggestionSelected(val name: String, val id: String) : Intent
@@ -92,6 +97,8 @@ sealed interface ReservationsContract {
         val qrBitmap: ImageBitmap? = null,
         val showQrDialog: Boolean = false,
         val editedReservationModel: ReservationCardUiModel? = null,
+        // edit reservation
+        val editReservationForm: EditReservationForm = EditReservationForm()
 
     ) : UiState {
 
@@ -138,6 +145,13 @@ sealed interface ReservationsContract {
         val selectedSlot: TimeSlotModel? = null,
         val selectedTable: TableModel? = null,
         val customerSearchResults: List<CustomerModel> = emptyList(),
+    )
+
+    data class EditReservationForm(
+        val selectedDate: String = "",
+        val guestCount: Int = 2,
+        val selectedSlot: TimeSlotModel? = null,
+
     )
 
     data class CloseOrderDetails(

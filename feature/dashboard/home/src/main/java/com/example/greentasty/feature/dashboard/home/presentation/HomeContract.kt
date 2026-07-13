@@ -22,6 +22,9 @@ sealed interface HomeContract {
 
 
         data object LoadNextPage: Intent
+
+        data object Refresh: Intent
+
     }
 
 
