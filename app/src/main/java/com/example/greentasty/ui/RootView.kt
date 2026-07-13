@@ -143,7 +143,7 @@ fun RootView() {
                                             authGuard.toggleShowSheet()
                                         } else {
                                             navController.navigate(tab.route) {
-                                                popUpTo(navController.graph.findStartDestination().id) {
+                                                popUpTo(navController.graph.id) {
                                                     saveState = true
                                                 }
                                                 launchSingleTop = true
