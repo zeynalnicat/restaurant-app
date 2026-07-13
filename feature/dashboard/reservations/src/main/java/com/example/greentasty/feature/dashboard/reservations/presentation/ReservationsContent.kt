@@ -161,8 +161,12 @@ fun ReservationsContent(
             .fillMaxSize()
             .statusBarsPadding()
     ) {
-        // header
-        Column(modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)) {
+        // Fixed header
+        Column(
+            modifier = Modifier
+                .padding(horizontal = BaseTheme.dimens.dp16)
+                .statusBarsPadding()
+        ) {
             Spacer(Modifier.height(BaseTheme.dimens.dp24))
             BaseText(
                 text = stringResource(Strings.reservations_title),
@@ -182,7 +186,7 @@ fun ReservationsContent(
         // Scrollable reservation list
         Box(modifier = Modifier.weight(1f)) {
             BasePullToRefresh(
-                isRefreshing = state.isLoading && state.reservations.isNotEmpty(),
+                isRefreshing = state.isLoading,
                 onRefresh = { postIntent(ReservationsContract.Intent.Refresh) }
             ) {
                 Column(

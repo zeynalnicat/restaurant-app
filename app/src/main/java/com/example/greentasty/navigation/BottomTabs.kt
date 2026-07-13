@@ -12,33 +12,33 @@ enum class BottomTabs(
     val icon: Int,
 ) {
     Home(
-        route = AppRoute.Home(),
+        route = AppRoute.HomeGraph,
         graphRoute = AppRoute.HomeGraph::class,
         titleRes = Strings.home_title,
         icon = Drawables.icon_home,
     ),
     BookTable(
-        route = AppRoute.BookTable,
-        graphRoute = AppRoute.BookTable::class,
+        route = AppRoute.BookTableGraph,
+        graphRoute = AppRoute.BookTableGraph::class,
         titleRes = Strings.book_table_title,
         icon = Drawables.icon_book_table,
     ),
     Cart(
-        route = AppRoute.Cart,
-        graphRoute = AppRoute.Cart::class,
+        route = AppRoute.CartGraph,
+        graphRoute = AppRoute.CartGraph::class,
         titleRes = Strings.cart_title,
         icon = Drawables.icon_cart,
     ),
     Reservations(
-        AppRoute.ReservationsGraph.Reservations,
-        AppRoute.ReservationsGraph::class,
-        Strings.reservations_title,
-        Drawables.icon_reservation
+        route = AppRoute.ReservationsGraph,
+        graphRoute = AppRoute.ReservationsGraph::class,
+        titleRes = Strings.reservations_title,
+        icon = Drawables.icon_reservation
     ),
     Profile(
-        AppRoute.Profile,
-        AppRoute.Profile::class,
-        Strings.profile_title,
-        Drawables.icon_profile
+        route = AppRoute.ProfileGraph,
+        graphRoute = AppRoute.ProfileGraph::class,
+        titleRes = Strings.profile_title,
+        icon = Drawables.icon_profile
     )
 }

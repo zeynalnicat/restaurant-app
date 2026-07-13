@@ -12,6 +12,9 @@ sealed interface AppRoute {
     data object Register : AppRoute
 
     @Serializable
+    data object BookTableGraph : AppRoute
+
+    @Serializable
     data object BookTable : AppRoute
 
     @Serializable
@@ -41,7 +44,13 @@ sealed interface AppRoute {
     data class Location(val locationId: String) : AppRoute
 
     @Serializable
+    data object CartGraph : AppRoute
+
+    @Serializable
     data object Cart : AppRoute
+
+    @Serializable
+    data object ProfileGraph : AppRoute
 
     @Serializable
     data object Profile : AppRoute

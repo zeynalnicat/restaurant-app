@@ -65,6 +65,7 @@ class ReservationsViewModel(
         observeRole()
         getAvailableTimes()
         getTables()
+        getReservations()
     }
 
     override suspend fun handleIntent(intent: ReservationsContract.Intent) {
@@ -118,7 +119,7 @@ class ReservationsViewModel(
             }
 
             ReservationsContract.Intent.SearchReservations -> {
-                viewModelScope.launch { getReservations() }
+                getReservations()
             }
 
             is ReservationsContract.Intent.CustomerTypeChanged -> {
@@ -262,12 +263,13 @@ class ReservationsViewModel(
         }
     }
 
-    private suspend fun getReservations() {
-        if (currentState.hasLoadedReservations) return
-        setState { copy(isLoading = true) }
-        val role = sessionManager.session.first().role
-        if (role == AuthenticationRole.WAITER) fetchWaiterReservations()
-        else fetchUserReservations()
+    private fun getReservations() {
+        viewModelScope.launch {
+            setState { copy(isLoading = true) }
+            val role = sessionManager.session.first().role
+            if (role == AuthenticationRole.WAITER) fetchWaiterReservations()
+            else fetchUserReservations()
+        }
     }
 
     private suspend fun fetchWaiterReservations() {
@@ -331,7 +333,6 @@ class ReservationsViewModel(
     }
 
     private fun observeRole() {
-        if (currentState.hasLoadedReservations) return
         viewModelScope.launch {
             sessionManager.session.collect { session ->
                 val isStaff = session.role == AuthenticationRole.WAITER
