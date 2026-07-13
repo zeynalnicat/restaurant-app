@@ -6,6 +6,7 @@ import com.example.greentasty.feature.dashboard.home.domain.usecase.FetchLocatio
 import com.example.greentasty.feature.dashboard.home.domain.usecase.FetchPopularDishUseCase
 import com.example.greentasty.feature.dashboard.menu.domain.usecase.FetchDishDetailByIdUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.DishDetailsModel
+import com.example.greentasty.feature.dashboard.shared.domain.pagination.PagingState
 import org.koin.android.annotation.KoinViewModel
 
 
@@ -46,6 +47,20 @@ class HomeViewModel(
                     copy(selectedDishId = "", selectedDish = DishDetailsModel.empty)
 
                 }
+            }
+
+            HomeContract.Intent.Refresh -> {
+                setState {
+                    copy(
+                        popularDishes = PagingState(),
+                        locations = emptyList(),
+                        selectedDishId = "",
+                        selectedDish = DishDetailsModel.empty
+                    )
+                }
+                loadInitial()
+                fetchLocations()
+
             }
         }
     }

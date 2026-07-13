@@ -6,7 +6,7 @@
     <string name="common_cancel">Cancel</string>
     <string name="common_success">Success</string>
     <string name="common_error">Error</string>
-    <string name="common_price">%1$s $ </string>
+    <string name="common_price">%1$s ₼</string>
     <string name="common_pre_order">Pre-order</string>
     <string name="common_edit">Edit</string>
     <string name="common_no">No</string>

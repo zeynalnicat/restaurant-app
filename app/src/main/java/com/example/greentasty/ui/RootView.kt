@@ -60,7 +60,6 @@ fun RootView() {
     val navController = LocalNavigation.current.navController
 
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry?.destination?.route
 
     val hideBottomBar = currentBackStackEntry?.destination?.let { dest ->
         dest.hasRoute<AppRoute.Login>()

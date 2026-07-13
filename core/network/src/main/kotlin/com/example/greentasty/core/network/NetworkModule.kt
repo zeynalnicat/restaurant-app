@@ -1,6 +1,7 @@
 package com.example.greentasty.core.network
 
 import android.util.Log
+import com.example.greentasty.core.database.LanguageManager
 import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.core.network.constants.ApiConstants
@@ -14,7 +15,9 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.header
 import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.URLProtocol
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
@@ -30,7 +33,7 @@ class NetworkModule {
 
     @Single
     @Named("authClient")
-    fun provideAuthClient(): HttpClient {
+    fun provideAuthClient(languageManager: LanguageManager): HttpClient {
         return HttpClient {
             expectSuccess = false
 
@@ -59,6 +62,7 @@ class NetworkModule {
 
             install(DefaultRequest) {
                 contentType(ContentType.Application.Json)
+                header(HttpHeaders.AcceptLanguage, languageManager.getCurrentLanguage())
                 url {
                     protocol = URLProtocol.HTTPS
                     host = ApiConstants.HOST
@@ -78,7 +82,8 @@ class NetworkModule {
     fun provideHttpClient(
         sessionManager: SessionManager,
         tokenStorage: SecureTokenStorage,
-        tokenApi: TokenApi
+        tokenApi: TokenApi,
+        languageManager: LanguageManager
     ): HttpClient {
 
         return HttpClient {
@@ -173,6 +178,7 @@ class NetworkModule {
 
             install(DefaultRequest) {
                 contentType(ContentType.Application.Json)
+                header(HttpHeaders.AcceptLanguage,languageManager.getCurrentLanguage())
                 url {
                     protocol = URLProtocol.HTTPS
                     host = ApiConstants.HOST
