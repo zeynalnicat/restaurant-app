@@ -13,7 +13,7 @@ data class ProfileResponseModel(
     val email: String?=null,
     @SerialName("role")
     val role: RoleDto?=null,
-    @SerialName("photo")
+    @SerialName("imageUrl")
     val photo:String?=null,
 )
 
