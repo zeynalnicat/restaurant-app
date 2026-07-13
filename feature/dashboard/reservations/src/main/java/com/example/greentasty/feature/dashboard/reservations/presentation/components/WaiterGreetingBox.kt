@@ -2,60 +2,83 @@ package com.example.greentasty.feature.dashboard.reservations.presentation.compo
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.res.stringResource
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.uikit.components.ButtonStyle
+import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
-import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun WaiterGreetingBox(
     modifier: Modifier = Modifier,
-    title: String,
-    role: String
+    name: String,
+    role: String,
+    onNewReservationClick: () -> Unit
 ) {
+    val initials = name
+        .split(" ")
+        .take(2)
+        .mapNotNull { it.firstOrNull()?.uppercaseChar() }
+        .joinToString("")
+
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(
-                brush = BaseTheme.palette.reservationsGradient,
-                shape = RoundedCornerShape(BaseTheme.dimens.dp12)
-            )
-            .padding(BaseTheme.dimens.dp12),
-        verticalAlignment = Alignment.CenterVertically
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp12)
     ) {
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp2),
-            horizontalAlignment = Alignment.Start
+        Box(
+            modifier = Modifier
+                .size(BaseTheme.dimens.dp40)
+                .background(BaseTheme.palette.green500, CircleShape),
+            contentAlignment = Alignment.Center
         ) {
             Text(
-                text = title,
-                style = BaseTheme.style.s16SemiBold,
+                text = initials,
+                style = BaseTheme.style.s14SemiBold,
                 color = BaseTheme.palette.neutral0
             )
-            Text(
-                text = role,
-                style = BaseTheme.style.s12Regular,
-                color = BaseTheme.palette.neutral100
-            )
         }
-        Icon(
-            modifier = Modifier.size(BaseTheme.dimens.dp32),
-            imageVector = ImageVector.vectorResource(Drawables.logo),
-            tint = BaseTheme.palette.neutral200,
-            contentDescription = null
+
+        Column(modifier = Modifier.weight(1f)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
+            ) {
+                Text(
+                    text = stringResource(Strings.reservation_waiter_greeting, name),
+                    style = BaseTheme.style.s16SemiBold,
+                    color = BaseTheme.palette.neutral900
+                )
+                Text(
+                    text = role,
+                    style = BaseTheme.style.s14Regular,
+                    color = BaseTheme.palette.neutral400
+                )
+            }
+        }
+
+        BaseButton(
+            text = stringResource(Strings.reservation_new_button),
+            onClick = onNewReservationClick,
+            style = ButtonStyle.Secondary,
+            height = BaseTheme.dimens.dp36,
+            contentPadding = PaddingValues(horizontal = BaseTheme.dimens.dp16),
+            shape = RoundedCornerShape(BaseTheme.dimens.dp24)
         )
     }
 }
@@ -64,7 +87,8 @@ fun WaiterGreetingBox(
 @Composable
 private fun WaiterGreetingBoxPreview() {
     WaiterGreetingBox(
-        title = "Sir Alex Ferguson",
-        role = "Waiter"
+        name = "Joe Hilton",
+        role = "Waiter",
+        onNewReservationClick = {}
     )
 }

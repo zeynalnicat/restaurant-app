@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,7 +31,6 @@ import com.example.greentasty.feature.dashboard.reservations.presentation.compon
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationFilters
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationList
-import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationManagementBar
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.WaiterGreetingBox
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.ReservationCardUiModel
@@ -62,7 +62,6 @@ fun ReservationsContent(
     var showTablePicker by remember { mutableStateOf(value = false) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
 
     if (showDatePicker) {
         BaseDatePicker(
@@ -157,97 +156,92 @@ fun ReservationsContent(
         )
     }
 
-    BasePullToRefresh(
-        isRefreshing = state.isLoading && state.reservations.isNotEmpty(),
-        onRefresh = { postIntent(ReservationsContract.Intent.Refresh) }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .padding(horizontal = BaseTheme.dimens.dp16)
-        ) {
-            // Header
+        // header
+        Column(modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)) {
             Spacer(Modifier.height(BaseTheme.dimens.dp24))
             BaseText(
                 text = stringResource(Strings.reservations_title),
                 style = BaseTheme.style.s32Medium,
             )
 
-
-            // Waiter Greeting!
             if (state.showWaiterVariant) {
                 Spacer(Modifier.height(BaseTheme.dimens.dp20))
                 WaiterGreetingBox(
-                    title = stringResource(Strings.reservation_waiter_greeting, state.waiterName),
-                    role = stringResource(Strings.reservation_waiter_role)
-                )
-            }
-
-            // Filters box
-            if (state.showWaiterVariant) {
-                Spacer(Modifier.height(BaseTheme.dimens.dp16))
-                ReservationFilters(
-                    selectedDate = state.activeDisplayDate,
-                    selectedTime = state.selectedTimeSlot?.from
-                        ?: stringResource(Strings.reservation_any_time),
-                    selectedTable = state.selectedTable?.let {
-                        stringResource(Strings.reservation_table_filter_label, it.tableNumber)
-                    } ?: stringResource(Strings.reservation_any_table),
-                    onDateClick = { showDatePicker = true },
-                    onTimeClick = { showTimePicker = true },
-                    onTableClick = { showTablePicker = true }
-                ) {
-                    postIntent(ReservationsContract.Intent.SearchReservations)
-                }
-            }
-
-            if (state.reservations.isEmpty() && state.isLoading && !state.hasLoadedReservations) {
-
-                Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-                repeat(6) {
-                    ReservationContainer(
-                        model = ReservationCardUiModel.mock,
-                        postIntent = postIntent,
-                        navigateMenu = navigateMenu,
-                        isLoading = true,
-                        navigateCart = navigateCart
-                    )
-
-                    Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
-                }
-
-            }
-
-            // Summary Row
-            if (state.showWaiterVariant) {
-                Spacer(Modifier.height(BaseTheme.dimens.dp16))
-                ReservationManagementBar(
-                    showText = state.showReservationSummary,
-                    reservationCount = state.reservations.size,
-                    reservationTime = if (state.lastSearchedTimeSlotId == null) {
-                        stringResource(Strings.reservation_any_time)
-                    } else {
-                        state.reservations.firstOrNull()?.timeFrom
-                            ?: stringResource(Strings.reservation_any_time)
-                    },
-                    reservationDate = state.reservations.firstOrNull()?.displayDate
-                        ?: state.selectedDisplayDate,
+                    name = state.waiterName,
+                    role = stringResource(Strings.reservation_waiter_role),
                     onNewReservationClick = { postIntent(ReservationsContract.Intent.OpenNewReservationSheet) }
                 )
             }
+        }
 
-            // Reservation content
-            Spacer(Modifier.height(BaseTheme.dimens.dp4))
-            ReservationList(
-                modifier = Modifier.weight(1f),
-                reservations = state.reservations,
-                onNoContentAction = navigateBookTable,
-                hasLoaded = state.hasLoadedReservations,
-                isWaiter = state.showWaiterVariant,
-                navigateMenu = navigateMenu,
-                postIntent = postIntent,
-                navigateCart = navigateCart
+        // Scrollable reservation list
+        Box(modifier = Modifier.weight(1f)) {
+            BasePullToRefresh(
+                isRefreshing = state.isLoading && state.reservations.isNotEmpty(),
+                onRefresh = { postIntent(ReservationsContract.Intent.Refresh) }
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = BaseTheme.dimens.dp16)
+                ) {
+                    if (state.reservations.isEmpty() && state.isLoading && !state.hasLoadedReservations) {
+                        Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
+                        repeat(6) {
+                            ReservationContainer(
+                                model = ReservationCardUiModel.mock,
+                                postIntent = postIntent,
+                                navigateMenu = navigateMenu,
+                                isLoading = true,
+                                navigateCart = navigateCart
+                            )
+                            Spacer(modifier = Modifier.height(BaseTheme.dimens.dp16))
+                        }
+                    }
+
+                    Spacer(Modifier.height(BaseTheme.dimens.dp4))
+                    ReservationList(
+                        modifier = Modifier.weight(1f),
+                        reservations = state.reservations,
+                        onNoContentAction = navigateBookTable,
+                        hasLoaded = state.hasLoadedReservations,
+                        isWaiter = state.showWaiterVariant,
+                        navigateMenu = navigateMenu,
+                        postIntent = postIntent,
+                        navigateCart = navigateCart,
+                        showSummary = state.showReservationSummary,
+                        reservationCount = state.reservations.size,
+                        reservationTime = if (state.lastSearchedTimeSlotId == null) {
+                            stringResource(Strings.reservation_any_time)
+                        } else {
+                            state.reservations.firstOrNull()?.timeFrom
+                                ?: stringResource(Strings.reservation_any_time)
+                        },
+                        reservationDate = state.reservations.firstOrNull()?.displayDate
+                            ?: state.selectedDisplayDate
+                    )
+                }
+            }
+        }
+
+        // Compact filter bar pinned at bottom (waiter only)
+        if (state.showWaiterVariant) {
+            ReservationFilters(
+                selectedDate = state.activeDisplayDate,
+                selectedTime = state.selectedTimeSlot?.from
+                    ?: stringResource(Strings.reservation_any_time),
+                selectedTable = state.selectedTable?.let {
+                    stringResource(Strings.reservation_table_filter_label, it.tableNumber)
+                } ?: stringResource(Strings.reservation_any_table),
+                onDateClick = { showDatePicker = true },
+                onTimeClick = { showTimePicker = true },
+                onTableClick = { showTablePicker = true },
+                onSearchClick = { postIntent(ReservationsContract.Intent.SearchReservations) }
             )
         }
     }
