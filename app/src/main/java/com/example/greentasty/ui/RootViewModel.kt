@@ -83,7 +83,7 @@ class RootViewModel(
         }
     }
 
-    private fun onError(message: String) {
+    private fun onError(message: UiText) {
         setState { copy(error = message) }
 
         errorJob?.cancel()

@@ -1,7 +1,9 @@
 package com.example.greentasty.feature.auth.login.presentation
 
+import android.util.Log
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginAsGuestUseCase
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
@@ -23,12 +25,12 @@ class LoginViewModel(
         when (intent) {
             is LoginContract.Intent.EmailChanged -> {
                 val validateMail = FieldValidator.validateEmail(intent.email)
-                val invalidEmail = if (validateMail == null) "" else AppErrors.INVALID_EMAIL
+                val invalidEmail = if (validateMail == null) null else AppErrors.INVALID_EMAIL
                 setState {
                     copy(
                         email = intent.email,
                         emailFieldError = invalidEmail,
-                        errorMessage = ""
+                        errorMessage = null
                     )
                 }
 
@@ -38,8 +40,8 @@ class LoginViewModel(
                 setState {
                     copy(
                         password = intent.password,
-                        passwordFieldError = "",
-                        errorMessage = ""
+                        passwordFieldError = null,
+                        errorMessage = null
                     )
                 }
             }
@@ -64,7 +66,9 @@ class LoginViewModel(
             return
         }
 
-        if(PasswordValidator.validate(currentState.password).any { it.status != ValidationStatus.PASSED }){
+        if (PasswordValidator.validate(currentState.password)
+                .any { it.status != ValidationStatus.PASSED }
+        ) {
             setState { copy(passwordFieldError = AppErrors.INVALID_PASSWORD, isLoading = false) }
             hideLoading()
             return
@@ -81,37 +85,50 @@ class LoginViewModel(
             sendEffect(LoginContract.Effect.LoginSuccess)
             setState {
                 copy(
-                    errorMessage = "",
+                    errorMessage = null,
                     isLoading = false
                 )
             }
-        }.onFailure {
-
-            when (it) {
+        }.onFailure { error ->
+            Log.d("exception", "about to log error")
+            Log.e("exception", error.toString())
+            when (error) {
                 is AppException.HttpException -> {
+
                     when {
-                        it.isInvalidEmail || it.isForbidden -> {
+                        error.isInvalidEmail || error.isForbidden -> {
                             setState {
                                 copy(
-                                    emailFieldError = it.message,
+                                    emailFieldError = error.errorBody?.let { UiText.DynamicString(it) }
+                                        ?: AppErrors.INVALID_EMAIL,
                                     isLoading = false
                                 )
                             }
                         }
 
-                        it.isUnauthorized -> {
-                            if (it.identifier == "INVALID_CREDENTIALS" || it.message == AppErrors.INVALID_WARNING) {
+                        error.isUnauthorized -> {
+                            if (error.identifier == "INVALID_CREDENTIALS") {
                                 setState {
                                     copy(
-                                        errorMessage = it.message,
+                                        emailFieldError = error.errorBody?.let {
+                                            UiText.DynamicString(
+                                                it
+                                            )
+                                        } ?: AppErrors.incorrectEmailOrPassword,
+                                        passwordFieldError = error.errorBody?.let {
+                                            UiText.DynamicString(
+                                                it
+                                            )
+                                        } ?: AppErrors.incorrectEmailOrPassword,
                                         isLoading = false
                                     )
                                 }
-                            } else {
+                            }
+
+                            else {
                                 setState {
                                     copy(
-                                        emailFieldError = AppErrors.incorrectEmailOrPassword,
-                                        passwordFieldError = AppErrors.incorrectEmailOrPassword,
+                                        errorMessage = error.errorBody?.let { UiText.DynamicString(it) },
                                         isLoading = false
                                     )
                                 }
@@ -121,8 +138,8 @@ class LoginViewModel(
                         else -> {
                             setState {
                                 copy(
-                                    emailFieldError = it.message,
-                                    passwordFieldError = it.message,
+                                    errorMessage = error.errorBody?.let { UiText.DynamicString(it) }
+                                        ?: AppErrors.UNKNOWN_ERROR,
                                     isLoading = false
                                 )
                             }
@@ -133,7 +150,8 @@ class LoginViewModel(
                 else -> {
                     setState {
                         copy(
-                            errorMessage = it.message ?: AppErrors.UNKNOWN_ERROR,
+                            errorMessage = error.message?.let { UiText.DynamicString(it) }
+                                ?: AppErrors.UNKNOWN_ERROR,
                             isLoading = false
                         )
                     }

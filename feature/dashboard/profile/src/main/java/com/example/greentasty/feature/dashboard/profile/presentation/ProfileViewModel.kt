@@ -1,9 +1,9 @@
 package com.example.greentasty.feature.dashboard.profile.presentation
 
 import com.example.greentasty.core.common.BaseViewModel
-import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.feature.dashboard.profile.domain.model.LanguageType
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
@@ -41,7 +41,7 @@ class ProfileViewModel(
 
                 copy(
                     confirmPassword = updatedConfirm,
-                    errorMessage = "",
+                    errorMessage = "".ui(),
                     confirmPasswordStatus = PasswordValidator.validateConfirmPassword(
                         password = newPassword,
                         confirmPassword = updatedConfirm
@@ -54,7 +54,7 @@ class ProfileViewModel(
 
                 copy(
                     newPassword = updatedPassword,
-                    errorMessage = "",
+                    errorMessage = "".ui(),
                     passwordRules = PasswordValidator.validate(updatedPassword),
                     confirmPasswordStatus = PasswordValidator.validateConfirmPassword(
                         password = updatedPassword,
@@ -151,10 +151,10 @@ class ProfileViewModel(
                 currentState.confirmPassword
             )
         ).onSuccess {
-            showSuccess(UiText.StringResource(Strings.profile_update_success))
+            showSuccess(Strings.profile_update_success.ui())
             setState { copy(oldPassword = "", newPassword = "", confirmPassword = "") }
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
@@ -163,8 +163,8 @@ class ProfileViewModel(
 
         setState {
             copy(
-                firstNameError = if (newFirstName.isBlank()) AppErrors.FIRST_NAME_FIELD_ERROR else "",
-                lastNameError = if (newLastName.isBlank()) AppErrors.LAST_NAME_FIELD_ERROR else ""
+                firstNameError = if (newFirstName.isBlank()) AppErrors.FIRST_NAME_FIELD_ERROR else "".ui(),
+                lastNameError = if (newLastName.isBlank()) AppErrors.LAST_NAME_FIELD_ERROR else "".ui()
             )
         }
 
@@ -181,7 +181,7 @@ class ProfileViewModel(
                 currentState.newProfileUri
             )
         ).onSuccess {
-            showSuccess(UiText.StringResource(Strings.profile_update_success))
+            showSuccess(Strings.profile_update_success.ui())
             setState {
                 copy(
                     profile = profile.copy(
@@ -193,7 +193,7 @@ class ProfileViewModel(
                 )
             }
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
 
         hideLoading()
@@ -206,7 +206,7 @@ class ProfileViewModel(
         signOutUseCase(Unit).onSuccess {
             sendEffect(ProfileContract.Effect.NavigateToLogin)
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }

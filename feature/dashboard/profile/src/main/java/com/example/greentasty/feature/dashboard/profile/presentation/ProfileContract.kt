@@ -3,6 +3,8 @@ package com.example.greentasty.feature.dashboard.profile.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.feature.dashboard.profile.domain.model.LanguageType
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.uikit.foundation.constants.ThemeMode
@@ -56,12 +58,12 @@ sealed interface ProfileContract {
         val passwordRules: List<PasswordValidationRule> = PasswordValidator.initialRules,
         val confirmPasswordStatus: ValidationStatus = ValidationStatus.IDLE,
         val newLastName: String = "",
-        val firstNameError: String = "",
-        val lastNameError: String = "",
+        val firstNameError: UiText = "".ui(),
+        val lastNameError: UiText = "".ui(),
         val confirmPassword: String = "",
-        val errorMessage: String = "",
+        val errorMessage: UiText = "".ui(),
         val selectedLanguage: LanguageType = LanguageType.ENGLISH,
-        val themeMode: ThemeMode = ThemeMode.SYSTEM
+        val themeMode: ThemeMode = ThemeMode.LIGHT
     ) : UiState {
 
         val passwordStrength: PasswordStrength?

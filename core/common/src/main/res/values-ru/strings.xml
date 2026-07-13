@@ -218,7 +218,6 @@
     <string name="reservations_order_details_date">Дата</string>
 
 
-
     <!-- Cart-->
     <string name="cart_title">Корзина</string>
     <string name="cart_not_submitted_orders">Неотправленные предзаказы</string>
@@ -254,4 +253,35 @@
     <!-- Anonymous Feedback QR Dialog -->
     <string name="anonymous_feedback_qr_title">Заказ закрыт</string>
     <string name="anonymous_feedback_qr_subtitle">Покажите этот QR-код гостю для отзыва</string>
+
+    <!-- App Errors -->
+    <string name="error_email_required">Электронная почта обязательна. Пожалуйста, введите вашу электронную почту, чтобы продолжить</string>
+    <string name="error_password_required">Пароль обязателен. Пожалуйста, введите ваш пароль, чтобы продолжить</string>
+    <string name="error_incorrect_email_or_password">Неверная электронная почта или пароль. Попробуйте еще раз или создайте аккаунт.</string>
+    <string name="error_account_locked">Ваш аккаунт временно заблокирован из-за нескольких неудачных попыток входа. Пожалуйста, попробуйте позже.</string>
+    <string name="error_empty_token">Отсутствуют токены</string>
+    <string name="error_unknown">Неизвестная ошибка</string>
+    <string name="error_first_name_field">Имя должно содержать до 50 символов. Допускаются только латинские буквы, дефисы и апострофы.</string>
+    <string name="error_last_name_field">Фамилия должна содержать до 50 символов. Допускаются только латинские буквы, дефисы и апострофы.</string>
+    <string name="error_password_not_match">Пароли не совпадают</string>
+    <string name="error_no_tables_available">Доступных бронирований не найдено.\n\nПожалуйста, измените филиал, дату, время или количество гостей и попробуйте снова</string>
+    <string name="error_invalid_email">Неверный адрес электронной почты. Пожалуйста, убедитесь, что он соответствует формату: username@domain.com</string>
+    <string name="error_invalid_password">Пароль должен состоять минимум из 8 символов и содержать хотя бы одну заглавную букву, одну строчную букву, одну цифру и один специальный символ.</string>
+    <string name="error_invalid_warning">Неверные учетные данные. У вас осталась 1 попытка, прежде чем ваш аккаунт будет временно заблокирован.</string>
+
+    <string name="error_http_forbidden">Запрещено</string>
+
+    <string name="error_http_not_found">Не найдено</string>
+
+    <string name="error_http_conflict">Конфликт</string>
+
+    <string name="error_http_validation">Ошибка проверки</string>
+
+    <string name="error_http_internal_server">Внутренняя ошибка сервера</string>
+
+    <string name="error_http_bad_gateway">Неверный шлюз</string>
+
+    <string name="error_http_service_unavailable">Сервис недоступен</string>
+
+    <string name="error_http_account_exists">Учетная запись уже существует</string>
 </resources>

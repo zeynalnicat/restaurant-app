@@ -1,11 +1,10 @@
 package com.example.greentasty.ui
 
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.core.common.UiText
-import com.example.greentasty.core.common.AuthenticationRole
-import com.example.greentasty.uikit.foundation.constants.ThemeMode
 
 sealed interface RootContract {
 
@@ -24,7 +23,7 @@ sealed interface RootContract {
         val role: AuthenticationRole = AuthenticationRole.GUEST,
         val token: String = "",
         val isLoading: Boolean = false,
-        val error:String? = null,
+        val error: UiText? = null,
         val success: UiText? = null,
     ): UiState
 }

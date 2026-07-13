@@ -79,7 +79,7 @@ class BookTableRepositoryImpl(
             )
             when (val response = apiService.makeReservation(request)) {
                 is NetworkResult.Failure -> {
-                    throw Exception(AppErrors.UNKNOWN_ERROR)
+                    throw AppException.UnknownException(customUiText = AppErrors.UNKNOWN_ERROR)
                 }
 
                 is NetworkResult.Success -> {

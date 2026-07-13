@@ -63,7 +63,7 @@ fun LoginContent(
         }
     ) {
 
-        state.errorMessage.ifBlank { null }?.let {
+        state.errorMessage?.let {
             ErrorMessageContainer(
                 message = it,
                 modifier = Modifier.fillMaxWidth()
@@ -74,8 +74,8 @@ fun LoginContent(
 
         BaseTextField(
             value = state.email,
-            error = state.emailFieldError.ifEmpty { null },
-            showErrorBorder = state.emailFieldError.isNotEmpty(),
+            error = state.emailFieldError,
+            showErrorBorder = state.emailFieldError != null,
             onValueChange = { postIntent(LoginContract.Intent.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
@@ -88,8 +88,8 @@ fun LoginContent(
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
-            showErrorBorder = state.passwordFieldError.isNotEmpty(),
-            error = state.passwordFieldError.ifEmpty { null },
+            showErrorBorder = state.passwordFieldError != null,
+            error = state.passwordFieldError?.asString(),
             value = state.password,
             onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) },
             imeAction = ImeAction.Done

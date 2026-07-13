@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestEntity
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackType
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.GetReservationFeedbackUseCase
@@ -123,7 +124,7 @@ class FeedbackViewModel(
         ).onSuccess {
             handleSuccess(UiText.StringResource(Strings.reservation_submit_feedback_success))
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
@@ -141,7 +142,7 @@ class FeedbackViewModel(
             val successMessage = UiText.StringResource(Strings.reservation_submit_feedback_success)
             handleSuccess(successMessage)
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
@@ -155,7 +156,7 @@ class FeedbackViewModel(
         ).onSuccess {
             handleSuccess(UiText.StringResource(Strings.reservation_update_feedback_success))
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }

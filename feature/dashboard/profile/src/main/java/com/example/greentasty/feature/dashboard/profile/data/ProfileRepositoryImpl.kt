@@ -44,7 +44,13 @@ class ProfileRepositoryImpl(
         return safeResult {
             val response = profileApi.changePassword(oldPassword, newPassword, confirmPassword)
 
-            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode, errorBody = response.error?.message ?: AppErrors.UNKNOWN_ERROR)
+            if (response.statusCode != 200) {
+                throw AppException.HttpException(
+                    code = response.statusCode,
+                    errorBody = response.error?.message,
+                    customUiText = if (response.error?.message == null) AppErrors.UNKNOWN_ERROR else null
+                )
+            }
         }
     }
 
@@ -56,7 +62,13 @@ class ProfileRepositoryImpl(
         return safeResult {
             val response = profileApi.saveAccountInfo(firstName, lastName, profileUri)
 
-            if (response.statusCode != 200) throw AppException.HttpException(code = response.statusCode, errorBody = response.error?.message ?: AppErrors.UNKNOWN_ERROR)
+            if (response.statusCode != 200) {
+                throw AppException.HttpException(
+                    code = response.statusCode,
+                    errorBody = response.error?.message,
+                    customUiText = if (response.error?.message == null) AppErrors.UNKNOWN_ERROR else null
+                )
+            }
         }
 
 
