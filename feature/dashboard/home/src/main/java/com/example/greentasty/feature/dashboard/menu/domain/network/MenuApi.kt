@@ -45,7 +45,7 @@ class MenuApi(
         page: Int,
         size: Int
     ): NetworkResult<PaginationResponseModel<DishResponseModel>> {
-        val response = httpClient.get(ApiConstants.DISH_VISITOR) {
+        val response = httpClient.get(ApiConstants.DISHES) {
             parameter("page", page)
             parameter("size", size)
         }
