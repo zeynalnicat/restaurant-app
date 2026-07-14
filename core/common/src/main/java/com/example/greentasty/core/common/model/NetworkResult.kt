@@ -5,6 +5,7 @@ sealed class NetworkResult<out T> {
     data class Failure(
         val message: String,
         val statusCode: Int? = null,
-        val identifier: String? = null
+        val identifier: String? = null,
+        val suggestions: List<String>? = null // TODO: find a better place
     ) : NetworkResult<Nothing>()
 }

@@ -13,6 +13,7 @@ sealed class AppException(
         val errorBody: String? = null,
         val customUiText: UiText? = null,
         val identifier: String? = null,
+        val suggestions: List<String>? = null,
         override val cause: Throwable? = null
     ) : AppException(
         uiText = customUiText ?: errorBody?.let { UiText.DynamicString(it) } ?: getUiMessage(code),
