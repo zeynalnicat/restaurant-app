@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -183,6 +184,7 @@ private fun FeedbackPageContent(
     onAcceptSuggestion: (String) -> Unit = {},
     onDismissSuggestion: () -> Unit = {},
 ) {
+    val focusManager = LocalFocusManager.current
     val hasSuggestion = suggestions.isNotEmpty()
     val firstSuggestion = suggestions.firstOrNull()
 
@@ -233,12 +235,14 @@ private fun FeedbackPageContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    painter = painterResource(Drawables.icon_success),
+                    painter = painterResource(Drawables.icon_check),
                     contentDescription = null,
                     tint = BaseTheme.palette.green200,
                     modifier = Modifier
-                        .size(BaseTheme.dimens.dp24)
-                        .clickable { onAcceptSuggestion(firstSuggestion) }
+                        .clickable {
+                            onAcceptSuggestion(firstSuggestion)
+                            focusManager.clearFocus()
+                        }
                 )
                 Spacer(BaseTheme.dimens.dp8)
                 Icon(
@@ -246,7 +250,7 @@ private fun FeedbackPageContent(
                     contentDescription = null,
                     tint = BaseTheme.palette.neutral400,
                     modifier = Modifier
-                        .size(BaseTheme.dimens.dp24)
+                        .size(BaseTheme.dimens.dp12)
                         .clickable { onDismissSuggestion() }
                 )
                 Spacer(BaseTheme.dimens.dp8)
