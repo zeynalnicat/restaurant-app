@@ -38,6 +38,7 @@ sealed interface FeedbackContract {
         val selectedFeedbackTab: FeedbackType = FeedbackType.SERVICE_QUALITY,
         val isUpdateMode: Boolean = false,
         val isLoading: Boolean = false,
-        val isAnonymous: Boolean = false
+        val isAnonymous: Boolean = false,
+        val suggestions: List<String> = emptyList()
     ) : UiState
 }

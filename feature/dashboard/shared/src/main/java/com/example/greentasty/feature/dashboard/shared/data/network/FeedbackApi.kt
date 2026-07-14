@@ -32,25 +32,17 @@ class FeedbackApi(
     suspend fun submitFeedback(
         submitFeedbackRequestDto: SubmitFeedbackRequestDto
     ): NetworkResult<Unit> {
-        return httpClient.post(
-            ApiConstants.RESERVATION_FEEDBACK
-        ) {
+        return httpClient.post(ApiConstants.RESERVATION_FEEDBACK) {
             setBody(submitFeedbackRequestDto)
-        }.toResult()
-
-
+        }.toFeedbackSubmitResult()
     }
 
     suspend fun updateFeedback(
         submitFeedbackRequestDto: SubmitFeedbackRequestDto
     ): NetworkResult<Unit> {
-        return httpClient.put(
-            ApiConstants.RESERVATION_FEEDBACK
-        ) {
+        return httpClient.put(ApiConstants.RESERVATION_FEEDBACK) {
             setBody(submitFeedbackRequestDto)
-        }.toResult()
-
-
+        }.toFeedbackSubmitResult()
     }
 
     suspend fun getFeedback(
@@ -67,14 +59,12 @@ class FeedbackApi(
         reservationId: String,
         token: String,
         submitFeedbackRequestDto: SubmitFeedbackRequestDto
-    ): NetworkResult<SubmitAnonymousFeedbackResponseDto> {
+    ): NetworkResult<Unit> {
         return httpClient.post(
             ApiConstants.SUBMIT_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
         ) {
             parameter("token", token)
             setBody(submitFeedbackRequestDto)
-        }.toResult()
-
-
+        }.toFeedbackSubmitResult()
     }
 }

@@ -1,5 +1,6 @@
 package com.example.greentasty.feature.dashboard.shared.presentation
 
+import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
@@ -98,7 +99,8 @@ class FeedbackViewModel(
                         serviceComment = "",
                         selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
                         isUpdateMode = false,
-                        isAnonymous = false
+                        isAnonymous = false,
+                        suggestions = emptyList()
                     )
                 }
             }
@@ -118,13 +120,11 @@ class FeedbackViewModel(
     private suspend fun submitFeedback() {
         showLoading()
         submitFeedbackUseCase(
-            params = SubmitFeedbackUseCase.Params(
-                createFeedbackRequest()
-            )
+            params = SubmitFeedbackUseCase.Params(createFeedbackRequest())
         ).onSuccess {
             handleSuccess(UiText.StringResource(Strings.reservation_submit_feedback_success))
-        }.onFailure {
-            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        }.onFailure { throwable ->
+            handleFeedbackFailure(throwable)
         }
         hideLoading()
     }
@@ -138,11 +138,10 @@ class FeedbackViewModel(
                 token,
                 createFeedbackRequest()
             )
-        ).onSuccess { message ->
-            val successMessage = UiText.StringResource(Strings.reservation_submit_feedback_success)
-            handleSuccess(successMessage)
-        }.onFailure {
-            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        ).onSuccess {
+            handleSuccess(UiText.StringResource(Strings.reservation_submit_feedback_success))
+        }.onFailure { throwable ->
+            handleFeedbackFailure(throwable)
         }
         hideLoading()
     }
@@ -150,15 +149,22 @@ class FeedbackViewModel(
     private suspend fun updateFeedback() {
         showLoading()
         updateReservationFeedbackUseCase(
-            params = UpdateReservationFeedbackUseCase.Params(
-                createFeedbackRequest()
-            )
+            params = UpdateReservationFeedbackUseCase.Params(createFeedbackRequest())
         ).onSuccess {
             handleSuccess(UiText.StringResource(Strings.reservation_update_feedback_success))
-        }.onFailure {
-            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        }.onFailure { throwable ->
+            handleFeedbackFailure(throwable)
         }
         hideLoading()
+    }
+
+    private suspend fun handleFeedbackFailure(throwable: Throwable) {
+        val suggestions = (throwable as? AppException.HttpException)?.suggestions.orEmpty()
+        if (suggestions.isNotEmpty()) {
+            setState { copy(suggestions = suggestions) }
+        } else {
+            showError(throwable.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        }
     }
 
     private suspend fun getReservationFeedback() {
@@ -199,7 +205,8 @@ class FeedbackViewModel(
                 cuisineComment = "",
                 serviceComment = "",
                 selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
-                isUpdateMode = false
+                isUpdateMode = false,
+                suggestions = emptyList()
             )
         }
     }

@@ -39,21 +39,14 @@ class FeedbackRepositoryImpl(
         feedbacks: FeedbackRequestEntity,
     ): Result<Unit> {
         return safeResult {
-            when (val response = feedbackApi.submitFeedback(
-                feedbacks.toDto()
-            )) {
-                is NetworkResult.Failure -> {
-                    throw AppException.HttpException(
-                        code = response.statusCode ?: 500,
-                        errorBody = response.message,
-                    )
-                }
-
-                is NetworkResult.Success -> {
-                    Unit
-                }
+            when (val response = feedbackApi.submitFeedback(feedbacks.toDto())) {
+                is NetworkResult.Failure -> throw AppException.HttpException(
+                    code = response.statusCode ?: 500,
+                    errorBody = response.message,
+                    suggestions = response.suggestions
+                )
+                is NetworkResult.Success -> Unit
             }
-
         }
     }
 
@@ -79,22 +72,14 @@ class FeedbackRepositoryImpl(
         feedbacks: FeedbackRequestEntity,
     ): Result<Unit> {
         return safeResult {
-            when (val response = feedbackApi.updateFeedback(
-                feedbacks.toDto()
-            )) {
-                is NetworkResult.Failure -> {
-                    throw AppException.HttpException(
-                        code = response.statusCode ?: 500,
-                        errorBody = response.message,
-                    )
-                }
-
-                is NetworkResult.Success -> {
-                    Unit
-                }
+            when (val response = feedbackApi.updateFeedback(feedbacks.toDto())) {
+                is NetworkResult.Failure -> throw AppException.HttpException(
+                    code = response.statusCode ?: 500,
+                    errorBody = response.message,
+                    suggestions = response.suggestions
+                )
+                is NetworkResult.Success -> Unit
             }
-
-
         }
     }
 
@@ -104,23 +89,14 @@ class FeedbackRepositoryImpl(
         feedbacks: FeedbackRequestEntity,
     ): Result<Unit> {
         return safeResult {
-            when (val response = feedbackApi.submitAnonymousFeedback(
-                reservationId,
-                token,
-                feedbacks.toDto()
-            )) {
-                is NetworkResult.Failure -> {
-                    throw AppException.HttpException(
-                        code = response.statusCode ?: 500,
-                        errorBody = response.message,
-                    )
-                }
-
-                is NetworkResult.Success -> {
-                    Unit
-                }
+            when (val response = feedbackApi.submitAnonymousFeedback(reservationId, token, feedbacks.toDto())) {
+                is NetworkResult.Failure -> throw AppException.HttpException(
+                    code = response.statusCode ?: 500,
+                    errorBody = response.message,
+                    suggestions = response.suggestions
+                )
+                is NetworkResult.Success -> Unit
             }
-
         }
     }
 }
