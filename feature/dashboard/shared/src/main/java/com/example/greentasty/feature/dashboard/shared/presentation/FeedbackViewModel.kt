@@ -104,6 +104,18 @@ class FeedbackViewModel(
                     )
                 }
             }
+
+            is FeedbackContract.Intent.AcceptSuggestion -> {
+                if (intent.aboutServiceQuality) {
+                    setState { copy(serviceComment = intent.suggestion, suggestions = emptyList()) }
+                } else {
+                    setState { copy(cuisineComment = intent.suggestion, suggestions = emptyList()) }
+                }
+            }
+
+            FeedbackContract.Intent.DismissSuggestion -> {
+                setState { copy(suggestions = emptyList()) }
+            }
         }
     }
 
