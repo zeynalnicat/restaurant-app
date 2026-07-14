@@ -97,7 +97,7 @@ fun SubmittedDishContainer(
                 OrderItemRow(
                     name = it.name,
                     quantity = it.quantity,
-                    price = "${it.price.toCleanString()}$"
+                    price = stringResource(Strings.common_price,it.price.toCleanString())
                 )
             }
 
@@ -111,7 +111,7 @@ fun SubmittedDishContainer(
                 )
 
                 BaseText(
-                    text = "${cartModel.totalPrice.toCleanString()}$",
+                    text = stringResource(Strings.common_price, cartModel.totalPrice.toCleanString()),
                     style = BaseTheme.style.s14Medium
                 )
             }
