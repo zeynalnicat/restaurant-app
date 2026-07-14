@@ -2,6 +2,7 @@ package com.example.greentasty.ui
 
 import AppRoute
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -89,10 +90,9 @@ fun RootView() {
                             anonymousFeedbackToken = event.token,
                         )
                     ) {
-                        // Reset to Home tab, don't stack duplicates
+                        // Restart HomeGraph to ensure parameters are not lost to saveState
                         popUpTo(AppRoute.HomeGraph) {
-                            inclusive = false
-                            saveState = true
+                            inclusive = true
                         }
                         launchSingleTop = true
                     }

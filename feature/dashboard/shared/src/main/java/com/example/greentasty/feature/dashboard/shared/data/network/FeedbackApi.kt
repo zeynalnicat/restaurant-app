@@ -60,9 +60,8 @@ class FeedbackApi(
         token: String,
         submitFeedbackRequestDto: SubmitFeedbackRequestDto
     ): NetworkResult<Unit> {
-        return httpClient.post(
-            ApiConstants.SUBMIT_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
-        ) {
+        return httpClient.post(ApiConstants.SUBMIT_ANONYMOUS_FEEDBACK_QR) {
+            parameter("reservationId", reservationId)
             parameter("token", token)
             setBody(submitFeedbackRequestDto)
         }.toFeedbackSubmitResult()

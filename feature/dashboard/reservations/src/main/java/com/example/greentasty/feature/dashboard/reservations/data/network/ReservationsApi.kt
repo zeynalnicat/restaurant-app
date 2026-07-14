@@ -71,9 +71,9 @@ class ReservationsApi(
     suspend fun generateAnonymousFeedbackQr(
         reservationId: String
     ): NetworkResult<AnonymousFeedbackQrResponseDto> {
-        return httpClient.post(
-            ApiConstants.GENERATE_ANONYMOUS_FEEDBACK_QR.replace("{id}", reservationId)
-        ).toResult()
+        return httpClient.post(ApiConstants.GENERATE_ANONYMOUS_FEEDBACK_QR) {
+            parameter("reservationId", reservationId)
+        }.toResult()
     }
 
     suspend fun cancelReservation(
