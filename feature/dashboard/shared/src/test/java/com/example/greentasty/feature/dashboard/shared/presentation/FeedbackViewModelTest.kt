@@ -2,6 +2,8 @@ package com.example.greentasty.feature.dashboard.shared.presentation
 
 import app.cash.turbine.test
 import com.example.greentasty.core.common.AppException
+import com.example.greentasty.core.common.manager.ErrorManager
+import com.example.greentasty.core.common.manager.SuccessManager
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackDetailModel
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackType
 import com.example.greentasty.feature.dashboard.shared.domain.WaiterDetailsModel
@@ -10,7 +12,6 @@ import com.example.greentasty.feature.dashboard.shared.domain.usecase.GetReserva
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.SubmitAnonymousFeedbackUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.SubmitFeedbackUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.UpdateReservationFeedbackUseCase
-import com.example.greentasty.core.common.manager.SuccessManager
 import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -27,6 +28,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -46,7 +48,9 @@ class FeedbackViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         mockkObject(SuccessManager)
+        mockkObject(ErrorManager)
         coEvery { SuccessManager.emitSuccess(any()) } just Runs
+        coEvery { ErrorManager.emitError(any()) } just Runs
         viewModel = FeedbackViewModel(
             submitFeedbackUseCase = submitFeedbackUseCase,
             getReservationFeedbackUseCase = getReservationFeedbackUseCase,
@@ -59,6 +63,7 @@ class FeedbackViewModelTest {
     @After
     fun tearDown() {
         unmockkObject(SuccessManager)
+        unmockkObject(ErrorManager)
         Dispatchers.resetMain()
     }
 
@@ -70,17 +75,23 @@ class FeedbackViewModelTest {
         rating = 4.8
     )
 
+    private val defaultFeedbackModel = FeedbackDetailModel(
+        feedbackId = "f-1",
+        serviceRating = 4.5,
+        serviceComment = "Good service",
+        cuisineRating = 3.0,
+        cuisineComment = "Average food",
+        createdAt = "2024-01-01",
+        waiterDetails = waiterDetails
+    )
+
     // ── FeedbackTypeChanged ───────────────────────────────────────────────────
 
     @Test
     fun `FeedbackTypeChanged intent updates selectedFeedbackTab`() = runTest {
-        // Arrange — initial tab is SERVICE_QUALITY
-
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.FeedbackTypeChanged(FeedbackType.CUISINE_EXPERIENCE))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals(FeedbackType.CUISINE_EXPERIENCE, viewModel.currentState.selectedFeedbackTab)
     }
 
@@ -88,26 +99,18 @@ class FeedbackViewModelTest {
 
     @Test
     fun `FeedbackCommentChanged intent updates serviceComment when aboutServiceQuality is true`() = runTest {
-        // Arrange — no setup needed
-
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.FeedbackCommentChanged("Excellent service", true))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals("Excellent service", viewModel.currentState.serviceComment)
         assertEquals("", viewModel.currentState.cuisineComment)
     }
 
     @Test
     fun `FeedbackCommentChanged intent updates cuisineComment when aboutServiceQuality is false`() = runTest {
-        // Arrange — no setup needed
-
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.FeedbackCommentChanged("Tasty food", false))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals("Tasty food", viewModel.currentState.cuisineComment)
         assertEquals("", viewModel.currentState.serviceComment)
     }
@@ -116,13 +119,9 @@ class FeedbackViewModelTest {
 
     @Test
     fun `RateQuality intent updates serviceRating and selectedFeedbackTab when aboutServiceQuality is true`() = runTest {
-        // Arrange — no setup needed
-
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.RateQuality(4.5, true))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals(4.5, viewModel.currentState.serviceRating, 0.0)
         assertEquals(FeedbackType.SERVICE_QUALITY, viewModel.currentState.selectedFeedbackTab)
         assertEquals(2.0, viewModel.currentState.cuisineRating, 0.0)
@@ -130,13 +129,9 @@ class FeedbackViewModelTest {
 
     @Test
     fun `RateQuality intent updates cuisineRating and selectedFeedbackTab when aboutServiceQuality is false`() = runTest {
-        // Arrange — no setup needed
-
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.RateQuality(3.0, false))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals(3.0, viewModel.currentState.cuisineRating, 0.0)
         assertEquals(FeedbackType.CUISINE_EXPERIENCE, viewModel.currentState.selectedFeedbackTab)
         assertEquals(2.0, viewModel.currentState.serviceRating, 0.0)
@@ -146,17 +141,14 @@ class FeedbackViewModelTest {
 
     @Test
     fun `ClearFeedback intent resets state to defaults`() = runTest {
-        // Arrange — set some state first
         viewModel.onIntent(FeedbackContract.Intent.FeedbackCommentChanged("Some comment", true))
         viewModel.onIntent(FeedbackContract.Intent.FeedbackCommentChanged("Other comment", false))
         viewModel.onIntent(FeedbackContract.Intent.RateQuality(5.0, true))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.ClearFeedback)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals("", viewModel.currentState.reservationId)
         assertEquals("", viewModel.currentState.serviceComment)
         assertEquals("", viewModel.currentState.cuisineComment)
@@ -164,20 +156,18 @@ class FeedbackViewModelTest {
         assertEquals(FeedbackType.SERVICE_QUALITY, viewModel.currentState.selectedFeedbackTab)
         assertEquals(false, viewModel.currentState.isUpdateMode)
         assertEquals(false, viewModel.currentState.isAnonymous)
+        assertTrue(viewModel.currentState.suggestions.isEmpty())
     }
 
     // ── ReservationSelected ───────────────────────────────────────────────────
 
     @Test
     fun `ReservationSelected intent sets reservationId and updates waiterDetails on success`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(waiterDetails)
 
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.ReservationSelected("res-001"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals("res-001", viewModel.currentState.reservationId)
         assertEquals(false, viewModel.currentState.isAnonymous)
         assertEquals(waiterDetails, viewModel.currentState.waiterDetails)
@@ -185,15 +175,12 @@ class FeedbackViewModelTest {
 
     @Test
     fun `ReservationSelected intent sets reservationId and keeps default waiterDetails on failure`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns
             Result.failure(AppException.HttpException(404))
 
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.ReservationSelected("res-001"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals("res-001", viewModel.currentState.reservationId)
         assertEquals(WaiterDetailsModel.EMPTY, viewModel.currentState.waiterDetails)
     }
@@ -202,14 +189,11 @@ class FeedbackViewModelTest {
 
     @Test
     fun `AnonymousFeedbackReceived intent sets isAnonymous token and reservationId then loads waiter details`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(waiterDetails)
 
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.AnonymousFeedbackReceived("res-001", "token-xyz"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals("res-001", viewModel.currentState.reservationId)
         assertEquals("token-xyz", viewModel.currentState.token)
         assertEquals(true, viewModel.currentState.isAnonymous)
@@ -221,24 +205,20 @@ class FeedbackViewModelTest {
 
     @Test
     fun `GetReservationFeedback intent sets isUpdateMode and populates service feedback state on success`() = runTest {
-        // Arrange
-        val feedbacks = listOf(
-            FeedbackDetailModel(
-                feedbackId = "f-1",
-                type = FeedbackType.SERVICE_QUALITY,
-                comment = "Good service",
-                rating = 4.5,
-                createdAt = "2024-01-01",
-                waiterDetails = waiterDetails
-            )
+        val feedback = FeedbackDetailModel(
+            feedbackId = "f-1",
+            serviceRating = 4.5,
+            serviceComment = "Good service",
+            cuisineRating = 3.0,
+            cuisineComment = "Average food",
+            createdAt = "2024-01-01",
+            waiterDetails = waiterDetails
         )
-        coEvery { getReservationFeedbackUseCase(any()) } returns Result.success(feedbacks)
+        coEvery { getReservationFeedbackUseCase(any()) } returns Result.success(feedback)
 
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.GetReservationFeedback("res-001"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals(true, viewModel.currentState.isUpdateMode)
         assertEquals("res-001", viewModel.currentState.reservationId)
         assertEquals("Good service", viewModel.currentState.serviceComment)
@@ -248,24 +228,20 @@ class FeedbackViewModelTest {
 
     @Test
     fun `GetReservationFeedback intent populates cuisine feedback state on success`() = runTest {
-        // Arrange
-        val feedbacks = listOf(
-            FeedbackDetailModel(
-                feedbackId = "f-2",
-                type = FeedbackType.CUISINE_EXPERIENCE,
-                comment = "Tasty food",
-                rating = 5.0,
-                createdAt = "2024-01-01",
-                waiterDetails = WaiterDetailsModel.EMPTY
-            )
+        val feedback = FeedbackDetailModel(
+            feedbackId = "f-2",
+            serviceRating = 3.0,
+            serviceComment = "",
+            cuisineRating = 5.0,
+            cuisineComment = "Tasty food",
+            createdAt = "2024-01-01",
+            waiterDetails = WaiterDetailsModel.EMPTY
         )
-        coEvery { getReservationFeedbackUseCase(any()) } returns Result.success(feedbacks)
+        coEvery { getReservationFeedbackUseCase(any()) } returns Result.success(feedback)
 
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.GetReservationFeedback("res-001"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         assertEquals("Tasty food", viewModel.currentState.cuisineComment)
         assertEquals(5.0, viewModel.currentState.cuisineRating, 0.0)
     }
@@ -274,13 +250,11 @@ class FeedbackViewModelTest {
 
     @Test
     fun `SubmitFeedback intent sends FeedbackSubmitted effect and clears state on success`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(WaiterDetailsModel.EMPTY)
         coEvery { submitFeedbackUseCase(any()) } returns Result.success(Unit)
         viewModel.onIntent(FeedbackContract.Intent.ReservationSelected("res-001"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Act + Assert
         viewModel.effect.test {
             viewModel.onIntent(FeedbackContract.Intent.SubmitFeedback)
             testDispatcher.scheduler.advanceUntilIdle()
@@ -297,14 +271,12 @@ class FeedbackViewModelTest {
 
     @Test
     fun `SubmitFeedback intent does not send effect on failure`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(WaiterDetailsModel.EMPTY)
         coEvery { submitFeedbackUseCase(any()) } returns
             Result.failure(AppException.HttpException(500, "Server error"))
         viewModel.onIntent(FeedbackContract.Intent.ReservationSelected("res-001"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Act + Assert
         viewModel.effect.test {
             viewModel.onIntent(FeedbackContract.Intent.SubmitFeedback)
             testDispatcher.scheduler.advanceUntilIdle()
@@ -314,17 +286,31 @@ class FeedbackViewModelTest {
         }
     }
 
+    @Test
+    fun `SubmitFeedback intent sets suggestions in state on profanity failure`() = runTest {
+        val suggestions = listOf("The waiter was not very attentive.")
+        coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(WaiterDetailsModel.EMPTY)
+        coEvery { submitFeedbackUseCase(any()) } returns Result.failure(
+            AppException.HttpException(code = 400, errorBody = "contains profanity", suggestions = suggestions)
+        )
+        viewModel.onIntent(FeedbackContract.Intent.ReservationSelected("res-001"))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.onIntent(FeedbackContract.Intent.SubmitFeedback)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(suggestions, viewModel.currentState.suggestions)
+    }
+
     // ── SubmitFeedback (anonymous) ────────────────────────────────────────────
 
     @Test
     fun `SubmitFeedback intent calls anonymous use case and sends effect when isAnonymous is true`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(WaiterDetailsModel.EMPTY)
-        coEvery { submitAnonymousFeedbackUseCase(any()) } returns Result.success("Thank you")
+        coEvery { submitAnonymousFeedbackUseCase(any()) } returns Result.success(Unit)
         viewModel.onIntent(FeedbackContract.Intent.AnonymousFeedbackReceived("res-001", "token-xyz"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Act + Assert
         viewModel.effect.test {
             viewModel.onIntent(FeedbackContract.Intent.SubmitFeedback)
             testDispatcher.scheduler.advanceUntilIdle()
@@ -337,17 +323,14 @@ class FeedbackViewModelTest {
 
     @Test
     fun `SubmitFeedback intent calls anonymous use case with correct params`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(WaiterDetailsModel.EMPTY)
-        coEvery { submitAnonymousFeedbackUseCase(any()) } returns Result.success(null)
+        coEvery { submitAnonymousFeedbackUseCase(any()) } returns Result.success(Unit)
         viewModel.onIntent(FeedbackContract.Intent.AnonymousFeedbackReceived("res-001", "token-xyz"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.SubmitFeedback)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         coVerify {
             submitAnonymousFeedbackUseCase(
                 match { it.reservationId == "res-001" && it.token == "token-xyz" }
@@ -359,14 +342,12 @@ class FeedbackViewModelTest {
 
     @Test
     fun `UpdateFeedback intent sends FeedbackSubmitted effect and clears state on success`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(WaiterDetailsModel.EMPTY)
-        coEvery { getReservationFeedbackUseCase(any()) } returns Result.success(emptyList())
+        coEvery { getReservationFeedbackUseCase(any()) } returns Result.success(defaultFeedbackModel)
         coEvery { updateReservationFeedbackUseCase(any()) } returns Result.success(Unit)
         viewModel.onIntent(FeedbackContract.Intent.GetReservationFeedback("res-001"))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Act + Assert
         viewModel.effect.test {
             viewModel.onIntent(FeedbackContract.Intent.UpdateFeedback)
             testDispatcher.scheduler.advanceUntilIdle()
@@ -380,11 +361,9 @@ class FeedbackViewModelTest {
 
     @Test
     fun `UpdateFeedback intent does not send effect on failure`() = runTest {
-        // Arrange
         coEvery { updateReservationFeedbackUseCase(any()) } returns
             Result.failure(AppException.HttpException(404, "Not found"))
 
-        // Act + Assert
         viewModel.effect.test {
             viewModel.onIntent(FeedbackContract.Intent.UpdateFeedback)
             testDispatcher.scheduler.advanceUntilIdle()
@@ -393,11 +372,23 @@ class FeedbackViewModelTest {
         }
     }
 
+    @Test
+    fun `UpdateFeedback intent sets suggestions in state on profanity failure`() = runTest {
+        val suggestions = listOf("The service was not satisfactory.")
+        coEvery { updateReservationFeedbackUseCase(any()) } returns Result.failure(
+            AppException.HttpException(code = 400, errorBody = "contains profanity", suggestions = suggestions)
+        )
+
+        viewModel.onIntent(FeedbackContract.Intent.UpdateFeedback)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(suggestions, viewModel.currentState.suggestions)
+    }
+
     // ── createFeedbackRequest ─────────────────────────────────────────────────
 
     @Test
     fun `SubmitFeedback passes current comments and ratings in request`() = runTest {
-        // Arrange
         coEvery { getFeedbackDetailsUseCase(any()) } returns Result.success(WaiterDetailsModel.EMPTY)
         coEvery { submitFeedbackUseCase(any()) } returns Result.success(Unit)
         viewModel.onIntent(FeedbackContract.Intent.ReservationSelected("res-001"))
@@ -407,17 +398,16 @@ class FeedbackViewModelTest {
         viewModel.onIntent(FeedbackContract.Intent.RateQuality(4.0, false))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Act
         viewModel.onIntent(FeedbackContract.Intent.SubmitFeedback)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Assert
         coVerify {
             submitFeedbackUseCase(
                 match { params ->
-                    val feedbacks = params.feedbacks.feedbacks
-                    feedbacks.any { it.type == FeedbackType.SERVICE_QUALITY && it.description == "Great staff" && it.rating == 5.0 } &&
-                    feedbacks.any { it.type == FeedbackType.CUISINE_EXPERIENCE && it.description == "Delicious" && it.rating == 4.0 }
+                    params.feedbacks.serviceComment == "Great staff" &&
+                    params.feedbacks.serviceRating == 5.0 &&
+                    params.feedbacks.cuisineComment == "Delicious" &&
+                    params.feedbacks.cuisineRating == 4.0
                 }
             )
         }

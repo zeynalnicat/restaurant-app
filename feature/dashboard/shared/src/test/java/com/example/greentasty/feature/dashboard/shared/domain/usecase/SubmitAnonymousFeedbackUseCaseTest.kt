@@ -1,16 +1,13 @@
 package com.example.greentasty.feature.dashboard.shared.domain.usecase
 
 import com.example.greentasty.core.common.AppException
-import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestDetailEntity
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestEntity
-import com.example.greentasty.feature.dashboard.shared.domain.FeedbackType
 import com.example.greentasty.feature.dashboard.shared.domain.repository.FeedbackRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -28,13 +25,11 @@ class SubmitAnonymousFeedbackUseCaseTest {
     private val reservationId = "res-001"
     private val token = "anon-token-xyz"
     private val feedbackRequest = FeedbackRequestEntity(
-        feedbacks = listOf(
-            FeedbackRequestDetailEntity(
-                type = FeedbackType.SERVICE_QUALITY,
-                description = "Great service",
-                rating = 4.5,
-            )
-        )
+        reservationId = reservationId,
+        serviceRating = 4.5,
+        serviceComment = "Great service",
+        cuisineRating = 3.5,
+        cuisineComment = "Good food"
     )
     private val params = SubmitAnonymousFeedbackUseCase.Params(
         reservationId = reservationId,
@@ -43,59 +38,53 @@ class SubmitAnonymousFeedbackUseCaseTest {
     )
 
     @Test
-    fun `invoke returns success with message when repository succeeds`() = runTest {
-        // Arrange
+    fun `invoke returns success when repository succeeds`() = runTest {
         coEvery { repository.submitAnonymousFeedback(reservationId, token, feedbackRequest) } returns
-            Result.success("Thank you for your feedback")
+            Result.success(Unit)
 
-        // Act
         val result = useCase(params)
 
-        // Assert
         assertTrue(result.isSuccess)
-        assertEquals("Thank you for your feedback", result.getOrThrow())
         coVerify(exactly = 1) { repository.submitAnonymousFeedback(reservationId, token, feedbackRequest) }
     }
 
     @Test
     fun `invoke forwards correct params including token to repository`() = runTest {
-        // Arrange
         coEvery { repository.submitAnonymousFeedback(reservationId, token, feedbackRequest) } returns
-            Result.success(null)
+            Result.success(Unit)
 
-        // Act
         useCase(params)
 
-        // Assert
         coVerify { repository.submitAnonymousFeedback(reservationId, token, feedbackRequest) }
     }
 
     @Test
-    fun `invoke returns success with null message when repository returns null`() = runTest {
-        // Arrange
-        coEvery { repository.submitAnonymousFeedback(reservationId, token, feedbackRequest) } returns
-            Result.success(null)
-
-        // Act
-        val result = useCase(params)
-
-        // Assert
-        assertTrue(result.isSuccess)
-        assertNull(result.getOrThrow())
-    }
-
-    @Test
     fun `invoke propagates failure when repository returns failure`() = runTest {
-        // Arrange
         val exception = AppException.HttpException(code = 401, errorBody = "Unauthorized")
         coEvery { repository.submitAnonymousFeedback(reservationId, token, feedbackRequest) } returns
             Result.failure(exception)
 
-        // Act
         val result = useCase(params)
 
-        // Assert
         assertTrue(result.isFailure)
         assertEquals(exception, result.exceptionOrNull())
+    }
+
+    @Test
+    fun `invoke propagates HttpException with suggestions on profanity failure`() = runTest {
+        val suggestions = listOf("The waiter was not very attentive.")
+        val exception = AppException.HttpException(
+            code = 400,
+            errorBody = "contains profanity",
+            suggestions = suggestions
+        )
+        coEvery { repository.submitAnonymousFeedback(reservationId, token, feedbackRequest) } returns
+            Result.failure(exception)
+
+        val result = useCase(params)
+
+        assertTrue(result.isFailure)
+        val ex = result.exceptionOrNull() as AppException.HttpException
+        assertEquals(suggestions, ex.suggestions)
     }
 }
