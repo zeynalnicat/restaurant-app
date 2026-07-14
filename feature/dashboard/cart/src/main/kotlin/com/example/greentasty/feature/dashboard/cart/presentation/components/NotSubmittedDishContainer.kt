@@ -189,7 +189,7 @@ fun NotSubmittedDishContainer(
                 }
 
                 BaseText(
-                    text = "${cartDishModel.price.toCleanString()} $",
+                    text = stringResource(Strings.common_price, cartDishModel.price.toCleanString()),
                     style = BaseTheme.style.s14Medium,
                 )
             }

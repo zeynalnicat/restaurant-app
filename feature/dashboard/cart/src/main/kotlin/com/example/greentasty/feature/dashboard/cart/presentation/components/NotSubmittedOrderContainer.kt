@@ -89,7 +89,7 @@ fun NotSubmittedOrderContainer(
                 Spacer(BaseTheme.dimens.dp16)
 
                 BaseText(
-                    text = "${cartModel.totalPrice.toCleanString()} $",
+                    text = stringResource(Strings.common_price, cartModel.totalPrice.toCleanString()),
                     style = BaseTheme.style.s20Medium,
                 )
             }
