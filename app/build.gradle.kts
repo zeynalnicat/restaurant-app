@@ -6,6 +6,10 @@ plugins {
     id("com.google.firebase.appdistribution")
 }
 
+val versionMajor = (project.findProperty("VERSION_MAJOR") as String).toInt()
+val versionMinor = (project.findProperty("VERSION_MINOR") as String).toInt()
+val versionPatch = (project.findProperty("VERSION_PATCH") as String).toInt()
+
 firebaseAppDistributionDefault {
     appId = "1:907194046158:android:30a3202f83b691caf9a29f"
     val serviceAccountJson = System.getenv("FIREBASE_SERVICE_ACCOUNT")
@@ -23,9 +27,9 @@ firebaseAppDistributionDefault {
     testers = "nicatt.zeynalli@gmail.com, akuabass11@gmail.com, aytan.mirzayeva.qa@gmail.com, tofig_aghazada@epam.com, turabeybaliyevv@gmail.com"
 }
 
-
 android {
     namespace = "com.example.greentasty"
+
 
 
     signingConfigs {
@@ -41,16 +45,23 @@ android {
     }
 
     defaultConfig {
-        val ciVersionCode = System.getenv("CI_PIPELINE_IID")?.toIntOrNull() ?: 1
-        val baseVersionName = "2.0"
-        val ciVersionName = if (System.getenv("CI_COMMIT_REF_SLUG") != null) {
-            "$baseVersionName-${System.getenv("CI_COMMIT_REF_SLUG")}"
+        val baseVersionName = "$versionMajor.$versionMinor.$versionPatch"
+        val branchSlug = System.getenv("CI_COMMIT_REF_SLUG")
+            ?.replace(Regex("[^a-zA-Z0-9-]"), "-")
+
+        val releaseBranches = setOf("main", "master", "develop")
+
+        val ciVersionName = if (branchSlug != null && branchSlug !in releaseBranches) {
+            "$baseVersionName-$branchSlug"
         } else {
             baseVersionName
         }
 
+        val ciBuildNumber = System.getenv("CI_PIPELINE_IID")?.toIntOrNull() ?: 1
+        val semverVersionCode = (versionMajor * 10_000_000) + (versionMinor * 100_000) + (versionPatch * 1_000)
+
         applicationId = "com.example.greentasty"
-        versionCode = ciVersionCode
+        versionCode = semverVersionCode + ciBuildNumber
         versionName = ciVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
