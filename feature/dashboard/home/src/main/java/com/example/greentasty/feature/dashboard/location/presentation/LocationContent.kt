@@ -70,16 +70,6 @@ fun LocationContent(
     rememberPaginationTrigger(
         gridState = gridState,
         onLoadMore = {
-            postIntent(LocationContract.Intent.LoadNextPage)
-        },
-        isLast = state.dishes.isLast,
-        isLoadingMore = state.dishes.isLoading
-
-    )
-
-    rememberPaginationTrigger(
-        gridState = gridState,
-        onLoadMore = {
             postIntent(LocationContract.Intent.LoadNextPageReviews)
         },
         isLast = state.reviews.isLast,
@@ -201,7 +191,7 @@ fun LocationContent(
                 }
 
                 if (state.isLoading && state.dishes.items.isEmpty()) {
-                    items(6) {
+                    items(6, key = { "loading_dish_$it" }) {
                         DishContainer(
                             onClick = {},
                             dish = MenuDishModel.mock,
@@ -213,7 +203,9 @@ fun LocationContent(
                 paginatedItems(
                     contentItems = state.dishes.items,
                     isLoadingMore = state.dishes.isLoading,
-                    key = { it.id },
+                    key = { index, dish -> 
+                        if (dish.id.isEmpty()) "dish_$index" else "dish_${dish.id}" 
+                    },
                     columns = 2
 
                 ) { dish, _ ->
@@ -344,7 +336,11 @@ fun LocationContent(
                     state.reviews.isLoading
 
                 ) {
-                    items(6, span = { GridItemSpan(maxLineSpan) }) {
+                    items(
+                        6,
+                        span = { GridItemSpan(maxLineSpan) },
+                        key = { "loading_review_$it" }
+                    ) {
                         Box(
                             modifier = Modifier
                                 .padding(
@@ -366,7 +362,9 @@ fun LocationContent(
                 paginatedItems(
                     contentItems = state.reviews.items,
                     isLoadingMore = state.reviews.isLoading,
-                    key = { it.id },
+                    key = { index, review -> 
+                        if (review.id.isEmpty()) "review_$index" else "review_${review.id}" 
+                    },
                     columns = 1,
                     spans = 2
 

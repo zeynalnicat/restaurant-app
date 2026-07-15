@@ -86,7 +86,7 @@ fun ErrorContainer(
 private fun ErrorContainerPreview(){
 
     ErrorContainer(
-        message = AppErrors.noTablesAvailable,
+        message = AppErrors.noTablesAvailable.asString(),
         onDismiss = {}
     )
 

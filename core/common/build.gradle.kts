@@ -15,6 +15,7 @@ dependencies {
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.ui)
 
+
     // Serialization
     implementation(libs.kotlinx.serialization.json)
 

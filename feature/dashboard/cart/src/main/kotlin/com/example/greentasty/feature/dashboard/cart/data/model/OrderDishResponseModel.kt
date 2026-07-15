@@ -14,16 +14,16 @@ data class OrderDishResponseModel(
     @SerialName("dishName")
     val dishName: String?=null,
     @SerialName("imageUrl")
-    val imageUrl: String?=null,
+    val dishImageUrl: String?=null,
     @SerialName("price")
-    val price: Double?=null,
+    val dishPrice: String?=null,
+    @SerialName("quantity")
+    val dishQuantity: Int?=null,
     @SerialName("weight")
     val weight: Double?=null,
-    @SerialName("quantity")
-    val quantity: Int?=null,
     @SerialName("itemStatus")
-    val itemStatus: String? = null,
+    val status: String?=null,
     @SerialName("expectedReadyTime")
-    val expectedReadyTime: String? = null
+    val expectedReadyTime: String?=null,
 
 )

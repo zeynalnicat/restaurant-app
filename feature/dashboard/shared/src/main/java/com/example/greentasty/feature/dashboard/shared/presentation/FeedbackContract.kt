@@ -21,6 +21,9 @@ sealed interface FeedbackContract {
         data object SubmitFeedback : Intent
         data object UpdateFeedback : Intent
         data object ClearFeedback : Intent
+
+        data class AcceptSuggestion(val suggestion: String, val aboutServiceQuality: Boolean) : Intent
+        data object DismissSuggestion : Intent
     }
 
     sealed interface Effect : UiEffect {
@@ -38,6 +41,7 @@ sealed interface FeedbackContract {
         val selectedFeedbackTab: FeedbackType = FeedbackType.SERVICE_QUALITY,
         val isUpdateMode: Boolean = false,
         val isLoading: Boolean = false,
-        val isAnonymous: Boolean = false
+        val isAnonymous: Boolean = false,
+        val suggestions: List<String> = emptyList()
     ) : UiState
 }

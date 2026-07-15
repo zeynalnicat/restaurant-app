@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
@@ -55,7 +56,7 @@ fun PasswordTextField(
             keyboardType = KeyboardType.Password,
             imeAction = imeAction
         ),
-        error = error,
+        error = error?.ui(),
         enabled = enabled,
         trailingIcon = {
             IconButton(

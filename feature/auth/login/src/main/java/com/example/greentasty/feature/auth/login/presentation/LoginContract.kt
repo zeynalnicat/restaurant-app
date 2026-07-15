@@ -3,6 +3,7 @@ package com.example.greentasty.feature.auth.login.presentation
 import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
+import com.example.greentasty.core.common.UiText
 
 sealed interface LoginContract {
 
@@ -27,10 +28,10 @@ sealed interface LoginContract {
     data class State(
         val email: String = "",
         val password: String = "",
-        val emailFieldError: String = "",
-        val passwordFieldError: String = "",
+        val emailFieldError: UiText? = null,
+        val passwordFieldError: UiText? = null,
         val isEmailValid: Boolean = false,
-        val errorMessage: String = "",
+        val errorMessage: UiText? = null,
         val isLoading: Boolean = false,
     ) : UiState {
 

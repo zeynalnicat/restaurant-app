@@ -1,7 +1,7 @@
 package com.example.greentasty.core.network
 
 import com.example.greentasty.core.common.AppException
-import com.example.greentasty.core.common.NetworkResponseModel
+import com.example.greentasty.core.common.model.ApiError
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import io.ktor.client.plugins.ResponseException
 import io.ktor.client.statement.bodyAsText
@@ -18,7 +18,9 @@ abstract class BaseRepository {
             block()
         } catch (e: CancellationException) {
             throw e
-        } catch (e: ResponseException) {  // catches everything except 2xx. (4xx,5xx,3xx)
+        } catch (e: AppException) {
+            throw e
+        } catch (e: ResponseException) {
             val statusCode = e.response.status.value
             val errorBody = try {
                 e.response.bodyAsText()
@@ -52,12 +54,17 @@ abstract class BaseRepository {
     }
 
     private fun parseErrorMessage(errorBody: String?): String? {
+        if (errorBody == null) return null
         return try {
-            errorBody?.let {
-                Json.decodeFromString<NetworkResponseModel<String?>>(it).message
-            }
+            Json.decodeFromString<ApiError>(errorBody).message
         } catch (_: Exception) {
-            errorBody
+            try {
+
+                val map = Json.decodeFromString<Map<String, String>>(errorBody)
+                map["message"]
+            } catch (_: Exception) {
+                null
+            }
         }
     }
 

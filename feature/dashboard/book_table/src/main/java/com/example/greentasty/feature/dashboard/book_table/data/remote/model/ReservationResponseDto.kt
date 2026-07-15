@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ReservationResponseDto(
+
     val reservationId: String,
     val locationName: String,
     val date: String,

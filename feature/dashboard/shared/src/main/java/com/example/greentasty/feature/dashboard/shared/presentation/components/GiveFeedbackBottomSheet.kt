@@ -17,8 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackType
 import com.example.greentasty.feature.dashboard.shared.presentation.FeedbackContract
@@ -103,6 +105,7 @@ fun GiveFeedbackBottomSheet(
                         comment = state.serviceComment,
                         ratingScore = state.serviceRating.toInt(),
                         isUpdateFeedback = state.isUpdateMode,
+                        suggestions = state.suggestions,
                         onChangeComment = {
                             postIntent(
                                 FeedbackContract.Intent.FeedbackCommentChanged(
@@ -122,6 +125,12 @@ fun GiveFeedbackBottomSheet(
                                     aboutServiceQuality = true
                                 )
                             )
+                        },
+                        onAcceptSuggestion = { suggestion ->
+                            postIntent(FeedbackContract.Intent.AcceptSuggestion(suggestion, aboutServiceQuality = true))
+                        },
+                        onDismissSuggestion = {
+                            postIntent(FeedbackContract.Intent.DismissSuggestion)
                         }
                     )
 
@@ -129,6 +138,7 @@ fun GiveFeedbackBottomSheet(
                         comment = state.cuisineComment,
                         ratingScore = state.cuisineRating.toInt(),
                         isUpdateFeedback = state.isUpdateMode,
+                        suggestions = state.suggestions,
                         onChangeComment = {
                             postIntent(
                                 FeedbackContract.Intent.FeedbackCommentChanged(
@@ -148,6 +158,12 @@ fun GiveFeedbackBottomSheet(
                                     aboutServiceQuality = false
                                 )
                             )
+                        },
+                        onAcceptSuggestion = { suggestion ->
+                            postIntent(FeedbackContract.Intent.AcceptSuggestion(suggestion, aboutServiceQuality = false))
+                        },
+                        onDismissSuggestion = {
+                            postIntent(FeedbackContract.Intent.DismissSuggestion)
                         }
                     )
                 }
@@ -161,10 +177,17 @@ private fun FeedbackPageContent(
     comment: String,
     ratingScore: Int = 2,
     isUpdateFeedback: Boolean,
+    suggestions: List<String> = emptyList(),
     onChangeComment: (String) -> Unit,
     onSubmitFeedback: () -> Unit,
     onRateChanged: (Int) -> Unit,
+    onAcceptSuggestion: (String) -> Unit = {},
+    onDismissSuggestion: () -> Unit = {},
 ) {
+    val focusManager = LocalFocusManager.current
+    val hasSuggestion = suggestions.isNotEmpty()
+    val firstSuggestion = suggestions.firstOrNull()
+
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -201,8 +224,46 @@ private fun FeedbackPageContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(BaseTheme.dimens.dp100),
-            label = ""
+            label = "",
+            showErrorBorder = hasSuggestion
         )
+
+        if (firstSuggestion != null) {
+            Spacer(BaseTheme.dimens.dp8)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painter = painterResource(Drawables.icon_check),
+                    contentDescription = null,
+                    tint = BaseTheme.palette.green200,
+                    modifier = Modifier
+                        .clickable {
+                            onAcceptSuggestion(firstSuggestion)
+                            focusManager.clearFocus()
+                        }
+                )
+                Spacer(BaseTheme.dimens.dp8)
+                Icon(
+                    painter = painterResource(Drawables.icon_cancel),
+                    contentDescription = null,
+                    tint = BaseTheme.palette.neutral400,
+                    modifier = Modifier
+                        .size(BaseTheme.dimens.dp12)
+                        .clickable { onDismissSuggestion() }
+                )
+                Spacer(BaseTheme.dimens.dp8)
+                BaseText(
+                    text = "\"$firstSuggestion\"",
+                    style = BaseTheme.style.s14Regular,
+                    color = BaseTheme.palette.neutral600,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
 
         Spacer(height = BaseTheme.dimens.dp12)
 

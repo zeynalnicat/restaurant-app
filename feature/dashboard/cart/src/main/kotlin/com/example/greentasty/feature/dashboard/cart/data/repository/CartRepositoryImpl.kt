@@ -1,10 +1,11 @@
 package com.example.greentasty.feature.dashboard.cart.data.repository
 
 import com.example.greentasty.core.common.AppException
-import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.cart.data.mapper.toDto
 import com.example.greentasty.feature.dashboard.cart.data.mapper.toModel
+import com.example.greentasty.feature.dashboard.cart.data.model.CartResponseModel
 import com.example.greentasty.feature.dashboard.cart.data.network.CartApi
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartDishModel
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
@@ -21,13 +22,16 @@ class CartRepositoryImpl(
     override suspend fun fetchOrders(): Result<CartModel> {
         return safeResult {
 
-            val response = cartApi.fetchCart()
+            when (val response = cartApi.fetchCart()) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
 
-            val data = response.data ?: throw AppException.HttpException(
-                code = 500,
-                errorBody = response.message ?: AppErrors.UNKNOWN_ERROR
-            )
-            data.toModel()
+                is NetworkResult.Success<CartResponseModel> -> {
+                    response.data.toModel()
+                }
+            }
+
         }
     }
 
@@ -37,14 +41,16 @@ class CartRepositoryImpl(
         quantity: Int
     ): Result<CartDishModel> {
         return safeResult {
-            val response = cartApi.modifyQuantity(reservationId, itemId, quantity)
+            when (val response = cartApi.modifyQuantity(reservationId, itemId, quantity)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
 
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
 
-            val data = response.body.data ?: throw AppException.HttpException(
-                code = response.statusCode
-            )
-
-            data.toModel()
         }
 
     }
@@ -55,12 +61,16 @@ class CartRepositoryImpl(
     ): Result<Unit> {
         return safeResult {
 
-            val response = cartApi.deleteDish(reservationId, itemId)
-            if (response.statusCode != 200) {
-                throw AppException.HttpException(
-                    code = response.statusCode
-                )
+            when (val response = cartApi.deleteDish(reservationId, itemId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data
+                }
             }
+
 
         }
     }
@@ -68,25 +78,32 @@ class CartRepositoryImpl(
     override suspend fun submitOrder(reservationId: String): Result<OrderModel> {
         return safeResult {
 
-            val response = cartApi.submitOrder(reservationId)
-            val data = response.data ?: throw AppException.HttpException(
-                code = 500, errorBody =
-                    response.message ?: AppErrors.UNKNOWN_ERROR
-            )
+            when (val response = cartApi.submitOrder(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
 
-            data.toModel()
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
+
 
         }
     }
 
     override suspend fun cancelOrder(reservationId: String): Result<Unit> {
         return safeResult {
-            val response = cartApi.cancelOrder(reservationId)
-            if (response.statusCode != 200) {
-                throw AppException.HttpException(
-                    code = response.statusCode
-                )
+            when (val response = cartApi.cancelOrder(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data
+                }
             }
+
         }
     }
 
@@ -96,11 +113,16 @@ class CartRepositoryImpl(
         orderRequestModel: Order
     ): Result<OrderModel> {
         return safeResult {
-            val response = cartApi.modifySubmittedOrder(reservationId, orderRequestModel.toDto())
-            val data = response.body.data ?: throw AppException.HttpException(
-                code = response.statusCode
-            )
-            data.toModel()
+            when (val response =
+                cartApi.modifySubmittedOrder(reservationId, orderRequestModel.toDto())) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
         }
     }
 

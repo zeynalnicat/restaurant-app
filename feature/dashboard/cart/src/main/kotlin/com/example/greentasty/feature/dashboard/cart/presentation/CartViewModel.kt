@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.cart.domain.model.CartModel
 import com.example.greentasty.feature.dashboard.cart.domain.model.Order
@@ -157,7 +158,7 @@ class CartViewModel(
 
 
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
     }
 
@@ -215,7 +216,7 @@ class CartViewModel(
             )
             setState { copy(cart = cart.copy(draftOrders = cart.draftOrders.map { order -> if (order.reservationId == reservationId) newOrder else order })) }
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
     }
 
@@ -256,7 +257,7 @@ class CartViewModel(
             }
 
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
     }
 
@@ -315,7 +316,7 @@ class CartViewModel(
             }
             showSuccess(UiText.StringResource(Strings.cart_submit_success))
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
@@ -344,7 +345,7 @@ class CartViewModel(
             }
 
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }

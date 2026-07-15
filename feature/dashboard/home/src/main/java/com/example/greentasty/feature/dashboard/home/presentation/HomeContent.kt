@@ -29,6 +29,7 @@ import com.example.greentasty.feature.dashboard.menu.presentation.components.Dis
 import com.example.greentasty.feature.dashboard.shared.components.DishContainer
 import com.example.greentasty.feature.dashboard.shared.components.LocationContainer
 import com.example.greentasty.feature.dashboard.shared.domain.MenuDishModel
+import com.example.greentasty.uikit.components.base.BasePullToRefresh
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.pagination.paginatedItems
 import com.example.greentasty.uikit.components.pagination.rememberPaginationTrigger
@@ -64,145 +65,154 @@ fun HomeContent(
 
 
 
-    LazyVerticalGrid(
-        state = gridState,
-        columns = GridCells.Fixed(2),
+    BasePullToRefresh(
+        isRefreshing = state.popularDishes.isLoading && state.popularDishes.items.isEmpty(),
+        onRefresh = { postIntent(HomeContract.Intent.Refresh) }
     ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            HomeHeader(
-                navigateMenu = navigateMenu
-            )
-        }
-
-        item(span = { GridItemSpan(maxLineSpan) }) {
-
-            if (state.popularDishes.items.isNotEmpty() || state.popularDishes.isLoading) {
-                BaseText(
-                    text = stringResource(Strings.home_popular_dishes),
-                    style = BaseTheme.style.s20Medium,
-                    modifier = Modifier.padding(
-                        horizontal = BaseTheme.dimens.dp16,
-                        vertical = BaseTheme.dimens.dp16
-                    )
+        LazyVerticalGrid(
+            state = gridState,
+            columns = GridCells.Fixed(2),
+        ) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                HomeHeader(
+                    navigateMenu = navigateMenu
                 )
             }
 
-        }
+            item(span = { GridItemSpan(maxLineSpan) }) {
 
-        if (state.popularDishes.items.isEmpty() && state.popularDishes.isLoading) {
-            items(4) { index ->
-                val isLeft = index % 2 == 0
-                val isRight = !isLeft
+                if (state.popularDishes.items.isNotEmpty() || state.popularDishes.isLoading) {
+                    BaseText(
+                        text = stringResource(Strings.home_popular_dishes),
+                        style = BaseTheme.style.s20Medium,
+                        modifier = Modifier.padding(
+                            horizontal = BaseTheme.dimens.dp16,
+                            vertical = BaseTheme.dimens.dp16
+                        )
+                    )
+                }
+
+            }
+
+            if (state.popularDishes.items.isEmpty() && state.popularDishes.isLoading) {
+                items(4, key = { "loading_popular_$it" }) { index ->
+                    val isLeft = index % 2 == 0
+                    val isRight = !isLeft
+                    Box(
+                        modifier = Modifier
+                            .padding(
+                                start = if (isLeft) BaseTheme.dimens.dp16 else BaseTheme.dimens.dp12 / 2,
+                                end = if (isRight) BaseTheme.dimens.dp16 else BaseTheme.dimens.dp12 / 2,
+                                top = if (index < 2) BaseTheme.dimens.dp0 else BaseTheme.dimens.dp12,
+                            )
+                            .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
+                    ) {
+                        DishContainer(
+                            dish = MenuDishModel.mock,
+                            isLoading = true
+                        )
+                    }
+                }
+            }
+
+            paginatedItems(
+                contentItems = state.popularDishes.items,
+                isLoadingMore = state.popularDishes.isLoading,
+                key = { index, dish ->
+                    if (dish.id.isEmpty()) "popular_dish_$index" else "dish_${dish.id}"
+                },
+                columns = 2,
+            ) { item, _ ->
+                DishContainer(
+                    onClick = {
+                        postIntent(HomeContract.Intent.SelectDish(it))
+                    },
+                    dish = item,
+                )
+
+            }
+
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Spacer(modifier = Modifier.padding(top = BaseTheme.dimens.dp20))
+            }
+
+            item(span = { GridItemSpan(maxLineSpan) }) {
+
+                if (state.locations.isNotEmpty() || state.isLocationLoading) {
+                    BaseText(
+                        text = stringResource(Strings.home_locations),
+                        style = BaseTheme.style.s20Medium,
+                        modifier = Modifier.padding(
+                            horizontal = BaseTheme.dimens.dp16,
+                        )
+                    )
+                }
+
+            }
+
+
+
+            items(
+                span = { GridItemSpan(maxLineSpan) },
+                count = state.locations.size,
+                key = { index -> "location_${state.locations[index].id}" }) {
+
                 Box(
                     modifier = Modifier
                         .padding(
-                            start = if (isLeft) BaseTheme.dimens.dp16 else BaseTheme.dimens.dp12 / 2,
-                            end = if (isRight) BaseTheme.dimens.dp16 else BaseTheme.dimens.dp12 / 2,
-                            top = if (index < 2) BaseTheme.dimens.dp0 else BaseTheme.dimens.dp12,
+                            top = BaseTheme.dimens.dp12,
                         )
-                        .clip(RoundedCornerShape(BaseTheme.dimens.dp16))
+                        .padding(horizontal = BaseTheme.dimens.dp16)
                 ) {
-                    DishContainer(
-                        dish = MenuDishModel.mock,
-                        isLoading = true
-                    )
-                }
-            }
-        }
-
-        paginatedItems(
-            contentItems = state.popularDishes.items,
-            isLoadingMore = state.popularDishes.isLoading,
-            key = { it.id },
-            columns = 2,
-        ) { item, _ ->
-            DishContainer(
-                onClick = {
-                    postIntent(HomeContract.Intent.SelectDish(it))
-                },
-                dish = item,
-            )
-
-        }
-
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Spacer(modifier = Modifier.padding(top = BaseTheme.dimens.dp20))
-        }
-
-        item(span = { GridItemSpan(maxLineSpan) }) {
-
-            if (state.locations.isNotEmpty() || state.isLocationLoading) {
-                BaseText(
-                    text = stringResource(Strings.home_locations),
-                    style = BaseTheme.style.s20Medium,
-                    modifier = Modifier.padding(
-                        horizontal = BaseTheme.dimens.dp16,
-                    )
-                )
-            }
-
-        }
-
-
-
-        items(
-            span = { GridItemSpan(maxLineSpan) },
-            count = state.locations.size, key = { index -> state.locations[index].id }) {
-
-            Box(
-                modifier = Modifier
-                    .padding(
-                        top = BaseTheme.dimens.dp12,
-                    )
-                    .padding(horizontal = BaseTheme.dimens.dp16)
-            ) {
-                LocationContainer(
-                    navigateDetail = navigateDetail,
-                    location = state.locations[it],
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = BaseTheme.dimens.dp16),
-                        horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
-
+                    LocationContainer(
+                        navigateDetail = navigateDetail,
+                        location = state.locations[it],
                     ) {
-                        Image(
-                            painter = painterResource(Drawables.icon_location),
-                            contentDescription = ""
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = BaseTheme.dimens.dp16),
+                            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
 
-                        BaseText(
-                            text = state.locations[it].address,
-                            style = BaseTheme.style.s14Medium
-                        )
-                    }
+                        ) {
+                            Image(
+                                painter = painterResource(Drawables.icon_location),
+                                contentDescription = ""
+                            )
+
+                            BaseText(
+                                text = state.locations[it].address,
+                                style = BaseTheme.style.s14Medium
+                            )
+                        }
 
 
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = BaseTheme.dimens.dp16),
-                    ) {
-                        BaseText(
-                            style = BaseTheme.style.s14Medium,
-                            text = stringResource(Strings.home_total_capacity) + "   " + state.locations[it].totalCapacity.toString(),
-                        )
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = BaseTheme.dimens.dp16),
+                        ) {
+                            BaseText(
+                                style = BaseTheme.style.s14Medium,
+                                text = stringResource(Strings.home_total_capacity) + "   " + state.locations[it].totalCapacity.toString(),
+                            )
 
-                        BaseText(
-                            style = BaseTheme.style.s14Medium,
-                            text = stringResource(Strings.home_average_occupancy) + "   " + state.locations[it].averageOccupancy.toInt()
-                                .toString() + "%",
-                        )
+                            BaseText(
+                                style = BaseTheme.style.s14Medium,
+                                text = stringResource(Strings.home_average_occupancy) + "   " + state.locations[it].averageOccupancy.toInt()
+                                    .toString() + "%",
+                            )
 
+                        }
                     }
                 }
+
+
             }
-
-
         }
     }
+
 
     AnimatedVisibility(
         visible = state.selectedDishId.isNotEmpty(),

@@ -185,7 +185,7 @@ fun CartContent(
                                 Spacer(BaseTheme.dimens.dp16)
 
                                 BaseText(
-                                    text = "${selected.totalPrice.toCleanString()} $",
+                                    text = stringResource(Strings.common_price, selected.totalPrice.toCleanString()),
                                     style = BaseTheme.style.s20Medium,
                                 )
                             }

@@ -24,4 +24,31 @@ sealed interface UiText {
             is StringResource -> context.getString(resId, *args.toTypedArray())
         }
     }
+
+    fun isNotBlank(): Boolean {
+        return when (this) {
+            is DynamicString -> value.isNotBlank()
+            is StringResource -> true
+        }
+    }
+
+    fun isEmpty(): Boolean {
+        return when (this) {
+            is DynamicString -> value.isEmpty()
+            is StringResource -> false
+        }
+    }
+
+    fun ifEmpty(defaultValue: () -> UiText?): UiText? {
+        return if (isEmpty()) defaultValue() else this
+    }
+}
+
+
+fun String.ui(): UiText{
+    return UiText.DynamicString(this)
+}
+
+fun Int.ui(): UiText {
+    return UiText.StringResource(this)
 }

@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val themeMode by userPreferencesDataSource.themeModeFlow
-                .collectAsStateWithLifecycle(initialValue = ThemeMode.DARK)
+                .collectAsStateWithLifecycle(initialValue = ThemeMode.LIGHT)
 
             App(themeMode = themeMode)
         }

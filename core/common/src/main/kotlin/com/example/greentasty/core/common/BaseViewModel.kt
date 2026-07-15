@@ -33,7 +33,7 @@ BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialState: S) :
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                showError(message = e.message ?: AppErrors.UNKNOWN_ERROR)
+                showError(message = e.message?.let { UiText.DynamicString(it) } ?: AppErrors.UNKNOWN_ERROR)
             }
         }
     }
@@ -51,12 +51,20 @@ BaseViewModel<S : UiState, I : UiIntent, E : UiEffect>(initialState: S) :
         }
     }
 
-    protected suspend fun showError(message: String) {
+    protected suspend fun showError(message: UiText) {
         ErrorManager.emitError(message)
+    }
+
+    protected suspend fun showError(message: String) {
+        ErrorManager.emitError(UiText.DynamicString(message))
     }
 
     protected suspend fun showSuccess(message: UiText) {
         SuccessManager.emitSuccess(message)
+    }
+
+    protected suspend fun showSuccess(message: String) {
+        SuccessManager.emitSuccess(UiText.DynamicString(message))
     }
 
     protected fun showLoading() {

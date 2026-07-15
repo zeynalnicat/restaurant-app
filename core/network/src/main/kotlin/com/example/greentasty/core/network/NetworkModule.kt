@@ -1,7 +1,9 @@
 package com.example.greentasty.core.network
 
 import android.util.Log
+import com.example.greentasty.core.database.LanguageManager
 import com.example.greentasty.core.database.SecureTokenStorage
+import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.core.network.constants.ApiConstants
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.DefaultRequest
@@ -13,7 +15,9 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.header
 import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.URLProtocol
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
@@ -29,9 +33,9 @@ class NetworkModule {
 
     @Single
     @Named("authClient")
-    fun provideAuthClient(): HttpClient {
+    fun provideAuthClient(languageManager: LanguageManager): HttpClient {
         return HttpClient {
-            expectSuccess = true
+            expectSuccess = false
 
             install(ContentNegotiation) {
                 json(
@@ -58,6 +62,7 @@ class NetworkModule {
 
             install(DefaultRequest) {
                 contentType(ContentType.Application.Json)
+                header(HttpHeaders.AcceptLanguage, languageManager.getCurrentLanguage())
                 url {
                     protocol = URLProtocol.HTTPS
                     host = ApiConstants.HOST
@@ -75,13 +80,15 @@ class NetworkModule {
 
     @Single
     fun provideHttpClient(
-        tokenManager: SecureTokenStorage,
-        tokenApi: TokenApi
+        sessionManager: SessionManager,
+        tokenStorage: SecureTokenStorage,
+        tokenApi: TokenApi,
+        languageManager: LanguageManager
     ): HttpClient {
 
         return HttpClient {
 
-            expectSuccess = true
+            expectSuccess = false
 
             install(ContentNegotiation) {
                 json(
@@ -97,8 +104,8 @@ class NetworkModule {
                 bearer {
 
                     loadTokens {
-                        val access = tokenManager.getIdToken()
-                        val refresh = tokenManager.getRefreshToken()
+                        val access = tokenStorage.getAccessToken()
+                        val refresh = tokenStorage.getRefreshToken()
 
                         if (access != null && refresh != null) {
                             BearerTokens(access, refresh)
@@ -108,27 +115,47 @@ class NetworkModule {
                     refreshTokens {
 
                         val oldRefreshToken =
-                            tokenManager.getRefreshToken()
+                            tokenStorage.getRefreshToken()
                                 ?: return@refreshTokens null
+
+                        val currentAccessToken = tokenStorage.getAccessToken()
+                        if (currentAccessToken != null && oldTokens?.accessToken != currentAccessToken) {
+                            return@refreshTokens BearerTokens(currentAccessToken, oldRefreshToken)
+                        }
 
                         try {
                             val response = tokenApi.refresh(oldRefreshToken)
+//
+//                            if (response.statusCode == 401) {
+//                                sessionManager.clearSession()
+//                                return@refreshTokens null
+//                            }
 
-                            val data =
-                                response.data ?: return@refreshTokens null
+                            val data = response.body ?: run {
+//                                sessionManager.clearSession()
+                                return@refreshTokens null
+                            }
 
-                            val newAccessToken = data.idToken ?: return@refreshTokens null
-
-
-
-                            tokenManager.saveIdToken(newAccessToken)
-
+                            val newAccessToken =
+                                data.accessToken ?: run {
+                                    sessionManager.clearSession()
+                                    return@refreshTokens null
+                                }
+                            val newRefreshToken = data.refreshToken ?: run {
+                                sessionManager.clearSession()
+                                return@refreshTokens null
+                            }
+                            
+                            tokenStorage.saveAccessToken(newAccessToken)
+                            tokenStorage.saveRefreshToken(newRefreshToken)
                             BearerTokens(
                                 accessToken = newAccessToken,
-                                refreshToken = oldRefreshToken
+                                refreshToken = newRefreshToken
                             )
 
+
                         } catch (e: Exception) {
+                            sessionManager.clearSession()
                             null
                         }
                     }
@@ -151,6 +178,7 @@ class NetworkModule {
 
             install(DefaultRequest) {
                 contentType(ContentType.Application.Json)
+                header(HttpHeaders.AcceptLanguage,languageManager.getCurrentLanguage())
                 url {
                     protocol = URLProtocol.HTTPS
                     host = ApiConstants.HOST

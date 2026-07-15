@@ -1,10 +1,11 @@
 package com.example.greentasty.feature.dashboard.shared.presentation
 
+import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
-import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestDetailEntity
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestEntity
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackType
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.GetReservationFeedbackUseCase
@@ -12,7 +13,6 @@ import com.example.greentasty.feature.dashboard.shared.domain.usecase.GetReserva
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.SubmitAnonymousFeedbackUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.SubmitFeedbackUseCase
 import com.example.greentasty.feature.dashboard.shared.domain.usecase.UpdateReservationFeedbackUseCase
-import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
@@ -99,9 +99,22 @@ class FeedbackViewModel(
                         serviceComment = "",
                         selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
                         isUpdateMode = false,
-                        isAnonymous = false
+                        isAnonymous = false,
+                        suggestions = emptyList()
                     )
                 }
+            }
+
+            is FeedbackContract.Intent.AcceptSuggestion -> {
+                if (intent.aboutServiceQuality) {
+                    setState { copy(serviceComment = intent.suggestion, suggestions = emptyList()) }
+                } else {
+                    setState { copy(cuisineComment = intent.suggestion, suggestions = emptyList()) }
+                }
+            }
+
+            FeedbackContract.Intent.DismissSuggestion -> {
+                setState { copy(suggestions = emptyList()) }
             }
         }
     }
@@ -119,14 +132,11 @@ class FeedbackViewModel(
     private suspend fun submitFeedback() {
         showLoading()
         submitFeedbackUseCase(
-            params = SubmitFeedbackUseCase.Params(
-                currentState.reservationId,
-                createFeedbackRequest()
-            )
+            params = SubmitFeedbackUseCase.Params(createFeedbackRequest())
         ).onSuccess {
             handleSuccess(UiText.StringResource(Strings.reservation_submit_feedback_success))
-        }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }.onFailure { throwable ->
+            handleFeedbackFailure(throwable)
         }
         hideLoading()
     }
@@ -140,12 +150,10 @@ class FeedbackViewModel(
                 token,
                 createFeedbackRequest()
             )
-        ).onSuccess { message ->
-            val successMessage = message?.let { UiText.DynamicString(it) }
-                ?: UiText.StringResource(Strings.reservation_submit_feedback_success)
-            handleSuccess(successMessage)
-        }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        ).onSuccess {
+            handleSuccess(UiText.StringResource(Strings.reservation_submit_feedback_success))
+        }.onFailure { throwable ->
+            handleFeedbackFailure(throwable)
         }
         hideLoading()
     }
@@ -153,16 +161,22 @@ class FeedbackViewModel(
     private suspend fun updateFeedback() {
         showLoading()
         updateReservationFeedbackUseCase(
-            params = UpdateReservationFeedbackUseCase.Params(
-                currentState.reservationId,
-                createFeedbackRequest()
-            )
+            params = UpdateReservationFeedbackUseCase.Params(createFeedbackRequest())
         ).onSuccess {
             handleSuccess(UiText.StringResource(Strings.reservation_update_feedback_success))
-        }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+        }.onFailure { throwable ->
+            handleFeedbackFailure(throwable)
         }
         hideLoading()
+    }
+
+    private suspend fun handleFeedbackFailure(throwable: Throwable) {
+        val suggestions = (throwable as? AppException.HttpException)?.suggestions.orEmpty()
+        if (suggestions.isNotEmpty()) {
+            setState { copy(suggestions = suggestions) }
+        } else {
+            showError(throwable.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        }
     }
 
     private suspend fun getReservationFeedback() {
@@ -170,40 +184,27 @@ class FeedbackViewModel(
         getReservationFeedbackUseCase(
             params = GetReservationFeedbackUseCase.Params(currentState.reservationId)
         ).onSuccess { feedbacks ->
-            feedbacks.forEach {
-                when (it.type) {
-                    FeedbackType.SERVICE_QUALITY -> setState {
-                        copy(
-                            serviceComment = it.comment,
-                            serviceRating = it.rating,
-                            waiterDetails = it.waiterDetails
-                        )
-                    }
-                    FeedbackType.CUISINE_EXPERIENCE -> setState {
-                        copy(
-                            cuisineComment = it.comment,
-                            cuisineRating = it.rating
-                        )
-                    }
-                }
+
+            setState {
+                copy(
+                    serviceRating = feedbacks.serviceRating,
+                    serviceComment = feedbacks.serviceComment,
+                    cuisineRating = feedbacks.cuisineRating,
+                    cuisineComment = feedbacks.cuisineComment,
+                    waiterDetails = feedbacks.waiterDetails
+                )
             }
+
         }
         hideLoading()
     }
 
     private fun createFeedbackRequest() = FeedbackRequestEntity(
-        feedbacks = listOf(
-            FeedbackRequestDetailEntity(
-                type = FeedbackType.SERVICE_QUALITY,
-                description = currentState.serviceComment,
-                rating = currentState.serviceRating
-            ),
-            FeedbackRequestDetailEntity(
-                type = FeedbackType.CUISINE_EXPERIENCE,
-                description = currentState.cuisineComment,
-                rating = currentState.cuisineRating
-            ),
-        )
+        reservationId = currentState.reservationId,
+        serviceRating = currentState.serviceRating,
+        serviceComment = currentState.serviceComment,
+        cuisineRating = currentState.cuisineRating,
+        cuisineComment = currentState.cuisineComment
     )
 
     private suspend fun handleSuccess(uiText: UiText) {
@@ -216,7 +217,8 @@ class FeedbackViewModel(
                 cuisineComment = "",
                 serviceComment = "",
                 selectedFeedbackTab = FeedbackType.SERVICE_QUALITY,
-                isUpdateMode = false
+                isUpdateMode = false,
+                suggestions = emptyList()
             )
         }
     }

@@ -6,7 +6,7 @@
     <string name="common_cancel">Ləğv et</string>
     <string name="common_success">Uğurlu</string>
     <string name="common_error">Xəta</string>
-    <string name="common_price">%1$s $ </string>
+    <string name="common_price">%1$s ₼</string>
     <string name="common_pre_order">Ön sifariş</string>
     <string name="common_edit">Redaktə et</string>
     <string name="common_no">Xeyr</string>
@@ -255,4 +255,28 @@
     <!-- Anonymous Feedback QR Dialog -->
     <string name="anonymous_feedback_qr_title">Sifariş bağlandı</string>
     <string name="anonymous_feedback_qr_subtitle">Rəy üçün bu QR-ı qonağa göstərin</string>
+
+    <!-- App Errors -->
+    <string name="error_email_required">E-poçt ünvanı tələb olunur. Davam etmək üçün e-poçtunuzu daxil edin</string>
+    <string name="error_password_required">Şifrə tələb olunur. Davam etmək üçün şifrənizi daxil edin</string>
+    <string name="error_incorrect_email_or_password">E-poçt və ya şifrə yanlışdır. Yenidən cəhd edin və ya hesab yaradın.</string>
+    <string name="error_account_locked">Çoxsaylı uğursuz giriş cəhdləri səbəbindən hesabınız müvəqqəti olaraq kilidləndi. Zəhmət olmasa bir az sonra yenidən cəhd edin.</string>
+    <string name="error_empty_token">Tokenlər yoxdur</string>
+    <string name="error_unknown">Naməlum xəta</string>
+    <string name="error_first_name_field">Ad 50 simvola qədər olmalıdır. Yalnız latın hərfləri, defis və apostroflara icazə verilir.</string>
+    <string name="error_last_name_field">Soyad 50 simvola qədər olmalıdır. Yalnız latın hərfləri, defis və apostroflara icazə verilir.</string>
+    <string name="error_password_not_match">Şifrələr uyğun gəlmir</string>
+    <string name="error_no_tables_available">Mövcud rezervasiya tapılmadı.\n\nZəhmət olmasa filialı, tarixi, vaxtı və ya qonaq sayını dəyişib yenidən cəhd edin</string>
+    <string name="error_invalid_email">Yanlış e-poçt ünvanı. Zəhmət olmasa aşağıdakı formata uyğun olduğundan əmin olun: username@domain.com</string>
+    <string name="error_invalid_password">Şifrə ən azı 8 simvoldan ibarət olmalı və ən azı bir böyük hərf, bir kiçik hərf, bir rəqəm və bir xüsusi simvoldan ibarət olmalıdır.</string>
+    <string name="error_invalid_warning">Yanlış məlumatlar. Hesabınızın müvəqqəti kilidlənməsindən əvvəl 1 cəhdiniz qalıb.</string>
+    <string name="error_http_forbidden">Giriş qadağandır</string>
+    <string name="error_http_not_found">Tapılmadı</string>
+    <string name="error_http_conflict">Məlumat ziddiyyəti</string>
+    <string name="error_http_validation">Doğrulama xətası</string>
+    <string name="error_http_internal_server">Daxili server xətası</string>
+    <string name="error_http_bad_gateway">Xətalı keçid</string>
+    <string name="error_http_service_unavailable">Xidmət əlçatmazdır</string>
+    <string name="error_http_account_exists">Hesab artıq mövcuddur</string>
+
 </resources>

@@ -7,8 +7,8 @@ import kotlinx.serialization.Serializable
 data class TimeSlotDto(
     @SerialName("timeSlotId")
     val timeSlotId: String,
-    @SerialName("from")
+    @SerialName("timeFrom")
     val from: String,
-    @SerialName("to")
+    @SerialName("timeTo")
     val to: String
 )

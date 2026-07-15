@@ -12,6 +12,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
@@ -232,15 +233,17 @@ class ReservationsViewModel(
                 setState {
                     copy(
                         editedReservationModel = intent.reservation,
-                        selectedDate = intent.reservation.displayDate,
-                        selectedTimeSlot = TimeSlotModel(
-                            id = currentState.availableTimeSlots.find { it.to == intent.reservation.timeTo }?.id
-                                ?: "",
-                            from = intent.reservation.timeFrom,
-                            to = intent.reservation.timeTo,
-                        ),
-                        guestCount = intent.reservation.guests
+                        editReservationForm = editReservationForm.copy(
+                            selectedDate = intent.reservation.displayDate,
+                            selectedSlot = TimeSlotModel(
+                                id = currentState.availableTimeSlots.find { it.to == intent.reservation.timeTo }?.id
+                                    ?: "",
+                                from = intent.reservation.timeFrom,
+                                to = intent.reservation.timeTo,
+                            ),
+                            guestCount = intent.reservation.guests
 
+                        ),
                     )
                 }
 
@@ -250,15 +253,32 @@ class ReservationsViewModel(
                 setState {
                     copy(
                         editedReservationModel = null,
-                        selectedDate = "",
-                        selectedTimeSlot = null,
-                        guestCount = 2
+                        editReservationForm = editReservationForm.copy(
+                            selectedDate = "",
+                            selectedSlot = null,
+                            guestCount = 2
+                        )
                     )
                 }
             }
 
             ReservationsContract.Intent.SubmitEditReservation -> {
                 editReservation()
+            }
+
+            is ReservationsContract.Intent.EditReservationGuestCountChanged -> {
+                setState {
+                    copy(
+                        editReservationForm = editReservationForm.copy(guestCount = intent.count)
+                    )
+                }
+            }
+            is ReservationsContract.Intent.EditReservationTimeSelected -> {
+                setState {
+                    copy(
+                        editReservationForm = editReservationForm.copy(selectedSlot = intent.slot)
+                    )
+                }
             }
         }
     }
@@ -385,7 +405,7 @@ class ReservationsViewModel(
             showSuccess(UiText.StringResource(Strings.new_reservation_create_success))
             getReservations()
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
@@ -405,7 +425,7 @@ class ReservationsViewModel(
                 },
                 onFailure = {
                     setState { copy(isLoading = false) }
-                    showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+                    showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
                 }
             )
         }
@@ -455,7 +475,7 @@ class ReservationsViewModel(
             showSuccess(UiText.StringResource(Strings.reservation_success_cancel))
 
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
         hideLoading()
     }
@@ -492,8 +512,8 @@ class ReservationsViewModel(
             EditReservationUseCase.Params(
                 currentState.editedReservationModel!!.reservationId,
                 formattedDate,
-                currentState.selectedTimeSlot!!.id,
-                currentState.guestCount
+                currentState.editReservationForm.selectedSlot!!.id,
+                currentState.editReservationForm.guestCount
             )
         ).onSuccess {
             showSuccess(
@@ -505,9 +525,9 @@ class ReservationsViewModel(
                 ) {
                     reservation.copy(
                         data = reservation.data.copy(
-                            timeFrom = currentState.selectedTimeSlot!!.from,
-                            timeTo = currentState.selectedTimeSlot!!.to,
-                            guests = currentState.guestCount
+                            timeFrom = currentState.editReservationForm.selectedSlot!!.from,
+                            timeTo = currentState.editReservationForm.selectedSlot!!.to,
+                            guests = currentState.editReservationForm.guestCount
                         )
                     )
                 } else {
@@ -517,15 +537,14 @@ class ReservationsViewModel(
             setState {
                 copy(
                     editedReservationModel = null,
-                    selectedDate = "",
-                    selectedTimeSlot = null,
-                    guestCount = 2,
+                    editReservationForm = ReservationsContract.EditReservationForm(),
                     reservations = modifiedReservations
                 )
             }
         }.onFailure {
-            showError(it.message ?: AppErrors.UNKNOWN_ERROR)
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
+
         hideLoading()
     }
 }

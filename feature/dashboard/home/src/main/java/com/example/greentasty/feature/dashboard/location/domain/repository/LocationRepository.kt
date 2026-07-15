@@ -13,8 +13,6 @@ interface LocationRepository {
 
     suspend fun getSpecialtyDishes(
         locationId: String,
-        page: Int,
-        size: Int
     ): Result<Page<MenuDishModel>>
 
     suspend fun getReviews(

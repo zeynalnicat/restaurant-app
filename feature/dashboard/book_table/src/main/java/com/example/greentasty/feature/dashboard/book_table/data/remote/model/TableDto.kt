@@ -6,17 +6,19 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class TableDto(
     @SerialName("tableId")
-    val tableId: String,
+    val tableId: String? = null,
     @SerialName("tableNumber")
-    val tableNumber: Int,
+    val tableNumber: Int? = null,
     @SerialName("capacity")
-    val capacity: Int,
+    val capacity: Int? = null,
     @SerialName("locationAddress")
-    val locationAddress: String,
+    val locationAddress: String? = null,
+    @SerialName("locationId")
+    val locationId: String? = null,
     @SerialName("imageUrl")
-    val imageUrl: String,
+    val imageUrl: String? = null,
     @SerialName("date")
-    val date: String,
+    val date: String? = null,
     @SerialName("availableSlots")
-    val availableSlots: List<TimeSlotDto>
+    val availableSlots: List<TimeSlotDto>? = null
 )

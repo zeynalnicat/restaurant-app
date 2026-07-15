@@ -23,6 +23,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar
@@ -66,7 +67,7 @@ fun RegistrationContent(
             value = state.firstName,
             onValueChange = { handleIntent(RegistrationContract.Event.FirstNameChanged(it)) },
             label = stringResource(Strings.auth_register_first_name_label),
-            error = state.firstNameError?.let { stringResource(it) },
+            error = state.firstNameError?.ui(),
             placeholder = stringResource(Strings.auth_register_first_name_hint),
             subLabel = stringResource(Strings.auth_register_first_name_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -78,7 +79,7 @@ fun RegistrationContent(
             value = state.lastName,
             onValueChange = { handleIntent(RegistrationContract.Event.LastNameChanged(it)) },
             label = stringResource(Strings.auth_register_last_name_label),
-            error = state.lastNameError?.let { stringResource(it) },
+            error = state.lastNameError?.ui(),
             placeholder = stringResource(Strings.auth_register_last_name_hint),
             subLabel = stringResource(Strings.auth_register_last_name_placeholder),
             modifier = Modifier.fillMaxWidth(),
@@ -90,7 +91,7 @@ fun RegistrationContent(
             value = state.email,
             onValueChange = { handleIntent(RegistrationContract.Event.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
-            error = state.emailError?.asString(),
+            error = state.emailError?: "".ui(),
             placeholder = stringResource(Strings.auth_login_email_hint),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
             keyboardOptions = KeyboardOptions(

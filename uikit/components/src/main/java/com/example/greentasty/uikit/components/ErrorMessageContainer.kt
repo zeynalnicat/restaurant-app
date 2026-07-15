@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -16,7 +17,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
 @Composable
 fun ErrorMessageContainer(
-    message: String,
+    message: UiText,
     modifier: Modifier = Modifier
 ) {
 
@@ -31,12 +32,23 @@ fun ErrorMessageContainer(
     ) {
 
         Text(
-            text = message,
+            text = message.asString(),
             style = BaseTheme.style.s14Error,
             modifier = Modifier.padding(BaseTheme.dimens.dp8)
         )
     }
 
+}
+
+@Composable
+fun ErrorMessageContainer(
+    message: String,
+    modifier: Modifier = Modifier
+) {
+    ErrorMessageContainer(
+        message = UiText.DynamicString(message),
+        modifier = modifier
+    )
 }
 
 

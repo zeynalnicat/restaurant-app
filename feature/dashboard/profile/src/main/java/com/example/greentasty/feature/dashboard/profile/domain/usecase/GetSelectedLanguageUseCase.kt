@@ -1,7 +1,7 @@
 package com.example.greentasty.feature.dashboard.profile.domain.usecase
 
 import com.example.greentasty.core.common.BaseUseCase
-import com.example.greentasty.core.common.manager.LanguageManager
+import com.example.greentasty.core.database.LanguageManager
 import org.koin.core.annotation.Factory
 
 @Factory

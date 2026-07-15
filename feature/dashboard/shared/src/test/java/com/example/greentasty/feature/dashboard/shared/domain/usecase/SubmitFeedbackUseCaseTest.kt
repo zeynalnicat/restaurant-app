@@ -1,9 +1,7 @@
 package com.example.greentasty.feature.dashboard.shared.domain.usecase
 
 import com.example.greentasty.core.common.AppException
-import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestDetailEntity
 import com.example.greentasty.feature.dashboard.shared.domain.FeedbackRequestEntity
-import com.example.greentasty.feature.dashboard.shared.domain.FeedbackType
 import com.example.greentasty.feature.dashboard.shared.domain.repository.FeedbackRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -24,57 +22,59 @@ class SubmitFeedbackUseCaseTest {
         useCase = SubmitFeedbackUseCase(repository)
     }
 
-    private val reservationId = "res-001"
     private val feedbackRequest = FeedbackRequestEntity(
-        feedbacks = listOf(
-            FeedbackRequestDetailEntity(
-                type = FeedbackType.SERVICE_QUALITY,
-                description = "Great service",
-                rating = 4.5,
-            )
-        )
+        reservationId = "res-001",
+        serviceRating = 4.5,
+        serviceComment = "Great service",
+        cuisineRating = 3.5,
+        cuisineComment = "Good food"
     )
-    private val params = SubmitFeedbackUseCase.Params(
-        reservationId = reservationId,
-        feedbacks = feedbackRequest
-    )
+    private val params = SubmitFeedbackUseCase.Params(feedbacks = feedbackRequest)
 
     @Test
     fun `invoke returns success when repository succeeds`() = runTest {
-        // Arrange
-        coEvery { repository.submitFeedback(reservationId, feedbackRequest) } returns Result.success(Unit)
+        coEvery { repository.submitFeedback(feedbackRequest) } returns Result.success(Unit)
 
-        // Act
         val result = useCase(params)
 
-        // Assert
         assertTrue(result.isSuccess)
-        coVerify(exactly = 1) { repository.submitFeedback(reservationId, feedbackRequest) }
+        coVerify(exactly = 1) { repository.submitFeedback(feedbackRequest) }
     }
 
     @Test
-    fun `invoke forwards correct params to repository`() = runTest {
-        // Arrange
-        coEvery { repository.submitFeedback(reservationId, feedbackRequest) } returns Result.success(Unit)
+    fun `invoke forwards correct feedbacks to repository`() = runTest {
+        coEvery { repository.submitFeedback(feedbackRequest) } returns Result.success(Unit)
 
-        // Act
         useCase(params)
 
-        // Assert
-        coVerify { repository.submitFeedback(reservationId, feedbackRequest) }
+        coVerify { repository.submitFeedback(feedbackRequest) }
     }
 
     @Test
     fun `invoke propagates failure when repository returns failure`() = runTest {
-        // Arrange
         val exception = AppException.HttpException(code = 400, errorBody = "Invalid feedback data")
-        coEvery { repository.submitFeedback(reservationId, feedbackRequest) } returns Result.failure(exception)
+        coEvery { repository.submitFeedback(feedbackRequest) } returns Result.failure(exception)
 
-        // Act
         val result = useCase(params)
 
-        // Assert
         assertTrue(result.isFailure)
         assertEquals(exception, result.exceptionOrNull())
+    }
+
+    @Test
+    fun `invoke propagates HttpException with suggestions on profanity failure`() = runTest {
+        val suggestions = listOf("The waiter was not very attentive.")
+        val exception = AppException.HttpException(
+            code = 400,
+            errorBody = "contains profanity",
+            suggestions = suggestions
+        )
+        coEvery { repository.submitFeedback(feedbackRequest) } returns Result.failure(exception)
+
+        val result = useCase(params)
+
+        assertTrue(result.isFailure)
+        val ex = result.exceptionOrNull() as AppException.HttpException
+        assertEquals(suggestions, ex.suggestions)
     }
 }

@@ -2,6 +2,7 @@ package com.example.greentasty.ui
 
 import AppRoute
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,7 +61,6 @@ fun RootView() {
     val navController = LocalNavigation.current.navController
 
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry?.destination?.route
 
     val hideBottomBar = currentBackStackEntry?.destination?.let { dest ->
         dest.hasRoute<AppRoute.Login>()
@@ -90,10 +90,9 @@ fun RootView() {
                             anonymousFeedbackToken = event.token,
                         )
                     ) {
-                        // Reset to Home tab, don't stack duplicates
+                        // Restart HomeGraph to ensure parameters are not lost to saveState
                         popUpTo(AppRoute.HomeGraph) {
-                            inclusive = false
-                            saveState = true
+                            inclusive = true
                         }
                         launchSingleTop = true
                     }
@@ -196,7 +195,6 @@ fun RootView() {
         }
 
 
-
         val providers: List<ComposableProvider> = remember(accountProvider) {
             listOf(accountProvider)
         }
@@ -232,7 +230,7 @@ fun RootView() {
                             .width(BaseTheme.dimens.message_container_width)
                             .align(Alignment.TopCenter)
                             .offset(y = BaseTheme.dimens.dp28),
-                        message = state.error!!,
+                        message = state.error?.asString() ?: "",
                         onDismiss = { viewModel.onIntent(RootContract.Intent.ClearError) }
 
                     )
