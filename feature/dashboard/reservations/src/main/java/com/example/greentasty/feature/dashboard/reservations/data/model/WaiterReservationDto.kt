@@ -9,6 +9,8 @@ data class WaiterReservationDto(
     val reservationId: String? = null,
     @SerialName("locationAddress")
     val locationAddress: String? = null,
+    @SerialName("locationId")
+    val locationId: String? = null,
     @SerialName("date")
     val date: String? = null,
     @SerialName("timeSlot")

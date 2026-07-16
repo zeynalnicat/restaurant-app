@@ -23,6 +23,7 @@ fun WaiterReservationModel.toCardUiModel() = ReservationCardUiModel(
     tableNumber = tableNumber,
     status = status,
     locationName = locationAddress,
+    locationId = locationId,
     displayDate = displayDate,
     timeFrom = timeSlot.from,
     timeTo = timeSlot.to,

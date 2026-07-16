@@ -10,7 +10,7 @@ fun DishSearchResponseModel.toModel(): OrderDishModel {
         name = name ?: "",
         description = description ?: "",
         imageUrl = imageUrl ?: "",
-        quantity = 0,
+        quantity = 1,
         price = price ?: 0.0
     )
 }

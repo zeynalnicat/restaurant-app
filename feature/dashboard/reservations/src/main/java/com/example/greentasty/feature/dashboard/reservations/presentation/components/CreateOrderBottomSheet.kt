@@ -3,9 +3,11 @@ package com.example.greentasty.feature.dashboard.reservations.presentation.compo
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -26,11 +28,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
@@ -54,131 +55,149 @@ fun CreateOrderBottomSheet(
 ) {
 
     val scrollState = rememberScrollState()
+    var fieldHeightPx by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
     var containerWidth by remember { mutableIntStateOf(0) }
+    val focusManager = LocalFocusManager.current
 
     BaseBottomSheet(
-        modifier = Modifier.verticalScroll(scrollState),
         sheetState = sheetState,
         onDismissRequest = {
             postIntent(ReservationsContract.Intent.DismissOrderSheet)
         }
     ) {
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(scrollState)
+                .padding(horizontal = BaseTheme.dimens.dp16)
+                .padding(bottom = BaseTheme.dimens.dp24),
         ) {
-            BaseText(
-                text = stringResource(Strings.reservation_create_order),
-                style = BaseTheme.style.s16Medium
-            )
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                BaseText(
+                    text = stringResource(Strings.reservation_create_order),
+                    style = BaseTheme.style.s16Medium
+                )
 
-            BaseIconButton(
-                iconRes = Drawables.icon_cancel,
-                color = BaseTheme.palette.neutral0,
-                onClick = {
-                    postIntent(ReservationsContract.Intent.DismissOrderSheet)
-                }
-            )
-        }
-
-        Spacer(BaseTheme.dimens.dp16)
-
-        ReservationDetailsItem(
-            text = stringResource(Strings.reservation_id_placeholder),
-            value = "#" + state.reservationId
-        )
-        ReservationDetailsItem(
-            text = stringResource(Strings.reservation_waiter_placeholder),
-            value = state.waiterName
-        )
-        ReservationDetailsItem(
-            text = stringResource(Strings.reservation_customer_placeholder),
-            value = state.customerName
-        )
-
-        Spacer(BaseTheme.dimens.dp32)
-
-        BaseText(
-            text = stringResource(Strings.reservations_dishes),
-            style = BaseTheme.style.s14Medium
-        )
-
-        BaseText(
-            text = stringResource(Strings.reservation_dish_count, state.items.size),
-        )
-
-        state.items.forEach { dish ->
-            key(dish.dishId) {
-                OrderDishContainer(
-                    dishModel = dish,
-                    reservationId = state.reservationId,
-                    postIntent = postIntent,
-                    isLoading = false
+                BaseIconButton(
+                    iconRes = Drawables.icon_cancel,
+                    color = BaseTheme.palette.neutral900,
+                    onClick = {
+                        postIntent(ReservationsContract.Intent.DismissOrderSheet)
+                    }
                 )
             }
-        }
 
-        BaseTextField(
-            value = state.searchQuery,
-            onValueChange = {
-                postIntent(ReservationsContract.Intent.SearchDish(it))
-            },
-            label = stringResource(Strings.reservation_dishes_name),
-            subLabel = stringResource(Strings.reservation_dishes_hint),
-            placeholder = stringResource(Strings.reservation_dishes_placeholder),
-            modifier = Modifier.onGloballyPositioned { containerWidth = it.size.width }
 
-        )
+            ReservationDetailsItem(
+                text = stringResource(Strings.reservation_id_placeholder),
+                value = "#" + state.reservationId
+            )
+            ReservationDetailsItem(
+                text = stringResource(Strings.reservation_waiter_placeholder),
+                value = state.waiterName
+            )
 
-        DropdownMenu(
-            expanded = state.searchedDishes.isNotEmpty(),
-            onDismissRequest = {
-            },
-            properties = PopupProperties(focusable = false),
-            modifier = Modifier
-                .width(with(LocalDensity.current) { containerWidth.toDp() - BaseTheme.dimens.dp24 })
-                .heightIn(max = BaseTheme.dimens.dp48 * 3)
-                .background(BaseTheme.palette.neutral0)
-                .border(
-                    BaseTheme.dimens.dp1,
-                    BaseTheme.palette.neutral200,
-                    RoundedCornerShape(BaseTheme.dimens.dp8),
-                ),
-            offset = DpOffset(x = BaseTheme.dimens.dp12, y = (-32).dp),
+            state.customerName.ifEmpty { null }?.let {
+                ReservationDetailsItem(
+                    text = stringResource(Strings.reservation_customer_placeholder),
+                    value = it
+                )
+            }
 
-            ) {
-            state.searchedDishes.forEachIndexed { index, dish ->
+
+            Spacer(BaseTheme.dimens.dp32)
+
+            BaseText(
+                text = stringResource(Strings.reservations_dishes),
+                style = BaseTheme.style.s14Medium
+            )
+
+            BaseText(
+                text = stringResource(Strings.reservation_dish_count, state.items.size),
+            )
+
+            Spacer(BaseTheme.dimens.dp16)
+
+
+            state.items.forEach { dish ->
                 key(dish.dishId) {
-                    DropdownMenuItem(
-                        text = {
-                            BaseText(text = dish.name)
-                        },
-                        onClick = {
-                            postIntent(ReservationsContract.Intent.DishSelected(dish))
-
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(
-                                if (index == 0) BaseTheme.palette.green100 else Color.Transparent,
-                            ),
-
-                        )
+                    OrderDishContainer(
+                        dishModel = dish,
+                        postIntent = postIntent,
+                        isLoading = false
+                    )
                 }
             }
-        }
 
-        Spacer(BaseTheme.dimens.dp16)
+            Spacer(BaseTheme.dimens.dp16)
 
-        BaseButton(
-            text = stringResource(Strings.reservation_create_order),
-            onClick = {
-                postIntent(ReservationsContract.Intent.CreateOrder)
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .onGloballyPositioned { containerWidth = it.size.width }
+            ) {
+                BaseTextField(
+                    value = state.searchQuery,
+                    onValueChange = {
+                        postIntent(ReservationsContract.Intent.SearchDish(it))
+                    },
+                    label = stringResource(Strings.reservation_dishes_name),
+                    subLabel = stringResource(Strings.reservation_dishes_hint),
+                    placeholder = stringResource(Strings.reservation_dishes_placeholder),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onGloballyPositioned { fieldHeightPx = it.size.height }
+                )
+
+                DropdownMenu(
+                    expanded = state.searchedDishes.isNotEmpty(),
+                    onDismissRequest = {},
+                    properties = PopupProperties(focusable = false),
+                    modifier = Modifier
+                        .width(with(density) { containerWidth.toDp() - BaseTheme.dimens.dp16 })
+                        .background(BaseTheme.palette.neutral0)
+                        .border(
+                            BaseTheme.dimens.dp1,
+                            BaseTheme.palette.neutral200,
+                            RoundedCornerShape(BaseTheme.dimens.dp8),
+                        )
+                ) {
+                    state.searchedDishes.forEachIndexed { index, dish ->
+                        key(dish.dishId) {
+                            DropdownMenuItem(
+                                text = { BaseText(text = dish.name) },
+                                onClick = {
+                                    postIntent(ReservationsContract.Intent.DishSelected(dish))
+                                    focusManager.clearFocus()
+                                          },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(if (index == 0) BaseTheme.palette.green100 else Color.Transparent)
+                            )
+                        }
+                    }
+                }
             }
-        )
+
+            Spacer(BaseTheme.dimens.dp16)
+
+            BaseButton(
+                text = stringResource(Strings.reservation_create_order),
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    postIntent(ReservationsContract.Intent.CreateOrder)
+                }
+            )
 
 
+        }
     }
 }
 
@@ -197,6 +216,7 @@ private fun ReservationDetailsItem(
                 append(text)
             }
 
+            append("  ")
 
 
             withStyle(
