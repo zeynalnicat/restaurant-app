@@ -6,6 +6,7 @@ sealed class NetworkResult<out T> {
         val message: String,
         val statusCode: Int? = null,
         val identifier: String? = null,
+        val code: String? = null,
         val suggestions: List<String>? = null // TODO: find a better place
     ) : NetworkResult<Nothing>()
 }
