@@ -33,7 +33,6 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 @Composable
 fun OrderDishContainer(
     dishModel: OrderDishModel,
-    reservationId: String,
     postIntent: (ReservationsContract.Intent) -> Unit,
     isLoading: Boolean = false,
 ) {
@@ -104,7 +103,7 @@ fun OrderDishContainer(
                         enabled = dishModel.quantity - 1 > 0,
                         style = ButtonStyle.Secondary,
                         onClick = {
-
+                              postIntent(ReservationsContract.Intent.DishCountChanged(dishModel.dishId, -1))
                         }
                     )
 
@@ -119,9 +118,7 @@ fun OrderDishContainer(
                         leadingIconRes = Drawables.icon_plus,
                         style = ButtonStyle.Secondary,
                         onClick = {
-
-
-
+                            postIntent(ReservationsContract.Intent.DishCountChanged(dishModel.dishId, 1))
                         }
                     )
                 }
@@ -137,7 +134,7 @@ fun OrderDishContainer(
                         iconRes = Drawables.icon_delete,
                         color = BaseTheme.palette.neutral900,
                         onClick = {
-
+                              postIntent(ReservationsContract.Intent.DishRemoved(dishModel))
                         }
                     )
 

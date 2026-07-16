@@ -303,31 +303,53 @@ class ReservationsViewModel(
             is ReservationsContract.Intent.DishCountChanged -> {
                 modifyDishQuantity(
                     intent.dishId,
-                    intent.count,
                     intent.delta
                 )
             }
 
             is ReservationsContract.Intent.DishSelected -> {
+                val dish = currentState.createOrderForm.items.find { it.dishId ==intent.dish.dishId }
+
+                if(dish != null){
+                    setState {
+                        copy(
+                            createOrderForm = createOrderForm.copy(
+                                items = currentState.createOrderForm.items.map {
+                                    if(it == dish) it.copy(quantity = it.quantity+1) else it
+                                }
+                            )
+                        )
+                    }
+                    return
+                }
                 setState {
                     copy(
                         createOrderForm = createOrderForm.copy(
-                            items = createOrderForm.items + intent.dish
+                            items = createOrderForm.items + intent.dish,
+                            searchedDishes = emptyList(),
+                            searchQuery = ""
                         )
                     )
                 }
             }
 
             is ReservationsContract.Intent.SearchDish -> {
+
                 setState {
                     copy(
                         createOrderForm = createOrderForm.copy(
-                            searchQuery = intent.query
+                            searchQuery = intent.query,
+                            searchedDishes = emptyList()
                         )
                     )
                 }
+
+                if(intent.query.isEmpty()){
+                    return
+                }
+
                 delay(
-                    1000.milliseconds
+                    500.milliseconds
                 )
                 searchDish()
             }
@@ -620,7 +642,7 @@ class ReservationsViewModel(
         hideLoading()
     }
 
-    private fun modifyDishQuantity(dishId: String, count: Int, delta: Int) {
+    private fun modifyDishQuantity(dishId: String, delta: Int) {
         val dish = currentState.createOrderForm.items.find { it.dishId == dishId } ?: return
         val modifiedDishes = currentState.createOrderForm.items.map {
             if (it == dish) it.copy(quantity = it.quantity + delta) else it
@@ -636,6 +658,7 @@ class ReservationsViewModel(
     }
 
     private suspend fun searchDish() {
+        if(currentState.createOrderForm.searchQuery.isBlank()) return
         showLoading()
         searchDishUseCase(
             SearchDishUseCase.Params(

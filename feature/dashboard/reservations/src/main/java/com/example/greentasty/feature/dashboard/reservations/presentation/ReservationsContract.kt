@@ -87,7 +87,7 @@ sealed interface ReservationsContract {
 
         data class DishRemoved(val dish: OrderDishModel): Intent
 
-        data class DishCountChanged(val dishId:String,val count: Int,val delta:Int): Intent
+        data class DishCountChanged(val dishId:String,val delta:Int): Intent
 
         data object DismissOrderSheet : Intent
     }
