@@ -84,6 +84,20 @@
     <string name="profile_enter_old_password">Please enter your old password.</string>
     <string name="profile_enter_new_password">Please enter your new password.</string>
     <string name="profile_enter_confirm_password">Please confirm your new password.</string>
+    <string name="profile_change_email">Change Email</string>
+    <string name="profile_enter_email">Enter your New Email</string>
+    <string name="profile_current_email">Current email:</string>
+    <string name="profile_new_email">New email:</string>
+    <string name="profile_send_code">Send Code</string>
+    <string name="profile_code_info">The verification code has been sent to your email to {%1$s}. Please enter the code from the email.</string>
+    <string name="profile_verification_code">Verification Code</string>
+    <string name="profile_enter_verification">Enter verification code</string>
+    <string name="profile_not_received">Not received yet? Resend in %1$d seconds</string>
+    <string name="profile_back">Back</string>
+    <string name="profile_email_change_success">Your email has been changed successfully.</string>
+
+
+
 
     <!-- Home -->
     <string name="home_title">Home</string>

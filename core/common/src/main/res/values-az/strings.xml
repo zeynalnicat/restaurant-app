@@ -85,6 +85,18 @@
     <string name="profile_enter_new_password">Zəhmət olmasa, yeni şifrənizi daxil edin.</string>
     <string name="profile_enter_confirm_password">Zəhmət olmasa, yeni şifrənizi təsdiqləyin.</string>
 
+    <string name="profile_change_email">E-poçtu Dəyişdir</string>
+    <string name="profile_enter_email">Yeni e-poçtunuzu daxil edin</string>
+    <string name="profile_current_email">Cari e-poçt:</string>
+    <string name="profile_new_email">Yeni e-poçt:</string>
+    <string name="profile_send_code">Kod Göndər</string>
+    <string name="profile_code_info">Doğrulama kodu {%1$s} ünvanına göndərildi. Zəhmət olmasa, e-poçtdan kodu daxil edin.</string>
+    <string name="profile_verification_code">Təsdiq Kodu</string>
+    <string name="profile_enter_verification">Təsdiq kodunu daxil edin</string>
+    <string name="profile_not_received">Hələ alınmayıb? %1$d saniyə ərzində yenidən göndərin</string>
+    <string name="profile_back">Geri</string>
+    <string name="profile_email_change_success">E-poçtunuz uğurla dəyişdirildi.</string>
+
     <!-- Home -->
     <string name="home_title">Ana səhifə</string>
     <string name="home_description">Tbilisi, Gürcüstanda yerləşən, sağlamlıq və dayanıqlılığa fokuslanaraq təzə, yerli mənşəli yeməklər təqdim edən restoranlar şəbəkəsi.</string>

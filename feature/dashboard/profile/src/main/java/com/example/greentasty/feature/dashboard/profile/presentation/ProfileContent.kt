@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
+import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountEmailSection
 import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountInfoSection
 import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountPasswordSection
 import com.example.greentasty.feature.dashboard.profile.presentation.components.DarkModeToggle
@@ -103,6 +104,14 @@ fun ProfileContent(
                 postIntent = postIntent
             )
 
+            Spacer(height = BaseTheme.dimens.dp16)
+
+            AccountEmailSection(
+                state = state,
+                postIntent = postIntent
+            )
+
+
             Spacer(BaseTheme.dimens.dp16)
 
             BaseButton(
@@ -113,6 +122,8 @@ fun ProfileContent(
                 },
                 modifier = Modifier.fillMaxWidth()
             )
+
+
 
 
         }
