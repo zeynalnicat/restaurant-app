@@ -252,6 +252,17 @@
     <string name="new_reservation_select_table">Masa seçin</string>
     <string name="new_reservation_create_success">Rezervasiya uğurla yaradıldı!</string>
 
+    <!-- Create Order Bottom Sheet -->
+    <string name="reservation_create_order">Sifariş Yaradın</string>
+    <string name="reservation_id_placeholder">Rezervasiya </string>
+    <string name="reservation_waiter_placeholder">Ofisiant </string>
+    <string name="reservation_customer_placeholder">Müştəri </string>
+    <string name="reservation_dish_count">%1$d yemək əlavə etdiniz</string>
+    <string name="reservation_dishes_name">Yeməklərin Adı</string>
+    <string name="reservation_dishes_placeholder">Yeməklərin Adını Daxil Edin</string>
+    <string name="reservation_dishes_hint">məs. Təzə Çiyələk Nanə Salatı</string>
+    <string name="reservations_dishes">Yeməklər</string>
+
     <!-- Anonymous Feedback QR Dialog -->
     <string name="anonymous_feedback_qr_title">Sifariş bağlandı</string>
     <string name="anonymous_feedback_qr_subtitle">Rəy üçün bu QR-ı qonağa göstərin</string>

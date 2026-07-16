@@ -304,7 +304,7 @@ fun ReservationContainer(
 
                         ReservationActions.EDIT -> {
                             {
-                                  postIntent(ReservationsContract.Intent.EditReservation(model))
+                                postIntent(ReservationsContract.Intent.EditReservation(model))
                             }
                         }
 
@@ -326,7 +326,7 @@ fun ReservationContainer(
                                     model.locationId ?: "",
                                     model.reservationId,
 
-                                )
+                                    )
                             }
                         }
 
@@ -341,7 +341,13 @@ fun ReservationContainer(
                         }
 
                         ReservationActions.CREATE_ORDER -> {
-                            { }
+                            {
+                                postIntent(
+                                    ReservationsContract.Intent.OpenOrderReservationSheet(
+                                        model
+                                    )
+                                )
+                            }
                         }
 
                         ReservationActions.ANONYMOUS_FEEDBACK -> {

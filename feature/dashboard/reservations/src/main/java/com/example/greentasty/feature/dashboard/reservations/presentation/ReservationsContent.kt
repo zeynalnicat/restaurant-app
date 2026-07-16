@@ -26,6 +26,7 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSl
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.AnonymousFeedbackQrDialog
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.CloseOrderBottomSheet
+import com.example.greentasty.feature.dashboard.reservations.presentation.components.CreateOrderBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.EditReservationBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.NewReservationBottomSheet
 import com.example.greentasty.feature.dashboard.reservations.presentation.components.ReservationContainer
@@ -152,6 +153,16 @@ fun ReservationsContent(
         EditReservationBottomSheet(
             sheetState = sheetState,
             state = state,
+            postIntent = postIntent
+        )
+    }
+
+    AnimatedVisibility(
+        visible = state.createOrderForm.reservationId.isNotEmpty()
+    ) {
+        CreateOrderBottomSheet(
+            sheetState = sheetState,
+            state = state.createOrderForm,
             postIntent = postIntent
         )
     }
