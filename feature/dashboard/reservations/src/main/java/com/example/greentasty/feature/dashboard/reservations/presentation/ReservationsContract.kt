@@ -65,23 +65,31 @@ sealed interface ReservationsContract {
 
         data class EditReservation(val reservation: ReservationCardUiModel) : Intent
 
-        data class OpenOrderReservationSheet(
-            val reservation: ReservationCardUiModel
-        ) : Intent
-
-        data object SearchDish: Intent
-
-        data class DishSelected(val dish: OrderDishModel): Intent
-
-        data class DishRemoved(val dish: OrderDishModel): Intent
-
-        data class DishCountChanged(val count: Int,val delta:Int): Intent
 
 
 
         data object CloseEditReservationSheet : Intent
 
         data object SubmitEditReservation : Intent
+
+
+        // Create Order
+
+        data class OpenOrderReservationSheet(
+            val reservation: ReservationCardUiModel
+        ) : Intent
+
+        data class SearchDish(val query:String): Intent
+
+        data object CreateOrder: Intent
+
+        data class DishSelected(val dish: OrderDishModel): Intent
+
+        data class DishRemoved(val dish: OrderDishModel): Intent
+
+        data class DishCountChanged(val dishId:String,val count: Int,val delta:Int): Intent
+
+        data object DismissOrderSheet : Intent
     }
 
     sealed interface Effect : UiEffect
@@ -171,10 +179,12 @@ sealed interface ReservationsContract {
 
     data class CreateOrderForm(
         val reservationId: String = "",
+        val locationId: String = "",
         val waiterName: String = "",
         val customerName: String = "",
         val items: List<OrderDishModel> = emptyList(),
         val searchQuery: String = "",
+        val searchedDishes: List<OrderDishModel> = emptyList(),
 
     )
 

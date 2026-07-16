@@ -1,20 +1,37 @@
 package com.example.greentasty.feature.dashboard.reservations.presentation.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.PopupProperties
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract
 import com.example.greentasty.uikit.components.Spacer
@@ -37,11 +54,14 @@ fun CreateOrderBottomSheet(
 ) {
 
     val scrollState = rememberScrollState()
+    var containerWidth by remember { mutableIntStateOf(0) }
 
     BaseBottomSheet(
         modifier = Modifier.verticalScroll(scrollState),
         sheetState = sheetState,
-        onDismissRequest = {}
+        onDismissRequest = {
+            postIntent(ReservationsContract.Intent.DismissOrderSheet)
+        }
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -54,9 +74,11 @@ fun CreateOrderBottomSheet(
             )
 
             BaseIconButton(
-                iconRes = Drawables.icon_back,
+                iconRes = Drawables.icon_cancel,
                 color = BaseTheme.palette.neutral0,
-                onClick = { }
+                onClick = {
+                    postIntent(ReservationsContract.Intent.DismissOrderSheet)
+                }
             )
         }
 
@@ -87,7 +109,7 @@ fun CreateOrderBottomSheet(
         )
 
         state.items.forEach { dish ->
-            key(dish.id) {
+            key(dish.dishId) {
                 OrderDishContainer(
                     dishModel = dish,
                     reservationId = state.reservationId,
@@ -99,20 +121,62 @@ fun CreateOrderBottomSheet(
 
         BaseTextField(
             value = state.searchQuery,
-            onValueChange = {},
+            onValueChange = {
+                postIntent(ReservationsContract.Intent.SearchDish(it))
+            },
             label = stringResource(Strings.reservation_dishes_name),
             subLabel = stringResource(Strings.reservation_dishes_hint),
             placeholder = stringResource(Strings.reservation_dishes_placeholder),
+            modifier = Modifier.onGloballyPositioned { containerWidth = it.size.width }
 
-            )
+        )
+
+        DropdownMenu(
+            expanded = state.searchedDishes.isNotEmpty(),
+            onDismissRequest = {
+            },
+            properties = PopupProperties(focusable = false),
+            modifier = Modifier
+                .width(with(LocalDensity.current) { containerWidth.toDp() - BaseTheme.dimens.dp24 })
+                .heightIn(max = BaseTheme.dimens.dp48 * 3)
+                .background(BaseTheme.palette.neutral0)
+                .border(
+                    BaseTheme.dimens.dp1,
+                    BaseTheme.palette.neutral200,
+                    RoundedCornerShape(BaseTheme.dimens.dp8),
+                ),
+            offset = DpOffset(x = BaseTheme.dimens.dp12, y = (-32).dp),
+
+            ) {
+            state.searchedDishes.forEachIndexed { index, dish ->
+                key(dish.dishId) {
+                    DropdownMenuItem(
+                        text = {
+                            BaseText(text = dish.name)
+                        },
+                        onClick = {
+                            postIntent(ReservationsContract.Intent.DishSelected(dish))
+
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                if (index == 0) BaseTheme.palette.green100 else Color.Transparent,
+                            ),
+
+                        )
+                }
+            }
+        }
 
         Spacer(BaseTheme.dimens.dp16)
 
         BaseButton(
             text = stringResource(Strings.reservation_create_order),
-            onClick = { }
+            onClick = {
+                postIntent(ReservationsContract.Intent.CreateOrder)
+            }
         )
-
 
 
     }
@@ -148,15 +212,15 @@ private fun ReservationDetailsItem(
 @OptIn(ExperimentalMaterial3Api::class)
 @DefaultPreview
 @Composable
-private fun CreateOrderBottomSheetPreview(){
+private fun CreateOrderBottomSheetPreview() {
     val state = ReservationsContract.CreateOrderForm(
         reservationId = "123",
         waiterName = "John Doe",
         customerName = "Jane Doe",
 
-    )
+        )
 
-    val sheetState = rememberModalBottomSheetState()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     CreateOrderBottomSheet(
         sheetState = sheetState,

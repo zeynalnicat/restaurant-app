@@ -262,6 +262,7 @@
     <string name="reservation_dishes_placeholder">Yeməklərin Adını Daxil Edin</string>
     <string name="reservation_dishes_hint">məs. Təzə Çiyələk Nanə Salatı</string>
     <string name="reservations_dishes">Yeməklər</string>
+    <string name="reservation_order_success">#%1$s üçün sifarişiniz uğurla yaradıldı!</string>
 
     <!-- Anonymous Feedback QR Dialog -->
     <string name="anonymous_feedback_qr_title">Sifariş bağlandı</string>
