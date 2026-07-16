@@ -6,6 +6,7 @@ import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.core.common.util.DateTimeUtils
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.OrderDishModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
@@ -31,9 +32,9 @@ sealed interface ReservationsContract {
 
         data class FromTimeSelected(val slot: TimeSlotModel) : Intent
 
-        data class EditReservationTimeSelected(val slot: TimeSlotModel): Intent
+        data class EditReservationTimeSelected(val slot: TimeSlotModel) : Intent
 
-        data class EditReservationGuestCountChanged(val count: Int): Intent
+        data class EditReservationGuestCountChanged(val count: Int) : Intent
 
 
         data class TableSelectedForNew(val table: TableModel) : Intent
@@ -60,13 +61,27 @@ sealed interface ReservationsContract {
 
         data object Refresh : Intent
 
-        data class CancelReservation(val reservationId:String):Intent
+        data class CancelReservation(val reservationId: String) : Intent
 
-        data class EditReservation(val reservation: ReservationCardUiModel):Intent
+        data class EditReservation(val reservation: ReservationCardUiModel) : Intent
 
-        data object CloseEditReservationSheet: Intent
+        data class OpenOrderReservationSheet(
+            val reservation: ReservationCardUiModel
+        ) : Intent
 
-        data object SubmitEditReservation: Intent
+        data object SearchDish: Intent
+
+        data class DishSelected(val dish: OrderDishModel): Intent
+
+        data class DishRemoved(val dish: OrderDishModel): Intent
+
+        data class DishCountChanged(val count: Int,val delta:Int): Intent
+
+
+
+        data object CloseEditReservationSheet : Intent
+
+        data object SubmitEditReservation : Intent
     }
 
     sealed interface Effect : UiEffect
@@ -98,7 +113,8 @@ sealed interface ReservationsContract {
         val showQrDialog: Boolean = false,
         val editedReservationModel: ReservationCardUiModel? = null,
         // edit reservation
-        val editReservationForm: EditReservationForm = EditReservationForm()
+        val editReservationForm: EditReservationForm = EditReservationForm(),
+        val createOrderForm: CreateOrderForm = CreateOrderForm(),
 
     ) : UiState {
 
@@ -151,6 +167,14 @@ sealed interface ReservationsContract {
         val selectedDate: String = "",
         val guestCount: Int = 2,
         val selectedSlot: TimeSlotModel? = null,
+    )
+
+    data class CreateOrderForm(
+        val reservationId: String = "",
+        val waiterName: String = "",
+        val customerName: String = "",
+        val items: List<OrderDishModel> = emptyList(),
+        val searchQuery: String = "",
 
     )
 

@@ -273,10 +273,52 @@ class ReservationsViewModel(
                     )
                 }
             }
+
             is ReservationsContract.Intent.EditReservationTimeSelected -> {
                 setState {
                     copy(
                         editReservationForm = editReservationForm.copy(selectedSlot = intent.slot)
+                    )
+                }
+            }
+
+            is ReservationsContract.Intent.OpenOrderReservationSheet -> {
+
+                setState {
+                    copy(
+                        createOrderForm = createOrderForm.copy(
+                            reservationId = intent.reservation.reservationId,
+                            waiterName = currentState.waiterName,
+                            customerName = intent.reservation.displayName ?: ""
+                        )
+                    )
+                }
+            }
+
+            is ReservationsContract.Intent.DishCountChanged -> {
+
+            }
+
+            is ReservationsContract.Intent.DishSelected -> {
+                setState {
+                    copy(
+                        createOrderForm = createOrderForm.copy(
+                            items = createOrderForm.items + intent.dish
+                        )
+                    )
+                }
+            }
+
+            ReservationsContract.Intent.SearchDish -> {
+
+            }
+
+            is ReservationsContract.Intent.DishRemoved -> {
+                setState {
+                    copy(
+                        createOrderForm = createOrderForm.copy(
+                            items = createOrderForm.items - intent.dish
+                        )
                     )
                 }
             }
