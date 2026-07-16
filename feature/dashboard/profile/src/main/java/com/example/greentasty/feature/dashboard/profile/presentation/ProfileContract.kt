@@ -36,6 +36,9 @@ sealed interface ProfileContract {
 
         data object GetSelectedLanguage: Intent
 
+        data class ChangeEmail(val email:String):Intent
+
+        data class ChangeCode(val code:String):Intent
 
 
         data object SignOut: Intent
@@ -63,7 +66,10 @@ sealed interface ProfileContract {
         val confirmPassword: String = "",
         val errorMessage: UiText = "".ui(),
         val selectedLanguage: LanguageType = LanguageType.ENGLISH,
-        val themeMode: ThemeMode = ThemeMode.LIGHT
+        val themeMode: ThemeMode = ThemeMode.LIGHT,
+        val newEmail:String = "",
+        val code:String = ""
+
     ) : UiState {
 
         val passwordStrength: PasswordStrength?

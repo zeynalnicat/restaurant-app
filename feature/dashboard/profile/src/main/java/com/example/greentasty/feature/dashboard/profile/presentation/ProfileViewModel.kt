@@ -122,6 +122,12 @@ class ProfileViewModel(
                 getSelectedTheme()
 
             }
+            is ProfileContract.Intent.ChangeEmail -> {
+                setState { copy(newEmail = intent.email) }
+            }
+            is ProfileContract.Intent.ChangeCode -> {
+                setState { copy(code = intent.code) }
+            }
 
         }
     }
