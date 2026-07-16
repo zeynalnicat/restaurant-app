@@ -81,7 +81,7 @@ fun CreateOrderBottomSheet(
             ) {
                 BaseText(
                     text = stringResource(Strings.reservation_create_order),
-                    style = BaseTheme.style.s16Medium
+                    style = BaseTheme.style.s16SemiBold
                 )
 
                 BaseIconButton(
@@ -115,7 +115,7 @@ fun CreateOrderBottomSheet(
 
             BaseText(
                 text = stringResource(Strings.reservations_dishes),
-                style = BaseTheme.style.s14Medium
+                style = BaseTheme.style.s14SemiBold
             )
 
             BaseText(
@@ -220,7 +220,7 @@ private fun ReservationDetailsItem(
 
 
             withStyle(
-                style = BaseTheme.style.s14Medium.toSpanStyle()
+                style = BaseTheme.style.s14SemiBold.toSpanStyle()
             ) {
                 append(value)
             }
