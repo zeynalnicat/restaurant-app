@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <string name="client_id" translatable="false">355135887085-bn6vjgb8hti672peif8tidd76va9h7db.apps.googleusercontent.com</string>
     <!-- General -->
     <string name="app_name">Green&amp;Tasty</string>
     <string name="common_ok">OK</string>

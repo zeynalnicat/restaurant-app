@@ -77,7 +77,7 @@ fun LoginContent(
 
 
         ContinueWithGoogleButton {
-
+            postIntent(LoginContract.Intent.LoginWithGoogle)
         }
 
 
