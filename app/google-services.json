@@ -12,7 +12,20 @@
           "package_name": "com.example.greentasty"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "907194046158-7conileuuo5aedd7m3fho4i5ol39m7gb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.greentasty",
+            "certificate_hash": "0861168ff6ea5cb40cd092ac35dcafb7cf3b839a"
+          }
+        },
+        {
+          "client_id": "907194046158-o763b28gu7nfmg0p3vs5pkvg4117p00p.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB-p8E2rVzeD85woIQ3WyOIx85_Gub_yAY"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "907194046158-o763b28gu7nfmg0p3vs5pkvg4117p00p.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
