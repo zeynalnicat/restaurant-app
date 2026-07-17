@@ -89,7 +89,7 @@ class RootViewModel(
         errorJob?.cancel()
 
         errorJob = viewModelScope.launch {
-            delay(3000.milliseconds)
+            delay(4500.milliseconds)
             setState { copy(error = null) }
         }
     }
@@ -98,7 +98,7 @@ class RootViewModel(
         setState { copy(success = message) }
         successJob?.cancel()
         successJob = viewModelScope.launch {
-            delay(3000.milliseconds)
+            delay(2500.milliseconds)
             setState { copy(success = null) }
         }
     }
