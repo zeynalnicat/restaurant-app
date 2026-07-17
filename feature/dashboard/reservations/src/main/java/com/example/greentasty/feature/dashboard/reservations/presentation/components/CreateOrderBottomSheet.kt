@@ -51,7 +51,7 @@ import com.example.greentasty.uikit.foundation.theme.BaseTheme
 fun CreateOrderBottomSheet(
     sheetState: SheetState,
     postIntent: (ReservationsContract.Intent) -> Unit,
-    state: ReservationsContract.CreateOrderForm
+    state: ReservationsContract.OrderForm
 ) {
 
     val scrollState = rememberScrollState()
@@ -80,7 +80,7 @@ fun CreateOrderBottomSheet(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 BaseText(
-                    text = stringResource(Strings.reservation_create_order),
+                    text = stringResource(if (!state.isEditAction) Strings.reservation_create_order else Strings.reservation_update_order),
                     style = BaseTheme.style.s16SemiBold
                 )
 
@@ -176,7 +176,7 @@ fun CreateOrderBottomSheet(
                                 onClick = {
                                     postIntent(ReservationsContract.Intent.DishSelected(dish))
                                     focusManager.clearFocus()
-                                          },
+                                },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .background(if (index == 0) BaseTheme.palette.green100 else Color.Transparent)
@@ -189,10 +189,15 @@ fun CreateOrderBottomSheet(
             Spacer(BaseTheme.dimens.dp16)
 
             BaseButton(
-                text = stringResource(Strings.reservation_create_order),
+                text = stringResource(if (!state.isEditAction) Strings.reservation_create_order else Strings.reservation_update_order),
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
-                    postIntent(ReservationsContract.Intent.CreateOrder)
+                    if (state.isEditAction) {
+                        postIntent(ReservationsContract.Intent.CreateOrder)
+                    }else{
+                        postIntent(ReservationsContract.Intent.UpdateOrder)
+                    }
+
                 }
             )
 
@@ -233,7 +238,7 @@ private fun ReservationDetailsItem(
 @DefaultPreview
 @Composable
 private fun CreateOrderBottomSheetPreview() {
-    val state = ReservationsContract.CreateOrderForm(
+    val state = ReservationsContract.OrderForm(
         reservationId = "123",
         waiterName = "John Doe",
         customerName = "Jane Doe",

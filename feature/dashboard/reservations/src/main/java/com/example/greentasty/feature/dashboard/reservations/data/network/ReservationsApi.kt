@@ -9,6 +9,7 @@ import com.example.greentasty.feature.dashboard.reservations.data.model.CreateRe
 import com.example.greentasty.feature.dashboard.reservations.data.model.CustomerDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.DishSearchResponseModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.EditReservationRequestDto
+import com.example.greentasty.feature.dashboard.reservations.data.model.ReservationOrderResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.TableDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.TimeSlotDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.UserReservationsResponseModel
@@ -102,7 +103,7 @@ class ReservationsApi(
     suspend fun createOrder(
         reservationId: String,
         request: CreateOrderRequestDto,
-    ): NetworkResult<WaiterReservationDto> {
+    ): NetworkResult<Unit> {
         return httpClient.post(
             ApiConstants.ORDERS
         ) {
@@ -112,12 +113,32 @@ class ReservationsApi(
     }
 
     suspend fun searchDish(
-        locationId:String,
+        locationId: String,
         query: String
     ): NetworkResult<List<DishSearchResponseModel>> {
         return httpClient.get(ApiConstants.SEARCH_DISH) {
             parameter("locationId", locationId)
             parameter("search", query)
+        }.toResult()
+    }
+
+    suspend fun getReservationOrder(
+        reservationId: String
+    ): NetworkResult<ReservationOrderResponseDto> {
+        return httpClient.get(ApiConstants.ORDERS) {
+            parameter("reservationId", reservationId)
+        }.toResult()
+    }
+
+    suspend fun updateOrder(
+        reservationId: String,
+        request: CreateOrderRequestDto,
+    ): NetworkResult<Unit> {
+        return httpClient.put(
+            ApiConstants.ORDERS
+        ) {
+            parameter("reservationId", reservationId)
+            setBody(request)
         }.toResult()
     }
 }

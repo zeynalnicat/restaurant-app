@@ -23,10 +23,12 @@ import com.example.greentasty.feature.dashboard.reservations.domain.usecase.Crea
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.EditReservationUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GenerateAnonymousFeedbackQrUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetAvailableTimesUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetOrderDetailUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationsUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetTablesUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SearchCustomersUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SearchDishUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.UpdateOrderUseCase
 import com.example.greentasty.feature.dashboard.reservations.presentation.ReservationsContract.NewReservationForm
 import com.example.greentasty.feature.dashboard.reservations.presentation.model.CustomerType
 import com.google.zxing.BarcodeFormat
@@ -57,6 +59,8 @@ class ReservationsViewModel(
     private val editReservationUseCase: EditReservationUseCase,
     private val createOrderUseCase: CreateOrderUseCase,
     private val searchDishUseCase: SearchDishUseCase,
+    private val getOrderDetailUseCase: GetOrderDetailUseCase,
+    private val updateOrderUseCase: UpdateOrderUseCase,
     private val sessionManager: SessionManager,
 ) : BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
     ReservationsContract.State(
@@ -290,9 +294,9 @@ class ReservationsViewModel(
 
                 setState {
                     copy(
-                        createOrderForm = createOrderForm.copy(
+                        orderForm = orderForm.copy(
                             reservationId = intent.reservation.reservationId,
-                            waiterName = currentState.waiterName,
+                            waiterName = waiterName,
                             locationId = intent.reservation.locationId ?: "",
                             customerName = intent.reservation.displayName ?: ""
                         )
@@ -308,14 +312,14 @@ class ReservationsViewModel(
             }
 
             is ReservationsContract.Intent.DishSelected -> {
-                val dish = currentState.createOrderForm.items.find { it.dishId ==intent.dish.dishId }
+                val dish = currentState.orderForm.items.find { it.dishId == intent.dish.dishId }
 
-                if(dish != null){
+                if (dish != null) {
                     setState {
                         copy(
-                            createOrderForm = createOrderForm.copy(
-                                items = currentState.createOrderForm.items.map {
-                                    if(it == dish) it.copy(quantity = it.quantity+1) else it
+                            orderForm = orderForm.copy(
+                                items = currentState.orderForm.items.map {
+                                    if (it == dish) it.copy(quantity = it.quantity + 1) else it
                                 }
                             )
                         )
@@ -324,8 +328,8 @@ class ReservationsViewModel(
                 }
                 setState {
                     copy(
-                        createOrderForm = createOrderForm.copy(
-                            items = createOrderForm.items + intent.dish,
+                        orderForm = orderForm.copy(
+                            items = orderForm.items + intent.dish,
                             searchedDishes = emptyList(),
                             searchQuery = ""
                         )
@@ -337,14 +341,14 @@ class ReservationsViewModel(
 
                 setState {
                     copy(
-                        createOrderForm = createOrderForm.copy(
+                        orderForm = orderForm.copy(
                             searchQuery = intent.query,
                             searchedDishes = emptyList()
                         )
                     )
                 }
 
-                if(intent.query.isEmpty()){
+                if (intent.query.isEmpty()) {
                     return
                 }
 
@@ -357,8 +361,8 @@ class ReservationsViewModel(
             is ReservationsContract.Intent.DishRemoved -> {
                 setState {
                     copy(
-                        createOrderForm = createOrderForm.copy(
-                            items = createOrderForm.items - intent.dish
+                        orderForm = orderForm.copy(
+                            items = orderForm.items - intent.dish
                         )
                     )
                 }
@@ -366,12 +370,27 @@ class ReservationsViewModel(
 
             is ReservationsContract.Intent.DismissOrderSheet -> {
                 setState {
-                    copy(createOrderForm = ReservationsContract.CreateOrderForm())
+                    copy(orderForm = ReservationsContract.OrderForm())
                 }
             }
 
             is ReservationsContract.Intent.CreateOrder -> {
                 createOrder()
+            }
+
+            is ReservationsContract.Intent.GetOrderDetail -> {
+                setState {
+                    copy(
+                        orderForm = orderForm.copy(
+                            isEditAction = true
+                        )
+                    )
+                }
+                getOrderDetail(intent.reservationId, intent.locationId)
+            }
+
+            is ReservationsContract.Intent.UpdateOrder -> {
+                updateOrder()
             }
         }
     }
@@ -643,14 +662,14 @@ class ReservationsViewModel(
     }
 
     private fun modifyDishQuantity(dishId: String, delta: Int) {
-        val dish = currentState.createOrderForm.items.find { it.dishId == dishId } ?: return
-        val modifiedDishes = currentState.createOrderForm.items.map {
+        val dish = currentState.orderForm.items.find { it.dishId == dishId } ?: return
+        val modifiedDishes = currentState.orderForm.items.map {
             if (it == dish) it.copy(quantity = it.quantity + delta) else it
         }
 
         setState {
             copy(
-                createOrderForm = createOrderForm.copy(
+                orderForm = orderForm.copy(
                     items = modifiedDishes
                 )
             )
@@ -658,17 +677,17 @@ class ReservationsViewModel(
     }
 
     private suspend fun searchDish() {
-        if(currentState.createOrderForm.searchQuery.isBlank()) return
+        if (currentState.orderForm.searchQuery.isBlank()) return
         showLoading()
         searchDishUseCase(
             SearchDishUseCase.Params(
-                currentState.createOrderForm.locationId,
-                currentState.createOrderForm.searchQuery
+                currentState.orderForm.locationId,
+                currentState.orderForm.searchQuery
             )
         ).onSuccess {
             setState {
                 copy(
-                    createOrderForm = createOrderForm.copy(
+                    orderForm = orderForm.copy(
                         searchedDishes = it
                     )
                 )
@@ -683,19 +702,19 @@ class ReservationsViewModel(
 
         createOrderUseCase(
             CreateOrderUseCase.Params(
-                currentState.createOrderForm.reservationId,
-                currentState.createOrderForm.items
+                currentState.orderForm.reservationId,
+                currentState.orderForm.items
             )
         ).onSuccess {
             showSuccess(
                 UiText.StringResource(
                     Strings.reservation_order_success,
-                    listOf(currentState.createOrderForm.reservationId)
+                    listOf(currentState.orderForm.reservationId)
                 )
             )
             setState {
                 copy(
-                    createOrderForm = ReservationsContract.CreateOrderForm()
+                    orderForm = ReservationsContract.OrderForm()
                 )
             }
         }.onFailure {
@@ -705,5 +724,45 @@ class ReservationsViewModel(
         hideLoading()
     }
 
+    private suspend fun getOrderDetail(reservationId: String, locationId: String) {
+        showLoading()
+        getOrderDetailUseCase(GetOrderDetailUseCase.Params(reservationId)).onSuccess { order ->
+            setState {
+                copy(
+                    orderForm = orderForm.copy(
+                        customerName = order.customerName,
+                        locationId = locationId,
+                        waiterName = waiterName,
+                        items = order.items,
+                        reservationId = reservationId
+                    )
+                )
+            }
+        }
+    }
 
+
+    private suspend fun updateOrder() {
+        showLoading()
+        updateOrderUseCase(
+            UpdateOrderUseCase.Params(
+                currentState.orderForm.reservationId,
+                currentState.orderForm.items
+            )
+        ).onSuccess {
+            showSuccess(
+                UiText.StringResource(
+                    Strings.reservation_order_success,
+                    listOf(currentState.orderForm.reservationId)
+                )
+            )
+            setState {
+                copy(
+                    orderForm = ReservationsContract.OrderForm()
+                )
+            }
+        }.onFailure {
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        }
+    }
 }

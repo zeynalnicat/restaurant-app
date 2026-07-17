@@ -9,9 +9,3 @@ data class CreateOrderRequestDto(
 )
 
 
-@Serializable
-data class OrderItemDto(
-    val dishId: String,
-    val quantity: Int,
-
-)

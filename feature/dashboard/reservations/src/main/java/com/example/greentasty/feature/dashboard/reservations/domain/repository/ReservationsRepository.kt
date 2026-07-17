@@ -3,6 +3,7 @@ package com.example.greentasty.feature.dashboard.reservations.domain.repository
 import com.example.greentasty.feature.dashboard.reservations.domain.model.AnonymousFeedbackQrModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.OrderDishModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationOrderModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
@@ -56,4 +57,13 @@ interface ReservationsRepository {
         locationId:String,
         query: String
     ): Result<List<OrderDishModel>>
+
+    suspend fun getReservationOrder(
+        reservationId: String
+    ): Result<ReservationOrderModel>
+
+    suspend fun updateOrder(
+        reservationId: String,
+        items: List<OrderDishModel>,
+    ):Result<Unit>
 }
