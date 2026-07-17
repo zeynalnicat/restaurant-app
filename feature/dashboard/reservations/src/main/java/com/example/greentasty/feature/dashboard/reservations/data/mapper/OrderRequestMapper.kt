@@ -6,7 +6,10 @@ import com.example.greentasty.feature.dashboard.reservations.domain.model.OrderD
 fun OrderDishModel.toRequestDto(): OrderItemDto {
     return OrderItemDto(
         dishId = this.dishId,
-        quantity = this.quantity
+        quantity = this.quantity,
+        price = this.price,
+        imageUrl = this.imageUrl,
+        name = this.name,
     )
 
 }

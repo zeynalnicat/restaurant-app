@@ -267,6 +267,9 @@
     <string name="reservation_dishes_hint">e.g Fresh Strawberry Mint Salad</string>
     <string name="reservations_dishes">Dishes</string>
     <string name="reservation_order_success">Your order for #%1$s has been created successfully!</string>
+    <string name="reservation_update_order">Update Order</string>
+    <string name="reservation_update_order_success">Your order has been updated successfully!</string>
+
 
     <!-- Anonymous Feedback QR Dialog -->
     <string name="anonymous_feedback_qr_title">Order closed</string>

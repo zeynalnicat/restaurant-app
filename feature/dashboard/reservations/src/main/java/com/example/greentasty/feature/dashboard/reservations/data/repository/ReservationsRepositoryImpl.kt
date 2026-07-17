@@ -12,6 +12,7 @@ import com.example.greentasty.feature.dashboard.reservations.data.network.Reserv
 import com.example.greentasty.feature.dashboard.reservations.domain.model.AnonymousFeedbackQrModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.OrderDishModel
+import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationOrderModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TableModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.UserReservationModel
@@ -249,4 +250,46 @@ class ReservationsRepositoryImpl(
         }
 
     }
+
+    override suspend fun getReservationOrder(reservationId: String): Result<ReservationOrderModel> {
+        return safeResult {
+            when (val response = reservationsApi.getReservationOrder(reservationId)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+
+                }
+            }
+        }
+    }
+
+    override suspend fun updateOrder(
+        reservationId: String,
+        items: List<OrderDishModel>
+    ): Result<Unit> {
+        return safeResult {
+            when (val response = reservationsApi.updateOrder(
+                reservationId,
+                CreateOrderRequestDto(
+                    items.map { it.toRequestDto() }
+                )
+            )) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
+                }
+
+                is NetworkResult.Success -> Unit
+            }
+        }
+    }
+
 }

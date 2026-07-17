@@ -158,11 +158,11 @@ fun ReservationsContent(
     }
 
     AnimatedVisibility(
-        visible = state.createOrderForm.reservationId.isNotEmpty()
+        visible = state.orderForm.reservationId.isNotEmpty()
     ) {
         CreateOrderBottomSheet(
             sheetState = sheetState,
-            state = state.createOrderForm,
+            state = state.orderForm,
             postIntent = postIntent
         )
     }
