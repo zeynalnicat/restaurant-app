@@ -36,6 +36,8 @@
     <string name="auth_login_no_account_prompt">Don’t have an account?</string>
     <string name="auth_login_create_account_button">Create an Account</string>
     <string name="auth_login_as_guest">Continue as a guest</string>
+    <string name="auth_login_google">Continue with Google</string>
+    <string name="auth_with_email">Or continue with email</string>
 
 
     <!-- Auth Register -->
