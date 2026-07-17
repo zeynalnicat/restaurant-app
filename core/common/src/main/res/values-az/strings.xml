@@ -36,6 +36,8 @@
     <string name="auth_login_no_account_prompt">Hesabınız yoxdur?</string>
     <string name="auth_login_create_account_button">Hesab yaradın</string>
     <string name="auth_login_as_guest">Qonaq kimi davam edin</string>
+    <string name="auth_login_google">Google ilə davam edin</string>
+    <string name="auth_with_email">Və ya e-poçtla davam edin</string>
 
 
     <!-- Auth Register -->
