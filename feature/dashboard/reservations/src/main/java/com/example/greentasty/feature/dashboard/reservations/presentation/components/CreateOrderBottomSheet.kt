@@ -192,7 +192,7 @@ fun CreateOrderBottomSheet(
                 text = stringResource(if (!state.isEditAction) Strings.reservation_create_order else Strings.reservation_update_order),
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
-                    if (state.isEditAction) {
+                    if (!state.isEditAction) {
                         postIntent(ReservationsContract.Intent.CreateOrder)
                     }else{
                         postIntent(ReservationsContract.Intent.UpdateOrder)

@@ -764,5 +764,6 @@ class ReservationsViewModel(
         }.onFailure {
             showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
+        hideLoading()
     }
 }
