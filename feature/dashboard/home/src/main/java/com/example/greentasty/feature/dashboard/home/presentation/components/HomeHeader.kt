@@ -45,7 +45,7 @@ fun HomeHeader(
                 verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp12),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = BaseTheme.dimens.dp16)
+                    .padding(horizontal = BaseTheme.dimens.dp16, vertical = BaseTheme.dimens.dp8)
             ) {
                 Spacer(BaseTheme.dimens.dp16)
 

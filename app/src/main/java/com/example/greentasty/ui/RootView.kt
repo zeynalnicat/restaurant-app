@@ -215,7 +215,7 @@ fun RootView() {
                     LinearProgressIndicator(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .offset(y = BaseTheme.dimens.dp28),
+                            .offset(y = BaseTheme.dimens.dp4),
                         color = BaseTheme.palette.green200,
                         trackColor = BaseTheme.palette.neutral100
                     )
