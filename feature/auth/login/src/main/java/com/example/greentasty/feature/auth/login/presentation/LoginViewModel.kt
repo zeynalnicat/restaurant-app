@@ -59,6 +59,15 @@ class LoginViewModel(
             is LoginContract.Intent.GoogleTokenReceived -> {
                 loginWithGoogle(intent.token)
             }
+
+            is LoginContract.Intent.GoogleLoginFailed -> {
+                setState {
+                    copy(
+                        errorMessage = UiText.DynamicString(intent.message),
+                        isLoading = false
+                    )
+                }
+            }
         }
     }
 

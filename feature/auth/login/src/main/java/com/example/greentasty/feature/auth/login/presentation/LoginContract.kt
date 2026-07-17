@@ -18,6 +18,7 @@ sealed interface LoginContract {
 
         data object LoginWithGoogle : Intent
         data class GoogleTokenReceived(val token: String) : Intent
+        data class GoogleLoginFailed(val message: String) : Intent
     }
 
 

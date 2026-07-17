@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.auth.login.presentation
 
 
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -32,7 +33,8 @@ fun LoginScreen() {
                     viewModel.onIntent(LoginContract.Intent.GoogleTokenReceived(token))
                 }
             } catch (e: ApiException) {
-                // TODO: Handle Google Sign In failure
+                Log.e("LoginScreen", "Google sign in failed :${e.message.toString()}", e)
+                viewModel.onIntent(LoginContract.Intent.GoogleLoginFailed("Google Sign In failed: ${e.statusCode}"))
             }
         }
 
