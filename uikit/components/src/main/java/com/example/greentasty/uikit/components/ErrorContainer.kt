@@ -38,7 +38,7 @@ fun ErrorContainer(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .widthIn(max = maxWidth)
-            .background(BaseTheme.palette.red400, shape)
+            .background(BaseTheme.palette.red100, shape)
             .clip(shape)
             .clickable { onDismiss() }
             .pointerInput(onDismiss) {
@@ -63,13 +63,13 @@ fun ErrorContainer(
         Icon(
             painter = painterResource(Drawables.icon_cancel),
             contentDescription = null,
-            tint = BaseTheme.palette.neutral0,
-            modifier = Modifier.size(BaseTheme.dimens.dp24)
+            tint = BaseTheme.palette.red400,
+            modifier = Modifier.size(BaseTheme.dimens.dp12)
         )
         BaseText(
             text = message,
             maxLines = 2,
-            style = BaseTheme.style.s14Medium.copy(color = BaseTheme.palette.neutral0)
+            color = BaseTheme.palette.red400
         )
     }
 }

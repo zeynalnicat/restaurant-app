@@ -37,7 +37,7 @@ fun SuccessContainer(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .widthIn(max = maxWidth)
-            .background(BaseTheme.palette.green200.copy(alpha = 0.6f), shape)
+            .background(BaseTheme.palette.green100, shape)
             .clip(shape)
             .clickable { onDismiss() }
             .pointerInput(onDismiss) {
@@ -62,13 +62,12 @@ fun SuccessContainer(
         Icon(
             painter = painterResource(Drawables.icon_check),
             contentDescription = null,
-            tint = BaseTheme.palette.neutral0,
-            modifier = Modifier.size(BaseTheme.dimens.dp24)
+            tint = BaseTheme.palette.green200
         )
         BaseText(
             text = message,
             maxLines = 1,
-            style = BaseTheme.style.s14Medium.copy(color = BaseTheme.palette.neutral0)
+            color = BaseTheme.palette.green200
         )
     }
 }
