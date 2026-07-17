@@ -16,13 +16,15 @@ sealed interface LoginContract {
 
         data object Login : Intent
 
+        data object LoginWithGoogle : Intent
+        data class GoogleTokenReceived(val token: String) : Intent
     }
 
 
     sealed interface Effect : UiEffect {
         data object LoginError : Effect
         data object LoginSuccess : Effect
-
+        data object LaunchGoogleLogin : Effect
     }
 
     data class State(

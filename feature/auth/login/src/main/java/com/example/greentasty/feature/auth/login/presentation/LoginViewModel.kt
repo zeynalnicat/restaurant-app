@@ -53,6 +53,12 @@ class LoginViewModel(
             LoginContract.Intent.LoginAsGuest -> {
                 loginAsGuest()
             }
+            LoginContract.Intent.LoginWithGoogle -> {
+                sendEffect(LoginContract.Effect.LaunchGoogleLogin)
+            }
+            is LoginContract.Intent.GoogleTokenReceived -> {
+                loginWithGoogle(intent.token)
+            }
         }
     }
 
@@ -173,5 +179,10 @@ class LoginViewModel(
         }
     }
 
+    private suspend fun loginWithGoogle(token: String) {
+        // TODO: to be implemented for the backend side of Google Sign In
+        Log.d("GoogleLogin", "Token received: $token")
+        sendEffect(LoginContract.Effect.LoginSuccess)
+    }
 
 }

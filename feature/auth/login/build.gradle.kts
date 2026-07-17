@@ -16,7 +16,7 @@ dependencies {
     implementation(project(":core:database"))
     implementation(project(":core:validation"))
 
-
+    implementation(libs.androidx.activity.compose.v1130)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.logging)
@@ -27,6 +27,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.annotations)
@@ -37,4 +38,6 @@ dependencies {
     testImplementation(libs.mockk)
     testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
+
+    implementation(libs.play.services.auth.v2120)
 }
