@@ -37,6 +37,10 @@ object ApiConstants {
 
     const val PROFILE_UPDATE_PASSWORD = "$BASE_PATH/users/profile/password"
 
+    const val REQUEST_EMAIL_CHANGE = "$BASE_PATH/users/profile/email"
+
+    const val VERIFY_EMAIL_CHANGE = "$BASE_PATH/users/profile/email/verify"
+
 
     // Pre order
     const val CART_ITEM = "$BASE_PATH/pre-orders/cart/{reservationId}/items/{itemId}"
