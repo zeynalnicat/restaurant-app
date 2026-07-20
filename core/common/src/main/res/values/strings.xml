@@ -16,6 +16,7 @@
     <string name="common_language_english">English</string>
     <string name="common_language_russian">Russian</string>
     <string name="common_confirm">Confirm</string>
+    <string name="common_continue">Continue</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -36,6 +37,17 @@
     <string name="auth_login_no_account_prompt">Don’t have an account?</string>
     <string name="auth_login_create_account_button">Create an Account</string>
     <string name="auth_login_as_guest">Continue as a guest</string>
+
+
+    <!-- Auth Reset Password -->
+    <string name="auth_reset_password_title">Reset Password</string>
+    <string name="auth_reset_password_verify_code_title">Enter Verification Code</string>
+    <string name="auth_reset_password_verify_hint">The verification code has been sent to your email to {%1$s}. </string>
+    <string name="auth_reset_password_verification_code">Verification Code</string>
+    <string name="auth_reset_password_enter_code">Verification Code</string>
+    <string name="auth_reset_not_received">Not received yet? Resend in %1$d seconds</string>
+    <string name="auth_reset_reset_link">Request a Reset Link</string>
+
 
 
     <!-- Auth Register -->

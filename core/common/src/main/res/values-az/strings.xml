@@ -16,6 +16,7 @@
     <string name="common_language_english">İngilis</string>
     <string name="common_language_russian">Rus</string>
     <string name="common_confirm">Təsdiqləyin</string>
+    <string name="common_continue">Davam et</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -36,6 +37,15 @@
     <string name="auth_login_no_account_prompt">Hesabınız yoxdur?</string>
     <string name="auth_login_create_account_button">Hesab yaradın</string>
     <string name="auth_login_as_guest">Qonaq kimi davam edin</string>
+
+    <!-- Şifrəni Sıfırla -->
+    <string name="auth_reset_password_title">Şifrəni Sıfırla</string>
+    <string name="auth_reset_password_verify_code_title">Təsdiq Kodunu Daxil Edin</string>
+    <string name="auth_reset_password_verify_hint">Təsdiq kodu {%1$s} ünvanına göndərildi. </string>
+    <string name="auth_reset_password_verification_code">Təsdiq Kodu</string>
+    <string name="auth_reset_password_enter_code">Təsdiq Kodu</string>
+    <string name="auth_reset_not_received">Hələ alınmayıb? %1$d saniyə ərzində yenidən göndərin</string>
+    <string name="auth_reset_reset_link">Sıfırlama Linki Tələb Edin</string>
 
 
     <!-- Auth Register -->
