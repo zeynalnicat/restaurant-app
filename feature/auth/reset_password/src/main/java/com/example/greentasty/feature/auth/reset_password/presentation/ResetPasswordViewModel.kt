@@ -97,7 +97,7 @@ class ResetPasswordViewModel(
     }
 
     private suspend fun requestResetLink() {
-        if (currentState.emailError != null) {
+        if (currentState.emailError != null || currentState.email.isBlank()) {
             return
         }
         showLoading()
