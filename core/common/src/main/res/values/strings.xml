@@ -45,8 +45,11 @@
     <string name="auth_reset_password_verify_hint">The verification code has been sent to your email to {%1$s}. </string>
     <string name="auth_reset_password_verification_code">Verification Code</string>
     <string name="auth_reset_password_enter_code">Verification Code</string>
-    <string name="auth_reset_not_received">Not received yet? Resend in %1$d seconds</string>
+    <string name="auth_reset_not_received_with_seconds">Not received yet? Resend in %1$d seconds</string>
+    <string name="auth_reset_not_received">Not received yet?</string>
+    <string name="auth_reset_resend_code">Resend Code</string>
     <string name="auth_reset_reset_link">Request a Reset Link</string>
+    <string name="auth_reset_password_success">Your password has been successfully changed.</string>
 
 
 

@@ -28,7 +28,9 @@ sealed interface ResetPasswordContract {
 
     }
 
-    sealed interface Effect: UiEffect
+    sealed interface Effect: UiEffect{
+        data object NavigateToLogin: Effect
+    }
 
 
     data class State(
@@ -36,6 +38,9 @@ sealed interface ResetPasswordContract {
         val verificationCode:String = "",
         val newPassword:String = "",
         val confirmPassword:String = "",
+        val emailError:Int? = null,
+        val resendAfterSeconds: Int = 0,
+        val resetToken:String = "",
         val step: ResetPasswordStep = ResetPasswordStep.EnterEmail,
         val passwordRules: List<PasswordValidationRule> = PasswordValidator.initialRules,
         val confirmPasswordStatus: ValidationStatus = ValidationStatus.IDLE,
@@ -45,5 +50,6 @@ sealed interface ResetPasswordContract {
 
         val isConfirmPasswordEnabled: Boolean
             get() = passwordStrength == PasswordStrength.Strong
+
     }
 }

@@ -1,13 +1,17 @@
 package com.example.greentasty.feature.auth.reset_password.presentation.pages
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.auth.reset_password.presentation.ResetPasswordContract
 import com.example.greentasty.uikit.components.Spacer
+import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.base.BaseTextField
@@ -39,10 +43,32 @@ fun VerifyCodeScreen(
         )
         Spacer(BaseTheme.dimens.dp4)
 
-        BaseText(
-            text = stringResource(Strings.auth_reset_not_received,59),
-            style = BaseTheme.style.s12Regular
-        )
+        if(state.resendAfterSeconds>0){
+            BaseText(
+                text = stringResource(Strings.auth_reset_not_received_with_seconds,state.resendAfterSeconds),
+                style = BaseTheme.style.s12Regular
+            )
+        }else{
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp4)
+            ) {
+
+                BaseText(
+                    text = stringResource(Strings.auth_reset_reset_link),
+                    style = BaseTheme.style.s12Regular
+                )
+
+                TextWithLink(
+                    text = stringResource(Strings.auth_reset_resend_code),
+                    action = { postIntent(ResetPasswordContract.Intent.RequestResetLink) }
+                )
+            }
+
+
+        }
+
 
         Spacer(BaseTheme.dimens.dp16)
 
