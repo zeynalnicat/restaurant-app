@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.feature.auth.reset_password.presentation.ResetPasswordContract
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.TextWithLink
@@ -31,6 +32,7 @@ fun EnterEmailScreen(
         BaseTextField(
             modifier = Modifier.fillMaxWidth(),
             value = state.email,
+            error = state.emailError?.ui(),
             onValueChange = { postIntent(ResetPasswordContract.Intent.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
             placeholder = stringResource(Strings.auth_login_email_hint),

@@ -44,8 +44,11 @@
     <string name="auth_reset_password_verify_hint">Təsdiq kodu {%1$s} ünvanına göndərildi. </string>
     <string name="auth_reset_password_verification_code">Təsdiq Kodu</string>
     <string name="auth_reset_password_enter_code">Təsdiq Kodu</string>
-    <string name="auth_reset_not_received">Hələ alınmayıb? %1$d saniyə ərzində yenidən göndərin</string>
+    <string name="auth_reset_not_received_with_seconds">Hələ əldə etməmisiniz? %1$d saniyə sonra yenidən göndərin</string>
+    <string name="auth_reset_not_received">Hələ əldə etməmisiniz?</string>
     <string name="auth_reset_reset_link">Sıfırlama Linki Tələb Edin</string>
+    <string name="auth_reset_resend_code">Kodu yenidən göndərin</string>
+    <string name="auth_reset_password_success">Şifrəniz uğurla dəyişdirildi.</string>
 
 
     <!-- Auth Register -->
