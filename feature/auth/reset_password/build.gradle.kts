@@ -37,4 +37,7 @@ dependencies {
     testImplementation(libs.mockk)
     testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
+
+
+    implementation(libs.androidx.activity.compose.v1130)
 }
