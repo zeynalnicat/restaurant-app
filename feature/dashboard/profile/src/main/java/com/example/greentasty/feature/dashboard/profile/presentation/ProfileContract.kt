@@ -41,6 +41,12 @@ sealed interface ProfileContract {
         data class ChangeCode(val code:String):Intent
 
 
+        data class EnterStep(val step:ChangeEmailStep):Intent
+
+        data object RequestEmailChange: Intent
+
+        data object SubmitEmailChange:Intent
+
         data object SignOut: Intent
 
         data object SavePassword : Intent
@@ -68,7 +74,10 @@ sealed interface ProfileContract {
         val selectedLanguage: LanguageType = LanguageType.ENGLISH,
         val themeMode: ThemeMode = ThemeMode.LIGHT,
         val newEmail:String = "",
-        val code:String = ""
+        val code:String = "",
+        val resendAfterSeconds:Int = 0,
+        val step: ChangeEmailStep = ChangeEmailStep.EnterEmail,
+        val changeEmailError: Int? = null
 
     ) : UiState {
 

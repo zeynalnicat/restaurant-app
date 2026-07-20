@@ -93,7 +93,9 @@
     <string name="profile_code_info">Doğrulama kodu {%1$s} ünvanına göndərildi. Zəhmət olmasa, e-poçtdan kodu daxil edin.</string>
     <string name="profile_verification_code">Təsdiq Kodu</string>
     <string name="profile_enter_verification">Təsdiq kodunu daxil edin</string>
-    <string name="profile_not_received">Hələ alınmayıb? %1$d saniyə ərzində yenidən göndərin</string>
+    <string name="profile_not_received_with_resend">Hələ əldə etməmisiniz? %1$d saniyə ərzində yenidən göndərin</string>
+    <string name="profile_not_received">Hələ əldə etməmisiniz?</string>
+    <string name="profile_resend_code">Kodu yenidən göndərin</string>
     <string name="profile_back">Geri</string>
     <string name="profile_email_change_success">E-poçtunuz uğurla dəyişdirildi.</string>
 

@@ -92,7 +92,9 @@
     <string name="profile_code_info">Проверочный код отправлен на ваш электронный адрес {%1$s}. Пожалуйста, введите код из письма.</string>
     <string name="profile_verification_code">Код подтверждения</string>
     <string name="profile_enter_verification">Введите код подтверждения</string>
-    <string name="profile_not_received">Еще не получено? Повторная отправка через %1$d секунд</string>
+    <string name="profile_not_received_with_resend">Не получено? Повторно отправьте через %1$d секунд</string>
+    <string name="profile_not_received">Не получено?</string>
+    <string name="profile_resend_code">Код для повторной отправки</string>
     <string name="profile_back">Назад</string>
     <string name="profile_email_change_success">Ваш адрес электронной почты успешно изменен.</string>
 
