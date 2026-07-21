@@ -25,7 +25,7 @@ fun OrderItemDto.toModel(): OrderDishModel {
         description = "",
         imageUrl = imageUrl ?: "",
         price = price ?: 0.0,
-        quantity = 1
+        quantity = quantity ?: 1
     )
 }
 

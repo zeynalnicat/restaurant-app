@@ -337,7 +337,11 @@ fun ReservationContainer(
                         }
 
                         ReservationActions.EDIT_ORDER -> {
-                            { }
+                            {
+                                postIntent(
+                                    ReservationsContract.Intent.GetOrderDetail(model.reservationId,model.locationId ?: "")
+                                )
+                            }
                         }
 
                         ReservationActions.CREATE_ORDER -> {

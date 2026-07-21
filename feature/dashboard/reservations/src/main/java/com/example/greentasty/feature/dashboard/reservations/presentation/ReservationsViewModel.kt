@@ -382,6 +382,9 @@ class ReservationsViewModel(
                 setState {
                     copy(
                         orderForm = orderForm.copy(
+                            reservationId = intent.reservationId,
+                            waiterName = waiterName,
+                            locationId = intent.locationId ?: "",
                             isEditAction = true
                         )
                     )
@@ -717,6 +720,8 @@ class ReservationsViewModel(
                     orderForm = ReservationsContract.OrderForm()
                 )
             }
+
+            getReservations()
         }.onFailure {
             showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
@@ -739,6 +744,7 @@ class ReservationsViewModel(
                 )
             }
         }
+        hideLoading()
     }
 
 
@@ -761,6 +767,8 @@ class ReservationsViewModel(
                     orderForm = ReservationsContract.OrderForm()
                 )
             }
+
+            getReservations()
         }.onFailure {
             showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
         }
