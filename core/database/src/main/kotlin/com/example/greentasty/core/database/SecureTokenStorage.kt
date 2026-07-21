@@ -67,6 +67,9 @@ class SecureTokenStorage(
     }
 
     override suspend fun clear() {
-        context.dataStore.edit { it.clear() }
+        context.dataStore.edit { prefs ->
+            prefs.remove(ACCESS_TOKEN)
+            prefs.remove(REFRESH_TOKEN)
+        }
     }
 }
