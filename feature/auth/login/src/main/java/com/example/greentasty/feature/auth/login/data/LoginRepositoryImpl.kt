@@ -76,4 +76,50 @@ class LoginRepositoryImpl(
             userPreferencesDataSource.setRole(AuthenticationRole.GUEST)
         }
     }
+
+    override suspend fun loginWithGoogle(token: String): Result<Unit> {
+        return safeResult {
+            val loginResponse = when (val response = loginApi.loginWithGoogle(token)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message,
+                        identifier = response.identifier
+                    )
+                }
+
+                is NetworkResult.Success -> {
+                    response.data
+                }
+            }
+
+            val refreshToken = loginResponse.refreshToken ?: ""
+            val accessToken = loginResponse.accessToken ?: ""
+
+            if (refreshToken.isBlank() || accessToken.isBlank()) {
+                throw AppException.HttpException(
+                    code = 403,
+                    customUiText = AppErrors.EMPTY_TOKEN
+                )
+            }
+
+            tokenStorage.saveRefreshToken(refreshToken)
+            tokenStorage.saveAccessToken(accessToken)
+
+            httpClient.clearTokens()
+
+            val role = loginResponse.role.toAuthenticationRole()
+            userPreferencesDataSource.setRole(role)
+
+            if (role == AuthenticationRole.WAITER) {
+                userPreferencesDataSource.setWaiterUsername(loginResponse.username)
+                userPreferencesDataSource.setWaiterLocationId(loginResponse.locationId)
+                userPreferencesDataSource.setLocationAddress(loginResponse.locationAddress)
+            } else {
+                userPreferencesDataSource.setWaiterUsername(null)
+                userPreferencesDataSource.setWaiterLocationId(null)
+                userPreferencesDataSource.setLocationAddress(null)
+            }
+        }
+    }
 }

@@ -21,4 +21,12 @@ class LoginApi(
             setBody(mapOf("email" to email, "password" to password))
         }.toResult()
     }
+
+    suspend fun loginWithGoogle(token: String): NetworkResult<LoginResponseModel> {
+        return httpClient.post(
+            ApiConstants.GOOGLE_LOGIN
+        ) {
+            setBody(mapOf("token" to token))
+        }.toResult()
+    }
 }

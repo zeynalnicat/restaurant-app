@@ -13,6 +13,8 @@ object ApiConstants {
     const val SIGN_OUT = "$BASE_PATH/auth/sign-out"
     const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh-token"
 
+    const val GOOGLE_LOGIN = "$BASE_PATH/auth/social/google"
+
 
     // Locations
     const val LOCATIONS = "$BASE_PATH/locations"
