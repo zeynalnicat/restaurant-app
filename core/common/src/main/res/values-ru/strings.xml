@@ -16,6 +16,7 @@
     <string name="common_language_english">Английский</string>
     <string name="common_language_russian">Русский</string>
     <string name="common_confirm">Подтвердить</string>
+    <string name="common_continue">Продолжить</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -36,6 +37,18 @@
     <string name="auth_login_no_account_prompt">Нет аккаунта?</string>
     <string name="auth_login_create_account_button">Создать аккаунт</string>
     <string name="auth_login_as_guest">Продолжить как гость</string>
+
+    <!-- Сброс пароля авторизации -->
+    <string name="auth_reset_password_title">Сбросить пароль</string>
+    <string name="auth_reset_password_verify_code_title">Введите код подтверждения</string>
+    <string name="auth_reset_password_verify_hint">Код подтверждения отправлен на ваш адрес электронной почты {%1$s}.</string>
+    <string name="auth_reset_password_verification_code">Код подтверждения</string>
+    <string name="auth_reset_password_enter_code">Код подтверждения</string>
+    <string name="auth_reset_not_received_with_seconds">Не получено? Повторно отправьте через %1$d секунд</string>
+    <string name="auth_reset_not_received">Не получено?</string>
+    <string name="auth_reset_reset_link">Запросить ссылку для сброса</string>
+    <string name="auth_reset_resend_code">Код повторной отправки</string>
+    <string name="auth_reset_password_success">Ваш пароль успешно изменен.</string>
 
 
     <!-- Auth Register -->

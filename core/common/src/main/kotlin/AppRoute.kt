@@ -52,6 +52,10 @@ sealed interface AppRoute {
     @Serializable
     data object ProfileGraph : AppRoute
 
+
+    @Serializable
+    data object ResetPassword : AppRoute
+
     @Serializable
     data object Profile : AppRoute
 }

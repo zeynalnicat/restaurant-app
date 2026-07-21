@@ -36,7 +36,8 @@ import com.example.validation.components.PasswordTextField
 fun LoginContent(
     state: LoginContract.State,
     postIntent: (LoginContract.Intent) -> Unit = {},
-    navigateRegister: () -> Unit = {}
+    navigateRegister: () -> Unit = {},
+    navigateResetPassword: ()->Unit = {},
 ) {
 
 
@@ -99,7 +100,9 @@ fun LoginContent(
 
         TextWithLink(
             text = stringResource(Strings.auth_common_forgot_password),
-            action = {}
+            action = {
+                navigateResetPassword()
+            }
         )
 
         Spacer(BaseTheme.dimens.dp24)

@@ -34,6 +34,9 @@ fun LoginScreen(){
             navController.navigate(AppRoute.Register) {
                 popUpTo(AppRoute.Login) { inclusive = true }
             }
+        },
+        navigateResetPassword = {
+            navController.navigate(AppRoute.ResetPassword)
         }
     )
 }

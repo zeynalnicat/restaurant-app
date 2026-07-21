@@ -12,6 +12,7 @@ import com.example.greentasty.feature.dashboard.injection.HomeModule
 import com.example.greentasty.feature.dashboard.profile.injection.ProfileModule
 import com.example.greentasty.feature.dashboard.reservations.injection.ReservationsModule
 import com.example.greentasty.feature.dashboard.shared.injection.SharedModule
+import com.example.greentasty.feature.auth.reset_password.injection.ResetPasswordModule
 import com.example.register.injection.RegisterModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -38,7 +39,8 @@ class GreenTastyApplication : Application() {
                 RootModule().module,
                 CartModule().module,
                 CommonModule().module,
-                SharedModule().module
+                SharedModule().module,
+                ResetPasswordModule().module
             )
         }
     }
