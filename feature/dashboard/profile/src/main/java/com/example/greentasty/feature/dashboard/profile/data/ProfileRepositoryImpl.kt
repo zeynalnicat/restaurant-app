@@ -9,6 +9,7 @@ import com.example.greentasty.feature.dashboard.profile.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.profile.data.model.ProfileResponseModel
 import com.example.greentasty.feature.dashboard.profile.data.network.ProfileApi
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
+import com.example.greentasty.feature.dashboard.profile.domain.model.RequestEmailChangeModel
 import com.example.greentasty.feature.dashboard.profile.domain.repository.ProfileRepository
 import org.koin.core.annotation.Single
 
@@ -80,6 +81,43 @@ class ProfileRepositoryImpl(
                 profileApi.signOut()
             } finally {
                 secureTokenStorage.clear()
+            }
+        }
+    }
+
+    override suspend fun requestEmailChange(email: String): Result<RequestEmailChangeModel> {
+        return safeResult {
+            when (val response = profileApi.requestEmailChange(email)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
+                }
+
+                is NetworkResult.Success -> {
+                    response.data.toModel()
+                }
+            }
+        }
+    }
+
+    override suspend fun verifyEmailChange(
+        email: String,
+        code: String
+    ): Result<Unit> {
+        return safeResult {
+            when (val response = profileApi.verifyEmailChange(email, code)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(
+                        code = response.statusCode ?: 500,
+                        errorBody = response.message
+                    )
+                }
+
+                is NetworkResult.Success -> {
+                    response.data
+                }
             }
         }
     }

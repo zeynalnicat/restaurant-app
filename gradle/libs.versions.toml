@@ -1,6 +1,7 @@
 [versions]
 activityComposeVersion = "1.13.0"
 agp = "9.0.0"
+androidxActivityCompose = "1.8.2"
 coilComposeVersion = "2.7.0"
 core = "3.5.4"
 datastorePreferences = "1.2.1"

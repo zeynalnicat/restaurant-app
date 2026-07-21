@@ -1,6 +1,7 @@
 package com.example.greentasty.feature.dashboard.profile.domain.repository
 
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
+import com.example.greentasty.feature.dashboard.profile.domain.model.RequestEmailChangeModel
 
 interface ProfileRepository {
 
@@ -14,5 +15,10 @@ interface ProfileRepository {
 
     suspend fun saveAccount(firstName: String, lastName: String, profileUri: String?): Result<Unit>
 
-    suspend fun signOut():Result<Unit>
+    suspend fun signOut(): Result<Unit>
+
+    suspend fun requestEmailChange(email: String): Result<RequestEmailChangeModel>
+
+    suspend fun verifyEmailChange(email: String, code: String): Result<Unit>
+
 }

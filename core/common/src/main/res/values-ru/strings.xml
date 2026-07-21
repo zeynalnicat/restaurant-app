@@ -16,6 +16,7 @@
     <string name="common_language_english">Английский</string>
     <string name="common_language_russian">Русский</string>
     <string name="common_confirm">Подтвердить</string>
+    <string name="common_continue">Продолжить</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -38,6 +39,18 @@
     <string name="auth_login_as_guest">Продолжить как гость</string>
     <string name="auth_login_google">Продолжить с Google</string>
     <string name="auth_with_email">Или продолжить с помощью электронной почты</string>
+
+    <!-- Сброс пароля авторизации -->
+    <string name="auth_reset_password_title">Сбросить пароль</string>
+    <string name="auth_reset_password_verify_code_title">Введите код подтверждения</string>
+    <string name="auth_reset_password_verify_hint">Код подтверждения отправлен на ваш адрес электронной почты {%1$s}.</string>
+    <string name="auth_reset_password_verification_code">Код подтверждения</string>
+    <string name="auth_reset_password_enter_code">Код подтверждения</string>
+    <string name="auth_reset_not_received_with_seconds">Не получено? Повторно отправьте через %1$d секунд</string>
+    <string name="auth_reset_not_received">Не получено?</string>
+    <string name="auth_reset_reset_link">Запросить ссылку для сброса</string>
+    <string name="auth_reset_resend_code">Код повторной отправки</string>
+    <string name="auth_reset_password_success">Ваш пароль успешно изменен.</string>
 
 
     <!-- Auth Register -->
@@ -86,6 +99,19 @@
     <string name="profile_enter_old_password">Пожалуйста, введите старый пароль.</string>
     <string name="profile_enter_new_password">Пожалуйста, введите новый пароль.</string>
     <string name="profile_enter_confirm_password">Пожалуйста, подтвердите новый пароль.</string>
+    <string name="profile_change_email">Изменить адрес электронной почты</string>
+    <string name="profile_enter_email">Введите ваш новый адрес электронной почты</string>
+    <string name="profile_current_email">Текущий адрес электронной почты:</string>
+    <string name="profile_new_email">Новый адрес электронной почты:</string>
+    <string name="profile_send_code">Отправить код</string>
+    <string name="profile_code_info">Проверочный код отправлен на ваш электронный адрес {%1$s}. Пожалуйста, введите код из письма.</string>
+    <string name="profile_verification_code">Код подтверждения</string>
+    <string name="profile_enter_verification">Введите код подтверждения</string>
+    <string name="profile_not_received_with_resend">Не получено? Повторно отправьте через %1$d секунд</string>
+    <string name="profile_not_received">Не получено?</string>
+    <string name="profile_resend_code">Код для повторной отправки</string>
+    <string name="profile_back">Назад</string>
+    <string name="profile_email_change_success">Ваш адрес электронной почты успешно изменен.</string>
 
     <!-- Home -->
     <string name="home_title">Главная</string>

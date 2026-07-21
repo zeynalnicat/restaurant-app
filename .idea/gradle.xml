@@ -33,6 +33,7 @@
             <option value="$PROJECT_DIR$/feature/auth" />
             <option value="$PROJECT_DIR$/feature/auth/login" />
             <option value="$PROJECT_DIR$/feature/auth/register" />
+            <option value="$PROJECT_DIR$/feature/auth/reset_password" />
             <option value="$PROJECT_DIR$/feature/dashboard" />
             <option value="$PROJECT_DIR$/feature/dashboard/book_table" />
             <option value="$PROJECT_DIR$/feature/dashboard/cart" />

@@ -109,6 +109,8 @@ dependencies {
     implementation(project(":feature:auth:register"))
     implementation(project(":feature:dashboard:cart"))
     implementation(project(":feature:dashboard:shared"))
+    implementation(project(":feature:auth:reset_password"))
+
 
     // UI Kit Modules
     implementation(project(":uikit:foundation"))

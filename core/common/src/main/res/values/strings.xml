@@ -18,6 +18,7 @@
     <string name="common_language_english">English</string>
     <string name="common_language_russian">Russian</string>
     <string name="common_confirm">Confirm</string>
+    <string name="common_continue">Continue</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -40,6 +41,20 @@
     <string name="auth_login_as_guest">Continue as a guest</string>
     <string name="auth_login_google">Continue with Google</string>
     <string name="auth_with_email">Or continue with email</string>
+
+
+    <!-- Auth Reset Password -->
+    <string name="auth_reset_password_title">Reset Password</string>
+    <string name="auth_reset_password_verify_code_title">Enter Verification Code</string>
+    <string name="auth_reset_password_verify_hint">The verification code has been sent to your email to {%1$s}. </string>
+    <string name="auth_reset_password_verification_code">Verification Code</string>
+    <string name="auth_reset_password_enter_code">Verification Code</string>
+    <string name="auth_reset_not_received_with_seconds">Not received yet? Resend in %1$d seconds</string>
+    <string name="auth_reset_not_received">Not received yet?</string>
+    <string name="auth_reset_resend_code">Resend Code</string>
+    <string name="auth_reset_reset_link">Request a Reset Link</string>
+    <string name="auth_reset_password_success">Your password has been successfully changed.</string>
+
 
 
     <!-- Auth Register -->
@@ -88,6 +103,22 @@
     <string name="profile_enter_old_password">Please enter your old password.</string>
     <string name="profile_enter_new_password">Please enter your new password.</string>
     <string name="profile_enter_confirm_password">Please confirm your new password.</string>
+    <string name="profile_change_email">Change Email</string>
+    <string name="profile_enter_email">Enter your new email</string>
+    <string name="profile_current_email">Current email:</string>
+    <string name="profile_new_email">New email:</string>
+    <string name="profile_send_code">Send Code</string>
+    <string name="profile_code_info">The verification code has been sent to your email to {%1$s}. Please enter the code from the email.</string>
+    <string name="profile_verification_code">Verification Code</string>
+    <string name="profile_enter_verification">Enter verification code</string>
+    <string name="profile_not_received_with_resend">Not received yet? Resend in %1$d seconds</string>
+    <string name="profile_not_received">Not received yet?</string>
+    <string name="profile_resend_code">Resend Code</string>
+    <string name="profile_back">Back</string>
+    <string name="profile_email_change_success">Your email has been changed successfully.</string>
+
+
+
 
     <!-- Home -->
     <string name="home_title">Home</string>
