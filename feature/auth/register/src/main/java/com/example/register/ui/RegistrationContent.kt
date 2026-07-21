@@ -91,7 +91,7 @@ fun RegistrationContent(
             value = state.email,
             onValueChange = { handleIntent(RegistrationContract.Event.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
-            error = state.emailError?: "".ui(),
+            error = state.emailError,
             placeholder = stringResource(Strings.auth_login_email_hint),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
             keyboardOptions = KeyboardOptions(
