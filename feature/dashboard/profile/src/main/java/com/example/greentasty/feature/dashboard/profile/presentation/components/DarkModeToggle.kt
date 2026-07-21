@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.foundation.constants.ThemeMode
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
-import com.example.greentasty.uikit.foundation.theme.LocalPalette
 
 @Composable
 fun DarkModeToggle(
@@ -21,7 +20,7 @@ fun DarkModeToggle(
     onToggle: (ThemeMode) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalPalette.current
+    val palette = BaseTheme.palette
     val isDark = themeMode == ThemeMode.DARK
 
     Row(

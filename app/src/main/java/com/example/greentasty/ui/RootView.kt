@@ -2,13 +2,13 @@ package com.example.greentasty.ui
 
 import AppRoute
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -29,7 +29,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.ComposableProvider
@@ -38,8 +37,7 @@ import com.example.greentasty.core.common.DeepLinkHandler
 import com.example.greentasty.core.common.model.AccountInfo
 import com.example.greentasty.navigation.BottomTabs
 import com.example.greentasty.navigation.MainRoutes
-import com.example.greentasty.uikit.components.ErrorContainer
-import com.example.greentasty.uikit.components.SuccessContainer
+import com.example.greentasty.uikit.components.AppSnackbarHost
 import com.example.greentasty.uikit.components.base.BaseScaffold
 import com.example.greentasty.uikit.components.providers.AccountProvider
 import com.example.greentasty.uikit.components.providers.LocalNavigation
@@ -217,36 +215,23 @@ fun RootView() {
                     LinearProgressIndicator(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .offset(y = BaseTheme.dimens.dp28),
+                            .offset(y = BaseTheme.dimens.dp4),
                         color = BaseTheme.palette.green200,
                         trackColor = BaseTheme.palette.neutral100
                     )
                 }
 
 
-                if (state.error != null) {
-                    ErrorContainer(
-                        modifier = Modifier
-                            .width(BaseTheme.dimens.message_container_width)
-                            .align(Alignment.TopCenter)
-                            .offset(y = BaseTheme.dimens.dp28),
-                        message = state.error?.asString() ?: "",
-                        onDismiss = { viewModel.onIntent(RootContract.Intent.ClearError) }
-
-                    )
-                }
-
-
-                if (state.success != null) {
-                    SuccessContainer(
-                        modifier = Modifier
-                            .width(BaseTheme.dimens.message_container_width)
-                            .align(Alignment.TopCenter)
-                            .offset(y = BaseTheme.dimens.dp28),
-                        message = state.success!!.asString(),
-                        onDismiss = { viewModel.onIntent(RootContract.Intent.ClearSuccess) }
-                    )
-                }
+                AppSnackbarHost(
+                    error = state.error?.asString(),
+                    success = state.success?.asString(),
+                    onDismissError = { viewModel.onIntent(RootContract.Intent.ClearError) },
+                    onDismissSuccess = { viewModel.onIntent(RootContract.Intent.ClearSuccess) },
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .statusBarsPadding()
+                        .padding(top = BaseTheme.dimens.dp10),
+                )
 
 
             }
