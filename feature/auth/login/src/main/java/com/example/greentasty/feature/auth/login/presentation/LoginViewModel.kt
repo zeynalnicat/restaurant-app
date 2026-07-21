@@ -192,6 +192,7 @@ class LoginViewModel(
     }
 
     private suspend fun loginWithGoogle(token: String) {
+        setState { copy(isLoading = true) }
         loginWithGoogleUseCase(LoginWithGoogleUseCase.Params(token)).onSuccess {
             setState {
                 copy(
@@ -201,9 +202,13 @@ class LoginViewModel(
             }
             sendEffect(LoginContract.Effect.LoginSuccess)
         }.onFailure {
-            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+            setState {
+                copy(
+                    errorMessage = it.message?.ui() ?: AppErrors.UNKNOWN_ERROR,
+                    isLoading = false
+                )
+            }
         }
-
     }
 
 }
