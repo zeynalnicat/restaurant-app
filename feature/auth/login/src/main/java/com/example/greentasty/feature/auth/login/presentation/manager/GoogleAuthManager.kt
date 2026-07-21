@@ -13,7 +13,6 @@ class GoogleAuthManager(
 ) {
 
     private val googleSignInClient by lazy {
-
         val options =
             GoogleSignInOptions.Builder(
                 GoogleSignInOptions.DEFAULT_SIGN_IN
@@ -26,15 +25,19 @@ class GoogleAuthManager(
                 .requestEmail()
                 .build()
 
-
         GoogleSignIn.getClient(
             context,
             options
         )
     }
 
-
     fun getSignInIntent(): Intent {
         return googleSignInClient.signInIntent
+    }
+
+    fun signOut(onComplete: () -> Unit = {}) {
+        googleSignInClient.signOut().addOnCompleteListener {
+            onComplete()
+        }
     }
 }

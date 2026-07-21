@@ -49,7 +49,9 @@ fun LoginScreen() {
                 }
 
                 LoginContract.Effect.LaunchGoogleLogin -> {
-                    googleLauncher.launch(googleAuthManager.getSignInIntent())
+                    googleAuthManager.signOut {
+                        googleLauncher.launch(googleAuthManager.getSignInIntent())
+                    }
                 }
             }
         }
