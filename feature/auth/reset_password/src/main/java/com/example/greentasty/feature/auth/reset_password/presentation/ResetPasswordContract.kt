@@ -49,7 +49,7 @@ sealed interface ResetPasswordContract {
             get() = PasswordValidator.getStrength(passwordRules)
 
         val isConfirmPasswordEnabled: Boolean
-            get() = passwordStrength == PasswordStrength.Strong
+            get() = (passwordStrength == PasswordStrength.Strong) && (confirmPasswordStatus == ValidationStatus.PASSED)
 
     }
 }

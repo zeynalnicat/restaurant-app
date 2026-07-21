@@ -78,6 +78,7 @@ fun ConfirmScreen(
         Spacer(BaseTheme.dimens.dp16)
 
         BaseButton(
+            enabled = state.isConfirmPasswordEnabled,
             text = stringResource(Strings.auth_reset_password_title),
             onClick = {
                 postIntent(ResetPasswordContract.Intent.Submit)
