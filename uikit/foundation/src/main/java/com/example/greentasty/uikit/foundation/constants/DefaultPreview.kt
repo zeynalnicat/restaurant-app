@@ -3,6 +3,7 @@ package com.example.greentasty.uikit.foundation.constants
 import androidx.compose.ui.tooling.preview.AndroidUiModes
 import androidx.compose.ui.tooling.preview.Preview
 
+@Retention(AnnotationRetention.BINARY)
 @Preview(
     name = "Light mode",
     uiMode = AndroidUiModes.UI_MODE_NIGHT_NO,
