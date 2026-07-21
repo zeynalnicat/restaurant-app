@@ -5,8 +5,10 @@ import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.ui
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginAsGuestUseCase
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
+import com.example.greentasty.feature.auth.login.domain.usecase.LoginWithGoogleUseCase
 import com.example.validation.model.ValidationStatus
 import com.example.validation.util.FieldValidator
 import com.example.validation.util.PasswordValidator
@@ -17,6 +19,7 @@ import org.koin.android.annotation.KoinViewModel
 class LoginViewModel(
     private val loginUseCase: LoginUseCase,
     private val loginAsUseCase: LoginAsGuestUseCase,
+    private val loginWithGoogleUseCase: LoginWithGoogleUseCase
 ) :
     BaseViewModel<LoginContract.State, LoginContract.Intent, LoginContract.Effect>(LoginContract.State()) {
 
@@ -189,9 +192,18 @@ class LoginViewModel(
     }
 
     private suspend fun loginWithGoogle(token: String) {
-        // TODO: to be implemented for the backend side of Google Sign In
-        Log.d("GoogleLogin", "Token received: $token")
-        sendEffect(LoginContract.Effect.LoginSuccess)
+        loginWithGoogleUseCase(LoginWithGoogleUseCase.Params(token)).onSuccess {
+            setState {
+                copy(
+                    errorMessage = null,
+                    isLoading = false
+                )
+            }
+            sendEffect(LoginContract.Effect.LoginSuccess)
+        }.onFailure {
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        }
+
     }
 
 }
