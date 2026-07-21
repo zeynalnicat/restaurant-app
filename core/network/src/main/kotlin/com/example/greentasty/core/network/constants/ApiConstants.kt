@@ -14,6 +14,12 @@ object ApiConstants {
     const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh-token"
 
 
+    // Reset Password
+    const val REQUEST_PASSWORD_RESET = "$BASE_PATH/auth/password-reset"
+    const val VERIFY_CODE = "$BASE_PATH/auth/password-reset/verify"
+    const val RESET_PASSWORD = "$BASE_PATH/auth/password-reset/confirm"
+
+
     // Locations
     const val LOCATIONS = "$BASE_PATH/locations"
     const val LOCATION_DETAIL = "$BASE_PATH/locations/{locationId}"
@@ -37,6 +43,10 @@ object ApiConstants {
     const val PROFILE_UPDATE_DETAIL = "$BASE_PATH/users/profile"
 
     const val PROFILE_UPDATE_PASSWORD = "$BASE_PATH/users/profile/password"
+
+    const val REQUEST_EMAIL_CHANGE = "$BASE_PATH/users/profile/email"
+
+    const val VERIFY_EMAIL_CHANGE = "$BASE_PATH/users/profile/email/verify"
 
 
     // Pre order

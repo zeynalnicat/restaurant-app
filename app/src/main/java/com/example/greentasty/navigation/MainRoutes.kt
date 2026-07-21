@@ -13,6 +13,7 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.feature.auth.login.presentation.LoginScreen
+import com.example.greentasty.feature.auth.reset_password.presentation.ResetPasswordScreen
 import com.example.greentasty.feature.dashboard.book_table.presentation.book_table.BookTableScreen
 import com.example.greentasty.feature.dashboard.cart.presentation.CartScreen
 import com.example.greentasty.feature.dashboard.home.presentation.HomeScreen
@@ -54,6 +55,8 @@ fun MainRoutes(
 
         composable<AppRoute.Login> { LoginScreen() }
         composable<AppRoute.Register> { RegistrationScreen() }
+        composable<AppRoute.ResetPassword> { ResetPasswordScreen() }
+
 
         // nested graph for home tab
         navigation<AppRoute.HomeGraph>(

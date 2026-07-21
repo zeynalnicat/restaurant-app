@@ -1,6 +1,8 @@
 package com.example.greentasty.feature.dashboard.profile.presentation
 
+import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.BaseViewModel
+import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.ui
@@ -11,11 +13,18 @@ import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangeThe
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetCurrentThemeUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetProfileUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetSelectedLanguageUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.RequestEmailChangeUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveAccountInfoUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SetLanguageUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SignOutUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.VerifyEmailChangeUseCase
+import com.example.validation.util.FieldValidator
 import com.example.validation.util.PasswordValidator
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
+import kotlin.time.Duration.Companion.milliseconds
 
 
 @KoinViewModel
@@ -27,12 +36,15 @@ class ProfileViewModel(
     private val getSelectedLanguageUseCase: GetSelectedLanguageUseCase,
     private val getCurrentThemeUseCase: GetCurrentThemeUseCase,
     private val setThemeModeUseCase: ChangeThemeModeUseCase,
+    private val requestEmailChangeUseCase: RequestEmailChangeUseCase,
+    private val verifyEmailChangeUseCase: VerifyEmailChangeUseCase,
     private val signOutUseCase: SignOutUseCase
 ) :
     BaseViewModel<ProfileContract.State, ProfileContract.Intent, ProfileContract.Effect>(
         ProfileContract.State()
     ) {
 
+    private var timerJob: Job? = null
 
     override suspend fun handleIntent(intent: ProfileContract.Intent) {
         when (intent) {
@@ -122,6 +134,37 @@ class ProfileViewModel(
                 getSelectedTheme()
 
             }
+
+            is ProfileContract.Intent.ChangeEmail -> {
+                setState {
+                    copy(
+                        newEmail = intent.email,
+                        changeEmailError = FieldValidator.validateEmail(intent.email)
+                    )
+                }
+            }
+
+            is ProfileContract.Intent.ChangeCode -> {
+                if (
+                    intent.code.length <= 6
+                ) {
+                    setState { copy(code = intent.code) }
+                }
+
+            }
+
+            is ProfileContract.Intent.EnterStep -> {
+                setState { copy(step = intent.step) }
+            }
+
+            ProfileContract.Intent.RequestEmailChange -> {
+                requestChangeEmail()
+            }
+
+            ProfileContract.Intent.SubmitEmailChange -> {
+                verifyEmailChange()
+            }
+
 
         }
     }
@@ -235,6 +278,65 @@ class ProfileViewModel(
 
     private suspend fun changeTheme() {
         setThemeModeUseCase(ChangeThemeModeUseCase.Params(currentState.themeMode))
+    }
+
+    private suspend fun requestChangeEmail() {
+        if (currentState.changeEmailError != null || currentState.newEmail.isBlank()) return
+        showLoading()
+        requestEmailChangeUseCase(RequestEmailChangeUseCase.Params(currentState.newEmail)).onSuccess {
+            setState {
+                copy(
+                    step = ChangeEmailStep.EnterCode,
+                    resendAfterSeconds = it.resendAfterSeconds
+                )
+            }
+
+            setTimerForResend(it.resendAfterSeconds)
+        }.onFailure {
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
+    }
+
+    private fun setTimerForResend(secondsFromBackend: Int) {
+        timerJob?.cancel()
+
+        setState {
+            copy(resendAfterSeconds = secondsFromBackend)
+        }
+
+        timerJob = viewModelScope.launch {
+            while (true) {
+                delay(1000.milliseconds)
+                val shouldContinue = currentState.resendAfterSeconds > 0
+
+                if (!shouldContinue) {
+                    break
+                }
+
+                setState {
+                    val newValue = resendAfterSeconds - 1
+                    copy(resendAfterSeconds = newValue)
+                }
+            }
+        }
+    }
+
+    private suspend fun verifyEmailChange() {
+        showLoading()
+        verifyEmailChangeUseCase(
+            VerifyEmailChangeUseCase.Params(
+                currentState.newEmail,
+                currentState.code
+            )
+        ).onSuccess {
+            showSuccess(UiText.StringResource(Strings.profile_email_change_success))
+            signOut()
+        }.onFailure {
+            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+        }
+        hideLoading()
+
     }
 
 

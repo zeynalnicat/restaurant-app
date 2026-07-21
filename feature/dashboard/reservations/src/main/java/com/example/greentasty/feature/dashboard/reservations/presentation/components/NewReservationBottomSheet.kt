@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SheetState
@@ -52,6 +50,7 @@ fun NewReservationBottomSheet(
     BaseBottomSheet(
         onDismissRequest = { onIntent(ReservationsContract.Intent.CloseNewReservationSheet) },
         sheetState = sheetState,
+        isScrollable = true,
         containerColor = BaseTheme.palette.neutral100,
         modifier = modifier,
     ) {
@@ -81,7 +80,6 @@ private fun NewReservationSheetContent(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = BaseTheme.dimens.dp16)
             .padding(bottom = BaseTheme.dimens.dp24),
         verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp12),

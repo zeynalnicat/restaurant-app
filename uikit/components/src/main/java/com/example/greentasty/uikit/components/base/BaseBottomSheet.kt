@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
@@ -29,6 +31,7 @@ fun BaseBottomSheet(
     containerColor: Color = BaseTheme.palette.neutral0,
     dragHandleColor: Color = BaseTheme.palette.neutral200,
     dragHandle: @Composable (() -> Unit)? = { DefaultDragHandle(color = dragHandleColor) },
+    isScrollable: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     ModalBottomSheet(
@@ -37,8 +40,17 @@ fun BaseBottomSheet(
         containerColor = containerColor,
         dragHandle = dragHandle,
         modifier = modifier,
-        content = content
-
+        content = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(
+                        if (isScrollable) Modifier.verticalScroll(rememberScrollState())
+                        else Modifier
+                    ),
+                content = content
+            )
+        }
     )
 }
 

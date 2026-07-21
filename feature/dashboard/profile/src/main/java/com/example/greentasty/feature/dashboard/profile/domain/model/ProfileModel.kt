@@ -17,7 +17,7 @@ data class ProfileModel(
 
             firstName = "Nijat",
             lastName = "Zeynalli",
-            email = "william.henry.harrison@example-pet-store.com",
+            email = "william@example-pet-store.com",
             profileUri = "",
             accountRole = AccountRole.CUSTOMER
         )

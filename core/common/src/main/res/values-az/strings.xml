@@ -16,6 +16,7 @@
     <string name="common_language_english">İngilis</string>
     <string name="common_language_russian">Rus</string>
     <string name="common_confirm">Təsdiqləyin</string>
+    <string name="common_continue">Davam et</string>
 
     <!-- Splash Screen -->
     <string name="splash_title_green">Green </string>
@@ -36,6 +37,18 @@
     <string name="auth_login_no_account_prompt">Hesabınız yoxdur?</string>
     <string name="auth_login_create_account_button">Hesab yaradın</string>
     <string name="auth_login_as_guest">Qonaq kimi davam edin</string>
+
+    <!-- Şifrəni Sıfırla -->
+    <string name="auth_reset_password_title">Şifrəni Sıfırla</string>
+    <string name="auth_reset_password_verify_code_title">Təsdiq Kodunu Daxil Edin</string>
+    <string name="auth_reset_password_verify_hint">Təsdiq kodu {%1$s} ünvanına göndərildi. </string>
+    <string name="auth_reset_password_verification_code">Təsdiq Kodu</string>
+    <string name="auth_reset_password_enter_code">Təsdiq Kodu</string>
+    <string name="auth_reset_not_received_with_seconds">Hələ əldə etməmisiniz? %1$d saniyə sonra yenidən göndərin</string>
+    <string name="auth_reset_not_received">Hələ əldə etməmisiniz?</string>
+    <string name="auth_reset_reset_link">Sıfırlama Linki Tələb Edin</string>
+    <string name="auth_reset_resend_code">Kodu yenidən göndərin</string>
+    <string name="auth_reset_password_success">Şifrəniz uğurla dəyişdirildi.</string>
 
 
     <!-- Auth Register -->
@@ -84,6 +97,20 @@
     <string name="profile_enter_old_password">Zəhmət olmasa, köhnə şifrənizi daxil edin.</string>
     <string name="profile_enter_new_password">Zəhmət olmasa, yeni şifrənizi daxil edin.</string>
     <string name="profile_enter_confirm_password">Zəhmət olmasa, yeni şifrənizi təsdiqləyin.</string>
+
+    <string name="profile_change_email">E-poçtu Dəyişdir</string>
+    <string name="profile_enter_email">Yeni e-poçtunuzu daxil edin</string>
+    <string name="profile_current_email">Cari e-poçt:</string>
+    <string name="profile_new_email">Yeni e-poçt:</string>
+    <string name="profile_send_code">Kod Göndər</string>
+    <string name="profile_code_info">Doğrulama kodu {%1$s} ünvanına göndərildi. Zəhmət olmasa, e-poçtdan kodu daxil edin.</string>
+    <string name="profile_verification_code">Təsdiq Kodu</string>
+    <string name="profile_enter_verification">Təsdiq kodunu daxil edin</string>
+    <string name="profile_not_received_with_resend">Hələ əldə etməmisiniz? %1$d saniyə ərzində yenidən göndərin</string>
+    <string name="profile_not_received">Hələ əldə etməmisiniz?</string>
+    <string name="profile_resend_code">Kodu yenidən göndərin</string>
+    <string name="profile_back">Geri</string>
+    <string name="profile_email_change_success">E-poçtunuz uğurla dəyişdirildi.</string>
 
     <!-- Home -->
     <string name="home_title">Ana səhifə</string>

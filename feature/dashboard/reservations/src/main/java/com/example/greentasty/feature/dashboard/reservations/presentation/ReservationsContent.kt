@@ -147,9 +147,7 @@ fun ReservationsContent(
         )
     }
 
-    AnimatedVisibility(
-        visible = state.editedReservationModel != null
-    ) {
+    if (state.editedReservationModel != null) {
         EditReservationBottomSheet(
             sheetState = sheetState,
             state = state,

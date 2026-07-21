@@ -8,9 +8,11 @@ import com.example.greentasty.core.network.clearTokens
 import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.core.network.toResult
 import com.example.greentasty.feature.dashboard.profile.data.model.ProfileResponseModel
+import com.example.greentasty.feature.dashboard.profile.data.model.RequestEmailChangeResponseDto
 import com.example.greentasty.feature.dashboard.profile.data.model.SignOutRequestModel
 import com.example.greentasty.feature.dashboard.profile.data.model.UpdatePasswordRequestModel
 import com.example.greentasty.feature.dashboard.profile.data.model.UpdateProfileRequest
+import com.example.greentasty.feature.dashboard.profile.data.model.VerifyEmailRequestDto
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -82,13 +84,13 @@ class ProfileApi(
             )
         }
 
-        return if(response.status.isSuccess()){
+        return if (response.status.isSuccess()) {
             ApiResponseWrapper(
                 statusCode = response.status.value,
                 body = response.body()
             )
 
-        }else{
+        } else {
             ApiResponseWrapper(
                 statusCode = response.status.value,
                 error = runCatching {
@@ -109,5 +111,33 @@ class ProfileApi(
 
         return response.toResult()
     }
+
+    suspend fun requestEmailChange(
+        email: String
+    ): NetworkResult<RequestEmailChangeResponseDto> {
+        return httpClient.put(ApiConstants.REQUEST_EMAIL_CHANGE) {
+            setBody(
+                mapOf(
+                    "email" to email
+                )
+            )
+        }.toResult()
+
+    }
+
+    suspend fun verifyEmailChange(
+        email: String,
+        code: String
+    ): NetworkResult<Unit> {
+        return httpClient.put(ApiConstants.VERIFY_EMAIL_CHANGE) {
+            setBody(
+                VerifyEmailRequestDto(
+                    email = email,
+                    code = code
+                )
+            )
+        }.toResult()
+    }
+
 
 }
