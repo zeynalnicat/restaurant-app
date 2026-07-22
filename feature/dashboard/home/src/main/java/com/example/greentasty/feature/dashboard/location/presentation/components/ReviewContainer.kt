@@ -47,6 +47,7 @@ fun ReviewContainer(review: ReviewModel,isLoading: Boolean = false) {
             ) {
 
                 ProfileAvatar(
+                    fullName = review.reviewerName,
                     uri = review.reviewerImageUrl,
                     size = BaseTheme.dimens.dp40
 

@@ -23,14 +23,12 @@ import com.example.greentasty.core.common.rememberImagePicker
 import com.example.greentasty.core.common.util.base64ToUri
 import com.example.greentasty.core.common.util.uriToBase64
 import com.example.greentasty.feature.dashboard.profile.presentation.ProfileContract
-import com.example.greentasty.feature.dashboard.profile.presentation.ProfileScreen
 import com.example.greentasty.uikit.components.CardContainer
 import com.example.greentasty.uikit.components.ProfileAvatar
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.base.BaseTextField
-import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import kotlinx.coroutines.launch
 
@@ -84,6 +82,7 @@ fun AccountInfoSection(
             verticalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp20)
         ) {
             ProfileAvatar(
+                fullName = state.profile.fulName,
                 uri = profileUri?.path ?: state.profile.profileUri,
                 size = BaseTheme.dimens.dp96
             )

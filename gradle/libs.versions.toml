@@ -32,6 +32,7 @@ uiToolingPreview = "1.11.2"
 uiTooling = "1.11.2"
 coreKtxVersion = "1.18.0"
 appcompat = "1.7.1"
+colormath = "3.6.1"
 material = "1.14.0"
 navigationRuntimeKtx = "2.9.8"
 firebaseCrashlyticsBuildtools = "3.0.7"
@@ -123,6 +124,10 @@ androidx-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "ui" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
+
+# Color math
+colormath = { module = "com.github.ajalt.colormath:colormath", version.ref = "colormath" }
+colormath-compose-ext = { module = "com.github.ajalt.colormath:colormath-ext-jetpack-compose", version.ref = "colormath" }
 
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 play-services-auth-v2120 = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuthVersion" }

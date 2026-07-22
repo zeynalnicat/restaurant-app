@@ -7,32 +7,36 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import coil3.compose.AsyncImage
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.foundation.constants.Drawables
+import com.example.greentasty.uikit.foundation.palette.uniqueHue
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
+import com.github.ajalt.colormath.extensions.android.composecolor.toComposeColor
+import com.github.ajalt.colormath.model.Oklch
 
 
 @Composable
 fun ProfileAvatar(
     uri: String?,
+    fullName: String? = null,
     size: Dp = BaseTheme.dimens.dp32,
 ) {
 
-    Box(
-        modifier = Modifier
-            .size(size)
-            .background(BaseTheme.palette.neutral400, CircleShape)
-            .clip(CircleShape),
-    ) {
 
-
-        if (
-            uri.isNullOrEmpty()
+    if (!uri.isNullOrEmpty()) {
+        Box(
+            modifier = Modifier
+                .size(size)
+                .background(BaseTheme.palette.neutral400, CircleShape)
+                .clip(CircleShape),
         ) {
             Box(
 
@@ -47,7 +51,49 @@ fun ProfileAvatar(
 
                     )
             }
-        } else {
+        }
+    } else if (!fullName.isNullOrEmpty()) {
+        val hue = remember(fullName) { fullName.uniqueHue() }
+
+        val gradient = remember(hue) {
+            Brush.linearGradient(
+                colors = listOf(
+                    Oklch(l = 0.9, c = 0.07, h = hue).toComposeColor(),
+                    Oklch(l = 0.82, c = 0.11, h = hue).toComposeColor(),
+                ),
+            )
+        }
+
+        val contentColor = remember(hue) {
+            Oklch(l = 0.4, c = 0.16, h = hue).toComposeColor()
+        }
+        Box(
+            modifier = Modifier
+                .size(size)
+                .background(gradient, CircleShape)
+                .clip(CircleShape),
+        ) {
+
+            Box(
+                modifier = Modifier
+                    .size(size)
+                    .padding(BaseTheme.dimens.dp12)
+            ) {
+                BaseText(
+                    text = fullName.first().toString(),
+                    style = BaseTheme.style.s16SemiBold,
+                    color = contentColor
+                )
+            }
+
+        }
+    } else {
+        Box(
+            modifier = Modifier
+                .size(size)
+                .background(BaseTheme.palette.neutral400, CircleShape)
+                .clip(CircleShape),
+        ) {
             AsyncImage(
                 model = uri,
                 contentDescription = null,
