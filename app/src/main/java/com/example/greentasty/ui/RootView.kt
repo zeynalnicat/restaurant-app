@@ -68,6 +68,7 @@ fun RootView() {
                 || dest.hasRoute<AppRoute.Location>()
                 || dest.hasRoute<AppRoute.ReservationsGraph.Cart>()
                 || dest.hasRoute<AppRoute.ResetPassword>()
+                || dest.hasRoute<AppRoute.VerifyEmail>()
     } ?: false
 
     val visibleTabs = remember(state.role) {

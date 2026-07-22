@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,13 +29,19 @@ fun VerificationCodeComponent(
     hintText: String = stringResource(Strings.auth_reset_password_verify_hint, email),
     label: String = stringResource(Strings.auth_reset_password_verification_code),
     placeholder: String = stringResource(Strings.auth_reset_password_enter_code),
-    resendTimerText: String = stringResource(Strings.auth_reset_not_received_with_seconds, resendAfterSeconds),
+    resendTimerText: String = stringResource(
+        Strings.auth_reset_not_received_with_seconds,
+        resendAfterSeconds
+    ),
     resendLinkText: String = stringResource(Strings.auth_reset_resend_code),
     notReceivedText: String = stringResource(Strings.auth_reset_reset_link),
     buttonText: String = stringResource(Strings.common_continue)
 ) {
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = BaseTheme.dimens.dp16, vertical = BaseTheme.dimens.dp8),
     ) {
         BaseText(
             text = hintText

@@ -57,5 +57,8 @@ sealed interface AppRoute {
     data object ResetPassword : AppRoute
 
     @Serializable
+    data object VerifyEmail : AppRoute
+
+    @Serializable
     data object Profile : AppRoute
 }
