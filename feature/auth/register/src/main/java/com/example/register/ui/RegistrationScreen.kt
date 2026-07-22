@@ -23,6 +23,12 @@ fun RegistrationScreen() {
                         popUpTo(AppRoute.Register) { inclusive = true }
                     }
                 }
+
+                is RegistrationContract.Effect.NavigateToVerification -> {
+                    navController.navigate(AppRoute.VerifyEmail) {
+                        popUpTo(AppRoute.Register) 
+                    }
+                }
             }
         }
     }
