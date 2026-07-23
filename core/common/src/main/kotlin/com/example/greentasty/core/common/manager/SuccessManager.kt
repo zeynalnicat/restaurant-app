@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 
 object SuccessManager {
 
-    private val _successChannel = Channel<UiText>()
+    private val _successChannel = Channel<UiText>(Channel.BUFFERED)
 
     val successFlow = _successChannel.receiveAsFlow()
 

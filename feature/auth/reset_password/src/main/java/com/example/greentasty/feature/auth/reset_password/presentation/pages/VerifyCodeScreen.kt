@@ -15,6 +15,8 @@ fun VerifyCodeScreen(
         email = state.email,
         verificationCode = state.verificationCode,
         resendAfterSeconds = state.resendAfterSeconds,
+        isContinueEnabled = state.isContinueEnabled,
+        isResendEnabled = state.isResendEnabled,
         onCodeChanged = { postIntent(ResetPasswordContract.Intent.VerificationCodeChanged(it)) },
         onResendClick = { postIntent(ResetPasswordContract.Intent.RequestResetLink) },
         onContinueClick = { postIntent(ResetPasswordContract.Intent.VerifyCode) }

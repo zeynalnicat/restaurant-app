@@ -66,6 +66,8 @@
     <string name="auth_register_already_have_account_prompt">Already have an account?</string>
     <string name="auth_register_login_button">Login</string>
     <string name="auth_register_instead">instead</string>
+    <string name="auth_register_confirm_sign_up_success">Your account has been successfully verified.</string>
+    <string name="auth_register_resend_success">Verification code has been resent to your email.</string>
 
     <!-- Auth Password Validation -->
     <string name="auth_validation_password_uppercase">At least one uppercase letter required</string>

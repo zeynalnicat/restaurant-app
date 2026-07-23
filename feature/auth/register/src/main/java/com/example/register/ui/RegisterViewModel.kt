@@ -97,7 +97,7 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
 
         result.fold(
             onSuccess = {
-                sendEffect(RegistrationContract.Effect.NavigateToVerification)
+                sendEffect(RegistrationContract.Effect.NavigateToVerification(email = currentState.email.trim()))
             },
             onFailure = { error ->
                 if (error is AppException.HttpException && error.isAccountAlreadyExists) {

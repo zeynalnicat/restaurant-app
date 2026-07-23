@@ -64,6 +64,8 @@
     <string name="auth_register_already_have_account_prompt">Уже есть аккаунт?</string>
     <string name="auth_register_login_button">Войти</string>
     <string name="auth_register_instead">вместо этого</string>
+    <string name="auth_register_confirm_sign_up_success">Ваш аккаунт успешно подтверждён.</string>
+    <string name="auth_register_resend_success">Код подтверждения повторно отправлен на вашу почту.</string>
 
     <!-- Auth Password Validation -->
     <string name="auth_validation_password_uppercase">Требуется хотя бы одна заглавная буква</string>

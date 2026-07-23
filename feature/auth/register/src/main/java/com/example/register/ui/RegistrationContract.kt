@@ -55,7 +55,7 @@ sealed interface RegistrationContract {
     }
 
     sealed interface Effect : UiEffect {
-        object NavigateToLogin : Effect
-        object NavigateToVerification : Effect
+        data object NavigateToLogin : Effect
+        data class NavigateToVerification(val email: String) : Effect
     }
 }

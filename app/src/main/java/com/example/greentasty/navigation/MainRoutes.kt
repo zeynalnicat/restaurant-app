@@ -56,7 +56,10 @@ fun MainRoutes(
 
         composable<AppRoute.Login> { LoginScreen() }
         composable<AppRoute.Register> { RegistrationScreen() }
-        composable<AppRoute.VerifyEmail> { VerifyRegistrationScreen() }
+        composable<AppRoute.VerifyEmail> { backStackEntry ->
+            val args: AppRoute.VerifyEmail = backStackEntry.toRoute()
+            VerifyRegistrationScreen(email = args.email)
+        }
 
         composable<AppRoute.ResetPassword> { ResetPasswordScreen() }
 
