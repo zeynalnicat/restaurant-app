@@ -7,4 +7,9 @@ interface RegistrationRepository {
         email: String,
         password: String
     ): Result<Unit>
+
+    suspend fun confirmSignUp(
+        email: String,
+        confirmationCode: String
+    ): Result<Unit>
 }

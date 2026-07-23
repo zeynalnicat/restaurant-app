@@ -25,8 +25,8 @@ fun RegistrationScreen() {
                 }
 
                 is RegistrationContract.Effect.NavigateToVerification -> {
-                    navController.navigate(AppRoute.VerifyEmail) {
-                        popUpTo(AppRoute.Register) 
+                    navController.navigate(AppRoute.VerifyEmail(email = effect.email)) {
+                        popUpTo(AppRoute.Register)
                     }
                 }
             }

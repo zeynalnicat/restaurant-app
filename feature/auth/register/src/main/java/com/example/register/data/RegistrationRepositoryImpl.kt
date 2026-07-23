@@ -34,4 +34,18 @@ class RegistrationRepositoryImpl(
         }
     }
 
+    override suspend fun confirmSignUp(
+        email: String,
+        confirmationCode: String
+    ): Result<Unit> {
+        return safeResult {
+            when (val response = apiService.confirmSignUp(email, confirmationCode)) {
+                is NetworkResult.Failure -> {
+                    throw AppException.HttpException(code = 500, errorBody = response.message)
+                }
+                is NetworkResult.Success<*> -> response.data
+            }
+        }
+    }
+
 }

@@ -64,6 +64,7 @@
     <string name="auth_register_already_have_account_prompt">Artıq hesabınız var?</string>
     <string name="auth_register_login_button">Daxil ol</string>
     <string name="auth_register_instead">əvəzinə</string>
+    <string name="auth_register_confirm_sign_up_success">Hesabınız uğurla təsdiqləndi.</string>
 
     <!-- Auth Password Validation -->
     <string name="auth_validation_password_uppercase">Ən azı bir böyük hərf tələb olunur</string>
