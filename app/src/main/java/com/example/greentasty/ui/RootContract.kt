@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.UiEffect
 import com.example.greentasty.core.common.UiIntent
 import com.example.greentasty.core.common.UiState
 import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.model.AuthProvider
 
 sealed interface RootContract {
 
@@ -25,5 +26,6 @@ sealed interface RootContract {
         val isLoading: Boolean = false,
         val error: UiText? = null,
         val success: UiText? = null,
+        val authProvider: AuthProvider= AuthProvider.LOCAL
     ): UiState
 }

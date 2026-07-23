@@ -19,5 +19,8 @@ data class LoginResponseModel(
     @SerialName("locationId")
     val locationId: String? = null,
     @SerialName("locationAddress")
-    val locationAddress: String? = null
+    val locationAddress: String? = null,
+    @SerialName("authProvider")
+    val authProvider:String? = null,
+
 )

@@ -6,6 +6,7 @@ import androidx.compose.runtime.compositionLocalOf
 import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.ComposableProvider
 import com.example.greentasty.core.common.model.AccountInfo
+import com.example.greentasty.core.common.model.AuthProvider
 
 class AccountProvider(
     val accountInfo: AccountInfo
@@ -25,4 +26,4 @@ class AccountProvider(
 }
 
 val LocalAccountInfo =
-    compositionLocalOf<AccountInfo> { AccountInfo("", AuthenticationRole.GUEST) }
+    compositionLocalOf<AccountInfo> { AccountInfo("", AuthenticationRole.GUEST, AuthProvider.LOCAL) }

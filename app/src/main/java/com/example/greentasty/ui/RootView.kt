@@ -187,7 +187,9 @@ fun RootView() {
         val accountInfo = AccountInfo(
             token = state.token,
             role = state.role,
+            authProvider = state.authProvider
         )
+
 
         val accountProvider = remember(accountInfo) {
             AccountProvider(accountInfo)

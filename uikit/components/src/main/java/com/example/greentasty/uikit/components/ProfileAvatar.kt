@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import coil3.compose.AsyncImage
 import com.example.greentasty.uikit.components.base.BaseText
@@ -31,6 +32,7 @@ fun ProfileAvatar(
     uri: String?,
     fullName: String? = null,
     size: Dp = BaseTheme.dimens.dp32,
+    textStyle: TextStyle = BaseTheme.style.s18SemiBold
 ) {
 
 
@@ -41,17 +43,14 @@ fun ProfileAvatar(
                 .background(BaseTheme.palette.neutral400, CircleShape)
                 .clip(CircleShape),
         ) {
-            Box(
-
+            AsyncImage(
+                model = uri,
+                contentDescription = null,
                 modifier = Modifier
                     .size(size)
-                    .padding(BaseTheme.dimens.dp12)
-            ) {
-
-                Image(
-                    painter = painterResource(Drawables.icon_default_profile),
-                    contentDescription = null,)
-            }
+                    .clip(CircleShape),
+                contentScale = ContentScale.Crop
+            )
         }
     } else if (!fullName.isNullOrEmpty()) {
         val hue = remember(fullName) { fullName.uniqueHue() }
@@ -75,28 +74,37 @@ fun ProfileAvatar(
                 .clip(CircleShape),
             contentAlignment = Alignment.Center
         ) {
+
             BaseText(
                 text = fullName.first().toString(),
-                style = BaseTheme.style.s16SemiBold,
+                style = textStyle,
                 color = contentColor
             )
+
+
         }
     } else {
+
         Box(
             modifier = Modifier
                 .size(size)
                 .background(BaseTheme.palette.neutral400, CircleShape)
                 .clip(CircleShape),
         ) {
-            AsyncImage(
-                model = uri,
-                contentDescription = null,
+            Box(
+
                 modifier = Modifier
                     .size(size)
-                    .clip(CircleShape),
-                contentScale = ContentScale.Crop
-            )
+                    .padding(BaseTheme.dimens.dp12)
+            ) {
+
+                Image(
+                    painter = painterResource(Drawables.icon_default_profile),
+                    contentDescription = null,
+                )
+            }
         }
+
     }
 
 
@@ -104,11 +112,18 @@ fun ProfileAvatar(
 
 @Composable
 @DefaultPreview
-private fun ProfileAvatarPreview(){
-    val fullNames = listOf("John Doe", "Jane Smith", "Alice Johnson", "Bob Brown", "Eva Green","Nijat Zeynalli")
+private fun ProfileAvatarPreview() {
+    val fullNames = listOf(
+        "John Doe",
+        "Jane Smith",
+        "Alice Johnson",
+        "Bob Brown",
+        "Eva Green",
+        "Nijat Zeynalli"
+    )
 
 
-    Column{
+    Column {
         fullNames.forEach {
             ProfileAvatar(
                 uri = null,

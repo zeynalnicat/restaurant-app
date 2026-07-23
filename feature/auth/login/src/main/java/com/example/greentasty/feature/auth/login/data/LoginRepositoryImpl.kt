@@ -57,6 +57,8 @@ class LoginRepositoryImpl(
 
             val role = loginResponse.role.toAuthenticationRole()
             userPreferencesDataSource.setRole(role)
+            userPreferencesDataSource.setAuthProvider(loginResponse.authProvider ?: "")
+
 
             if (role == AuthenticationRole.WAITER) {
                 userPreferencesDataSource.setWaiterUsername(loginResponse.username)
@@ -110,6 +112,7 @@ class LoginRepositoryImpl(
 
             val role = loginResponse.role.toAuthenticationRole()
             userPreferencesDataSource.setRole(role)
+            userPreferencesDataSource.setAuthProvider(loginResponse.authProvider ?: "GOOGLE")
 
             if (role == AuthenticationRole.WAITER) {
                 userPreferencesDataSource.setWaiterUsername(loginResponse.username)

@@ -84,7 +84,8 @@ fun AccountInfoSection(
             ProfileAvatar(
                 fullName = state.profile.fulName,
                 uri = profileUri?.path ?: state.profile.profileUri,
-                size = BaseTheme.dimens.dp96
+                size = BaseTheme.dimens.dp96,
+                textStyle = BaseTheme.style.s36Medium
             )
 
             BaseText(

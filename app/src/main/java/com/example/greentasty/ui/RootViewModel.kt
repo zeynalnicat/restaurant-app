@@ -6,6 +6,7 @@ import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.manager.ErrorManager
 import com.example.greentasty.core.common.manager.LoadingManager
 import com.example.greentasty.core.common.manager.SuccessManager
+import com.example.greentasty.core.common.model.toAuthProvider
 import com.example.greentasty.core.database.SessionManager
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -51,7 +52,8 @@ class RootViewModel(
                         token = it.token,
                         role = it.role,
                         isAuthorized = it.isAuthorized,
-                        isChecking = false
+                        isChecking = false,
+                        authProvider = it.authProvider.toAuthProvider()
                     )
                 }
             }
