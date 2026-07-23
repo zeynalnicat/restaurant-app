@@ -32,6 +32,8 @@ fun VerifyRegistrationScreen(email: String) {
         email = state.email,
         verificationCode = state.code,
         resendAfterSeconds = state.resendAfterSeconds,
+        isContinueEnabled = state.isContinueEnabled,
+        isResendEnabled = state.isResendEnabled,
         onCodeChanged = { viewModel.onIntent(VerifyRegistrationContract.Event.CodeChanged(it)) },
         onResendClick = { viewModel.onIntent(VerifyRegistrationContract.Event.OnResendClicked) },
         onContinueClick = { viewModel.onIntent(VerifyRegistrationContract.Event.OnContinueClicked) }

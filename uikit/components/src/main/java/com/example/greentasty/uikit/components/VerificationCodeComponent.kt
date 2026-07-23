@@ -26,6 +26,8 @@ fun VerificationCodeComponent(
     onResendClick: () -> Unit,
     onContinueClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isContinueEnabled: Boolean = verificationCode.isNotBlank(),
+    isResendEnabled: Boolean = resendAfterSeconds == 0,
     hintText: String = stringResource(Strings.auth_reset_password_verify_hint, email),
     label: String = stringResource(Strings.auth_reset_password_verification_code),
     placeholder: String = stringResource(Strings.auth_reset_password_enter_code),
@@ -58,7 +60,7 @@ fun VerificationCodeComponent(
         )
         Spacer(BaseTheme.dimens.dp4)
 
-        if (resendAfterSeconds > 0) {
+        if (!isResendEnabled) {
             BaseText(
                 text = resendTimerText,
                 style = BaseTheme.style.s12Regular
@@ -85,6 +87,7 @@ fun VerificationCodeComponent(
         BaseButton(
             modifier = Modifier.fillMaxWidth(),
             text = buttonText,
+            enabled = isContinueEnabled,
             onClick = onContinueClick
         )
     }
@@ -97,6 +100,8 @@ private fun VerificationCodeComponentPreview() {
         email = "example@mail.com",
         verificationCode = "",
         resendAfterSeconds = 30,
+        isResendEnabled = false,
+        isContinueEnabled = false,
         onCodeChanged = {},
         onResendClick = {},
         onContinueClick = {}
@@ -110,6 +115,8 @@ private fun VerificationCodeComponentResendEnabledPreview() {
         email = "example@mail.com",
         verificationCode = "123456",
         resendAfterSeconds = 0,
+        isResendEnabled = true,
+        isContinueEnabled = true,
         onCodeChanged = {},
         onResendClick = {},
         onContinueClick = {}
