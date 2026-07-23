@@ -14,9 +14,11 @@ sealed interface VerifyRegistrationContract {
 
     data class State(
         val email: String = "",
-        val code: String = ""
+        val code: String = "",
+        val resendAfterSeconds: Int = 0
     ) : UiState {
         val isContinueEnabled: Boolean get() = code.isNotBlank()
+        val isResendEnabled: Boolean get() = resendAfterSeconds == 0
     }
 
     sealed interface Effect : UiEffect {

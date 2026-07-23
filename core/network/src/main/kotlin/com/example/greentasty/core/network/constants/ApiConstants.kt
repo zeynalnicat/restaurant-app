@@ -14,6 +14,7 @@ object ApiConstants {
     const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh-token"
 
     const val CONFIRM_SIGN_UP = "$BASE_PATH/auth/confirm-sign-up"
+    const val RESEND_VERIFICATION_CODE = "$BASE_PATH/auth/sign-up/resend-verification-code"
 
 
     // Reset Password

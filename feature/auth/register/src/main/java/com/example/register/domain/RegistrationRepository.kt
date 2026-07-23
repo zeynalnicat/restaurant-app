@@ -12,4 +12,6 @@ interface RegistrationRepository {
         email: String,
         confirmationCode: String
     ): Result<Unit>
+
+    suspend fun resendVerificationCode(email: String): Result<ResendVerificationCodeResult>
 }

@@ -49,4 +49,11 @@ class RegistrationApi(
         }
         return response.toResult<Unit>()
     }
+
+    suspend fun resendVerificationCode(email: String): NetworkResult<ResendVerificationCodeResponseDto> {
+        val response = httpClient.post(ApiConstants.RESEND_VERIFICATION_CODE) {
+            setBody(ResendVerificationCodeRequestDto(email = email))
+        }
+        return response.toResult<ResendVerificationCodeResponseDto>()
+    }
 }
