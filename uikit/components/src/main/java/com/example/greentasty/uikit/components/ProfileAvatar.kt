@@ -3,11 +3,13 @@ package com.example.greentasty.uikit.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -16,6 +18,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import coil3.compose.AsyncImage
 import com.example.greentasty.uikit.components.base.BaseText
+import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
 import com.example.greentasty.uikit.foundation.palette.uniqueHue
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
@@ -47,9 +50,7 @@ fun ProfileAvatar(
 
                 Image(
                     painter = painterResource(Drawables.icon_default_profile),
-                    contentDescription = null,
-
-                    )
+                    contentDescription = null,)
             }
         }
     } else if (!fullName.isNullOrEmpty()) {
@@ -72,20 +73,13 @@ fun ProfileAvatar(
                 .size(size)
                 .background(gradient, CircleShape)
                 .clip(CircleShape),
+            contentAlignment = Alignment.Center
         ) {
-
-            Box(
-                modifier = Modifier
-                    .size(size)
-                    .padding(BaseTheme.dimens.dp12)
-            ) {
-                BaseText(
-                    text = fullName.first().toString(),
-                    style = BaseTheme.style.s16SemiBold,
-                    color = contentColor
-                )
-            }
-
+            BaseText(
+                text = fullName.first().toString(),
+                style = BaseTheme.style.s16SemiBold,
+                color = contentColor
+            )
         }
     } else {
         Box(
@@ -102,6 +96,26 @@ fun ProfileAvatar(
                     .clip(CircleShape),
                 contentScale = ContentScale.Crop
             )
+        }
+    }
+
+
+}
+
+@Composable
+@DefaultPreview
+private fun ProfileAvatarPreview(){
+    val fullNames = listOf("John Doe", "Jane Smith", "Alice Johnson", "Bob Brown", "Eva Green","Nijat Zeynalli")
+
+
+    Column{
+        fullNames.forEach {
+            ProfileAvatar(
+                uri = null,
+                fullName = it,
+            )
+
+            Spacer(BaseTheme.dimens.dp16)
         }
     }
 
