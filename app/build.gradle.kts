@@ -41,17 +41,42 @@ android {
     }
 
     defaultConfig {
+        applicationId = "com.example.greentasty"
+
+
         val ciVersionCode = System.getenv("CI_PIPELINE_IID")?.toIntOrNull() ?: 1
-        val baseVersionName = "2.0"
-        val ciVersionName = if (System.getenv("CI_COMMIT_REF_SLUG") != null) {
-            "$baseVersionName-${System.getenv("CI_COMMIT_REF_SLUG")}"
-        } else {
-            baseVersionName
+        versionCode = ciVersionCode
+
+
+        val major = System.getenv("VERSION_MAJOR")?.toIntOrNull() ?: 2
+        val minor = System.getenv("VERSION_MINOR")?.toIntOrNull() ?: 0
+        val patch = System.getenv("VERSION_PATCH")?.toIntOrNull() ?: 0
+
+        val baseVersionName = "$major.$minor.$patch"
+
+        val branch = System.getenv("CI_COMMIT_REF_NAME") ?: ""
+
+        val preReleaseType = when {
+            branch.startsWith("feature/") -> "alpha"
+            branch.startsWith("bugfix/") -> "alpha"
+            branch.startsWith("bug/") -> "alpha"
+            branch.startsWith("hotfix/") -> "alpha"
+            branch.startsWith("enhance") -> "alpha"
+            branch.startsWith("refactor/") -> "alpha"
+            branch.startsWith("develop") -> "beta"
+            branch.startsWith("release/") -> "rc"
+            branch == "main" -> "release"
+            else -> "alpha"
         }
 
-        applicationId = "com.example.greentasty"
-        versionCode = ciVersionCode
-        versionName = ciVersionName
+        val preReleaseSuffix = when (preReleaseType) {
+            "alpha" -> "-alpha"
+            "beta" -> "-beta"
+            "rc" -> "-rc"
+            else -> ""
+        }
+
+        versionName = baseVersionName + preReleaseSuffix
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
