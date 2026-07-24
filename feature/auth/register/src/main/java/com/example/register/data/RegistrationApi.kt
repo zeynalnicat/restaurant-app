@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.network.constants.ApiConstants
 import com.example.greentasty.core.network.toResult
 import io.ktor.client.HttpClient
+import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import org.koin.core.annotation.Named
@@ -15,11 +16,18 @@ class RegistrationApi(
     private val httpClient: HttpClient
 ) {
 
+    suspend fun getCaptcha(): NetworkResult<CaptchaResponseDto> {
+        val response = httpClient.get(ApiConstants.CAPTCHA)
+        return response.toResult<CaptchaResponseDto>()
+    }
+
     suspend fun signUp(
         firstName: String,
         lastName: String,
         email: String,
-        password: String
+        password: String,
+        captchaId: String,
+        captchaAnswer: String
     ): NetworkResult<Unit> {
         val response = httpClient.post(ApiConstants.REGISTER) {
             setBody(
@@ -27,7 +35,9 @@ class RegistrationApi(
                     firstName = firstName,
                     lastName = lastName,
                     email = email,
-                    password = password
+                    password = password,
+                    captchaId = captchaId,
+                    captchaAnswer = captchaAnswer
                 )
             )
         }

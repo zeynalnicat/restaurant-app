@@ -12,7 +12,9 @@ class SignUpUseCase(private val repository: RegistrationRepository) :
             firstName = params.firstName,
             lastName = params.lastName,
             email = params.email,
-            password = params.password
+            password = params.password,
+            captchaId = params.captchaId,
+            captchaAnswer = params.captchaAnswer
         )
     }
 
@@ -20,6 +22,8 @@ class SignUpUseCase(private val repository: RegistrationRepository) :
         val firstName: String,
         val lastName: String,
         val email: String,
-        val password: String
+        val password: String,
+        val captchaId: String,
+        val captchaAnswer: String
     )
 }

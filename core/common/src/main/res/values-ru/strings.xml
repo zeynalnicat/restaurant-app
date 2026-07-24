@@ -68,6 +68,10 @@
     <string name="auth_register_instead">вместо этого</string>
     <string name="auth_register_confirm_sign_up_success">Ваш аккаунт успешно подтверждён.</string>
     <string name="auth_register_resend_success">Код подтверждения повторно отправлен на вашу почту.</string>
+    <string name="auth_register_captcha_label">Текст безопасности</string>
+    <string name="auth_register_captcha_placeholder">Введите текст с картинки</string>
+    <string name="auth_register_captcha_refresh">Обновить капчу</string>
+    <string name="auth_register_captcha_error">Проверка CAPTCHA не удалась. Убедитесь, что вы ввели правильные символы, и повторите попытку.</string>
 
     <!-- Auth Password Validation -->
     <string name="auth_validation_password_uppercase">Требуется хотя бы одна заглавная буква</string>

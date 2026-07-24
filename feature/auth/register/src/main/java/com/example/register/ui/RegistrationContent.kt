@@ -1,22 +1,34 @@
 package com.example.register.ui
 
+import android.graphics.BitmapFactory
+import android.util.Base64
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.ImeAction
@@ -142,6 +154,62 @@ fun RegistrationContent(
                 dotColor = state.confirmPasswordStatus.color
             )
         }
+
+        Spacer(BaseTheme.dimens.dp8)
+
+        val captchaBitmap = remember(state.captchaImageBase64) {
+            if (state.captchaImageBase64.isNotEmpty()) {
+                try {
+                    val bytes = Base64.decode(state.captchaImageBase64, Base64.DEFAULT)
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+                } catch (e: Exception) {
+                    null
+                }
+            } else null
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.7f)
+                .height(BaseTheme.dimens.dp100)
+                .clip(RoundedCornerShape(BaseTheme.dimens.dp8)),
+            contentAlignment = Alignment.Center
+        ) {
+            if (state.isCaptchaLoading) {
+                CircularProgressIndicator(modifier = Modifier.size(BaseTheme.dimens.dp32))
+            } else {
+                captchaBitmap?.let { bitmap ->
+                    Image(
+                        bitmap = bitmap,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(BaseTheme.dimens.dp8),
+                        contentScale = ContentScale.Fit
+                    )
+                }
+            }
+        }
+
+        Spacer(BaseTheme.dimens.dp8)
+
+        TextWithLink(
+            text = stringResource(Strings.auth_register_captcha_refresh),
+            action = { handleIntent(RegistrationContract.Event.RefreshCaptcha) }
+        )
+
+        Spacer(BaseTheme.dimens.dp8)
+
+        BaseTextField(
+            value = state.captchaAnswer,
+            onValueChange = { handleIntent(RegistrationContract.Event.CaptchaAnswerChanged(it)) },
+            label = stringResource(Strings.auth_register_captcha_label),
+            error = state.captchaError,
+            placeholder = stringResource(Strings.auth_register_captcha_placeholder),
+            enabled = !state.isCaptchaLoading,
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done)
+        )
 
         Spacer(BaseTheme.dimens.dp16)
 
