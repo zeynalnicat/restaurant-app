@@ -66,6 +66,8 @@
     <string name="auth_register_already_have_account_prompt">Artıq hesabınız var?</string>
     <string name="auth_register_login_button">Daxil ol</string>
     <string name="auth_register_instead">əvəzinə</string>
+    <string name="auth_register_confirm_sign_up_success">Hesabınız uğurla təsdiqləndi.</string>
+    <string name="auth_register_resend_success">Təsdiq kodu yenidən e-poçtunuza göndərildi.</string>
 
     <!-- Auth Password Validation -->
     <string name="auth_validation_password_uppercase">Ən azı bir böyük hərf tələb olunur</string>
@@ -280,6 +282,20 @@
     <string name="new_reservation_customer_name_hint">məs. Jonson Doe</string>
     <string name="new_reservation_select_table">Masa seçin</string>
     <string name="new_reservation_create_success">Rezervasiya uğurla yaradıldı!</string>
+
+    <!-- Create Order Bottom Sheet -->
+    <string name="reservation_create_order">Sifariş Yaradın</string>
+    <string name="reservation_id_placeholder">Rezervasiya </string>
+    <string name="reservation_waiter_placeholder">Ofisiant </string>
+    <string name="reservation_customer_placeholder">Müştəri </string>
+    <string name="reservation_dish_count">%1$d yemək əlavə etdiniz</string>
+    <string name="reservation_dishes_name">Yeməklərin Adı</string>
+    <string name="reservation_dishes_placeholder">Yeməklərin Adını Daxil Edin</string>
+    <string name="reservation_dishes_hint">məs. Təzə Çiyələk Nanə Salatı</string>
+    <string name="reservations_dishes">Yeməklər</string>
+    <string name="reservation_order_success">#%1$s üçün sifarişiniz uğurla yaradıldı!</string>
+    <string name="reservation_update_order">Sifarişi Yeniləyin</string>
+    <string name="reservation_update_order_success">Sifarişiniz uğurla yeniləndi!</string>
 
     <!-- Anonymous Feedback QR Dialog -->
     <string name="anonymous_feedback_qr_title">Sifariş bağlandı</string>

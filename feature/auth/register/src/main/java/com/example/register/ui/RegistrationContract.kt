@@ -19,7 +19,7 @@ sealed interface RegistrationContract {
         data class PasswordChanged(val value: String) : Event
         data class ConfirmPasswordChanged(val value: String) : Event
 
-        data object OnCreateAccountClicked: Event
+        data object OnCreateAccountClicked : Event
         data object OnLoginLinkClicked : Event
     }
 
@@ -55,6 +55,7 @@ sealed interface RegistrationContract {
     }
 
     sealed interface Effect : UiEffect {
-        object NavigateToLogin : Effect
+        data object NavigateToLogin : Effect
+        data class NavigateToVerification(val email: String) : Effect
     }
 }

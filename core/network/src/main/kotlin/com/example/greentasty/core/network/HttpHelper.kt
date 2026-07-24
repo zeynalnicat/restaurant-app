@@ -16,6 +16,7 @@ suspend inline fun <reified T> HttpResponse.toResult(): NetworkResult<T> {
             NetworkResult.Failure(
                 message = error?.message ?: "Unknown error",
                 statusCode = status.value,
+                code = error?.code,
                 identifier = error?.identifier
             )
         }

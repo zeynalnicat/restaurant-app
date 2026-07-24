@@ -24,6 +24,7 @@ import com.example.greentasty.feature.dashboard.reservations.presentation.Reserv
 import com.example.greentasty.ui.SplashScreen
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 import com.example.register.ui.RegistrationScreen
+import com.example.register.ui.VerifyRegistrationScreen
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -55,6 +56,11 @@ fun MainRoutes(
 
         composable<AppRoute.Login> { LoginScreen() }
         composable<AppRoute.Register> { RegistrationScreen() }
+        composable<AppRoute.VerifyEmail> { backStackEntry ->
+            val args: AppRoute.VerifyEmail = backStackEntry.toRoute()
+            VerifyRegistrationScreen(email = args.email)
+        }
+
         composable<AppRoute.ResetPassword> { ResetPasswordScreen() }
 
 

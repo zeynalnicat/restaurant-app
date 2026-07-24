@@ -39,7 +39,8 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
                 setState {
                     copy(
                         email = intent.value,
-                        emailError = FieldValidator.validateEmail(trimmed)?.let { UiText.StringResource(it) }
+                        emailError = FieldValidator.validateEmail(trimmed)
+                            ?.let { UiText.StringResource(it) }
                     )
                 }
             }
@@ -78,7 +79,7 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
         }
     }
 
-    private suspend fun signUp(){
+    private suspend fun signUp() {
         if (currentState.isLoading) return //prevent double-click
 
         setState { copy(isLoading = true) }
@@ -96,7 +97,7 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
 
         result.fold(
             onSuccess = {
-                sendEffect(RegistrationContract.Effect.NavigateToLogin)
+                sendEffect(RegistrationContract.Effect.NavigateToVerification(email = currentState.email.trim()))
             },
             onFailure = { error ->
                 if (error is AppException.HttpException && error.isAccountAlreadyExists) {

@@ -34,4 +34,26 @@ class RegistrationApi(
 
         return response.toResult<Unit>()
     }
+
+    suspend fun confirmSignUp(
+        email: String,
+        confirmationCode: String
+    ): NetworkResult<Unit> {
+        val response = httpClient.post(ApiConstants.CONFIRM_SIGN_UP) {
+            setBody(
+                ConfirmSignUpRequestDto(
+                    email = email,
+                    confirmationCode = confirmationCode
+                )
+            )
+        }
+        return response.toResult<Unit>()
+    }
+
+    suspend fun resendVerificationCode(email: String): NetworkResult<ResendVerificationCodeResponseDto> {
+        val response = httpClient.post(ApiConstants.RESEND_VERIFICATION_CODE) {
+            setBody(ResendVerificationCodeRequestDto(email = email))
+        }
+        return response.toResult<ResendVerificationCodeResponseDto>()
+    }
 }

@@ -12,8 +12,9 @@ object ApiConstants {
     const val REGISTER = "$BASE_PATH/auth/sign-up"
     const val SIGN_OUT = "$BASE_PATH/auth/sign-out"
     const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh-token"
-
     const val GOOGLE_LOGIN = "$BASE_PATH/auth/social/google"
+    const val CONFIRM_SIGN_UP = "$BASE_PATH/auth/confirm-sign-up"
+    const val RESEND_VERIFICATION_CODE = "$BASE_PATH/auth/sign-up/resend-verification-code"
 
 
     // Reset Password
@@ -36,6 +37,7 @@ object ApiConstants {
     const val DISHES = "$BASE_PATH/dishes"
     const val DISH_DETAIL = "$BASE_PATH/dishes/{dishId}"
     const val DISH_VISITOR = "$BASE_PATH/dishes/visitor"
+    const val SEARCH_DISH = "$BASE_PATH/dishes/search"
 
 
 
@@ -61,6 +63,10 @@ object ApiConstants {
     const val CANCEL_ORDER = "$BASE_PATH/pre-orders/{reservationId}"
 
     const val CART = "$BASE_PATH/pre-orders/cart"
+
+
+    // Orders
+    const val ORDERS = "$BASE_PATH/orders"
 
 
 
