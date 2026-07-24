@@ -100,8 +100,13 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
                 sendEffect(RegistrationContract.Effect.NavigateToVerification(email = currentState.email.trim()))
             },
             onFailure = { error ->
-                if (error is AppException.HttpException && error.isAccountAlreadyExists) {
-                    setState { copy(emailError = UiText.DynamicString(error.message)) }
+                if (error is AppException) {
+                    error.uiText?.let { showError(it) }
+                    if (error is AppException.HttpException && error.isAccountAlreadyExists) {
+                        setState { copy(emailError = error.uiText) }
+                    }
+                } else {
+                    showError(error.message ?: "Unknown error")
                 }
             }
         )
