@@ -23,6 +23,8 @@ class UserPreferencesDataSource(
         val WAITER_LOCATION_ID_KEY = stringPreferencesKey("waiter_location_id")
         val LOCATION_ADDRESS_KEY = stringPreferencesKey("location_address")
 
+        val AUTH_PROVIDER = stringPreferencesKey("auth_provider")
+
         val LOCALE = stringPreferencesKey("locale")
 
         val THEME_MODE = stringPreferencesKey("dark_mode")
@@ -46,6 +48,11 @@ class UserPreferencesDataSource(
         prefs[LOCALE] ?: "en"
 
     }
+
+    val authProvider: Flow<String> = dataStore.data.map { prefs ->
+        prefs[AUTH_PROVIDER] ?: ""
+    }
+
 
     val waiterLocationId: Flow<String> = dataStore.data.map { prefs ->
         prefs[WAITER_LOCATION_ID_KEY] ?: ""
@@ -89,6 +96,12 @@ class UserPreferencesDataSource(
     suspend fun setLocale(locale: String) {
         dataStore.edit { prefs ->
             prefs[LOCALE] = locale
+        }
+    }
+
+    suspend fun setAuthProvider(provider: String) {
+        dataStore.edit { prefs ->
+            prefs[AUTH_PROVIDER] = provider
         }
     }
 }

@@ -16,7 +16,7 @@ class SessionManager(
         userPreferencesDataSource.role,
         userPreferencesDataSource.waiterUsername,
         userPreferencesDataSource.waiterLocationId,
-        userPreferencesDataSource.locationAddress
+        userPreferencesDataSource.locationAddress,
     ) { token, role, username, locationId, locationAddress ->
         val authorized = !token.isNullOrBlank()
         Session(
@@ -25,9 +25,15 @@ class SessionManager(
             waiterUsername = username,
             waiterLocationId = locationId,
             locationAddress = locationAddress,
-            isAuthorized = authorized
+            isAuthorized = authorized,
+            authProvider = null
         )
+    }.combine(
+        userPreferencesDataSource.authProvider
+    ) { session, authProvider ->
+        session.copy(authProvider = authProvider)
     }
+
 
     suspend fun clearSession() {
         tokenStorage.clear()

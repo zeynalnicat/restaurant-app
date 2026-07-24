@@ -5,14 +5,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.greentasty.feature.auth.login.presentation.manager.GoogleAuthManager
 import com.example.greentasty.uikit.components.providers.LocalNavigation
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 
 @Composable
 fun ProfileScreen() {
 
     val viewModel = koinViewModel<ProfileViewModel>()
+    val googleAuthManager: GoogleAuthManager = koinInject()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navHost = LocalNavigation.current.navController
 
@@ -20,11 +23,13 @@ fun ProfileScreen() {
         viewModel.effect.collect { effect ->
             when (effect) {
                 is ProfileContract.Effect.NavigateToLogin -> {
-                    navHost.navigate(AppRoute.Login) {
-                        popUpTo(0) {
-                            inclusive = true
+                    googleAuthManager.signOut {
+                        navHost.navigate(AppRoute.Login) {
+                            popUpTo(0) {
+                                inclusive = true
+                            }
+                            launchSingleTop = true
                         }
-                        launchSingleTop = true
                     }
                 }
 

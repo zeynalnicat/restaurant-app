@@ -29,8 +29,10 @@ fun FeedbackWaiterDetail(
         horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp16)
     ) {
         ProfileAvatar(
+            fullName = waiterDetails.firstName,
             uri = waiterDetails.imageUrl,
-            size = BaseTheme.dimens.dp88
+            size = BaseTheme.dimens.dp88,
+            textStyle = BaseTheme.style.s32Medium
         )
 
         Column(

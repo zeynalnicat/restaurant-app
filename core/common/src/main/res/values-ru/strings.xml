@@ -37,6 +37,8 @@
     <string name="auth_login_no_account_prompt">Нет аккаунта?</string>
     <string name="auth_login_create_account_button">Создать аккаунт</string>
     <string name="auth_login_as_guest">Продолжить как гость</string>
+    <string name="auth_login_google">Продолжить с Google</string>
+    <string name="auth_with_email">Или продолжить с помощью электронной почты</string>
 
     <!-- Сброс пароля авторизации -->
     <string name="auth_reset_password_title">Сбросить пароль</string>

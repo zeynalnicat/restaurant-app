@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.model.AuthProvider
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountEmailSection
 import com.example.greentasty.feature.dashboard.profile.presentation.components.AccountInfoSection
@@ -25,6 +26,7 @@ import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.Spacer
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseText
+import com.example.greentasty.uikit.components.providers.LocalAccountInfo
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.theme.BaseTheme
 
@@ -35,6 +37,7 @@ fun ProfileContent(
 ) {
 
     val scrollState = rememberScrollState()
+    val accountInfo = LocalAccountInfo.current
 
     LaunchedEffect(Unit) {
         postIntent(ProfileContract.Intent.GetProfile)
@@ -99,20 +102,22 @@ fun ProfileContent(
 
             Spacer(height = BaseTheme.dimens.dp16)
 
-            AccountPasswordSection(
-                state = state,
-                postIntent = postIntent
-            )
+            if (accountInfo.authProvider == AuthProvider.LOCAL) {
+                AccountPasswordSection(
+                    state = state,
+                    postIntent = postIntent
+                )
 
-            Spacer(height = BaseTheme.dimens.dp16)
+                Spacer(height = BaseTheme.dimens.dp16)
 
-            AccountEmailSection(
-                state = state,
-                postIntent = postIntent
-            )
+                AccountEmailSection(
+                    state = state,
+                    postIntent = postIntent
+                )
 
 
-            Spacer(BaseTheme.dimens.dp16)
+                Spacer(BaseTheme.dimens.dp16)
+            }
 
             BaseButton(
                 text = stringResource(Strings.profile_sign_out),
@@ -122,8 +127,6 @@ fun ProfileContent(
                 },
                 modifier = Modifier.fillMaxWidth()
             )
-
-
 
 
         }

@@ -113,6 +113,16 @@ object StyleManager {
             color = BaseTheme.palette.neutral900
         )
 
+
+    val s18SemiBold: TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = fontPopPin,
+            lineHeight = 24.sp,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Companion.W600,
+            color = BaseTheme.palette.neutral900
+        )
+
     val s20Medium: TextStyle
         @Composable get() = TextStyle(
             fontFamily = fontPopPin,
@@ -127,6 +137,16 @@ object StyleManager {
             fontFamily = fontPopPin,
             lineHeight = 40.sp,
             fontSize = 32.sp,
+            fontWeight = FontWeight.Companion.W500,
+            color = BaseTheme.palette.neutral900
+        )
+
+
+    val s36Medium : TextStyle
+        @Composable get() = TextStyle(
+            fontFamily = fontPopPin,
+            lineHeight = 40.sp,
+            fontSize = 36.sp,
             fontWeight = FontWeight.Companion.W500,
             color = BaseTheme.palette.neutral900
         )

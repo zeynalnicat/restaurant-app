@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +19,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.feature.auth.login.presentation.components.ContinueWithGoogleButton
 import com.example.greentasty.uikit.components.ButtonStyle
 import com.example.greentasty.uikit.components.ErrorMessageContainer
 import com.example.greentasty.uikit.components.Spacer
@@ -25,6 +27,7 @@ import com.example.greentasty.uikit.components.TextWithLink
 import com.example.greentasty.uikit.components.base.BaseAppBar
 import com.example.greentasty.uikit.components.base.BaseButton
 import com.example.greentasty.uikit.components.base.BaseScaffold
+import com.example.greentasty.uikit.components.base.BaseText
 import com.example.greentasty.uikit.components.base.BaseTextField
 import com.example.greentasty.uikit.foundation.constants.DefaultPreview
 import com.example.greentasty.uikit.foundation.constants.Drawables
@@ -70,6 +73,37 @@ fun LoginContent(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+
+        Spacer(BaseTheme.dimens.dp16)
+
+
+        ContinueWithGoogleButton {
+            postIntent(LoginContract.Intent.LoginWithGoogle)
+        }
+
+
+        Spacer(BaseTheme.dimens.dp16)
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(BaseTheme.dimens.dp8)
+        ) {
+            HorizontalDivider(
+                modifier = Modifier.weight(1f)
+            )
+
+            BaseText(
+                text = stringResource(Strings.auth_with_email),
+                style = BaseTheme.style.s12Regular
+            )
+
+            HorizontalDivider(
+                modifier = Modifier.weight(1f)
+            )
+
+        }
+
 
         Spacer(BaseTheme.dimens.dp16)
 

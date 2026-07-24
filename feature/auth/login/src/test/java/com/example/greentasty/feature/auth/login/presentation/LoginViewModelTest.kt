@@ -2,7 +2,10 @@ package com.example.greentasty.feature.auth.login.presentation
 
 import app.cash.turbine.test
 import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.ui
+import com.example.greentasty.feature.auth.login.domain.usecase.LoginAsGuestUseCase
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
+import com.example.greentasty.feature.auth.login.domain.usecase.LoginWithGoogleUseCase
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
@@ -20,13 +23,19 @@ import org.junit.Test
 class LoginViewModelTest {
 
     private val loginUseCase: LoginUseCase = mockk()
+    private val loginAsGuestUseCase: LoginAsGuestUseCase = mockk()
+    private val loginWithGoogleUseCase: LoginWithGoogleUseCase = mockk()
     private lateinit var viewModel: LoginViewModel
     private val testDispatcher = StandardTestDispatcher()
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        viewModel = LoginViewModel(loginUseCase)
+        viewModel = LoginViewModel(
+            loginUseCase = loginUseCase,
+            loginAsUseCase = loginAsGuestUseCase,
+            loginWithGoogleUseCase = loginWithGoogleUseCase
+        )
     }
 
     @After
@@ -42,8 +51,8 @@ class LoginViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(email, viewModel.currentState.email)
-        assertEquals("", viewModel.currentState.emailFieldError)
-        assertEquals("", viewModel.currentState.errorMessage)
+        assertEquals(null, viewModel.currentState.emailFieldError)
+        assertEquals(null, viewModel.currentState.errorMessage)
     }
 
     @Test
@@ -54,25 +63,24 @@ class LoginViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(password, viewModel.currentState.password)
-        assertEquals("", viewModel.currentState.passwordFieldError)
-        assertEquals("", viewModel.currentState.errorMessage)
+        assertEquals(null, viewModel.currentState.passwordFieldError)
+        assertEquals(null, viewModel.currentState.errorMessage)
     }
 
     @Test
-    fun `Login intent with empty email and password sets errors`() = runTest {
-        coEvery { loginUseCase(any()) } returns Result.success(Unit)
-
+    fun `Login intent with invalid email sets error`() = runTest {
+        viewModel.onIntent(LoginContract.Intent.EmailChanged("invalid-email"))
         viewModel.onIntent(LoginContract.Intent.Login)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        assertEquals(AppErrors.emailRequired, viewModel.currentState.emailFieldError)
-        assertEquals(AppErrors.passwordRequired, viewModel.currentState.passwordFieldError)
+        assertEquals(AppErrors.INVALID_EMAIL, viewModel.currentState.emailFieldError)
+        assertEquals(false, viewModel.currentState.isLoading)
     }
 
     @Test
     fun `Login intent success updates state and sends effect`() = runTest {
         val email = "test@example.com"
-        val password = "password123"
+        val password = "Password123!"
         
         coEvery { loginUseCase(any()) } returns Result.success(Unit)
 
@@ -85,25 +93,64 @@ class LoginViewModelTest {
             
             assertEquals(LoginContract.Effect.LoginSuccess, awaitItem())
             assertEquals(false, viewModel.currentState.isLoading)
-            assertEquals("", viewModel.currentState.errorMessage)
+            assertEquals(null, viewModel.currentState.errorMessage)
         }
     }
 
     @Test
-    fun `Login intent failure updates error message state`() = runTest {
-        val email = "test@example.com"
-        val password = "password123"
-        val errorMessage = "Invalid credentials"
-        
-        coEvery { loginUseCase(any()) } returns Result.failure(Exception(errorMessage))
+    fun `LoginWithGoogle intent sends LaunchGoogleLogin effect`() = runTest {
+        viewModel.effect.test {
+            viewModel.onIntent(LoginContract.Intent.LoginWithGoogle)
+            assertEquals(LoginContract.Effect.LaunchGoogleLogin, awaitItem())
+        }
+    }
 
-        viewModel.onIntent(LoginContract.Intent.EmailChanged(email))
-        viewModel.onIntent(LoginContract.Intent.PasswordChanged(password))
-        
-        viewModel.onIntent(LoginContract.Intent.Login)
+    @Test
+    fun `GoogleTokenReceived intent success updates state and sends effect`() = runTest {
+        val token = "google-id-token"
+        coEvery { loginWithGoogleUseCase(any()) } returns Result.success(Unit)
+
+        viewModel.effect.test {
+            viewModel.onIntent(LoginContract.Intent.GoogleTokenReceived(token))
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            assertEquals(LoginContract.Effect.LoginSuccess, awaitItem())
+            assertEquals(false, viewModel.currentState.isLoading)
+            assertEquals(null, viewModel.currentState.errorMessage)
+        }
+    }
+
+    @Test
+    fun `GoogleTokenReceived intent failure updates error message`() = runTest {
+        val token = "google-id-token"
+        val errorMsg = "Google Sign In Failed"
+        coEvery { loginWithGoogleUseCase(any()) } returns Result.failure(Exception(errorMsg))
+
+        viewModel.onIntent(LoginContract.Intent.GoogleTokenReceived(token))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        assertEquals(errorMessage, viewModel.currentState.errorMessage)
+        assertEquals(errorMsg.ui(), viewModel.currentState.errorMessage)
         assertEquals(false, viewModel.currentState.isLoading)
+    }
+
+    @Test
+    fun `GoogleLoginFailed intent updates error message`() = runTest {
+        val errorMsg = "User cancelled"
+        viewModel.onIntent(LoginContract.Intent.GoogleLoginFailed(errorMsg))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(errorMsg.ui(), viewModel.currentState.errorMessage)
+        assertEquals(false, viewModel.currentState.isLoading)
+    }
+
+    @Test
+    fun `LoginAsGuest intent success sends effect`() = runTest {
+        coEvery { loginAsGuestUseCase(Unit) } returns Result.success(Unit)
+
+        viewModel.effect.test {
+            viewModel.onIntent(LoginContract.Intent.LoginAsGuest)
+            testDispatcher.scheduler.advanceUntilIdle()
+            assertEquals(LoginContract.Effect.LoginSuccess, awaitItem())
+        }
     }
 }

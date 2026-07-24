@@ -12,7 +12,7 @@ object ApiConstants {
     const val REGISTER = "$BASE_PATH/auth/sign-up"
     const val SIGN_OUT = "$BASE_PATH/auth/sign-out"
     const val REFRESH_TOKEN = "$BASE_PATH/auth/refresh-token"
-
+    const val GOOGLE_LOGIN = "$BASE_PATH/auth/social/google"
     const val CONFIRM_SIGN_UP = "$BASE_PATH/auth/confirm-sign-up"
     const val RESEND_VERIFICATION_CODE = "$BASE_PATH/auth/sign-up/resend-verification-code"
 

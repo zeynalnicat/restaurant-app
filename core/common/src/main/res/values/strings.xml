@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <string name="client_id" translatable="false">907194046158-o763b28gu7nfmg0p3vs5pkvg4117p00p.apps.googleusercontent.com</string>
     <!-- General -->
     <string name="app_name">Green&amp;Tasty</string>
     <string name="common_ok">OK</string>
@@ -37,6 +39,8 @@
     <string name="auth_login_no_account_prompt">Don’t have an account?</string>
     <string name="auth_login_create_account_button">Create an Account</string>
     <string name="auth_login_as_guest">Continue as a guest</string>
+    <string name="auth_login_google">Continue with Google</string>
+    <string name="auth_with_email">Or continue with email</string>
 
 
     <!-- Auth Reset Password -->

@@ -12,4 +12,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.ui.tooling.preview)
     debugImplementation(libs.androidx.ui.tooling)
+
+    implementation(libs.colormath)
+    implementation(libs.colormath.compose.ext)
 }

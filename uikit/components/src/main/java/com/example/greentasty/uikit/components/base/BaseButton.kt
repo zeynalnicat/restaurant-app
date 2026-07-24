@@ -88,7 +88,7 @@ fun BaseButton(
             }
 
             Spacer(
-                BaseTheme.dimens.dp4
+                BaseTheme.dimens.dp8
             )
 
             BaseText(
