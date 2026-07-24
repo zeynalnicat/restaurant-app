@@ -13,6 +13,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import org.koin.core.annotation.InjectedParam
+import kotlin.time.Duration.Companion.milliseconds
 
 @KoinViewModel
 class VerifyRegistrationViewModel(
@@ -31,7 +32,14 @@ class VerifyRegistrationViewModel(
 
     override suspend fun handleIntent(intent: VerifyRegistrationContract.Event) {
         when (intent) {
-            is VerifyRegistrationContract.Event.CodeChanged -> setState { copy(code = intent.value) }
+            is VerifyRegistrationContract.Event.CodeChanged ->
+            {
+                if (intent.value.length <= 6) {
+                    setState {
+                        copy(code = intent.value)
+                    }
+                }
+            }
             is VerifyRegistrationContract.Event.OnResendClicked -> resendVerificationCode()
             is VerifyRegistrationContract.Event.OnContinueClicked -> confirmSignUp()
         }
@@ -72,6 +80,7 @@ class VerifyRegistrationViewModel(
             },
             onFailure = { showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR) }
         )
+        hideLoading()
     }
 
     private fun startTimer(seconds: Int) {
@@ -80,7 +89,7 @@ class VerifyRegistrationViewModel(
         timerJob = viewModelScope.launch {
             var remaining = seconds
             while (remaining > 0) {
-                delay(1_000)
+                delay(1_000.milliseconds)
                 remaining--
                 setState { copy(resendAfterSeconds = remaining) }
             }

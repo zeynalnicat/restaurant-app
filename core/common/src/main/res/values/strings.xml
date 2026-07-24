@@ -72,6 +72,7 @@
     <string name="auth_register_instead">instead</string>
     <string name="auth_register_confirm_sign_up_success">Your account has been successfully verified.</string>
     <string name="auth_register_resend_success">Verification code has been resent to your email.</string>
+    <string name="auth_register_verify_email">Verify Email</string>
 
     <!-- Auth Password Validation -->
     <string name="auth_validation_password_uppercase">At least one uppercase letter required</string>

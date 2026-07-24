@@ -113,6 +113,11 @@ class LoginViewModel(
             when (error) {
                 is AppException.HttpException -> {
 
+                    if(error.codeText == "ACCOUNT_NOT_VERIFIED"){
+                        sendEffect(LoginContract.Effect.NavigateToVerifyEmail(currentState.email))
+                        return
+                    }
+
                     when {
                         error.isInvalidEmail || error.isForbidden -> {
                             setState {
