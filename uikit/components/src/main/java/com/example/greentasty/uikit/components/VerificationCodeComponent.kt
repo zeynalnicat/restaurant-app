@@ -42,8 +42,6 @@ fun VerificationCodeComponent(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .statusBarsPadding()
-            .padding(horizontal = BaseTheme.dimens.dp16, vertical = BaseTheme.dimens.dp8),
     ) {
         BaseText(
             text = hintText
