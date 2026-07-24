@@ -5,6 +5,7 @@ import com.example.greentasty.core.common.util.DateTimeUtils
 data class WaiterReservationModel(
     val reservationId: String,
     val locationAddress: String,
+    val locationId:String,
     val date: String,
     val timeSlot: TimeSlotModel,
     val preOrdersCount: Int,

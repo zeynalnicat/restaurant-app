@@ -48,7 +48,9 @@ fun WaiterReservationDto.toModel(): WaiterReservationModel {
         guestsCount = this.guestsCount ?: 0,
         tableNumber = this.tableNumber ?: 0,
         status = this.status?.toStatusDomain() ?: ReservationStatus.UNKNOWN,
-        availableActions = this.availableActions?.map { it.toActionsDomain() } ?: emptyList())
+        availableActions = this.availableActions?.map { it.toActionsDomain() } ?: emptyList(),
+        locationId = this.locationId.orEmpty(),
+    )
 }
 
 

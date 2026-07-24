@@ -46,4 +46,8 @@ dependencies {
 
     //ZXing ("Zebra Crossing") - for generating QR
     implementation(libs.core)
+
+    // coil
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }

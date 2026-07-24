@@ -20,7 +20,7 @@ firebaseAppDistributionDefault {
     releaseNotes = System.getenv("CI_MERGE_REQUEST_TITLE") 
         ?: System.getenv("CI_COMMIT_MESSAGE") 
         ?: "Manual build from local machine"
-    testers = "nicatt.zeynalli@gmail.com, akuabass11@gmail.com, aytan.mirzayeva.qa@gmail.com, tofig_aghazada@epam.com, turabeybaliyevv@gmail.com"
+    testers = "nicatt.zeynalli@gmail.com, akuabass11@gmail.com, aytan.mirzayeva.qa@gmail.com, tofig_aghazada@epam.com, turabeybaliyevv@gmail.com, aibrahimova460@gmail.com"
 }
 
 
