@@ -72,6 +72,7 @@
     <string name="auth_register_instead">instead</string>
     <string name="auth_register_confirm_sign_up_success">Your account has been successfully verified.</string>
     <string name="auth_register_resend_success">Verification code has been resent to your email.</string>
+    <string name="auth_register_verify_email">Verify Email</string>
     <string name="auth_register_captcha_label">Security Text</string>
     <string name="auth_register_captcha_placeholder">Enter the Text from the Picture</string>
     <string name="auth_register_captcha_refresh">Reload Captcha</string>

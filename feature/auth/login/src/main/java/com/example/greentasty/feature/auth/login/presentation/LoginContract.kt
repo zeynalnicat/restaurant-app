@@ -26,6 +26,7 @@ sealed interface LoginContract {
         data object LoginError : Effect
         data object LoginSuccess : Effect
         data object LaunchGoogleLogin : Effect
+        data class NavigateToVerifyEmail(val email:String): Effect
     }
 
     data class State(

@@ -27,10 +27,13 @@ class LoginRepositoryImpl(
 
             val loginResponse = when (val response = loginApi.login(email, password)) {
                 is NetworkResult.Failure -> {
+
                     throw AppException.HttpException(
                         code = response.statusCode ?: 500,
                         errorBody = response.message,
-                        identifier = response.identifier
+                        identifier = response.identifier,
+                        codeText = response.code,
+
                     )
                 }
 

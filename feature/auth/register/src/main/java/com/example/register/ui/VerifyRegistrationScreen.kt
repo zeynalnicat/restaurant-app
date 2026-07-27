@@ -23,10 +23,19 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
 @Composable
-fun VerifyRegistrationScreen(email: String) {
+fun VerifyRegistrationScreen(email: String,fromLogin: Boolean=false) {
     val viewModel = koinViewModel<VerifyRegistrationViewModel> { parametersOf(email) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = LocalNavigation.current.navController
+
+
+    if (fromLogin) {
+        LaunchedEffect(Unit) {
+            viewModel.onIntent(
+                VerifyRegistrationContract.Event.OnResendClicked
+            )
+        }
+    }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
@@ -78,6 +87,7 @@ fun VerifyRegistrationContent(
         )
     }
 }
+
 
 @DefaultPreview
 @Composable
