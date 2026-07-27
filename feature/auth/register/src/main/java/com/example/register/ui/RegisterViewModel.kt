@@ -4,7 +4,9 @@ import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
 import com.example.register.domain.GetCaptchaUseCase
 import com.example.register.domain.SignUpUseCase
 import com.example.validation.util.FieldValidator
@@ -26,7 +28,7 @@ class RegisterViewModel(
 
     private fun loadCaptcha() {
         viewModelScope.launch {
-            setState { copy(isCaptchaLoading = true, captchaError = null) }
+            setState { copy(isCaptchaLoading = true) }
             val result = getCaptchaUseCase(Unit)
             if (result.isSuccess) {
                 val captcha = result.getOrNull() ?: return@launch
@@ -139,23 +141,37 @@ class RegisterViewModel(
                 sendEffect(RegistrationContract.Effect.NavigateToVerification(email = currentState.email.trim()))
             },
             onFailure = { error ->
-                if (error is AppException.HttpException) {
-                    when {
-                        error.identifier == "INVALID_CAPTCHA" -> {
-                            setState {
-                                copy(
-                                    captchaError = UiText.StringResource(Strings.auth_register_captcha_error),
-                                    captchaAnswer = ""
-                                )
-                            }
-                            loadCaptcha()
-                        }
-                        error.isAccountAlreadyExists -> {
-                            setState { copy(emailError = UiText.DynamicString(error.message ?: "")) }
-                        }
-                    }
-                }
+                handleSignUpError(error)
             }
         )
+    }
+
+    private suspend fun handleSignUpError(error: Throwable) {
+        if (error is AppException.HttpException) {
+            when {
+                error.identifier == "INVALID_CAPTCHA" -> {
+                    setState {
+                        copy(
+                            captchaError = error.uiText ?: UiText.StringResource(Strings.auth_register_captcha_error),
+                            captchaAnswer = ""
+                        )
+                    }
+                    loadCaptcha()
+                }
+
+                error.isAccountAlreadyExists -> {
+                    setState {
+                        copy(
+                            emailError = error.uiText
+                        )
+                    }
+                }
+
+                else -> showError(error.uiText ?: AppErrors.UNKNOWN_ERROR)
+            }
+        } else {
+            val message = if (error is AppException) error.uiText else error.message?.ui()
+            showError(message ?: AppErrors.UNKNOWN_ERROR)
+        }
     }
 }
