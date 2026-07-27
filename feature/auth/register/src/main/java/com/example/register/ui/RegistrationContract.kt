@@ -18,9 +18,11 @@ sealed interface RegistrationContract {
         data class EmailChanged(val value: String) : Event
         data class PasswordChanged(val value: String) : Event
         data class ConfirmPasswordChanged(val value: String) : Event
+        data class CaptchaAnswerChanged(val value: String) : Event
 
         data object OnCreateAccountClicked : Event
         data object OnLoginLinkClicked : Event
+        data object RefreshCaptcha : Event
     }
 
     data class State(
@@ -34,7 +36,12 @@ sealed interface RegistrationContract {
         val emailError: UiText? = null,
         val passwordRules: List<PasswordValidationRule> = PasswordValidator.initialRules,
         val confirmPasswordStatus: ValidationStatus = ValidationStatus.IDLE,
-        val isLoading: Boolean = false
+        val isLoading: Boolean = false,
+        val captchaId: String = "",
+        val captchaImageBase64: String = "",
+        val captchaAnswer: String = "",
+        val captchaError: UiText? = null,
+        val isCaptchaLoading: Boolean = false
     ) : UiState {
 
         val passwordStrength: PasswordStrength?
@@ -51,7 +58,9 @@ sealed interface RegistrationContract {
                     lastNameError == null &&
                     emailError == null &&
                     passwordStrength == PasswordStrength.Strong &&
-                    confirmPasswordStatus == ValidationStatus.PASSED
+                    confirmPasswordStatus == ValidationStatus.PASSED &&
+                    captchaAnswer.isNotBlank() &&
+                    captchaId.isNotBlank()
     }
 
     sealed interface Effect : UiEffect {

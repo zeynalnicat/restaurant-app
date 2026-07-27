@@ -1,18 +1,51 @@
 package com.example.register.ui
 
+import androidx.lifecycle.viewModelScope
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
+import com.example.greentasty.core.common.constants.AppErrors
+import com.example.greentasty.core.common.constants.Strings
+import com.example.greentasty.core.common.ui
+import com.example.register.domain.GetCaptchaUseCase
 import com.example.register.domain.SignUpUseCase
 import com.example.validation.util.FieldValidator
 import com.example.validation.util.PasswordValidator
+import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
-class RegisterViewModel(private val useCase: SignUpUseCase) :
-    BaseViewModel<RegistrationContract.State, RegistrationContract.Event, RegistrationContract.Effect>(
-        RegistrationContract.State()
-    ) {
+class RegisterViewModel(
+    private val useCase: SignUpUseCase,
+    private val getCaptchaUseCase: GetCaptchaUseCase
+) : BaseViewModel<RegistrationContract.State, RegistrationContract.Event, RegistrationContract.Effect>(
+    RegistrationContract.State()
+) {
+
+    init {
+        loadCaptcha()
+    }
+
+    private fun loadCaptcha() {
+        viewModelScope.launch {
+            setState { copy(isCaptchaLoading = true) }
+            val result = getCaptchaUseCase(Unit)
+            if (result.isSuccess) {
+                val captcha = result.getOrNull() ?: return@launch
+                setState {
+                    copy(
+                        captchaId = captcha.captchaId,
+                        captchaImageBase64 = captcha.imageBase64,
+                        captchaAnswer = "",
+                        isCaptchaLoading = false
+                    )
+                }
+            } else {
+                setState { copy(isCaptchaLoading = false) }
+                showError(result.exceptionOrNull()?.message ?: "")
+            }
+        }
+    }
 
     override suspend fun handleIntent(intent: RegistrationContract.Event) {
         when (intent) {
@@ -71,8 +104,14 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
                 }
             }
 
+            is RegistrationContract.Event.CaptchaAnswerChanged -> {
+                setState { copy(captchaAnswer = intent.value, captchaError = null) }
+            }
+
+            is RegistrationContract.Event.RefreshCaptcha -> loadCaptcha()
+
             is RegistrationContract.Event.OnLoginLinkClicked -> {
-                    sendEffect(RegistrationContract.Effect.NavigateToLogin)
+                sendEffect(RegistrationContract.Effect.NavigateToLogin)
             }
 
             is RegistrationContract.Event.OnCreateAccountClicked -> signUp()
@@ -80,7 +119,7 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
     }
 
     private suspend fun signUp() {
-        if (currentState.isLoading) return //prevent double-click
+        if (currentState.isLoading) return
 
         setState { copy(isLoading = true) }
 
@@ -89,7 +128,9 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
                 firstName = currentState.firstName.trim(),
                 lastName = currentState.lastName.trim(),
                 email = currentState.email.trim(),
-                password = currentState.password
+                password = currentState.password,
+                captchaId = currentState.captchaId,
+                captchaAnswer = currentState.captchaAnswer
             )
         )
 
@@ -100,10 +141,37 @@ class RegisterViewModel(private val useCase: SignUpUseCase) :
                 sendEffect(RegistrationContract.Effect.NavigateToVerification(email = currentState.email.trim()))
             },
             onFailure = { error ->
-                if (error is AppException.HttpException && error.isAccountAlreadyExists) {
-                    setState { copy(emailError = UiText.DynamicString(error.message)) }
-                }
+                handleSignUpError(error)
             }
         )
+    }
+
+    private suspend fun handleSignUpError(error: Throwable) {
+        if (error is AppException.HttpException) {
+            when {
+                error.identifier == "INVALID_CAPTCHA" -> {
+                    setState {
+                        copy(
+                            captchaError = error.uiText ?: UiText.StringResource(Strings.auth_register_captcha_error),
+                            captchaAnswer = ""
+                        )
+                    }
+                    loadCaptcha()
+                }
+
+                error.isAccountAlreadyExists -> {
+                    setState {
+                        copy(
+                            emailError = error.uiText
+                        )
+                    }
+                }
+
+                else -> showError(error.uiText ?: AppErrors.UNKNOWN_ERROR)
+            }
+        } else {
+            val message = if (error is AppException) error.uiText else error.message?.ui()
+            showError(message ?: AppErrors.UNKNOWN_ERROR)
+        }
     }
 }

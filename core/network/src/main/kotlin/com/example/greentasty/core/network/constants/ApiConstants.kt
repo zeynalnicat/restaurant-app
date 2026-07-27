@@ -15,6 +15,7 @@ object ApiConstants {
     const val GOOGLE_LOGIN = "$BASE_PATH/auth/social/google"
     const val CONFIRM_SIGN_UP = "$BASE_PATH/auth/confirm-sign-up"
     const val RESEND_VERIFICATION_CODE = "$BASE_PATH/auth/sign-up/resend-verification-code"
+    const val CAPTCHA = "$BASE_PATH/captcha"
 
 
     // Reset Password
