@@ -12,5 +12,9 @@ data class RegistrationRequestDto(
     @SerialName("email")
     val email: String,
     @SerialName("password")
-    val password: String
+    val password: String,
+    @SerialName("captchaId")
+    val captchaId: String,
+    @SerialName("captchaAnswer")
+    val captchaAnswer: String
 )

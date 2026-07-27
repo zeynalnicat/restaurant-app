@@ -73,6 +73,10 @@
     <string name="auth_register_confirm_sign_up_success">Your account has been successfully verified.</string>
     <string name="auth_register_resend_success">Verification code has been resent to your email.</string>
     <string name="auth_register_verify_email">Verify Email</string>
+    <string name="auth_register_captcha_label">Security Text</string>
+    <string name="auth_register_captcha_placeholder">Enter the Text from the Picture</string>
+    <string name="auth_register_captcha_refresh">Reload Captcha</string>
+    <string name="auth_register_captcha_error">CAPTCHA validation failed. Please ensure you\'ve entered the correct characters and try again.</string>
 
     <!-- Auth Password Validation -->
     <string name="auth_validation_password_uppercase">At least one uppercase letter required</string>

@@ -5,8 +5,12 @@ interface RegistrationRepository {
         firstName: String,
         lastName: String,
         email: String,
-        password: String
+        password: String,
+        captchaId: String,
+        captchaAnswer: String
     ): Result<Unit>
+
+    suspend fun getCaptcha(): Result<CaptchaModel>
 
     suspend fun confirmSignUp(
         email: String,

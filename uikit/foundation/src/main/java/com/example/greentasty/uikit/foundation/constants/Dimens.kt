@@ -63,6 +63,7 @@ data object Dimens {
     val dp120 = 120.dp
     val dp130 = 130.dp
 
+    val dp150 = 150.dp
     val dp200 = 200.dp
     val dp240 = 240.dp
     val dp340 = 340.dp
