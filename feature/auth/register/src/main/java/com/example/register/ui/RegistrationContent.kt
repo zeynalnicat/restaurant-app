@@ -206,7 +206,6 @@ fun RegistrationContent(
             label = stringResource(Strings.auth_register_captcha_label),
             error = state.captchaError,
             placeholder = stringResource(Strings.auth_register_captcha_placeholder),
-            enabled = !state.isCaptchaLoading,
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done)
         )
