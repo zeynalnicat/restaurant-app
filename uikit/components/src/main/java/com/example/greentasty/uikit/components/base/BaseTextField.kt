@@ -86,9 +86,13 @@ fun BaseTextField(
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = BaseTheme.palette.neutral0,
                 unfocusedContainerColor = BaseTheme.palette.neutral0,
+                disabledContainerColor = BaseTheme.palette.neutral200,
                 focusedIndicatorColor = BaseTheme.palette.neutral0,
                 unfocusedIndicatorColor = BaseTheme.palette.neutral0,
-                unfocusedPlaceholderColor = BaseTheme.palette.neutral400
+                disabledIndicatorColor = BaseTheme.palette.neutral200,
+                unfocusedPlaceholderColor = BaseTheme.palette.neutral400,
+                disabledPlaceholderColor = BaseTheme.palette.neutral200,
+                disabledTextColor = BaseTheme.palette.neutral200,
             ),
             modifier = modifier
                 .onFocusChanged { isFocused = it.isFocused }
