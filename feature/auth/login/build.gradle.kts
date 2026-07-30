@@ -34,10 +34,5 @@ dependencies {
     implementation(libs.androidx.navigation.runtime.ktx)
     ksp(libs.koin.ksp.compiler)
 
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.turbine)
-    testImplementation(libs.kotlinx.coroutines.test)
-
     implementation(libs.play.services.auth.v2120)
 }
