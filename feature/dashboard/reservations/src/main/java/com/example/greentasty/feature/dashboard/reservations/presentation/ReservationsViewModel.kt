@@ -712,7 +712,6 @@ class ReservationsViewModel(
             showSuccess(
                 UiText.StringResource(
                     Strings.reservation_order_success,
-                    listOf(currentState.orderForm.reservationId)
                 )
             )
             setState {
@@ -759,7 +758,6 @@ class ReservationsViewModel(
             showSuccess(
                 UiText.StringResource(
                     Strings.reservation_order_success,
-                    listOf(currentState.orderForm.reservationId)
                 )
             )
             setState {
