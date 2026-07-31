@@ -1,3 +1,6 @@
+
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.greentasty.android.application.compose)
     alias(libs.plugins.kotlin.serialization)
@@ -48,9 +51,16 @@ android {
         versionCode = ciVersionCode
 
 
-        val major = System.getenv("VERSION_MAJOR")?.toIntOrNull() ?: 2
-        val minor = System.getenv("VERSION_MINOR")?.toIntOrNull() ?: 0
-        val patch = System.getenv("VERSION_PATCH")?.toIntOrNull() ?: 0
+        val versionPropertiesFile = rootProject.file("version.properties")
+        val versionProperties = Properties()
+
+        if (versionPropertiesFile.exists()) {
+            versionProperties.load(versionPropertiesFile.inputStream())
+        }
+
+        val major = versionProperties.getProperty("VERSION_MAJOR")?.toIntOrNull() ?: 1
+        val minor = versionProperties.getProperty("VERSION_MINOR")?.toIntOrNull() ?: 0
+        val patch = versionProperties.getProperty("VERSION_PATCH")?.toIntOrNull() ?: 0
 
         val baseVersionName = "$major.$minor.$patch"
 
@@ -58,10 +68,11 @@ android {
 
         val preReleaseType = when {
             branch.startsWith("feature/") -> "alpha"
-            branch.startsWith("bugfix/") -> "alpha"
+            branch.startsWith("feat/") -> "alpha"
             branch.startsWith("bug/") -> "alpha"
-            branch.startsWith("hotfix/") -> "alpha"
-            branch.startsWith("enhance") -> "alpha"
+            branch.startsWith("fix/") -> "alpha"
+            branch.startsWith("enhance/") -> "alpha"
+            branch.startsWith("improve/") -> "alpha"
             branch.startsWith("refactor/") -> "alpha"
             branch.startsWith("develop") -> "beta"
             branch.startsWith("release/") -> "rc"
