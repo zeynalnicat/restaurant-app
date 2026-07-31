@@ -25,16 +25,18 @@ bump_version:
     - apk add --no-cache git bash
 
   script:
-    - echo "Loading version..."
-    - source version.properties
-
-    - 'echo "Source branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"'
-    - SOURCE_BRANCH=$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-
-    # -------------------------------
-    # 🚀 VERSION LOGIC
-    # -------------------------------
     - |
+      bash <<'EOF'
+      echo "Loading version..."
+      source version.properties
+
+      echo "Source branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
+
+      SOURCE_BRANCH="$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
+
+      # -------------------------------
+      # 🚀 VERSION LOGIC
+      # -------------------------------
       if [[ "$SOURCE_BRANCH" =~ ^(major|epic)/ ]]; then
         echo "🔴 Major bump"
         VERSION_MAJOR=$((VERSION_MAJOR + 1))
@@ -55,25 +57,27 @@ bump_version:
         exit 0
       fi
 
-    - 'echo "New version: $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH"'
+      echo "New version: $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH"
 
-    # -------------------------------
-    # 💾 SAVE VERSION
-    # -------------------------------
-    - echo "VERSION_MAJOR=$VERSION_MAJOR" > version.properties
-    - echo "VERSION_MINOR=$VERSION_MINOR" >> version.properties
-    - echo "VERSION_PATCH=$VERSION_PATCH" >> version.properties
+      # -------------------------------
+      # 💾 SAVE VERSION
+      # -------------------------------
+      echo "VERSION_MAJOR=$VERSION_MAJOR" > version.properties
+      echo "VERSION_MINOR=$VERSION_MINOR" >> version.properties
+      echo "VERSION_PATCH=$VERSION_PATCH" >> version.properties
 
-    # -------------------------------
-    # 📤 COMMIT BACK TO DEVELOP
-    # -------------------------------
-    - git config user.name "CI Bot"
-    - git config user.email "ci@bot.com"
+      # -------------------------------
+      # 📤 COMMIT BACK TO DEVELOP
+      # -------------------------------
+      git config user.name "CI Bot"
+      git config user.email "ci@bot.com"
 
-    - git add version.properties
-    - 'git commit -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH"'
+      git add version.properties
 
-    - git push https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git HEAD:develop
+      git commit -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH" || echo "No changes to commit"
+
+      git push https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git HEAD:develop
+      EOF
 
 # ----------------------------------
 # 🛠 BUILD DEBUG APK
