@@ -296,7 +296,7 @@
     <string name="reservation_dish_count">%1$d yemək əlavə etdiniz</string>
     <string name="reservation_dishes_name">Yeməklərin Adı</string>
     <string name="reservation_dishes_placeholder">Yeməklərin Adını Daxil Edin</string>
-    <string name="reservation_dishes_hint">məs. Təzə Çiyələk Nanə Salatı</string>
+    <string name="reservation_dishes_hint">məs. Çizkeyk</string>
     <string name="reservations_dishes">Yeməklər</string>
     <string name="reservation_order_success">Sifarişiniz uğurla yaradıldı!</string>
     <string name="reservation_update_order">Sifarişi Yeniləyin</string>
