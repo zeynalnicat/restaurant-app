@@ -306,9 +306,9 @@
     <string name="reservation_dish_count">You have added %1$d dishes</string>
     <string name="reservation_dishes_name">Dishes Name</string>
     <string name="reservation_dishes_placeholder">Enter Dishes Name</string>
-    <string name="reservation_dishes_hint">e.g Fresh Strawberry Mint Salad</string>
+    <string name="reservation_dishes_hint">e.g Cheesecake</string>
     <string name="reservations_dishes">Dishes</string>
-    <string name="reservation_order_success">Your order for #%1$s has been created successfully!</string>
+    <string name="reservation_order_success">Your order has been created successfully!</string>
     <string name="reservation_update_order">Update Order</string>
     <string name="reservation_update_order_success">Your order has been updated successfully!</string>
 

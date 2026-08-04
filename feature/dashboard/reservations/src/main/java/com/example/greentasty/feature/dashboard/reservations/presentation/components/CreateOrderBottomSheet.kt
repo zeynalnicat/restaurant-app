@@ -93,11 +93,6 @@ fun CreateOrderBottomSheet(
                 )
             }
 
-
-            ReservationDetailsItem(
-                text = stringResource(Strings.reservation_id_placeholder),
-                value = "#" + state.reservationId
-            )
             ReservationDetailsItem(
                 text = stringResource(Strings.reservation_waiter_placeholder),
                 value = state.waiterName

@@ -295,7 +295,7 @@
     <string name="reservation_dishes_placeholder">Введите название блюд</string>
     <string name="reservation_dishes_hint">например, салат из свежей клубники и мяты</string>
     <string name="reservations_dishes">Блюда</string>
-    <string name="reservation_order_success">Ваш заказ на сумму #%1$s успешно создан!</string>
+    <string name="reservation_order_success">Ваш заказ успешно оформлен!</string>
     <string name="reservation_update_order">Обновить заказ</string>
     <string name="reservation_update_order_success">Ваш заказ успешно обновлен!</string>
 
