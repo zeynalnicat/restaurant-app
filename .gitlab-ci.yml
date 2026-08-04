@@ -76,7 +76,7 @@ bump_version:
 
       git commit -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH" || echo "No changes to commit"
 
-      git push https://project_token:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git HEAD:develop
+      git push https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git HEAD:develop
       EOF
 
 # ----------------------------------
