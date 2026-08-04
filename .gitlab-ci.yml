@@ -65,9 +65,6 @@ bump_version:
       echo "VERSION_MAJOR=$VERSION_MAJOR" > version.properties
       echo "VERSION_MINOR=$VERSION_MINOR" >> version.properties
       echo "VERSION_PATCH=$VERSION_PATCH" >> version.properties
-      echo "Branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
-      echo "Token length: ${#GITLAB_TOKEN}"
-      echo "Project: $CI_PROJECT_PATH"
 
       # -------------------------------
       # 📤 COMMIT BACK TO DEVELOP
