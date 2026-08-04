@@ -113,7 +113,9 @@ build_debug:
   stage: build
   image: ghcr.io/cirruslabs/android-sdk:34
 
-  needs: ["bump_version"]
+  needs:
+    - job: bump_version
+      optional: true
 
   before_script:
     - chmod +x ./gradlew
