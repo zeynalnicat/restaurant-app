@@ -15,12 +15,16 @@ bump_version:
   image: alpine:latest
 
   rules:
-    # Run only for MR targeting develop
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"'
-
-    # Prevent CI bump loop
+    # ----------------------------------
+    # IMPORTANT: prevent CI bump loop
+    # ----------------------------------
     - if: '$CI_COMMIT_MESSAGE =~ /CI: bump version/'
       when: never
+
+    # ----------------------------------
+    # Run only MR -> develop
+    # ----------------------------------
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"'
 
   before_script:
     - apk add --no-cache git bash
@@ -35,11 +39,28 @@ bump_version:
 
 
       # ----------------------------------
+      # Prevent duplicate bump
+      # ----------------------------------
+      LAST_COMMIT=$(git log -1 --pretty=%B)
+
+      echo "Last commit:"
+      echo "$LAST_COMMIT"
+
+
+      if [[ "$LAST_COMMIT" =~ "CI: bump version" ]]; then
+        echo "Already bumped by CI. Skipping."
+        exit 0
+      fi
+
+
+
+      # ----------------------------------
       # Get source branch
       # ----------------------------------
       SOURCE_BRANCH="$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
 
       echo "Source branch: $SOURCE_BRANCH"
+
 
 
       # ----------------------------------
@@ -97,39 +118,31 @@ bump_version:
       # ----------------------------------
       # SAVE VERSION
       # ----------------------------------
-      echo "VERSION_MAJOR=$VERSION_MAJOR" > version.properties
-      echo "VERSION_MINOR=$VERSION_MINOR" >> version.properties
-      echo "VERSION_PATCH=$VERSION_PATCH" >> version.properties
+      cat > version.properties <<EOL
+      VERSION_MAJOR=$VERSION_MAJOR
+      VERSION_MINOR=$VERSION_MINOR
+      VERSION_PATCH=$VERSION_PATCH
+      EOL
+  
+  
+
+     git config user.name "CI Bot"
+     git config user.email "ci@bot.com"
+  
+  
+     git add version.properties
+  
+  
+     git commit -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH [skip ci]" \
+      || echo "Nothing changed"
+
+     git remote set-url origin "https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
 
 
-
-      # ----------------------------------
-      # COMMIT VERSION
-      # ----------------------------------
-      git config user.name "CI Bot"
-      git config user.email "ci@bot.com"
-
-
-      git add version.properties
-
-
-      git commit \
-        -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH" \
-        || echo "No version changes"
-
-
-
-      # ----------------------------------
-      # PUSH BACK TO SAME BRANCH
-      # ----------------------------------
-      git remote set-url origin \
-      "https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
-
-
-      git push origin HEAD:"$SOURCE_BRANCH"
-
-
-      EOF
+     git push origin HEAD:"$SOURCE_BRANCH"
+  
+  
+     EOF
 # ----------------------------------
 # 🛠 BUILD DEBUG APK
 # ----------------------------------
