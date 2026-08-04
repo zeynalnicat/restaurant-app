@@ -28,9 +28,7 @@ bump_version:
   script:
     - |
       bash <<'EOF'
-
       echo "Loading version..."
-
       source version.properties
 
       # ----------------------------------
@@ -46,63 +44,40 @@ bump_version:
         exit 0
       fi
 
-
       # ----------------------------------
       # Get source branch
       # ----------------------------------
       SOURCE_BRANCH="$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
-
       echo "Source branch: $SOURCE_BRANCH"
-
 
       # ----------------------------------
       # Checkout source branch
       # ----------------------------------
       git fetch origin "$SOURCE_BRANCH"
-
       git checkout -B "$SOURCE_BRANCH" "origin/$SOURCE_BRANCH"
-
       git pull origin "$SOURCE_BRANCH"
-
 
       # ----------------------------------
       # VERSION LOGIC
       # ----------------------------------
       if [[ "$SOURCE_BRANCH" =~ ^(major|epic)/ ]]; then
-
         echo "🔴 Major bump"
-
         VERSION_MAJOR=$((VERSION_MAJOR + 1))
         VERSION_MINOR=0
         VERSION_PATCH=0
-
-
       elif [[ "$SOURCE_BRANCH" =~ ^(feature|feat)/ ]]; then
-
         echo "🟡 Minor bump"
-
         VERSION_MINOR=$((VERSION_MINOR + 1))
         VERSION_PATCH=0
-
-
       elif [[ "$SOURCE_BRANCH" =~ ^(bug|fix|enhance|improve)/ ]]; then
-
         echo "🟢 Patch bump"
-
         VERSION_PATCH=$((VERSION_PATCH + 1))
-
-
       else
-
         echo "⚪ No version rule matched"
         exit 0
-
       fi
 
-
-      echo "New version:"
-      echo "$VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH"
-
+      echo "New version: $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH"
 
       # ----------------------------------
       # SAVE VERSION
@@ -111,26 +86,21 @@ bump_version:
         "$VERSION_MAJOR" \
         "$VERSION_MINOR" \
         "$VERSION_PATCH" > version.properties
-  
 
-  
-       git config user.name "CI Bot"
-       git config user.email "ci@bot.com"
-  
-       git add version.properties
-  
-       if git diff --cached --quiet; then
-       echo "Nothing changed"
-       else
-       git commit -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH [skip ci]"
-       fi
-  
-       git remote set-url origin \
-       "https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
-  
+      git config user.name "CI Bot"
+      git config user.email "ci@bot.com"
+
+      git add version.properties
+
+      if git diff --cached --quiet; then
+        echo "Nothing changed"
+      else
+        git commit -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH [skip ci]"
+        git remote set-url origin "https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
         git push origin HEAD:"$SOURCE_BRANCH"
-  
-        EOF
+      fi
+      EOF
+
 # ----------------------------------
 # 🛠 BUILD DEBUG APK
 # ----------------------------------
