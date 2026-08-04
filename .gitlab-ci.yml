@@ -76,7 +76,8 @@ bump_version:
 
       git commit -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH" || echo "No changes to commit"
 
-      git push https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git HEAD:$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+      git remote set-url origin https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git
+      git push origin HEAD:$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
       EOF
 
 # ----------------------------------
