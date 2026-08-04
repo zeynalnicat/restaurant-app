@@ -123,7 +123,7 @@ bump_version:
       # PUSH BACK TO SAME BRANCH
       # ----------------------------------
       git remote set-url origin \
-      "https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+      "https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
 
 
       git push origin HEAD:"$SOURCE_BRANCH"
