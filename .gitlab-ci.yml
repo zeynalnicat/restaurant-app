@@ -15,10 +15,11 @@ bump_version:
   image: alpine:latest
 
   rules:
-    # Run only for MR targeting develop
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"'
-    # Prevent CI bump commits from running again
-    - if: '$CI_COMMIT_MESSAGE =~ /CI: bump/'
+    # Only after merge reaches develop
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE == "push"'
+
+    # Avoid CI bump loop
+    - if: '$CI_COMMIT_MESSAGE =~ /CI: bump version/'
       when: never
 
   before_script:
@@ -26,84 +27,92 @@ bump_version:
 
   script:
     - |
-      bash <<EOF
-      set -e
+      bash <<'EOF'
 
       echo "Loading version..."
       source version.properties
 
-      echo "Source branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
+      echo "Last commit:"
+      git log -1 --pretty=%B
 
-      # -------------------------------
-      # Prevent duplicate CI bumps
-      # -------------------------------
-      if git log --oneline -20 | grep -q "CI: bump"; then
-        echo "Already bumped by CI. Skipping."
-        exit 0
-      fi
+      # ----------------------------------
+      # Find merged branch name
+      # ----------------------------------
+      COMMIT_MESSAGE=$(git log -1 --pretty=%B)
 
-      SOURCE_BRANCH="$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
+      SOURCE_BRANCH=$(echo "$COMMIT_MESSAGE" \
+        | grep -oE "'[^']+'" \
+        | head -1 \
+        | tr -d "'")
 
-      # -------------------------------
+      echo "Merged branch: $SOURCE_BRANCH"
+
+
+      # ----------------------------------
       # VERSION LOGIC
-      # -------------------------------
+      # ----------------------------------
       if [[ "$SOURCE_BRANCH" =~ ^(major|epic)/ ]]; then
+
         echo "🔴 Major bump"
 
         VERSION_MAJOR=$((VERSION_MAJOR + 1))
         VERSION_MINOR=0
         VERSION_PATCH=0
 
+
       elif [[ "$SOURCE_BRANCH" =~ ^(feature|feat)/ ]]; then
+
         echo "🟡 Minor bump"
 
         VERSION_MINOR=$((VERSION_MINOR + 1))
         VERSION_PATCH=0
 
+
       elif [[ "$SOURCE_BRANCH" =~ ^(bug|fix|enhance|improve)/ ]]; then
+
         echo "🟢 Patch bump"
 
         VERSION_PATCH=$((VERSION_PATCH + 1))
 
+
       else
-        echo "⚪ No matching rule → skipping version bump"
+
+        echo "⚪ No version rule matched"
         exit 0
+
       fi
 
-      NEW_VERSION="$VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH"
 
-      echo "New version: $NEW_VERSION"
+      echo "New version:"
+      echo "$VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH"
 
-      # -------------------------------
+
+      # ----------------------------------
       # SAVE VERSION
-      # -------------------------------
+      # ----------------------------------
       echo "VERSION_MAJOR=$VERSION_MAJOR" > version.properties
       echo "VERSION_MINOR=$VERSION_MINOR" >> version.properties
       echo "VERSION_PATCH=$VERSION_PATCH" >> version.properties
 
-      # -------------------------------
-      # COMMIT VERSION
-      # -------------------------------
+
+      # ----------------------------------
+      # COMMIT VERSION CHANGE
+      # ----------------------------------
       git config user.name "CI Bot"
       git config user.email "ci@bot.com"
 
       git add version.properties
 
-      git commit -m "CI: bump version to $NEW_VERSION [skip ci]" || {
-        echo "No changes to commit"
-        exit 0
-      }
+      git commit \
+        -m "CI: bump version to $VERSION_MAJOR.$VERSION_MINOR.$VERSION_PATCH" \
+        || echo "Nothing changed"
 
-      # -------------------------------
-      # PUSH BACK TO MR SOURCE BRANCH
-      # -------------------------------
-      git remote set-url origin https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git
 
-      git fetch origin $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-  
-      git rebase origin/$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-  
-      git push origin HEAD:$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+      git remote set-url origin \
+        "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+
+
+      git push origin HEAD:develop
 
       EOF
 # ----------------------------------
