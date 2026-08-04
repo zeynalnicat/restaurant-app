@@ -99,6 +99,10 @@ bump_version:
       # -------------------------------
       git remote set-url origin https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git
 
+      git fetch origin $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+  
+      git rebase origin/$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+  
       git push origin HEAD:$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
 
       EOF
