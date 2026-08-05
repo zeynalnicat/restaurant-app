@@ -2,6 +2,7 @@ plugins {
     id("greentasty.android.library.compose")
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.paparazzi)
 }
 
 android {
