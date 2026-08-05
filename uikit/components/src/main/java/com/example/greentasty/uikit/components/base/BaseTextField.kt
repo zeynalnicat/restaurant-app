@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -37,6 +38,7 @@ fun BaseTextField(
     label: String,
     placeholder: String = "",
     error: UiText? = null,
+    errorTestTag: String? = null,
     showErrorBorder: Boolean = false,
     subLabel: String? = null,
     textStyle: TextStyle = BaseTheme.style.s14Regular,
@@ -120,7 +122,8 @@ fun BaseTextField(
             BaseText(
                 text = it,
                 style = BaseTheme.style.s12Regular,
-                color = BaseTheme.palette.red400
+                color = BaseTheme.palette.red400,
+                modifier = if (errorTestTag != null) Modifier.testTag(errorTestTag) else Modifier
             )
         }
 

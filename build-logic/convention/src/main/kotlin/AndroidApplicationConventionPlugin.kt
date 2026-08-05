@@ -32,6 +32,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             add("testImplementation", libs.findLibrary("kotlinx-coroutines-test").get())
             add("androidTestImplementation", libs.findLibrary("androidx-junit").get())
             add("androidTestImplementation", libs.findLibrary("androidx-espresso-core").get())
+            add("androidTestImplementation", libs.findLibrary("androidx-test-runner").get())
+            add("androidTestImplementation", libs.findLibrary("androidx-test-rules").get())
         }
     }
 }
