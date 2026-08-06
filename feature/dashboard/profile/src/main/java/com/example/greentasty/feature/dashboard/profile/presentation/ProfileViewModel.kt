@@ -11,17 +11,22 @@ import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileMode
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangeThemeModeUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetCurrentThemeUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetProfileFromLocalUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetProfileUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.GetSelectedLanguageUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.RemoveProfileFromLocalUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.RequestEmailChangeUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveAccountInfoUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveProfileLocallyUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SetLanguageUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SignOutUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.UpdateProfileLocallyUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.VerifyEmailChangeUseCase
 import com.example.validation.util.FieldValidator
 import com.example.validation.util.PasswordValidator
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 import kotlin.time.Duration.Companion.milliseconds
@@ -38,7 +43,11 @@ class ProfileViewModel(
     private val setThemeModeUseCase: ChangeThemeModeUseCase,
     private val requestEmailChangeUseCase: RequestEmailChangeUseCase,
     private val verifyEmailChangeUseCase: VerifyEmailChangeUseCase,
-    private val signOutUseCase: SignOutUseCase
+    private val signOutUseCase: SignOutUseCase,
+    private val saveProfileLocallyUseCase: SaveProfileLocallyUseCase,
+    private val getProfileFromLocalUseCase: GetProfileFromLocalUseCase,
+    private val updateProfileLocallyUseCase: UpdateProfileLocallyUseCase,
+    private val removeProfileFromLocalUseCase: RemoveProfileFromLocalUseCase,
 ) :
     BaseViewModel<ProfileContract.State, ProfileContract.Intent, ProfileContract.Effect>(
         ProfileContract.State()
@@ -96,7 +105,7 @@ class ProfileViewModel(
             }
 
             ProfileContract.Intent.GetProfile -> {
-                getProfile()
+                getProfileFromLocal()
                 setState {
                     copy(
                         newFirstName = profile.firstName,
@@ -170,13 +179,43 @@ class ProfileViewModel(
     }
 
 
+    private suspend fun getProfileFromLocal() {
+        getProfileFromLocalUseCase(Unit).onSuccess { flow ->
+
+            val firstValue = flow.first()
+
+            if (firstValue == null) {
+                getProfile()
+                return@onSuccess
+            }
+
+            flow.collect { profile ->
+                setState {
+                    copy(
+                        profile = profile ?: ProfileModel.EMPTY,
+                        newFirstName = profile?.firstName ?: "",
+                        newLastName = profile?.lastName ?: ""
+                    )
+                }
+            }
+        }.onFailure {
+            getProfile()
+        }
+    }
+
+
     private suspend fun getProfile() {
         if (currentState.profile != ProfileModel.EMPTY) return
         showLoading()
-        getProfileUseCase(Unit).onSuccess {
-            setState { copy(profile = it, isLoading = false) }
-        }
-
+        getProfileUseCase(Unit).fold(
+            onSuccess = { profile ->
+                saveProfileLocallyUseCase(SaveProfileLocallyUseCase.Params(profile))
+                setState { copy(profile = profile, isLoading = false) }
+            },
+            onFailure = {
+                setState { copy(isLoading = false) }
+            }
+        )
         hideLoading()
     }
 
@@ -193,12 +232,15 @@ class ProfileViewModel(
                 currentState.newPassword,
                 currentState.confirmPassword
             )
-        ).onSuccess {
-            showSuccess(Strings.profile_update_success.ui())
-            setState { copy(oldPassword = "", newPassword = "", confirmPassword = "") }
-        }.onFailure {
-            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
-        }
+        ).fold(
+            onSuccess = {
+                showSuccess(Strings.profile_update_success.ui())
+                setState { copy(oldPassword = "", newPassword = "", confirmPassword = "") }
+            },
+            onFailure = {
+                showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+            }
+        )
         hideLoading()
     }
 
@@ -223,21 +265,46 @@ class ProfileViewModel(
                 currentState.newLastName.ifEmpty { currentState.profile.lastName },
                 currentState.newProfileUri
             )
-        ).onSuccess {
-            showSuccess(Strings.profile_update_success.ui())
-            setState {
-                copy(
-                    profile = profile.copy(
+        ).fold(
+            onSuccess = {
 
-                        firstName = currentState.newFirstName.ifEmpty { profile.firstName },
-                        lastName = currentState.newLastName.ifEmpty { profile.lastName },
-                        profileUri = currentState.newProfileUri ?: profile.profileUri
+                showSuccess(Strings.profile_update_success.ui())
+
+                if (currentState.newProfileUri != null) {
+                    setState {
+                        copy(
+                            profile = ProfileModel.EMPTY
+                        )
+                    }
+                    getProfile()
+                    return@fold
+                }
+
+
+                updateProfileLocallyUseCase(
+                    UpdateProfileLocallyUseCase.Params(
+                        currentState.profile.copy(
+                            firstName = currentState.newFirstName.ifEmpty { currentState.profile.firstName },
+                            lastName = currentState.newLastName.ifEmpty { currentState.profile.lastName },
+                            profileUri =currentState.profile.profileUri
+                        )
                     )
                 )
+
+                setState {
+                    copy(
+                        profile = profile.copy(
+                            firstName = currentState.newFirstName.ifEmpty { profile.firstName },
+                            lastName = currentState.newLastName.ifEmpty { profile.lastName },
+                            profileUri = currentState.newProfileUri ?: profile.profileUri
+                        )
+                    )
+                }
+            },
+            onFailure = {
+                showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
             }
-        }.onFailure {
-            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
-        }
+        )
 
         hideLoading()
 
@@ -246,11 +313,15 @@ class ProfileViewModel(
 
     private suspend fun signOut() {
         showLoading()
-        signOutUseCase(Unit).onSuccess {
-            sendEffect(ProfileContract.Effect.NavigateToLogin)
-        }.onFailure {
-            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
-        }
+        signOutUseCase(Unit).fold(
+            onSuccess = {
+                removeProfileFromLocalUseCase(RemoveProfileFromLocalUseCase.Params(currentState.profile))
+                sendEffect(ProfileContract.Effect.NavigateToLogin)
+            },
+            onFailure = {
+                showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+            }
+        )
         hideLoading()
     }
 
@@ -329,12 +400,15 @@ class ProfileViewModel(
                 currentState.newEmail,
                 currentState.code
             )
-        ).onSuccess {
-            showSuccess(UiText.StringResource(Strings.profile_email_change_success))
-            signOut()
-        }.onFailure {
-            showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
-        }
+        ).fold(
+            onSuccess = {
+                showSuccess(UiText.StringResource(Strings.profile_email_change_success))
+                signOut()
+            },
+            onFailure = {
+                showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
+            }
+        )
         hideLoading()
 
     }

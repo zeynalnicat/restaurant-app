@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.profile.data.network
+package com.example.greentasty.feature.dashboard.profile.data.network.remote
 
 import com.example.greentasty.core.common.ApiResponseWrapper
 import com.example.greentasty.core.common.model.ApiError
@@ -21,7 +21,6 @@ import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.isSuccess
 import org.koin.core.annotation.Single
-
 
 @Single
 class ProfileApi(
