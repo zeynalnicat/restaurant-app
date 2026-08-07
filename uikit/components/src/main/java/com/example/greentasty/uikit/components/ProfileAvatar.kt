@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,8 +38,9 @@ fun ProfileAvatar(
     textStyle: TextStyle = BaseTheme.style.s18SemiBold
 ) {
 
+    var imageLoadFailed by remember(uri) { mutableStateOf(false) }
 
-    if (!uri.isNullOrEmpty()) {
+    if (!uri.isNullOrEmpty() && !imageLoadFailed) {
         Box(
             modifier = Modifier
                 .size(size)
@@ -49,7 +53,10 @@ fun ProfileAvatar(
                 modifier = Modifier
                     .size(size)
                     .clip(CircleShape),
-                contentScale = ContentScale.Crop
+                contentScale = ContentScale.Crop,
+                onError = {
+                    imageLoadFailed = true
+                }
             )
         }
     } else if (!fullName.isNullOrEmpty()) {

@@ -5,17 +5,22 @@ import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.network.BaseRepository
+import com.example.greentasty.feature.dashboard.profile.data.mapper.toEntity
 import com.example.greentasty.feature.dashboard.profile.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.profile.data.model.ProfileResponseModel
-import com.example.greentasty.feature.dashboard.profile.data.network.ProfileApi
+import com.example.greentasty.feature.dashboard.profile.data.network.local.ProfileDao
+import com.example.greentasty.feature.dashboard.profile.data.network.remote.ProfileApi
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.model.RequestEmailChangeModel
 import com.example.greentasty.feature.dashboard.profile.domain.repository.ProfileRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import org.koin.core.annotation.Single
 
 @Single
 class ProfileRepositoryImpl(
     private val profileApi: ProfileApi,
+    private val profileDao: ProfileDao,
     private val secureTokenStorage: SecureTokenStorage,
 ) : BaseRepository(), ProfileRepository {
 
@@ -119,6 +124,30 @@ class ProfileRepositoryImpl(
                     response.data
                 }
             }
+        }
+    }
+
+    override suspend fun saveProfileLocally(profile: ProfileModel): Result<Unit> {
+        return safeResult {
+            profileDao.insertProfile(profile.toEntity())
+        }
+    }
+
+    override suspend fun getProfileFromLocal(): Result<Flow<ProfileModel?>> {
+        return safeResult {
+            profileDao.getProfile().map { it?.toModel() }
+        }
+    }
+
+    override suspend fun updateProfileLocally(profile: ProfileModel): Result<Unit> {
+        return safeResult {
+            profileDao.updateProfile(profile.toEntity())
+        }
+    }
+
+    override suspend fun removeProfileFromLocal(): Result<Unit> {
+        return safeResult {
+            profileDao.deleteProfile()
         }
     }
 }
