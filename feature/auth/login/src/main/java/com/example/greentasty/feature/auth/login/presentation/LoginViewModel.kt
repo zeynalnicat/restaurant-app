@@ -6,6 +6,7 @@ import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.ui
+import com.example.greentasty.feature.auth.login.domain.LoginError
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginAsGuestUseCase
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginUseCase
 import com.example.greentasty.feature.auth.login.domain.usecase.LoginWithGoogleUseCase
@@ -56,9 +57,11 @@ class LoginViewModel(
             LoginContract.Intent.LoginAsGuest -> {
                 loginAsGuest()
             }
+
             LoginContract.Intent.LoginWithGoogle -> {
                 sendEffect(LoginContract.Effect.LaunchGoogleLogin)
             }
+
             is LoginContract.Intent.GoogleTokenReceived -> {
                 loginWithGoogle(intent.token)
             }
@@ -108,80 +111,24 @@ class LoginViewModel(
                 )
             }
         }.onFailure { error ->
-            Log.d("exception", "about to log error")
-            Log.e("exception", error.toString())
             when (error) {
-                is AppException.HttpException -> {
+                is LoginError.AccountNotVerified ->
+                    sendEffect(LoginContract.Effect.NavigateToVerifyEmail(currentState.email))
 
-                    if(error.codeText == "ACCOUNT_NOT_VERIFIED"){
-                        sendEffect(LoginContract.Effect.NavigateToVerifyEmail(currentState.email))
-                        return
-                    }
-
-                    when {
-                        error.isInvalidEmail || error.isForbidden -> {
-                            setState {
-                                copy(
-                                    emailFieldError = error.errorBody?.let { UiText.DynamicString(it) }
-                                        ?: AppErrors.INVALID_EMAIL,
-                                    isLoading = false
-                                )
-                            }
-                        }
-
-                        error.isUnauthorized -> {
-                            if (error.identifier == "INVALID_CREDENTIALS") {
-                                setState {
-                                    copy(
-                                        emailFieldError = error.errorBody?.let {
-                                            UiText.DynamicString(
-                                                it
-                                            )
-                                        } ?: AppErrors.incorrectEmailOrPassword,
-                                        passwordFieldError = error.errorBody?.let {
-                                            UiText.DynamicString(
-                                                it
-                                            )
-                                        } ?: AppErrors.incorrectEmailOrPassword,
-                                        isLoading = false
-                                    )
-                                }
-                            }
-
-                            else {
-                                setState {
-                                    copy(
-                                        errorMessage = error.errorBody?.let { UiText.DynamicString(it) },
-                                        isLoading = false
-                                    )
-                                }
-                            }
-                        }
-
-                        else -> {
-                            setState {
-                                copy(
-                                    errorMessage = error.errorBody?.let { UiText.DynamicString(it) }
-                                        ?: AppErrors.UNKNOWN_ERROR,
-                                    isLoading = false
-                                )
-                            }
-                        }
-                    }
-                }
-
-                else -> {
+                is LoginError.InvalidCredentials ->
                     setState {
                         copy(
-                            errorMessage = error.message?.let { UiText.DynamicString(it) }
-                                ?: AppErrors.UNKNOWN_ERROR,
-                            isLoading = false
+                            emailFieldError = AppErrors.incorrectEmailOrPassword,
+                            passwordFieldError = AppErrors.incorrectEmailOrPassword
                         )
                     }
-                }
+
+                is LoginError.InvalidEmail, is LoginError.Forbidden ->
+                    setState { copy(emailFieldError = AppErrors.INVALID_EMAIL) }
+
+                is LoginError.Unknown ->
+                    setState { copy(errorMessage = error.message?.ui() ?: AppErrors.UNKNOWN_ERROR) }
             }
-
-
         }
         hideLoading()
 

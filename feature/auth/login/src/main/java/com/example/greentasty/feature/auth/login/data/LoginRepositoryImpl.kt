@@ -10,6 +10,7 @@ import com.example.greentasty.core.database.UserPreferencesDataSource
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.core.network.clearTokens
 import com.example.greentasty.feature.auth.login.data.network.LoginApi
+import com.example.greentasty.feature.auth.login.domain.LoginError
 import com.example.greentasty.feature.auth.login.domain.LoginRepository
 import io.ktor.client.HttpClient
 import org.koin.core.annotation.Single
@@ -34,7 +35,7 @@ class LoginRepositoryImpl(
                         identifier = response.identifier,
                         codeText = response.code,
 
-                    )
+                        )
                 }
 
                 is NetworkResult.Success -> {
@@ -71,6 +72,11 @@ class LoginRepositoryImpl(
                 userPreferencesDataSource.setWaiterUsername(null)
                 userPreferencesDataSource.setWaiterLocationId(null)
                 userPreferencesDataSource.setLocationAddress(null)
+            }
+        }.mapError { throwable ->
+            when (throwable) {
+                is AppException.HttpException -> throwable.toLoginError()
+                else -> LoginError.Unknown(throwable.message)
             }
         }
     }
@@ -129,3 +135,17 @@ class LoginRepositoryImpl(
         }
     }
 }
+
+// Helpers
+private fun AppException.HttpException.toLoginError(): LoginError = when {
+    codeText == "ACCOUNT_NOT_VERIFIED" -> LoginError.AccountNotVerified
+    identifier == "INVALID_CREDENTIALS" -> LoginError.InvalidCredentials
+    isInvalidEmail || isForbidden -> LoginError.InvalidEmail
+    else -> LoginError.Unknown(errorBody)
+}
+
+inline fun <T> Result<T>.mapError(transform: (Throwable) -> Throwable): Result<T> =
+    fold(
+        onSuccess = { Result.success(it) },
+        onFailure = { Result.failure(transform(it)) }
+    )
