@@ -2,13 +2,16 @@ package com.example.greentasty.feature.dashboard.reservations.data.repository
 
 import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.model.NetworkResult
+import com.example.greentasty.core.database.data.network.ReservationDao
 import com.example.greentasty.core.network.BaseRepository
+import com.example.greentasty.feature.dashboard.reservations.data.mapper.toEntity
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toModel
 import com.example.greentasty.feature.dashboard.reservations.data.mapper.toRequestDto
+import com.example.greentasty.feature.dashboard.reservations.data.mapper.toWaiterModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateOrderRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.CreateReservationRequestDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.EditReservationRequestDto
-import com.example.greentasty.feature.dashboard.reservations.data.network.ReservationsApi
+import com.example.greentasty.feature.dashboard.reservations.data.network.remote.ReservationsApi
 import com.example.greentasty.feature.dashboard.reservations.domain.model.AnonymousFeedbackQrModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.CustomerModel
 import com.example.greentasty.feature.dashboard.reservations.domain.model.OrderDishModel
@@ -24,7 +27,9 @@ import org.koin.core.annotation.Single
 @Single
 class ReservationsRepositoryImpl(
     private val reservationsApi: ReservationsApi,
+    private val reservationDao: ReservationDao,
 ) : BaseRepository(), ReservationsRepository {
+
 
     override suspend fun getUserReservations(): Result<List<UserReservationModel>> {
         return safeResult {
@@ -289,6 +294,37 @@ class ReservationsRepositoryImpl(
 
                 is NetworkResult.Success -> Unit
             }
+        }
+    }
+
+    override suspend fun saveReservationsLocally(reservations: List<UserReservationModel>): Result<Unit> {
+        return safeResult {
+            reservationDao.insertReservation(reservations.map { it.toEntity() })
+        }
+
+    }
+
+    override suspend fun saveWaiterReservationsLocally(reservations: List<WaiterReservationModel>): Result<Unit> {
+        return safeResult {
+            reservationDao.insertReservation(reservations.map { it.toEntity() })
+        }
+    }
+
+    override suspend fun getWaiterReservationsFromLocal(): Result<List<WaiterReservationModel>> {
+        return safeResult {
+            reservationDao.getAllReservations().map { it.toWaiterModel() }
+        }
+    }
+
+    override suspend fun getReservationsFromLocal(): Result<List<UserReservationModel>> {
+        return safeResult {
+            reservationDao.getAllReservations().map { it.toModel() }
+        }
+    }
+
+    override suspend fun removeReservationsFromLocal(): Result<Unit> {
+        return safeResult {
+            reservationDao.deleteAllReservations()
         }
     }
 

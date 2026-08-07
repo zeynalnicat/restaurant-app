@@ -4,6 +4,7 @@ import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.database.SecureTokenStorage
+import com.example.greentasty.core.database.data.network.ReservationDao
 import com.example.greentasty.core.network.BaseRepository
 import com.example.greentasty.feature.dashboard.profile.data.mapper.toEntity
 import com.example.greentasty.feature.dashboard.profile.data.mapper.toModel
@@ -21,6 +22,7 @@ import org.koin.core.annotation.Single
 class ProfileRepositoryImpl(
     private val profileApi: ProfileApi,
     private val profileDao: ProfileDao,
+    private val reservationDao: ReservationDao,
     private val secureTokenStorage: SecureTokenStorage,
 ) : BaseRepository(), ProfileRepository {
 
@@ -86,6 +88,7 @@ class ProfileRepositoryImpl(
                 profileApi.signOut()
             } finally {
                 secureTokenStorage.clear()
+                reservationDao.deleteAllReservations()
             }
         }
     }

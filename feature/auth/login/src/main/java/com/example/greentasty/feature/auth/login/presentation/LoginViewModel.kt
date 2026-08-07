@@ -1,7 +1,5 @@
 package com.example.greentasty.feature.auth.login.presentation
 
-import android.util.Log
-import com.example.greentasty.core.common.AppException
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
@@ -127,7 +125,7 @@ class LoginViewModel(
                     setState { copy(emailFieldError = AppErrors.INVALID_EMAIL) }
 
                 is LoginError.Unknown ->
-                    setState { copy(errorMessage = error.message?.ui() ?: AppErrors.UNKNOWN_ERROR) }
+                    setState { copy(errorMessage = error.message?.ui() ?: AppErrors.UNKNOWN_ERROR, isLoading = false) }
             }
         }
         hideLoading()
