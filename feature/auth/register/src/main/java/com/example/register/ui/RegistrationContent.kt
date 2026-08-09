@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.ImeAction
@@ -80,9 +81,10 @@ fun RegistrationContent(
             onValueChange = { handleIntent(RegistrationContract.Event.FirstNameChanged(it)) },
             label = stringResource(Strings.auth_register_first_name_label),
             error = state.firstNameError?.ui(),
+            errorTestTag = "firstNameFieldError",
             placeholder = stringResource(Strings.auth_register_first_name_hint),
             subLabel = stringResource(Strings.auth_register_first_name_placeholder),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("firstNameField"),
         )
 
         Spacer(BaseTheme.dimens.dp8)
@@ -92,9 +94,10 @@ fun RegistrationContent(
             onValueChange = { handleIntent(RegistrationContract.Event.LastNameChanged(it)) },
             label = stringResource(Strings.auth_register_last_name_label),
             error = state.lastNameError?.ui(),
+            errorTestTag = "lastNameFieldError",
             placeholder = stringResource(Strings.auth_register_last_name_hint),
             subLabel = stringResource(Strings.auth_register_last_name_placeholder),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("lastNameField"),
         )
 
         Spacer(Modifier.height(8.dp))
@@ -104,18 +107,20 @@ fun RegistrationContent(
             onValueChange = { handleIntent(RegistrationContract.Event.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
             error = state.emailError,
+            errorTestTag = "emailFieldError",
             placeholder = stringResource(Strings.auth_login_email_hint),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email,
                 imeAction = ImeAction.Next
             ),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("emailField"),
         )
 
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
+            modifier = Modifier.testTag("passwordField"),
             value = state.password,
             onValueChange = { handleIntent(RegistrationContract.Event.PasswordChanged(it)) },
             passwordStrength = state.passwordStrength,
@@ -137,6 +142,7 @@ fun RegistrationContent(
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
+            modifier = Modifier.testTag("confirmPasswordField"),
             value = state.confirmPassword,
             onValueChange = { handleIntent(RegistrationContract.Event.ConfirmPasswordChanged(it)) },
             label = stringResource(Strings.auth_register_confirm_password_label),
@@ -176,7 +182,7 @@ fun RegistrationContent(
             contentAlignment = Alignment.Center
         ) {
             if (state.isCaptchaLoading) {
-                CircularProgressIndicator(modifier = Modifier.size(BaseTheme.dimens.dp32))
+                CircularProgressIndicator(modifier = Modifier.size(BaseTheme.dimens.dp32).testTag("captchaLoadingIndicator"))
             } else {
                 captchaBitmap?.let { bitmap ->
                     Image(
@@ -205,15 +211,16 @@ fun RegistrationContent(
             onValueChange = { handleIntent(RegistrationContract.Event.CaptchaAnswerChanged(it)) },
             label = stringResource(Strings.auth_register_captcha_label),
             error = state.captchaError,
+            errorTestTag = "captchaFieldError",
             placeholder = stringResource(Strings.auth_register_captcha_placeholder),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("captchaAnswerField"),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done)
         )
 
         Spacer(BaseTheme.dimens.dp16)
 
         BaseButton(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("registerButton"),
             text = stringResource(Strings.auth_register_title),
             enabled = state.isFormValid,
             onClick = { handleIntent(RegistrationContract.Event.OnCreateAccountClicked) },

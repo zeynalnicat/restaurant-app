@@ -2,6 +2,7 @@ plugins {
     id("greentasty.android.library.compose")
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.paparazzi)
 }
 
 android {
@@ -33,11 +34,6 @@ dependencies {
     implementation(libs.koin.annotations)
     implementation(libs.androidx.navigation.runtime.ktx)
     ksp(libs.koin.ksp.compiler)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.turbine)
-    testImplementation(libs.kotlinx.coroutines.test)
 
     implementation(libs.play.services.auth.v2120)
 }

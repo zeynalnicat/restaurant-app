@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -70,7 +71,7 @@ fun LoginContent(
         state.errorMessage?.let {
             ErrorMessageContainer(
                 message = it,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().testTag("errorMessageContainer")
             )
         }
 
@@ -108,13 +109,14 @@ fun LoginContent(
         Spacer(BaseTheme.dimens.dp16)
 
         BaseTextField(
+            modifier = Modifier.fillMaxWidth().testTag("emailField"),
             value = state.email,
             error = state.emailFieldError,
+            errorTestTag = "emailFieldError",
             showErrorBorder = state.emailFieldError != null,
             onValueChange = { postIntent(LoginContract.Intent.EmailChanged(it)) },
             label = stringResource(Strings.auth_common_email),
             subLabel = stringResource(Strings.auth_login_email_placeholder),
-            modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
             placeholder = stringResource(Strings.auth_login_email_hint)
 
@@ -123,8 +125,10 @@ fun LoginContent(
         Spacer(BaseTheme.dimens.dp8)
 
         PasswordTextField(
+            modifier = Modifier.testTag("passwordField"),
             showErrorBorder = state.passwordFieldError != null,
             error = state.passwordFieldError?.asString(),
+            errorTestTag = "passwordFieldError",
             value = state.password,
             onValueChange = { postIntent(LoginContract.Intent.PasswordChanged(it)) },
             imeAction = ImeAction.Done
@@ -142,9 +146,9 @@ fun LoginContent(
         Spacer(BaseTheme.dimens.dp24)
 
         BaseButton(
+            modifier = Modifier.fillMaxWidth().testTag("loginButton"),
             isLoading = state.isLoading,
             enabled = state.emailFieldError != AppErrors.INVALID_EMAIL && (state.email.isNotEmpty() && state.password.isNotEmpty()),
-            modifier = Modifier.fillMaxWidth(),
             text = stringResource(Strings.auth_login_title),
             onClick = {
                 postIntent(LoginContract.Intent.Login)
