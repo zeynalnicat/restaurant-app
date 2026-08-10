@@ -16,7 +16,6 @@ import com.example.greentasty.core.common.ui
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.reservations.domain.model.ReservationStatus
 import com.example.greentasty.feature.dashboard.reservations.domain.model.TimeSlotModel
-import com.example.greentasty.feature.dashboard.reservations.domain.repository.ReservationsRepository
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CancelReservationUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CreateOrderUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.CreateReservationUseCase
@@ -26,6 +25,9 @@ import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetA
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetOrderDetailUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetReservationsUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetTablesUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.GetWaiterReservationsUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SaveUserReservationsLocallyUseCase
+import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SaveWaiterReservationsLocallyUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SearchCustomersUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.SearchDishUseCase
 import com.example.greentasty.feature.dashboard.reservations.domain.usecase.UpdateOrderUseCase
@@ -51,7 +53,6 @@ class ReservationsViewModel(
     private val getReservationsUseCase: GetReservationsUseCase,
     private val getAvailableTimesUseCase: GetAvailableTimesUseCase,
     private val getTablesUseCase: GetTablesUseCase,
-    private val reservationsRepository: ReservationsRepository,
     private val searchCustomersUseCase: SearchCustomersUseCase,
     private val createReservationUseCase: CreateReservationUseCase,
     private val cancelReservationUseCase: CancelReservationUseCase,
@@ -61,6 +62,9 @@ class ReservationsViewModel(
     private val searchDishUseCase: SearchDishUseCase,
     private val getOrderDetailUseCase: GetOrderDetailUseCase,
     private val updateOrderUseCase: UpdateOrderUseCase,
+    private val saveReservationsLocallyUseCase: SaveUserReservationsLocallyUseCase,
+    private val saveWaiterReservationsLocallyUseCase: SaveWaiterReservationsLocallyUseCase,
+    private val getWaiterReservationsUseCase: GetWaiterReservationsUseCase,
     private val sessionManager: SessionManager,
 ) : BaseViewModel<ReservationsContract.State, ReservationsContract.Intent, ReservationsContract.Effect>(
     ReservationsContract.State(
@@ -409,10 +413,12 @@ class ReservationsViewModel(
     }
 
     private suspend fun fetchWaiterReservations() {
-        reservationsRepository.getWaiterReservations(
-            date = currentState.selectedDate,
-            timeSlotId = currentState.selectedTimeSlot?.id,
-            tableId = currentState.selectedTable?.id
+        getWaiterReservationsUseCase(
+            GetWaiterReservationsUseCase.Params(
+                date = currentState.selectedDate,
+                timeSlotId = currentState.selectedTimeSlot?.id,
+                tableId = currentState.selectedTable?.id,
+            )
         ).onSuccess { waiterList ->
             setState {
                 copy(
@@ -426,7 +432,13 @@ class ReservationsViewModel(
                     hasLoadedReservations = true,
                     isLoading = false
                 )
+
             }
+            saveWaiterReservationsLocallyUseCase(
+                SaveWaiterReservationsLocallyUseCase.Params(
+                    waiterList
+                )
+            )
         }.onFailure {
             setState { copy(hasLoadedReservations = true, isLoading = false) }
             it.printStackTrace()
@@ -442,6 +454,7 @@ class ReservationsViewModel(
                     isLoading = false
                 )
             }
+            saveReservationsLocallyUseCase(SaveUserReservationsLocallyUseCase.Params(userList))
         }.onFailure {
             setState { copy(hasLoadedReservations = true, isLoading = false) }
             it.printStackTrace()
@@ -479,8 +492,10 @@ class ReservationsViewModel(
                         locationAddress = session.locationAddress
                     )
                 }
-                if (session.isAuthorized && !currentState.hasLoadedReservations) {
-                    getReservations()
+                if (session.isAuthorized) {
+                    if (!currentState.hasLoadedReservations) {
+                        getReservations()
+                    }
                 } else {
                     setState { copy(reservations = emptyList(), hasLoadedReservations = false) }
                 }

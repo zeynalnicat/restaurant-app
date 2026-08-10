@@ -2,6 +2,7 @@ package com.example.greentasty.feature.dashboard.reservations.data.mapper
 
 import com.example.greentasty.feature.dashboard.reservations.data.model.AnonymousFeedbackQrResponseDto
 import com.example.greentasty.feature.dashboard.reservations.data.model.AvailableActions
+import com.example.greentasty.core.database.data.model.ReservationEntity
 import com.example.greentasty.feature.dashboard.reservations.data.model.Status
 import com.example.greentasty.feature.dashboard.reservations.data.model.UserReservationsResponseModel
 import com.example.greentasty.feature.dashboard.reservations.data.model.WaiterReservationDto
@@ -112,5 +113,94 @@ fun AnonymousFeedbackQrResponseDto.toModel(): AnonymousFeedbackQrModel {
     return AnonymousFeedbackQrModel(
         reservationId = this.reservationId.orEmpty(),
         feedbackUrl = this.feedbackUrl.orEmpty()
+    )
+}
+
+fun ReservationEntity.toModel(): UserReservationModel {
+    return UserReservationModel(
+        reservationId = this.id,
+        locationName = this.locationName,
+        date = this.date,
+        timeFrom = this.timeFrom,
+        timeTo = this.timeTo,
+        guests = this.guests,
+        tableNumber = this.tableNumber,
+        status = when (this.status) {
+            "RESERVED" -> ReservationStatus.RESERVED
+            "CANCELLED" -> ReservationStatus.CANCELLED
+            "COMPLETED" -> ReservationStatus.COMPLETED
+            "IN_PROGRESS" -> ReservationStatus.IN_PROGRESS
+            "FINISHED" -> ReservationStatus.FINISHED
+            else -> ReservationStatus.UNKNOWN
+        },
+        locationId = "",
+        availableActions = emptyList(),
+        canPreOrder = false,
+        hasPreOrder = false
+    )
+
+}
+
+fun UserReservationModel.toEntity(): ReservationEntity {
+    return ReservationEntity(
+        id = this.reservationId,
+        locationName = this.locationName,
+        date = this.date,
+        timeFrom = this.timeFrom,
+        timeTo = this.timeTo,
+        guests = this.guests,
+        tableNumber = this.tableNumber,
+        status = this.status.toTitle(),
+    )
+}
+
+
+fun ReservationStatus.toTitle(): String {
+    return when (this) {
+        ReservationStatus.RESERVED -> "RESERVED"
+        ReservationStatus.CANCELLED -> "CANCELLED"
+        ReservationStatus.COMPLETED -> "COMPLETED"
+        ReservationStatus.IN_PROGRESS -> "IN_PROGRESS"
+        ReservationStatus.FINISHED -> "FINISHED"
+        else -> "UNKNOWN"
+    }
+}
+
+fun ReservationEntity.toWaiterModel(): WaiterReservationModel {
+    return WaiterReservationModel(
+        reservationId = this.id,
+        locationAddress = this.locationName,
+        date = this.date,
+        locationId = "",
+        preOrdersCount = 0,
+        hasPreOrders = false,
+        timeSlot = TimeSlotModel("", this.timeFrom, this.timeTo),
+        clientId = null,
+        clientName = this.clientName,
+        clientSurname = this.clientSurname,
+        clientRole = null,
+        guestType = this.guestType,
+        visitorNumber = null,
+        guestsCount = this.guests,
+        tableNumber = this.tableNumber,
+        status = this.status.toStatusDomain(),
+        availableActions = emptyList()
+    )
+}
+
+
+fun WaiterReservationModel.toEntity(): ReservationEntity {
+    return ReservationEntity(
+        id = this.reservationId,
+        locationName = this.locationAddress,
+        date = this.date,
+        timeFrom = this.timeSlot.from,
+        timeTo = this.timeSlot.to,
+        guests = this.guestsCount,
+        tableNumber = this.tableNumber,
+        status = this.status.toTitle(),
+        guestType = this.guestType ?: "",
+        clientName = this.clientName ?: "",
+        clientSurname = this.clientSurname ?: ""
     )
 }

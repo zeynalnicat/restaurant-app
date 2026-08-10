@@ -9,7 +9,10 @@ import org.koin.core.annotation.Factory
 class GetReservationsUseCase(private val repository: ReservationsRepository) :
     BaseUseCase<Unit, Result<List<UserReservationModel>>>() {
     override suspend fun execute(params: Unit): Result<List<UserReservationModel>> {
-        return repository.getUserReservations()
+        return repository.getUserReservations().fold(
+            onSuccess = { Result.success(it) },
+            onFailure = { repository.getReservationsFromLocal() }
+        )
     }
 
 

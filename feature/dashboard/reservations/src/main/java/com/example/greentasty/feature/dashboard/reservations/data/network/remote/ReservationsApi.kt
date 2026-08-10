@@ -1,4 +1,4 @@
-package com.example.greentasty.feature.dashboard.reservations.data.network
+package com.example.greentasty.feature.dashboard.reservations.data.network.remote
 
 import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.core.network.constants.ApiConstants

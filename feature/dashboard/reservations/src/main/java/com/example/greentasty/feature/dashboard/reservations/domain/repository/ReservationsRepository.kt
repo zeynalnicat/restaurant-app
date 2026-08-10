@@ -46,15 +46,15 @@ interface ReservationsRepository {
         date: String,
         timeSlotId: String,
         guestCount: Int,
-    ):Result<UserReservationModel>
+    ): Result<UserReservationModel>
 
     suspend fun createOrder(
         reservationId: String,
         items: List<OrderDishModel>,
-    ):Result<Unit>
+    ): Result<Unit>
 
     suspend fun searchDish(
-        locationId:String,
+        locationId: String,
         query: String
     ): Result<List<OrderDishModel>>
 
@@ -65,5 +65,16 @@ interface ReservationsRepository {
     suspend fun updateOrder(
         reservationId: String,
         items: List<OrderDishModel>,
-    ):Result<Unit>
+    ): Result<Unit>
+
+    suspend fun saveReservationsLocally(reservations: List<UserReservationModel>): Result<Unit>
+
+    suspend fun saveWaiterReservationsLocally(reservations: List<WaiterReservationModel>): Result<Unit>
+
+    suspend fun getWaiterReservationsFromLocal(): Result<List<WaiterReservationModel>>
+
+
+    suspend fun getReservationsFromLocal(): Result<List<UserReservationModel>>
+
+    suspend fun removeReservationsFromLocal(): Result<Unit>
 }
