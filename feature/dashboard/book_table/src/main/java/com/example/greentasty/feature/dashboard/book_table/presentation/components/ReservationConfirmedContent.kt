@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -157,7 +158,9 @@ fun ReservationConfirmedContent(
             onClick = {
                 onEdit(reservation.reservationId)
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("editReservationButton")
         )
 
         Spacer(modifier = Modifier.height(BaseTheme.dimens.dp8))
@@ -168,7 +171,9 @@ fun ReservationConfirmedContent(
                 onCancel(reservation.reservationId)
             },
             style = ButtonStyle.Secondary,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("cancelReservationButton")
         )
     }
 }

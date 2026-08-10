@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import com.example.greentasty.core.common.constants.Strings
@@ -139,9 +140,12 @@ fun AccountInfoSection(
                 postIntent(ProfileContract.Intent.FirstNameChanged(it))
             },
             error = state.firstNameError.ifEmpty { null },
+            errorTestTag = "firstNameFieldError",
             label = stringResource(Strings.auth_register_first_name_label),
             subLabel = stringResource(Strings.profile_first_name_example),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("firstNameField")
         )
 
         Spacer(BaseTheme.dimens.dp8)
@@ -152,10 +156,12 @@ fun AccountInfoSection(
                 postIntent(ProfileContract.Intent.LastNameChanged(it))
             },
             error = state.lastNameError.ifEmpty { null },
+            errorTestTag = "lastNameFieldError",
             label = stringResource(Strings.auth_register_last_name_label),
             subLabel = stringResource(Strings.profile_last_name_example),
-            modifier = Modifier.fillMaxWidth()
-
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("lastNameField")
         )
 
         Spacer(BaseTheme.dimens.dp16)
@@ -165,7 +171,9 @@ fun AccountInfoSection(
             onClick = {
                 postIntent(ProfileContract.Intent.SaveProfile)
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("saveProfileButton")
         )
 
 

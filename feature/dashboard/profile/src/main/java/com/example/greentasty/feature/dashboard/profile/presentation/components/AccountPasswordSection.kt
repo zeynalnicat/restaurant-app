@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import com.example.greentasty.core.common.constants.Strings
@@ -41,7 +42,9 @@ fun AccountPasswordSection(
         state.errorMessage.ifEmpty { null }?.let {
             ErrorMessageContainer(
                 message = state.errorMessage,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("passwordErrorMessage")
             )
 
             Spacer(height = BaseTheme.dimens.dp12)
@@ -58,6 +61,7 @@ fun AccountPasswordSection(
             onValueChange = {
                 postIntent(ProfileContract.Intent.OldPasswordChanged(it))
             },
+            modifier = Modifier.testTag("oldPasswordField")
         )
 
 
@@ -81,7 +85,8 @@ fun AccountPasswordSection(
                         dotColor = strength.color
                     )
                 }
-            }
+            },
+            modifier = Modifier.testTag("newPasswordField")
         )
 
         if (state.passwordStrength != PasswordStrength.Strong) {
@@ -101,6 +106,7 @@ fun AccountPasswordSection(
             onValueChange = {
                 postIntent(ProfileContract.Intent.ConfirmPasswordChanged(it))
             },
+            modifier = Modifier.testTag("confirmPasswordField")
         )
 
         if (state.passwordStrength != PasswordStrength.Strong) {
@@ -122,7 +128,9 @@ fun AccountPasswordSection(
             onClick = {
                 postIntent(ProfileContract.Intent.SavePassword)
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("savePasswordButton")
         )
 
 
