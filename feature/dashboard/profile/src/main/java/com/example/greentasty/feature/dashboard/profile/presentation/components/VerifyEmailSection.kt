@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.feature.dashboard.profile.presentation.ChangeEmailStep
@@ -39,7 +40,9 @@ fun VerifyEmailSection(
         Spacer(BaseTheme.dimens.dp12)
 
         BaseTextField(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("verificationCodeField"),
             value = state.code,
             onValueChange = {
                 postIntent(ProfileContract.Intent.ChangeCode(it))
@@ -56,7 +59,8 @@ fun VerifyEmailSection(
                     Strings.profile_not_received_with_resend,
                     state.resendAfterSeconds
                 ),
-                style = BaseTheme.style.s12Regular
+                style = BaseTheme.style.s12Regular,
+                modifier = Modifier.testTag("resendCountdown")
             )
         } else {
             Row(
@@ -85,7 +89,9 @@ fun VerifyEmailSection(
             onClick = {
                 postIntent(ProfileContract.Intent.SubmitEmailChange)
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("saveEmailButton")
         )
 
         Spacer(BaseTheme.dimens.dp8)
@@ -96,7 +102,9 @@ fun VerifyEmailSection(
             onClick = {
                 postIntent(ProfileContract.Intent.EnterStep(ChangeEmailStep.EnterEmail))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("backButton")
         )
     }
 }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -55,7 +56,9 @@ fun EnterEmailSection(
             error = state.changeEmailError?.ui(),
             placeholder = stringResource(Strings.profile_enter_email),
             label = stringResource(Strings.profile_new_email),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("newEmailField"),
             subLabel = stringResource(Strings.auth_login_email_placeholder)
         )
 
@@ -66,7 +69,9 @@ fun EnterEmailSection(
             onClick = {
                 postIntent(ProfileContract.Intent.RequestEmailChange)
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("sendCodeButton")
         )
     }
 

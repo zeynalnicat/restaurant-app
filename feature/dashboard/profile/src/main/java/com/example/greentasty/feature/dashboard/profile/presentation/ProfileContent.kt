@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.model.AuthProvider
@@ -125,7 +126,9 @@ fun ProfileContent(
                 onClick = {
                     postIntent(ProfileContract.Intent.SignOut)
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("signOutButton")
             )
 
 
