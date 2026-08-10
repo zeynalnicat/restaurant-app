@@ -27,12 +27,14 @@ import com.example.validation.model.PasswordStrength
 @Composable
 fun PasswordTextField(
     value: String,
+    modifier: Modifier = Modifier,
     label: String = stringResource(Strings.auth_common_password),
     placeholder: String = stringResource(Strings.auth_login_password_hint),
     onValueChange: (String) -> Unit,
     enabled: Boolean = true,
     imeAction: ImeAction = ImeAction.Next,
     error: String? = null,
+    errorTestTag: String? = null,
     passwordStrength: PasswordStrength? = null,
     showErrorBorder: Boolean = false,
     labelSuffix: (@Composable () -> Unit)? = null,
@@ -57,6 +59,7 @@ fun PasswordTextField(
             imeAction = imeAction
         ),
         error = error?.ui(),
+        errorTestTag = errorTestTag,
         enabled = enabled,
         trailingIcon = {
             IconButton(
@@ -71,7 +74,7 @@ fun PasswordTextField(
             }
 
         },
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .onFocusChanged {
                 isFocused = it.isFocused

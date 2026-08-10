@@ -34,11 +34,5 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     ksp(libs.koin.ksp.compiler)
 
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.turbine)
-    testImplementation(libs.kotlinx.coroutines.test)
-
-
     implementation(libs.androidx.activity.compose.v1130)
 }

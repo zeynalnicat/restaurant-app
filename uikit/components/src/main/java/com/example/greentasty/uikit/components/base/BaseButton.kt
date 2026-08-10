@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import com.example.greentasty.uikit.components.ButtonStyle
@@ -98,7 +99,7 @@ fun BaseButton(
             )
         } else {
             BaseCircularProgress(
-                modifier = Modifier.size(BaseTheme.dimens.dp20)
+                modifier = Modifier.size(BaseTheme.dimens.dp20).testTag("loadingIndicator")
             )
         }
 
