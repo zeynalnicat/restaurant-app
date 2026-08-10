@@ -1,11 +1,14 @@
 package com.example.greentasty.core.network
 
+import android.content.Context
 import android.util.Log
+import com.chuckerteam.chucker.api.ChuckerInterceptor
 import com.example.greentasty.core.database.LanguageManager
 import com.example.greentasty.core.database.SecureTokenStorage
 import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.core.network.constants.ApiConstants
 import io.ktor.client.HttpClient
+import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.DefaultRequest
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
@@ -22,6 +25,7 @@ import io.ktor.http.URLProtocol
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import okhttp3.OkHttpClient
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Named
@@ -33,8 +37,17 @@ class NetworkModule {
 
     @Single
     @Named("authClient")
-    fun provideAuthClient(languageManager: LanguageManager): HttpClient {
-        return HttpClient {
+    fun provideAuthClient(context: Context, languageManager: LanguageManager): HttpClient {
+        return HttpClient(OkHttp) {
+            engine {
+                preconfigured = OkHttpClient.Builder()
+                    .addInterceptor(
+                        ChuckerInterceptor.Builder(context)
+                            .redactHeaders("Authorization")
+                            .build()
+                    )
+                    .build()
+            }
             expectSuccess = false
 
             install(ContentNegotiation) {
@@ -80,13 +93,23 @@ class NetworkModule {
 
     @Single
     fun provideHttpClient(
+        context: Context,
         sessionManager: SessionManager,
         tokenStorage: SecureTokenStorage,
         tokenApi: TokenApi,
         languageManager: LanguageManager
     ): HttpClient {
 
-        return HttpClient {
+        return HttpClient(OkHttp) {
+            engine {
+                preconfigured = OkHttpClient.Builder()
+                    .addInterceptor(
+                        ChuckerInterceptor.Builder(context)
+                            .redactHeaders("Authorization")
+                            .build()
+                    )
+                    .build()
+            }
 
             expectSuccess = false
 

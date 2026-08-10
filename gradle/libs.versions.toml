@@ -50,6 +50,7 @@ firebaseAppDistribution = "5.3.0"
 foundationLayout = "1.11.2"
 foundationVersion = "1.11.3"
 paparazzi = "2.0.0-alpha05"
+chucker = "4.0.0"
 
 [libraries]
 androidx-activity-compose-v1130 = { module = "androidx.activity:activity-compose", version.ref = "activityComposeVersion" }
@@ -136,6 +137,8 @@ play-services-auth = { group = "com.google.android.gms", name = "play-services-a
 colormath = { module = "com.github.ajalt.colormath:colormath", version.ref = "colormath" }
 colormath-compose-ext = { module = "com.github.ajalt.colormath:colormath-ext-jetpack-compose", version.ref = "colormath" }
 
+chucker = { module = "com.github.chuckerteam.chucker:library", version.ref = "chucker" }
+chucker-no-op = { module = "com.github.chuckerteam.chucker:library-no-op", version.ref = "chucker" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 play-services-auth-v2120 = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuthVersion" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }

@@ -16,6 +16,10 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:database"))
 
+    // Chucker — full in debug, no-op in release
+    debugImplementation(libs.chucker)
+    releaseImplementation(libs.chucker.no.op)
+
     // ktor
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
