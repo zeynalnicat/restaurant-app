@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -180,13 +181,16 @@ fun BookTableContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = BaseTheme.dimens.dp16)
+                    .testTag("locationDropdown")
             )
 
             BaseFieldPlaceholder(
                 label = state.selectedDate.ifEmpty { stringResource(Strings.reservation_select_date) },
                 icon = ImageVector.vectorResource(Drawables.icon_calendar),
                 onClick = { showDatePicker = true },
-                modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)
+                modifier = Modifier
+                    .padding(horizontal = BaseTheme.dimens.dp16)
+                    .testTag("dateField")
             )
 
             BaseFieldPlaceholder(
@@ -194,7 +198,9 @@ fun BookTableContent(
                 icon = ImageVector.vectorResource(Drawables.icon_clock),
                 enabled = state.selectedDate.isNotEmpty(),
                 onClick = { showTimePicker = true },
-                modifier = Modifier.padding(horizontal = BaseTheme.dimens.dp16)
+                modifier = Modifier
+                    .padding(horizontal = BaseTheme.dimens.dp16)
+                    .testTag("timeField")
             )
 
             GuestPicker(
@@ -216,6 +222,7 @@ fun BookTableContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = BaseTheme.dimens.dp16)
+                    .testTag("findTableButton")
             )
 
             Spacer(Modifier.height(BaseTheme.dimens.dp16))
@@ -225,7 +232,8 @@ fun BookTableContent(
                     tables = state.tables,
                     onSlotClick = { table, slot ->
                         postIntent(BookTableContract.Intent.SelectSlot(table, slot))
-                    }
+                    },
+                    modifier = Modifier.testTag("tableResults")
                 )
             } else if (state.isSearchPerformed) {
                 BaseText(
@@ -236,6 +244,7 @@ fun BookTableContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = BaseTheme.dimens.dp16)
+                        .testTag("noTablesMessage")
                 )
             }
         }

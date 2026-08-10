@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -62,7 +63,9 @@ fun MakeReservationContent(
 
             IconButton(
                 onClick = onClose,
-                modifier = Modifier.align(Alignment.CenterEnd)
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .testTag("closeModalButton")
             ) {
                 Icon(
                     painter = painterResource(Drawables.icon_plus),
@@ -145,7 +148,9 @@ fun MakeReservationContent(
             text = if(editReservationId.isEmpty()) stringResource(Strings.reservation_modal_title) else stringResource(
                 Strings.common_edit),
             onClick = onMakeReservation,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("reserveButton")
         )
     }
 }
