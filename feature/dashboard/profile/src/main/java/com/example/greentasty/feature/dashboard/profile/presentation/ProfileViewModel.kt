@@ -1,11 +1,13 @@
 package com.example.greentasty.feature.dashboard.profile.presentation
 
 import androidx.lifecycle.viewModelScope
+import com.example.greentasty.core.common.AuthenticationRole
 import com.example.greentasty.core.common.BaseViewModel
 import com.example.greentasty.core.common.UiText
 import com.example.greentasty.core.common.constants.AppErrors
 import com.example.greentasty.core.common.constants.Strings
 import com.example.greentasty.core.common.ui
+import com.example.greentasty.core.database.SessionManager
 import com.example.greentasty.feature.dashboard.profile.domain.model.LanguageType
 import com.example.greentasty.feature.dashboard.profile.domain.model.ProfileModel
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.ChangePasswordUseCase
@@ -21,6 +23,7 @@ import com.example.greentasty.feature.dashboard.profile.domain.usecase.SaveProfi
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SetLanguageUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.SignOutUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.UpdateProfileLocallyUseCase
+import com.example.greentasty.feature.dashboard.profile.domain.usecase.UpdateWaiterUsernameUseCase
 import com.example.greentasty.feature.dashboard.profile.domain.usecase.VerifyEmailChangeUseCase
 import com.example.validation.util.FieldValidator
 import com.example.validation.util.PasswordValidator
@@ -48,6 +51,8 @@ class ProfileViewModel(
     private val getProfileFromLocalUseCase: GetProfileFromLocalUseCase,
     private val updateProfileLocallyUseCase: UpdateProfileLocallyUseCase,
     private val removeProfileFromLocalUseCase: RemoveProfileFromLocalUseCase,
+    private val updateWaiterUsernameUseCase: UpdateWaiterUsernameUseCase,
+    private val sessionManager: SessionManager
 ) :
     BaseViewModel<ProfileContract.State, ProfileContract.Intent, ProfileContract.Effect>(
         ProfileContract.State()
@@ -270,6 +275,9 @@ class ProfileViewModel(
 
                 showSuccess(Strings.profile_update_success.ui())
 
+                val newFirst = currentState.newFirstName.ifEmpty { currentState.profile.firstName }
+                val newLast = currentState.newLastName.ifEmpty { currentState.profile.lastName }
+
                 if (currentState.newProfileUri != null) {
                     setState {
                         copy(
@@ -277,6 +285,7 @@ class ProfileViewModel(
                         )
                     }
                     getProfile()
+                    syncWaiterUsernameIfNeeded(newFirst, newLast)
                     return@fold
                 }
 
@@ -284,9 +293,9 @@ class ProfileViewModel(
                 updateProfileLocallyUseCase(
                     UpdateProfileLocallyUseCase.Params(
                         currentState.profile.copy(
-                            firstName = currentState.newFirstName.ifEmpty { currentState.profile.firstName },
-                            lastName = currentState.newLastName.ifEmpty { currentState.profile.lastName },
-                            profileUri =currentState.profile.profileUri
+                            firstName = newFirst,
+                            lastName = newLast,
+                            profileUri = currentState.profile.profileUri
                         )
                     )
                 )
@@ -294,12 +303,14 @@ class ProfileViewModel(
                 setState {
                     copy(
                         profile = profile.copy(
-                            firstName = currentState.newFirstName.ifEmpty { profile.firstName },
-                            lastName = currentState.newLastName.ifEmpty { profile.lastName },
+                            firstName = newFirst,
+                            lastName = newLast,
                             profileUri = currentState.newProfileUri ?: profile.profileUri
                         )
                     )
                 }
+
+                syncWaiterUsernameIfNeeded(newFirst, newLast)
             },
             onFailure = {
                 showError(it.message?.ui() ?: AppErrors.UNKNOWN_ERROR)
@@ -309,6 +320,17 @@ class ProfileViewModel(
         hideLoading()
 
 
+    }
+
+    private suspend fun syncWaiterUsernameIfNeeded(firstName: String, lastName: String) {
+        val role = sessionManager.session.first().role
+        if (role == AuthenticationRole.WAITER) {
+            updateWaiterUsernameUseCase(
+                UpdateWaiterUsernameUseCase.Params(
+                    username = "$firstName $lastName".trim()
+                )
+            )
+        }
     }
 
     private suspend fun signOut() {
