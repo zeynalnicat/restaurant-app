@@ -100,7 +100,7 @@ class FeedbackRepositoryImplTest {
     fun `submitFeedback returns HttpException with suggestions on profanity 400`() = runTest {
         val suggestions = listOf("The waiter was not very attentive.")
         coEvery { feedbackApi.submitFeedback(any()) } returns
-            NetworkResult.Failure("contains profanity", 400, null, suggestions)
+            NetworkResult.Failure("contains profanity", 400, suggestions = suggestions)
 
         val result = repository.submitFeedback(feedbackRequest)
 
@@ -211,7 +211,7 @@ class FeedbackRepositoryImplTest {
     fun `updateFeedback returns HttpException with suggestions on profanity 400`() = runTest {
         val suggestions = listOf("The service was not satisfactory.")
         coEvery { feedbackApi.updateFeedback(any()) } returns
-            NetworkResult.Failure("contains profanity", 400, null, suggestions)
+            NetworkResult.Failure("contains profanity", 400, suggestions = suggestions)
 
         val result = repository.updateFeedback(feedbackRequest)
 
@@ -262,7 +262,7 @@ class FeedbackRepositoryImplTest {
     fun `submitAnonymousFeedback returns HttpException with suggestions on profanity 400`() = runTest {
         val suggestions = listOf("The waiter was not very attentive.")
         coEvery { feedbackApi.submitAnonymousFeedback(reservationId, token, any()) } returns
-            NetworkResult.Failure("contains profanity", 400, null, suggestions)
+            NetworkResult.Failure("contains profanity", 400, suggestions = suggestions)
 
         val result = repository.submitAnonymousFeedback(reservationId, token, feedbackRequest)
 

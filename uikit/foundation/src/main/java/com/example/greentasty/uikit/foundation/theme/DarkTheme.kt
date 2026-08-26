@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.Color
 import com.example.greentasty.uikit.foundation.palette.Palette
 
 class DarkTheme : BaseTheme() {
-    override val palette: Palette
+    override val color: Palette
         get() = Palette(
             neutral0 = Color(0xFF121212),
             neutral100 = Color(0xFF1C1C1C),

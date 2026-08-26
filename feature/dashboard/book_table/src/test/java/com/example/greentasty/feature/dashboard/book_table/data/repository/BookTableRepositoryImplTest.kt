@@ -1,6 +1,6 @@
 package com.example.greentasty.feature.dashboard.book_table.data.repository
 
-import com.example.greentasty.core.common.NetworkResponseModel
+import com.example.greentasty.core.common.model.NetworkResult
 import com.example.greentasty.feature.dashboard.book_table.data.remote.BookTableApi
 import com.example.greentasty.feature.dashboard.book_table.data.remote.model.LocationDto
 import com.example.greentasty.feature.dashboard.book_table.data.remote.model.TableDto
@@ -25,7 +25,7 @@ class BookTableRepositoryImplTest {
     @Test
     fun `fetchRestaurantLocations success should return list of models`() = runTest {
         val dtos = listOf(LocationDto("1", "Location 1"))
-        val response = NetworkResponseModel(data = dtos, message = "Success")
+        val response = NetworkResult.Success(data = dtos)
         coEvery { apiService.fetchRestaurantLocations() } returns response
 
         val result = repository.fetchRestaurantLocations()
@@ -49,7 +49,7 @@ class BookTableRepositoryImplTest {
                 availableSlots = emptyList()
             )
         )
-        val response = NetworkResponseModel(data = dtos, message = "Success")
+        val response = NetworkResult.Success(data = dtos)
         coEvery { apiService.searchAvailableTables(any()) } returns response
 
         val result = repository.searchAvailableTables("loc1", "2023-10-10", "10:00 AM", 2)

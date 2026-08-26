@@ -6,6 +6,12 @@ plugins {
 
 android {
     namespace = "com.example.greentasty.feature.dashboard.reservations"
+
+    buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+        }
+    }
 }
 
 dependencies {

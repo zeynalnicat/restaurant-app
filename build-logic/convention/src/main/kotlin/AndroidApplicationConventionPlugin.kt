@@ -9,6 +9,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
 
         pluginManager.apply("com.android.application")
+        pluginManager.apply("greentasty.android.jacoco")
 
 
         extensions.configure<ApplicationExtension> {

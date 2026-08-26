@@ -9,6 +9,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
 
         pluginManager.apply("com.android.library")
+        pluginManager.apply("greentasty.android.jacoco")
 
 
         extensions.configure<LibraryExtension> {

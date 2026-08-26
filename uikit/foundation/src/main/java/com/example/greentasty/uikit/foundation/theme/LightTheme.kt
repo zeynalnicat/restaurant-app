@@ -8,7 +8,7 @@ import com.example.greentasty.uikit.foundation.palette.Palette
 class LightTheme : BaseTheme() {
 
 
-    override val palette: Palette
+    override val color: Palette
         get() = Palette(
             neutral0 = Color(0xFFFFFFFF),
             neutral100 = Color(0xFFF7F7F7),

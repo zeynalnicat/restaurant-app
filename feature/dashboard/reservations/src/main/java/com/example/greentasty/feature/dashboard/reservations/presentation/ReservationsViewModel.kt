@@ -78,7 +78,6 @@ class ReservationsViewModel(
         observeRole()
         getAvailableTimes()
         getTables()
-        getReservations()
     }
 
     override suspend fun handleIntent(intent: ReservationsContract.Intent) {

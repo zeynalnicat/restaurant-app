@@ -28,5 +28,13 @@ gradlePlugin {
             id = "greentasty.android.application.compose"
             implementationClass = "AndroidApplicationComposeConventionPlugin"
         }
+        register("androidJacoco") {
+            id = "greentasty.android.jacoco"
+            implementationClass = "AndroidJacocoConventionPlugin"
+        }
+        register("androidJacocoAggregate") {
+            id = "greentasty.android.jacoco.aggregate"
+            implementationClass = "AndroidJacocoAggregateConventionPlugin"
+        }
     }
 }
